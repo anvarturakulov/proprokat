@@ -4,6 +4,13 @@ import { TelegramBotId } from "./telegram-bot-id";
 import { escapeTelegramHtml } from "./telegram-html.util";
 import { TelegramBotService } from "./telegram-bot.service";
 
+export class DashboardAuthChatClosedError extends Error {
+  constructor(telegramMessage?: string) {
+    super(telegramMessage || "bot can't initiate conversation with a user");
+    this.name = "DashboardAuthChatClosedError";
+  }
+}
+
 @Injectable()
 export class TelegramDashboardAuthService implements OnApplicationBootstrap {
   private readonly logger = new Logger(TelegramDashboardAuthService.name);
@@ -51,6 +58,34 @@ export class TelegramDashboardAuthService implements OnApplicationBootstrap {
       throw new Error("Dashboard auth bot is not initialized");
     }
 
+    try {
+      await this.deliverLoginCode(telegramId, code);
+    } catch (error: unknown) {
+      if (!isCantInitiateConversation(error)) {
+        throw error;
+      }
+      const telegramMessage = errorMessage(error);
+      const ack = await this.telegramBotService.acknowledgePendingUpdates(
+        TelegramBotId.DASHBOARD_AUTH,
+      );
+      const opened =
+        ack.status === "acknowledged" &&
+        ack.chatIds.includes(String(telegramId));
+      if (!opened) {
+        throw new DashboardAuthChatClosedError(telegramMessage);
+      }
+      try {
+        await this.deliverLoginCode(telegramId, code);
+      } catch (retryError: unknown) {
+        if (isCantInitiateConversation(retryError)) {
+          throw new DashboardAuthChatClosedError(errorMessage(retryError));
+        }
+        throw retryError;
+      }
+    }
+  }
+
+  private async deliverLoginCode(telegramId: string, code: string): Promise<void> {
     const safeCode = escapeTelegramHtml(code);
     await this.telegramBotService.sendMessage(
       telegramId,
@@ -81,4 +116,16 @@ export class TelegramDashboardAuthService implements OnApplicationBootstrap {
       this.logger.error(`Dashboard auth bot reply failed: ${error?.message}`);
     }
   }
+}
+
+function isCantInitiateConversation(error: unknown): boolean {
+  const message = errorMessage(error).toLowerCase();
+  return (
+    message.includes("can't initiate conversation") ||
+    message.includes("cannot initiate conversation")
+  );
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error ?? "");
 }

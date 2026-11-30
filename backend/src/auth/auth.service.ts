@@ -2,6 +2,7 @@ import {
   HttpException,
   HttpStatus,
   Injectable,
+  Logger,
   UnauthorizedException,
 } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
@@ -15,7 +16,10 @@ import { UserRoles } from "src/interfaces/user.interface";
 import { AuthBruteForceService } from "./auth-brute-force.service";
 import { AuthOtpService } from "./auth-otp.service";
 import { VerifyOtpDto } from "./dto/verify-otp.dto";
-import { TelegramDashboardAuthService } from "src/telegram/telegram-dashboard-auth.service";
+import {
+  DashboardAuthChatClosedError,
+  TelegramDashboardAuthService,
+} from "src/telegram/telegram-dashboard-auth.service";
 
 const WORKER_ROLES: UserRoles[] = [
   UserRoles.PRODUCTION,
@@ -25,10 +29,14 @@ const WORKER_ROLES: UserRoles[] = [
 
 const OTP_SEND_FAILED_MESSAGE =
   "Не удалось отправить код подтверждения. Попробуйте позже или обратитесь к администратору.";
+const OTP_START_REQUIRED_MESSAGE =
+  "Откройте бота кодов, нажмите Start и войдите снова.";
 const OTP_INVALID_MESSAGE = "Неверный код подтверждения";
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     private userService: UsersService,
     private jwtService: JwtService,
@@ -189,8 +197,17 @@ export class AuthService {
 
     try {
       await this.telegramDashboardAuthService.sendLoginCode(telegramId, code);
-    } catch {
+    } catch (error: unknown) {
       await this.authOtpService.delete(user.email);
+      const telegramMessage =
+        error instanceof Error ? error.message : String(error ?? "");
+      this.logger.error(`Dashboard OTP send failed: ${telegramMessage}`);
+      if (error instanceof DashboardAuthChatClosedError) {
+        throw new HttpException(
+          OTP_START_REQUIRED_MESSAGE,
+          HttpStatus.BAD_REQUEST,
+        );
+      }
       throw new HttpException(OTP_SEND_FAILED_MESSAGE, HttpStatus.BAD_REQUEST);
     }
   }

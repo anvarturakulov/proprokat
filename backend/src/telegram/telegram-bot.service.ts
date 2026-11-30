@@ -7,6 +7,11 @@ import {
   isBotPollingEnabled,
 } from "./telegram-env";
 
+export type PendingUpdatesAck =
+  | { status: "acknowledged"; chatIds: string[] }
+  | { status: "empty" }
+  | { status: "conflict" };
+
 @Injectable()
 export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(TelegramBotService.name);
@@ -110,6 +115,102 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
 
   getBot(botId: TelegramBotId): TelegramBot | null {
     return this.bots.get(botId) ?? null;
+  }
+
+  /**
+   * Один getUpdates без startPolling. Нужен, чтобы подтвердить зависший /start
+   * и после этого отправить код. 409 — бота уже слушает другой процесс, цикл не запускаем.
+   */
+  async acknowledgePendingUpdates(botId: TelegramBotId): Promise<PendingUpdatesAck> {
+    const bot = this.getBot(botId);
+    if (!bot) {
+      this.logger.warn(`Cannot acknowledge updates: bot ${botId} not initialized`);
+      return { status: "empty" };
+    }
+    if (bot.isPolling()) {
+      this.logger.warn(
+        `Bot ${botId}: skip one-shot getUpdates, polling is already running`,
+      );
+      return { status: "conflict" };
+    }
+
+    let updates: TelegramBot.Update[];
+    try {
+      updates = await bot.getUpdates({ timeout: 0, limit: 100 });
+    } catch (error: any) {
+      if (this.isTelegramConflict(error)) {
+        this.logger.warn(
+          `Bot ${botId}: getUpdates 409 — another process is listening`,
+        );
+        return { status: "conflict" };
+      }
+      this.logger.error(`Bot ${botId}: getUpdates failed: ${error?.message}`);
+      throw error;
+    }
+
+    if (!updates?.length) {
+      return { status: "empty" };
+    }
+
+    let lastUpdateId = -1;
+    const chatIds: string[] = [];
+    for (const update of updates) {
+      if (typeof update.update_id === "number" && update.update_id > lastUpdateId) {
+        lastUpdateId = update.update_id;
+      }
+      const chatId = this.chatIdFromUpdate(update);
+      if (chatId) chatIds.push(chatId);
+      try {
+        bot.processUpdate(update);
+      } catch (error: any) {
+        this.logger.error(
+          `Bot ${botId}: processUpdate failed: ${error?.message}`,
+        );
+      }
+    }
+
+    if (lastUpdateId < 0) {
+      return { status: "empty" };
+    }
+
+    try {
+      await bot.getUpdates({
+        timeout: 0,
+        limit: 1,
+        offset: lastUpdateId + 1,
+      });
+    } catch (error: any) {
+      if (this.isTelegramConflict(error)) {
+        this.logger.warn(
+          `Bot ${botId}: offset confirm 409 — another process is listening`,
+        );
+        return { status: "conflict" };
+      }
+      this.logger.error(
+        `Bot ${botId}: failed to confirm offset: ${error?.message}`,
+      );
+      throw error;
+    }
+
+    this.logger.log(
+      `Bot ${botId}: acknowledged ${updates.length} pending updates`,
+    );
+    return { status: "acknowledged", chatIds };
+  }
+
+  private chatIdFromUpdate(update: TelegramBot.Update): string | undefined {
+    const id =
+      update.message?.chat?.id ??
+      update.edited_message?.chat?.id ??
+      update.callback_query?.message?.chat?.id ??
+      update.callback_query?.from?.id;
+    if (id === undefined || id === null) return undefined;
+    return String(id);
+  }
+
+  private isTelegramConflict(error: any): boolean {
+    const message = String(error?.message || "");
+    return message.includes("409") || message.includes("Conflict");
   }
 
   /** @deprecated use getBot(TelegramBotId.FURNITURE_CLIENT) */
