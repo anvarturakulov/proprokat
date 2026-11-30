@@ -146,19 +146,20 @@ export const Sidebar = ({
             <div className={cn(styles.header, {
                 [styles.collapsed]: isCollapsed
             })}>
+                <div className={styles.headerTop}>
+                    <LanguageSwitch compact className={styles.langSwitch} />
+                    {!isCollapsed && <h2 className={styles.brand}>KORD ERP</h2>}
+                    <button
+                        className={styles.collapseButton}
+                        onClick={handleToggleCollapse}
+                        title={isCollapsed ? t("Развернуть") : t("Свернуть")}
+                    >
+                        {isCollapsed ? <ToggleIcon data-icon="toggle" /> : <CloseIcon data-icon="close" />}
+                    </button>
+                </div>
                 {!isCollapsed && (
-                    <>
-                        <h2>KORD ERP</h2>
-                        <div className={styles.enterpriseName}>{`${isGlobal ? t('Глобал корхоналар') : enterpriseName} (${user?.name})`}</div>
-                    </>
+                    <div className={styles.enterpriseName}>{`${isGlobal ? t('Глобал корхоналар') : enterpriseName} (${user?.name})`}</div>
                 )}
-                <button 
-                    className={styles.collapseButton}
-                    onClick={handleToggleCollapse}
-                    title={isCollapsed ? t("Развернуть") : t("Свернуть")}
-                >
-                    {isCollapsed ? <ToggleIcon data-icon="toggle" /> : <CloseIcon data-icon="close" />}
-                </button>
             </div>
             <div className={styles.menu}>
                 <MenuItems 
@@ -170,7 +171,6 @@ export const Sidebar = ({
             <div className={cn(styles.footer, {
                 [styles.collapsed]: isCollapsed
             })}>
-                <LanguageSwitch compact={isCollapsed} className={styles.langSwitch} />
                 <div className={styles.itemBox} onClick={() => exit(setMainData)}>
                     <div className={styles.titleIcon}>
                         <ExitIcon/>

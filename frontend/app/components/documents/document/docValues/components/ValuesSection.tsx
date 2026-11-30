@@ -36,6 +36,7 @@ import CartIco from '../../docTableCatalog/ico/cart.svg';
 import { AdvanceLinesTable } from './advanceLinesTable/advanceLinesTable';
 import { PayrollLinesTable } from './payrollLinesTable/payrollLinesTable';
 import { WorkAttendanceLinesTable } from './workHoursLinesTable/workAttendanceLinesTable';
+import { ORDERS_IN_DOCUMENTS_ENABLED } from '@/app/components/journals/journal/helpers/orderJournal';
 
 interface ValuesSectionProps {
   options: any;
@@ -114,7 +115,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
   const isLeaveOnlyOneMaterial = documentType === DocumentType.LeaveOnlyOneMaterial;
   // Документы, в которых можно привязать orderId (списание S20 / приход / продажа).
   // Заказ обязателен только для LeaveOnlyOneMaterial; для остальных пусто = без заказа.
-  const isOrderAwareDocument = useMemo(() => ([
+  const isOrderAwareDocument = useMemo(() => ORDERS_IN_DOCUMENTS_ENABLED && ([
     DocumentType.LeaveCash,
     DocumentType.LeaveMaterial,
     DocumentType.LeaveOnlyOneMaterial,
@@ -175,7 +176,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
   );
 
   const { data: leaveOnlyOneMaterialWorks } = useSWR<OrderWork[]>(
-    token && isLeaveOnlyOneMaterial && selectedOrderId > 0
+    token && isOrderAwareDocument && isLeaveOnlyOneMaterial && selectedOrderId > 0
       ? ['leave-only-one-material-works', token, selectedOrderId]
       : null,
     () => foApi.getWorksByOrder(token, selectedOrderId)

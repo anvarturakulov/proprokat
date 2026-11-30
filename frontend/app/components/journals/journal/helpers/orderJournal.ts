@@ -2,7 +2,11 @@ import { DocumentType } from '@/app/interfaces/document.interface';
 import { FurnitureOrder } from '@/app/interfaces/furnitureOrder.interface';
 import type { ColumnFilterState } from '@/app/components/common/tableColumnFilter/tableColumnFilter.types';
 
+/** Выбор и колонка мебельного заказа в документах. Включить, когда заказы снова нужны. */
+export const ORDERS_IN_DOCUMENTS_ENABLED = false;
+
 export function showsOrderInJournal(contentName: string): boolean {
+    if (!ORDERS_IN_DOCUMENTS_ENABLED) return false;
     return (
         contentName === DocumentType.LeaveMaterial ||
         contentName === DocumentType.LeaveHalfstuff ||

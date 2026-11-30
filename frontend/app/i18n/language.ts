@@ -2,6 +2,12 @@ export type Lang = 'uz' | 'ru';
 
 export const LANG_STORAGE_KEY = 'kord.lang';
 
+declare global {
+  interface Window {
+    __KORD_LANG?: Lang;
+  }
+}
+
 let currentLang: Lang = 'uz';
 
 export function getLang(): Lang {
@@ -20,6 +26,14 @@ export function readStoredLang(): Lang {
   } catch {
     return 'uz';
   }
+}
+
+/** Language captured by the boot script before React hydrates. */
+export function readBootLang(): Lang {
+  if (typeof window === 'undefined') return 'uz';
+  const boot = window.__KORD_LANG;
+  if (boot === 'ru' || boot === 'uz') return boot;
+  return readStoredLang();
 }
 
 export function persistLang(lang: Lang): void {

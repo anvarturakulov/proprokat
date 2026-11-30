@@ -29,11 +29,6 @@
 }
 
 .compact button {
-  padding: 6px 4px;
+  padding: 4px 6px;
   font-size: 12px;
-}
-
-.auth {
-  margin: 0 auto 12px;
-  max-width: 280px;
 }

@@ -15,6 +15,35 @@
     align-items: center;
     justify-content: center;
     min-height: 70px;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.headerTop {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.header.collapsed .headerTop {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+}
+
+.header.collapsed .collapseButton {
+    order: -1;
+}
+
+.brand {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    font-size: 18px;
+    line-height: 1.2;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .menu {
@@ -30,7 +59,11 @@
 }
 
 .langSwitch {
-    margin-bottom: 8px;
+    flex: 0 0 auto;
+}
+
+.header.collapsed .langSwitch {
+    width: 100%;
 }
 
 .footer.collapsed .itemBox {
@@ -53,9 +86,8 @@
 }
 
 .collapseButton {
-    position: absolute;
-    top: 20px;
-    right: 10px;
+    position: static;
+    flex-shrink: 0;
     background: #f3f4f6;
     border: 1px solid var(--border-color-light);
     border-radius: 4px;
@@ -78,12 +110,6 @@
 .collapseButton svg[data-icon="toggle"] {
     width: 20px;
     height: 20px;
-}
-
-/* Центрируем toggle иконку в свернутом состоянии */
-.sidebar.collapsed .collapseButton {
-    right: 50%;
-    transform: translateX(50%);
 }
 
 .collapseButton:hover {

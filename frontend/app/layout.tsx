@@ -7,7 +7,10 @@ import { LanguageProvider } from './i18n/LanguageProvider'
 import { InlineReferenceModal } from './components/reference/inlineReferenceModal/inlineReferenceModal'
 import { PereodicsListWindow } from './components/windows/pereodicsListWindow/pereodicsListWindow'
 import { APP_LOCALE } from './config/locale'
+import { LANG_STORAGE_KEY } from './i18n/language'
 import { theme } from './theme/theme'
+
+const langBootScript = `try{var l=localStorage.getItem(${JSON.stringify(LANG_STORAGE_KEY)});if(l==="ru"||l==="uz"){window.__KORD_LANG=l;}}catch(e){}`
 
 const roboto = Roboto({ subsets: ['cyrillic', 'latin'], weight: ['300', '400', '500', '700'] })
 
@@ -29,6 +32,7 @@ export default function RootLayout({
   return (
     <html lang={APP_LOCALE}>
         <body className={roboto.className} style={cssVars}>
+          <script dangerouslySetInnerHTML={{ __html: langBootScript }} />
           <LanguageProvider>
             <AppProvider>
               <WebSocketProvider>

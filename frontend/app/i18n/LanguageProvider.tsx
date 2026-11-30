@@ -1,9 +1,9 @@
 'use client';
 
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useLayoutEffect, useMemo, useState } from 'react';
 import {
   persistLang,
-  readStoredLang,
+  readBootLang,
   setCurrentLang,
   type Lang,
 } from './language';
@@ -22,13 +22,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>('uz');
   setCurrentLang(lang);
 
-  useEffect(() => {
-    const stored = readStoredLang();
+  useLayoutEffect(() => {
+    const stored = readBootLang();
     setCurrentLang(stored);
-    persistLang(stored);
-    if (stored !== lang) setLangState(stored);
-    // Load the saved language once, after the first paint matches the server.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    document.documentElement.lang = stored;
+    if (stored !== 'uz') setLangState(stored);
   }, []);
 
   const setLang = (next: Lang) => {

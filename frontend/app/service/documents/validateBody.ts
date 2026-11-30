@@ -11,6 +11,7 @@ import { getReceiveToolsCopyRemainQty } from '@/app/service/documents/copyReceiv
 import { advanceLineError, filterAdvanceLines } from './advanceLines';
 import { payrollLineError } from './payrollLines';
 import { filledWorkerLines, hoursFromMinutes } from './workHours';
+import { ORDERS_IN_DOCUMENTS_ENABLED } from '@/app/components/journals/journal/helpers/orderJournal';
 
 /** Строки таблицы с выбранным ТМЗ (без пустых placeholder). */
 export const getFilledDocTableItems = (docTableItems: DocumentModel['docTableItems']) =>
@@ -166,7 +167,10 @@ export const getValidateBodyError = (body: DocumentModel): string | null => {
     if (!body.docValues?.productForChargeId || body.docValues.productForChargeId <= 0) {
       return 'Харажат учун материални танланг';
     }
-    if (!orderId || orderId <= 0 || !workId || workId <= 0) {
+    if (
+      ORDERS_IN_DOCUMENTS_ENABLED &&
+      (!orderId || orderId <= 0 || !workId || workId <= 0)
+    ) {
       return 'Буюртма ва ишни танланг';
     }
   }
