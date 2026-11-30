@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { MatOborotProps } from './matOborot.props';
 import { MatOborotItem } from './matOborotItem/matOborotItem';
 import styles from './matOborot.module.css';
@@ -9,17 +10,17 @@ const TableHead = () => (
     <thead>
         <tr>
             <td>№</td>
-            <td>ТМБ</td>
-            <td>Артикул</td>
-            <td>улч. бир.</td>
-            <td>Колдик сон</td>
-            <td>Колдик сумма</td>
-            <td>Кирим сон</td>
-            <td>Кирим сумма</td>
-            <td>Чиким сон</td>
-            <td>Чиким сумма</td>
-            <td>Колдик сон</td>
-            <td>Колдик сумма</td>
+            <td>{t("ТМБ")}</td>
+            <td>{t("Артикул")}</td>
+            <td>{t("улч. бир.")}</td>
+            <td>{t("Колдик сон")}</td>
+            <td>{t("Колдик сумма")}</td>
+            <td>{t("Кирим сон")}</td>
+            <td>{t("Кирим сумма")}</td>
+            <td>{t("Чиким сон")}</td>
+            <td>{t("Чиким сумма")}</td>
+            <td>{t("Колдик сон")}</td>
+            <td>{t("Колдик сумма")}</td>
         </tr>
     </thead>
 );
@@ -50,7 +51,7 @@ export const MatOborot = ({className, ...props }: MatOborotProps) :JSX.Element =
                     .map((element: any, key: number) => {
                         if (!element?.items.length) return (
                             <tbody key={`empty-fallback-${key}`}>
-                                <tr><td colSpan={12} style={{textAlign: 'center', padding: '20px'}}>Нет данных</td></tr>
+                                <tr><td colSpan={12} style={{textAlign: 'center', padding: '20px'}}>{t("Нет данных")}</td></tr>
                             </tbody>
                         )
                         return <MatOborotItem 
@@ -70,7 +71,7 @@ export const MatOborot = ({className, ...props }: MatOborotProps) :JSX.Element =
     if (filteredDatas.length === 0) {
         return (
             <div>
-                {sectionTitle} бўйича маълумот мавжуд эмас
+                {sectionTitle} {t("бўйича маълумот мавжуд эмас")}
             </div>
         )
     }
@@ -84,7 +85,7 @@ export const MatOborot = ({className, ...props }: MatOborotProps) :JSX.Element =
                     {filteredDatas.map((element: any, key: number) => {
                         if (!element?.items.length) return (
                             <tbody key={`empty-${key}`}>
-                                <tr><td colSpan={12} style={{textAlign: 'center', padding: '20px'}}>Нет данных</td></tr>
+                                <tr><td colSpan={12} style={{textAlign: 'center', padding: '20px'}}>{t("Нет данных")}</td></tr>
                             </tbody>
                         )
                         return <MatOborotItem 

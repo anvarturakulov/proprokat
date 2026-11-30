@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from '../common/showMessage';
 
@@ -15,7 +16,7 @@ export const markEnterpriseToDelete = async (
   try {
     await axios.patch(uri, {}, config);
     if (setMainData) {
-      showMessage('Предприятие помечено на удаление', 'success', setMainData);
+      showMessage(t("Предприятие помечено на удаление"), 'success', setMainData);
       setMainData('updateDataForEnterpriseJournal', true);
     }
   } catch (error: any) {

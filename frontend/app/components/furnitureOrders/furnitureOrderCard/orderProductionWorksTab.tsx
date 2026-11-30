@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useMemo, useState } from 'react';
 import useSWR from 'swr';
@@ -270,7 +271,7 @@ export default function OrderProductionWorksTab({
                     disabled={disabled}
                     onClick={() => handleQueueActionClick('ACTIVATE', section)}
                 >
-                    Активлаш
+                    {t("Активлаш")}
                 </button>
             );
         }
@@ -282,7 +283,7 @@ export default function OrderProductionWorksTab({
                     disabled={disabled}
                     onClick={() => handleQueueActionClick('COMPLETE', section)}
                 >
-                    Тугатиш / утказиб юбориш
+                    {t("Тугатиш / утказиб юбориш")}
                 </button>
             );
         }
@@ -293,7 +294,7 @@ export default function OrderProductionWorksTab({
                 disabled={disabled}
                 onClick={() => handleQueueActionClick('RESET_PENDING', section)}
             >
-                Вернуть в ожидание
+                {t("Вернуть в ожидание")}
             </button>
         );
     };
@@ -303,7 +304,7 @@ export default function OrderProductionWorksTab({
         if (isDone) return <span>—</span>;
 
         if (myWorkerId == null) {
-            return <span className={styles.queueHint}>Ишчи профили богланмаган</span>;
+            return <span className={styles.queueHint}>{t("Ишчи профили богланмаган")}</span>;
         }
 
         const myLog = getMyActiveLog(work);
@@ -311,7 +312,7 @@ export default function OrderProductionWorksTab({
         const waitingQueue = !canStartByQueue && !myLog;
 
         if (waitingQueue) {
-            return <span className={styles.queueHint}>Навбат (техкарта)</span>;
+            return <span className={styles.queueHint}>{t("Навбат (техкарта)")}</span>;
         }
 
         return (
@@ -323,7 +324,7 @@ export default function OrderProductionWorksTab({
                         disabled={busy}
                         onClick={() => handleStart(work)}
                     >
-                        Бошлаш
+                        {t("Бошлаш")}
                     </button>
                 )}
                 {myLog?.status === 'STARTED' && (
@@ -334,7 +335,7 @@ export default function OrderProductionWorksTab({
                             disabled={busy}
                             onClick={() => handlePause(myLog)}
                         >
-                            Пауза
+                            {t("Пауза")}
                         </button>
                         <button
                             type="button"
@@ -342,7 +343,7 @@ export default function OrderProductionWorksTab({
                             disabled={busy}
                             onClick={() => handleFinish(work, myLog)}
                         >
-                            Якунлаш
+                            {t("Якунлаш")}
                         </button>
                     </div>
                 )}
@@ -353,7 +354,7 @@ export default function OrderProductionWorksTab({
                         disabled={busy}
                         onClick={() => handleStart(work)}
                     >
-                        Давом
+                        {t("Давом")}
                     </button>
                 )}
             </div>
@@ -404,7 +405,7 @@ export default function OrderProductionWorksTab({
                 </td>
                 <td>
                     {otherWorkersCount > 0 ? (
-                        <span className={styles.workersBadge}>{otherWorkersCount} чел.</span>
+                        <span className={styles.workersBadge}>{otherWorkersCount} {t("чел.")}</span>
                     ) : (
                         '—'
                     )}
@@ -415,17 +416,17 @@ export default function OrderProductionWorksTab({
     };
 
     if (isLoading) {
-        return <div className={styles.loading}>Юкланмоқда...</div>;
+        return <div className={styles.loading}>{t("Юкланмоқда...")}</div>;
     }
 
     if (worksError) {
-        return <div className={styles.error}>Ишларни юклаб бўлмади</div>;
+        return <div className={styles.error}>{t("Ишларни юклаб бўлмади")}</div>;
     }
 
     if (!order.productionQueue?.length) {
         return (
             <div className={styles.emptyGlobal}>
-                Технологик харита бўш. Цехлар ketma-ketligini «Технологик харита» ёрлиғида belgilang.
+                {t("Технологик харита бўш. Цехлар ketma-ketligini «Технологик харита» ёрлиғида belgilang.")}
             </div>
         );
     }
@@ -440,10 +441,10 @@ export default function OrderProductionWorksTab({
                         disabled={queueBusy || busy}
                         onClick={() => handleQueueActionClick('RECALCULATE')}
                     >
-                        Пересчитать очередь
+                        {t("Пересчитать очередь")}
                     </button>
                     <span className={styles.queueToolbarHint}>
-                        Автоматически догоняет статусы цехов по завершённым ишам
+                        {t("Автоматически догоняет статусы цехов по завершённым ишам")}
                     </span>
                 </div>
             )}
@@ -458,15 +459,14 @@ export default function OrderProductionWorksTab({
                         className={styles.queueWarningDismiss}
                         onClick={() => setActionWarnings([])}
                     >
-                        Ёпиш
+                        {t("Ёпиш")}
                     </button>
                 </div>
             )}
 
             {myWorkerId == null && (
                 <div className={styles.workerWarning}>
-                    Сизнинг профилингиз WORKERS справочнигига bog&apos;lanmagan. Бошлаш / Пауза / Якунлаш
-                    учун администраторга murojaat qiling.
+                    {t("Сизнинг профилингиз WORKERS справочнигига bog&apos;lanmagan. Бошлаш / Пауза / Якунлаш\r\n                    учун администраторга murojaat qiling.")}
                 </div>
             )}
 
@@ -478,7 +478,7 @@ export default function OrderProductionWorksTab({
                     <div className={styles.sectionHeader}>
                         <div className={styles.sectionTitle}>{section.deptName}</div>
                         <div className={styles.sectionMeta}>
-                            <span className={styles.sequenceBadge}>Босқич {section.sequence}</span>
+                            <span className={styles.sequenceBadge}>{t("Босқич")} {section.sequence}</span>
                             <span
                                 className={
                                     QUEUE_STATUS_CLASS[section.queueStatus] ?? styles.queueStatusPending
@@ -493,8 +493,8 @@ export default function OrderProductionWorksTab({
                     {section.works.length === 0 ? (
                         <div className={styles.sectionEmpty}>
                             {section.queueStatus === 'DONE'
-                                ? 'Бу цехда ишлар якунланган'
-                                : 'Фаол ишлар йўқ'}
+                                ? t("Бу цехда ишлар якунланган")
+                                : t("Фаол ишлар йўқ")}
                         </div>
                     ) : (
                         <div className={styles.tableWrap}>
@@ -502,11 +502,11 @@ export default function OrderProductionWorksTab({
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>Иш номи</th>
-                                        <th>Статус</th>
-                                        <th>Миқдор</th>
-                                        <th>Ишчилар</th>
-                                        <th>Амаллар</th>
+                                        <th>{t("Иш номи")}</th>
+                                        <th>{t("Статус")}</th>
+                                        <th>{t("Миқдор")}</th>
+                                        <th>{t("Ишчилар")}</th>
+                                        <th>{t("Амаллар")}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -523,20 +523,19 @@ export default function OrderProductionWorksTab({
             {orphanWorks.length > 0 && (
                 <div className={`${styles.section} ${styles.sectionPending}`}>
                     <div className={styles.sectionHeader}>
-                        <div className={styles.sectionTitle}>Ишлар техкартадан ташқари</div>
+                        <div className={styles.sectionTitle}>{t("Ишлар техкартадан ташқари")}</div>
                     </div>
                     <p className={styles.queueHint}>
-                        Бу ишлар ҳозирги технологик харитада йўқ. Уларни «Ишлар» ёрлиғида бошқа цехга
-                        ўтказинг ёки ўчиринг. Омборни якунлаш уларга боғлиқ эмас.
+                        {t("Бу ишлар ҳозирги технологик харитада йўқ. Уларни «Ишлар» ёрлиғида бошқа цехга\r\n                        ўтказинг ёки ўчиринг. Омборни якунлаш уларга боғлиқ эмас.")}
                     </p>
                     <div className={styles.tableWrap}>
                         <table className={styles.table}>
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>Иш номи</th>
-                                    <th>Цех</th>
-                                    <th>Статус</th>
+                                    <th>{t("Иш номи")}</th>
+                                    <th>{t("Цех")}</th>
+                                    <th>{t("Статус")}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -545,7 +544,7 @@ export default function OrderProductionWorksTab({
                                         <td>{work.lineIndex ?? '—'}</td>
                                         <td>
                                             <div className={styles.workName}>
-                                                {work.workName?.trim() || `Иш #${work.id}`}
+                                                {work.workName?.trim() || t("Иш #{{v0}}", { v0: work.id })}
                                             </div>
                                         </td>
                                         <td>
@@ -584,7 +583,7 @@ export default function OrderProductionWorksTab({
                         aria-modal="true"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className={styles.forceTitle}>Принудительное действие</div>
+                        <div className={styles.forceTitle}>{t("Принудительное действие")}</div>
                         {forceModal.deptName && (
                             <div className={styles.forceDept}>{forceModal.deptName}</div>
                         )}
@@ -595,11 +594,11 @@ export default function OrderProductionWorksTab({
                                 checked={forceChecked}
                                 onChange={(e) => setForceChecked(e.target.checked)}
                             />
-                            Подтверждаю принудительное действие
+                            {t("Подтверждаю принудительное действие")}
                         </label>
                         <textarea
                             className={styles.forceComment}
-                            placeholder="Комментарий (обязателен)"
+                            placeholder={t("Комментарий (обязателен)")}
                             value={forceComment}
                             onChange={(e) => setForceComment(e.target.value)}
                             rows={3}
@@ -611,7 +610,7 @@ export default function OrderProductionWorksTab({
                                 disabled={queueBusy}
                                 onClick={() => setForceModal(null)}
                             >
-                                Бекор
+                                {t("Бекор")}
                             </button>
                             <button
                                 type="button"
@@ -621,7 +620,7 @@ export default function OrderProductionWorksTab({
                                 }
                                 onClick={() => void confirmForceAction()}
                             >
-                                Выполнить
+                                {t("Выполнить")}
                             </button>
                         </div>
                     </div>

@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { SelectReportTypeProps } from './selectReportType.props';
 import styles from './selectReportType.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -122,7 +123,7 @@ export const SelectReportType: FC<SelectReportTypeProps> = ({ className, ...prop
                     className={cn(styles.option, styles.chooseMe)}
                     data-type='' 
                     key={'Танланмаган'}>
-                        {'Жамланма-хисобот турини танланг'}
+                        {t("Жамланма-хисобот турини танланг")}
                 </option>
                 {visibleReports && visibleReports.length>0  &&
                 visibleReports.map(( item:DashboardReportItem ) => (

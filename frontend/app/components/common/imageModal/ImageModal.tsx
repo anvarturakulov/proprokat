@@ -1,4 +1,6 @@
 'use client'
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo, useEffect, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './ImageModal.module.css';
@@ -19,7 +21,7 @@ export const ImageModal = memo<ImageModalProps>(({
   imageUrl,
   imageName,
   onClose
-}) => {
+}) => { useLang();
   const images = imagesProp ?? (imageUrl ? [imageUrl] : []);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -63,7 +65,7 @@ export const ImageModal = memo<ImageModalProps>(({
             {images.length > 1 && (
               <span className={styles.counter}>{currentIndex + 1} / {images.length}</span>
             )}
-            <button className={styles.closeButton} onClick={onClose} aria-label="Закрыть">
+            <button className={styles.closeButton} onClick={onClose} aria-label={t("Закрыть")}>
               ✕
             </button>
           </div>

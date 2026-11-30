@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { ReferenceModel, TypePartners, TypeReference, TypeSECTION, TypeTMZ, CarType, ProductionType, PriceClass, TypeMediator, isTmzAttributeDictionaryType } from '@/app/interfaces/reference.interface';
 import { showMessage } from '@/app/service/common/showMessage';
 import { updateCreateReference } from '@/app/service/references/updateCreateReference';
@@ -49,14 +50,14 @@ export const onSubmit = (
 
     if (isTmzAttributeDictionaryType(typeReference)) {
         if (body.name.trim().length === 0) {
-            showMessage('Қийматни тулдиринг', 'error', setMainData);
+            showMessage(t("Қийматни тулдиринг"), 'error', setMainData);
             return;
         }
         if (
             typeReference === TypeReference.TMZ_SHORT_NAME &&
             body.refValues?.typeTMZ == undefined
         ) {
-            showMessage('ТМБ турини танланг', 'error', setMainData);
+            showMessage(t("ТМБ турини танланг"), 'error', setMainData);
             return;
         }
         updateCreateReference(body, typeReference, isNewReference, setMainData, token, mutate, inlineInstanceId, inlineSlotKey);
@@ -64,14 +65,14 @@ export const onSubmit = (
     }
 
     if (typeReference == TypeReference.TMZ && body.refValues?.typeTMZ == undefined) {
-        showMessage('ТМБ турини танланг', 'error', setMainData);
+        showMessage(t("ТМБ турини танланг"), 'error', setMainData);
         return
     }
 
     if (typeReference == TypeReference.TMZ) {
         const article = body.article?.trim() || '';
         if (article.length < 1 || article.length > 15) {
-            showMessage('Артикул мажбурий: 1 дан 15 гача белги', 'error', setMainData);
+            showMessage(t("Артикул мажбурий: 1 дан 15 гача белги"), 'error', setMainData);
             return
         }
     }
@@ -79,7 +80,7 @@ export const onSubmit = (
     if (typeReference == TypeReference.STORAGES) {
         const article = body.article?.trim() || '';
         if (article.length > 15) {
-            showMessage('Артикул: 1 дан 15 гача белги', 'error', setMainData);
+            showMessage(t("Артикул: 1 дан 15 гача белги"), 'error', setMainData);
             return
         }
     }
@@ -87,7 +88,7 @@ export const onSubmit = (
     if (typeReference == TypeReference.WORKS) {
         const article = body.article?.trim() || '';
         if (article.length < 1 || article.length > 15) {
-            showMessage('Артикул мажбурий: 1 дан 15 гача белги', 'error', setMainData);
+            showMessage(t("Артикул мажбурий: 1 дан 15 гача белги"), 'error', setMainData);
             return
         }
     }
@@ -97,7 +98,7 @@ export const onSubmit = (
         const hasAnyPart = hasTmzNameParts(parts);
         const existingName = (body.name ?? '').trim();
         if (!hasAnyPart && !existingName) {
-            showMessage('Қисқа номини тулдиринг', 'error', setMainData);
+            showMessage(t("Қисқа номини тулдиринг"), 'error', setMainData);
             return;
         }
         if (hasAnyPart) {
@@ -129,7 +130,7 @@ export const onSubmit = (
     if (body.name.trim().length != 0) {
         updateCreateReference(body, typeReference, isNewReference, setMainData, token, mutate, inlineInstanceId, inlineSlotKey);
     } else {
-        showMessage('Номини тулдиринг', 'error', setMainData);
+        showMessage(t("Номини тулдиринг"), 'error', setMainData);
     }
 }
 

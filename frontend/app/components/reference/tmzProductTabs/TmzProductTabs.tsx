@@ -1,4 +1,5 @@
 'use client';
+import { t, getLang } from '@/app/i18n/t';
 
 import {
     type ChangeEvent,
@@ -972,7 +973,7 @@ export default function TmzProductTabs({
 
     const removeTmzWorkRow = useCallback(
         (row: DraftWorkRow) => {
-            if (apiMode && row.serverId != null && !confirm('Қаторни ўчириш? (сақлашда сервердан ҳам ўчирилади)')) return;
+            if (apiMode && row.serverId != null && !confirm(t("Қаторни ўчириш? (сақлашда сервердан ҳам ўчирилади)"))) return;
             if (apiMode) {
                 setNormDraft((prev) => {
                     if (!prev) return prev;
@@ -991,12 +992,12 @@ export default function TmzProductTabs({
                 });
             }
         },
-        [apiMode, setBody],
+        [apiMode, setBody, getLang()],
     );
 
     const removeTmzMaterialRow = useCallback(
         (row: DraftMaterialRow) => {
-            if (apiMode && row.serverId != null && !confirm('Қаторни ўчириш? (сақлашда сервердан ҳам ўчирилади)')) return;
+            if (apiMode && row.serverId != null && !confirm(t("Қаторни ўчириш? (сақлашда сервердан ҳам ўчирилади)"))) return;
             if (apiMode) {
                 setNormDraft((prev) => {
                     if (!prev) return prev;
@@ -1015,7 +1016,7 @@ export default function TmzProductTabs({
                 });
             }
         },
-        [apiMode, setBody],
+        [apiMode, setBody, getLang()],
     );
 
     const updateTmzHalfstuffDraft = useCallback(
@@ -1072,13 +1073,13 @@ export default function TmzProductTabs({
     );
 
     const removeTmzHalfstuffRow = useCallback((row: DraftHalfstuffRow) => {
-        if (row.serverId != null && !confirm('Қаторни ўчириш? (сақлашда сервердан ҳам ўчирилади)')) return;
+        if (row.serverId != null && !confirm(t("Қаторни ўчириш? (сақлашда сервердан ҳам ўчирилади)"))) return;
         setNormDraft((prev) => {
             if (!prev) return prev;
             setNormsDirty(true);
             return { ...prev, halfstuffs: prev.halfstuffs.filter((r) => r.draftId !== row.draftId) };
         });
-    }, []);
+    }, [getLang()]);
 
     const hasComponents = componentRows.some((r) => Number(r.componentId) > 0 && toNum(r.qty) > 0);
 
@@ -1282,10 +1283,10 @@ export default function TmzProductTabs({
                 scaling: fileListSignature(sentScaling),
                 drawing: fileListSignature(sentDrawing),
             });
-            alert('Файллар карточкага сақланди.');
+            alert(t("Файллар карточкага сақланди."));
         } catch (e) {
             console.error(e);
-            alert(e instanceof Error ? e.message : 'Файлларни сақлашда хатолик');
+            alert(e instanceof Error ? e.message : t("Файлларни сақлашда хатолик"));
         } finally {
             setFilesListSaving(false);
         }
@@ -1333,7 +1334,7 @@ export default function TmzProductTabs({
             for (const file of Array.from(files)) {
                 if (!isAllowedTmzAttachmentFile(file)) {
                     alert(
-                        `Файл рухсат этилмайди (фақат расм, PDF, Excel): ${file.name}`,
+                        t("Файл рухсат этилмайди (фақат расм, PDF, Excel): {{v0}}", { v0: file.name }),
                     );
                     continue;
                 }
@@ -1382,7 +1383,7 @@ export default function TmzProductTabs({
                     alert(
                         persistErr instanceof Error
                             ? persistErr.message
-                            : 'Файллар юкланди, лекин рўйхатни карточкага сақлашда хатолик. «Файлларни сақлаш»ни босинг.',
+                            : t("Файллар юкланди, лекин рўйхатни карточкага сақлашда хатолик. «Файлларни сақлаш»ни босинг."),
                     );
                 } finally {
                     setFilesListSaving(false);
@@ -1410,7 +1411,7 @@ export default function TmzProductTabs({
             }));
         } catch (e) {
             console.error(e);
-            alert(e instanceof Error ? e.message : 'Ўчиришни сақлашда хатолик');
+            alert(e instanceof Error ? e.message : t("Ўчиришни сақлашда хатолик"));
         } finally {
             setFilesListSaving(false);
         }
@@ -1430,7 +1431,7 @@ export default function TmzProductTabs({
             }));
         } catch (e) {
             console.error(e);
-            alert(e instanceof Error ? e.message : 'Ўчиришни сақлашда хатолик');
+            alert(e instanceof Error ? e.message : t("Ўчиришни сақлашда хатолик"));
         } finally {
             setFilesListSaving(false);
         }
@@ -1446,7 +1447,7 @@ export default function TmzProductTabs({
         try {
             const parsed = await parseWorksShortXlsx(file);
             if (parsed.length === 0) {
-                alert('Импортдан ишлар топилмади');
+                alert(t("Импортдан ишлар топилмади"));
                 return;
             }
 
@@ -1462,7 +1463,7 @@ export default function TmzProductTabs({
             }
 
             if (!token) {
-                alert('Сессия истекла, войдите снова');
+                alert(t("Сессия истекла, войдите снова"));
                 return;
             }
 
@@ -1522,7 +1523,7 @@ export default function TmzProductTabs({
             }
 
             const currentCount = apiMode ? (normDraft?.works.length ?? 0) : legacyWorksDraft.length;
-            if (currentCount > 0 && !confirm('Жорий ишлар қаторларини Excel билан алмаштирасизми?')) {
+            if (currentCount > 0 && !confirm(t("Жорий ишлар қаторларини Excel билан алмаштирасизми?"))) {
                 return;
             }
 
@@ -1542,7 +1543,7 @@ export default function TmzProductTabs({
                 );
             }
         } catch (err) {
-            alert(err instanceof Error ? err.message : 'Импорт хатоси');
+            alert(err instanceof Error ? err.message : t("Импорт хатоси"));
         } finally {
             setImportingWorks(false);
         }
@@ -1587,7 +1588,7 @@ export default function TmzProductTabs({
                 });
             }
         } catch (err) {
-            alert(err instanceof Error ? err.message : 'Пересчет норм хатоси');
+            alert(err instanceof Error ? err.message : t("Пересчет норм хатоси"));
         } finally {
             setRecalcingWorkNorms(false);
         }
@@ -1603,7 +1604,7 @@ export default function TmzProductTabs({
         try {
             const parsed = await parseMaterialsXlsx(file);
             if (parsed.length === 0) {
-                alert('Импортдан материаллар топилмади');
+                alert(t("Импортдан материаллар топилмади"));
                 return;
             }
 
@@ -1656,9 +1657,9 @@ export default function TmzProductTabs({
             if (importedRows.length === 0) {
                 if (missedWarning) {
                     setMaterialsImportWarning(missedWarning);
-                    alert(`Импортга мос материаллар топилмади (артикуллар ТМЗ да йўқ): ${missedList}`);
+                    alert(t("Импортга мос материаллар топилмади (артикуллар ТМЗ да йўқ): {{v0}}", { v0: missedList }));
                 } else {
-                    alert('Импортга мос материаллар топилмади (артикуллар ТМЗ да йўқ)');
+                    alert(t("Импортга мос материаллар топилмади (артикуллар ТМЗ да йўқ)"));
                 }
                 return;
             }
@@ -1680,7 +1681,7 @@ export default function TmzProductTabs({
             }
 
             const currentCount = apiMode ? (normDraft?.materials.length ?? 0) : legacyMaterialsDraft.length;
-            if (currentCount > 0 && !confirm('Жорий материал қаторларини Excel билан алмаштирасизми?')) {
+            if (currentCount > 0 && !confirm(t("Жорий материал қаторларини Excel билан алмаштирасизми?"))) {
                 return;
             }
 
@@ -1698,7 +1699,7 @@ export default function TmzProductTabs({
                 setMaterialsImportWarning(missedWarning);
             }
         } catch (err) {
-            alert(err instanceof Error ? err.message : 'Импорт хатоси');
+            alert(err instanceof Error ? err.message : t("Импорт хатоси"));
         } finally {
             setImportingMaterials(false);
         }
@@ -1809,9 +1810,9 @@ export default function TmzProductTabs({
             {apiMode && !isReadOnly ? (
                 <div className={styles.tabsNormsTrail}>
                     <button type="button" disabled={normsSaving || !normsDirty || normsLoading} onClick={() => void saveNormsToApi()}>
-                        {normsSaving ? 'Сақланмоқда…' : 'Нормаларни сақлаш (сервер)'}
+                        {normsSaving ? t("Сақланмоқда…") : t("Нормаларни сақлаш (сервер)")}
                     </button>
-                    {normsDirty ? <span className={styles.normsDirtyInline}>Сақланмаган норма ўзгаришлари бор</span> : null}
+                    {normsDirty ? <span className={styles.normsDirtyInline}>{t("Сақланмаган норма ўзгаришлари бор")}</span> : null}
                 </div>
             ) : null}
         </div>
@@ -1831,10 +1832,10 @@ export default function TmzProductTabs({
                     {normsError}
                 </div>
             )}
-            {apiMode && normsLoading && <div className={styles.banner}>Нормалар юкланмоқда…</div>}
+            {apiMode && normsLoading && <div className={styles.banner}>{t("Нормалар юкланмоқда…")}</div>}
 
             {hasComponents && (tab === 'works' || tab === 'materials') && (
-                <div className={styles.banner}>Есть составные части: прямые работы и материалы текущей карточки игнорируются при расчёте.</div>
+                <div className={styles.banner}>{t("Есть составные части: прямые работы и материалы текущей карточки игнорируются при расчёте.")}</div>
             )}
 
             {tab === 'works' && (
@@ -1847,12 +1848,12 @@ export default function TmzProductTabs({
                                 disabled={isReadOnly || (apiMode && normsLoading)}
                                 onClick={addWorksRow}
                             >
-                                + Қатор
+                                {t("+ Қатор")}
                             </button>
                             <label
                                 className={`${foStyles.btnImport} ${!canImportNorms ? styles.btnImportDisabled : ''}`}
                             >
-                                {importingWorks ? 'Ўқилмоқда...' : '↑ Excel импорт'}
+                                {importingWorks ? t("Ўқилмоқда...") : t("↑ Excel импорт")}
                                 <input
                                     type="file"
                                     className={foStyles.uploadInput}
@@ -1867,13 +1868,13 @@ export default function TmzProductTabs({
                                 disabled={isReadOnly || recalcingWorkNorms || worksDraft.length === 0 || !token}
                                 onClick={() => void handleRecalcWorkNorms()}
                             >
-                                {recalcingWorkNorms ? 'Ҳисобланмоқда...' : 'Пересчет норм'}
+                                {recalcingWorkNorms ? t("Ҳисобланмоқда...") : t("Пересчет норм")}
                             </button>
                         </div>
                         {worksDraft.length > 0 && (
                             <div className={foStyles.worksToolbarTotals}>
                                 <div className={foStyles.worksToolbarTotalLine}>
-                                    <span className={foStyles.worksToolbarTotalLabel}>Жами</span>
+                                    <span className={foStyles.worksToolbarTotalLabel}>{t("Жами")}</span>
                                     <span className={foStyles.worksToolbarTotalValue}>
                                         {formatWorksNumberDisplay(String(worksDraftTableSumSalaryUnit), 2)}
                                     </span>
@@ -1891,15 +1892,15 @@ export default function TmzProductTabs({
                             <thead>
                                 <tr>
                                     <th className={foStyles.cellNumHead}>№</th>
-                                    <th>Артикул</th>
-                                    <th>Наименование</th>
-                                    <th>Цех</th>
-                                    <th>Ед.</th>
-                                    <th>Норма</th>
-                                    <th>Объём изд.</th>
-                                    <th>Тр. изд.</th>
-                                    <th>Нормо-час</th>
-                                    <th>Стоим. изд.</th>
+                                    <th>{t("Артикул")}</th>
+                                    <th>{t("Наименование")}</th>
+                                    <th>{t("Цех")}</th>
+                                    <th>{t("Ед.")}</th>
+                                    <th>{t("Норма")}</th>
+                                    <th>{t("Объём изд.")}</th>
+                                    <th>{t("Тр. изд.")}</th>
+                                    <th>{t("Нормо-час")}</th>
+                                    <th>{t("Стоим. изд.")}</th>
                                     <th style={{ width: 36 }} />
                                 </tr>
                             </thead>
@@ -1907,7 +1908,7 @@ export default function TmzProductTabs({
                                 {worksDraft.length === 0 && (
                                     <tr>
                                         <td colSpan={13} style={{ textAlign: 'center', color: '#999', padding: 20 }}>
-                                            Ишлар йўқ — «+ Қатор» босинг
+                                            {t("Ишлар йўқ — «+ Қатор» босинг")}
                                         </td>
                                     </tr>
                                 )}
@@ -1925,7 +1926,7 @@ export default function TmzProductTabs({
                                                 options={worksReferences.filter((r) => r.id != null).map((r) => ({ id: r.id!, name: r.name }))}
                                                 value={row.workRefId}
                                                 onChange={(val) => updateTmzWorkDraft(row.draftId, 'workRefId', val)}
-                                                placeholder="— Ишни танланг —"
+                                                placeholder={t("— Ишни танланг —")}
                                                 disabled={isReadOnly || (apiMode && normsLoading)}
                                                 autoFocus={shouldFocus(row.draftId)}
                                                 onAutoFocusApplied={clearFocus}
@@ -1980,7 +1981,7 @@ export default function TmzProductTabs({
                                                 className={foStyles.fileItemDel}
                                                 onClick={() => removeTmzWorkRow(row)}
                                                 disabled={isReadOnly || (apiMode && normsLoading)}
-                                                title="Ўчириш"
+                                                title={t("Ўчириш")}
                                             >
                                                 ✕
                                             </button>
@@ -1992,7 +1993,7 @@ export default function TmzProductTabs({
                     </div>
                     {productionDepts.length === 0 && (
                         <div className={foStyles.hint}>
-                            Ишлаб чиқариш цехлари рўйхати бўш — справочникда PRODUCTION омборларни текширинг.
+                            {t("Ишлаб чиқариш цехлари рўйхати бўш — справочникда PRODUCTION омборларни текширинг.")}
                         </div>
                     )}
                 </div>
@@ -2008,7 +2009,7 @@ export default function TmzProductTabs({
                                 disabled={isReadOnly || !apiMode || normsLoading}
                                 onClick={() => {
                                     if (!apiMode) {
-                                        alert('Аввал карточкани сақланг (сервер ID керак).');
+                                        alert(t("Аввал карточкани сақланг (сервер ID керак)."));
                                         return;
                                     }
                                     const row = emptyCommonWorkDraftRow();
@@ -2018,7 +2019,7 @@ export default function TmzProductTabs({
                                     requestFocus(row.draftId);
                                 }}
                             >
-                                + Қатор
+                                {t("+ Қатор")}
                             </button>
                             <button
                                 type="button"
@@ -2026,12 +2027,12 @@ export default function TmzProductTabs({
                                 disabled={isReadOnly || !apiMode || normsLoading || !token}
                                 onClick={() => {
                                     if (!apiMode || !token) {
-                                        alert('Аввал карточкани сақланг (сервер ID керак).');
+                                        alert(t("Аввал карточкани сақланг (сервер ID керак)."));
                                         return;
                                     }
                                     if (
                                         commonWorksDraft.length > 0 &&
-                                        !confirm('Жадвалдаги қаторлар алмаштирилади. Давом этишни хоҳлайсизми?')
+                                        !confirm(t("Жадвалдаги қаторлар алмаштирилади. Давом этишни хоҳлайсизми?"))
                                     ) {
                                         return;
                                     }
@@ -2064,13 +2065,13 @@ export default function TmzProductTabs({
                                     })();
                                 }}
                             >
-                                Умумий ишларни тулдириш
+                                {t("Умумий ишларни тулдириш")}
                             </button>
                         </div>
                         {commonWorksDraft.length > 0 && (
                             <div className={foStyles.worksToolbarTotals}>
                                 <div className={foStyles.worksToolbarTotalLine}>
-                                    <span className={foStyles.worksToolbarTotalLabel}>Жами (танланган)</span>
+                                    <span className={foStyles.worksToolbarTotalLabel}>{t("Жами (танланган)")}</span>
                                     <span className={foStyles.worksToolbarTotalValue}>
                                         {formatWorksNumberDisplay(String(commonWorksSelectedSum), 2)}
                                     </span>
@@ -2083,11 +2084,11 @@ export default function TmzProductTabs({
                             <thead>
                                 <tr>
                                     <th style={{ width: 48 }}>✓</th>
-                                    <th>Общая работа</th>
-                                    <th>Ед. изм</th>
-                                    <th>Количество</th>
-                                    <th>Цена</th>
-                                    <th>Сумма</th>
+                                    <th>{t("Общая работа")}</th>
+                                    <th>{t("Ед. изм")}</th>
+                                    <th>{t("Количество")}</th>
+                                    <th>{t("Цена")}</th>
+                                    <th>{t("Сумма")}</th>
                                     <th />
                                 </tr>
                             </thead>
@@ -2095,7 +2096,7 @@ export default function TmzProductTabs({
                                 {commonWorksDraft.length === 0 && (
                                     <tr>
                                         <td colSpan={7} className={foStyles.hint}>
-                                            «+ Қатор» ёки «Умумий ишларни тулдириш» орқали тўлдиринг.
+                                            {t("«+ Қатор» ёки «Умумий ишларни тулдириш» орқали тўлдиринг.")}
                                         </td>
                                     </tr>
                                 )}
@@ -2142,7 +2143,7 @@ export default function TmzProductTabs({
                                                 options={selectOptions}
                                                 value={row.commonWorkRefId}
                                                 disabled={isReadOnly || (apiMode && normsLoading)}
-                                                placeholder="— Ишни танланг —"
+                                                placeholder={t("— Ишни танланг —")}
                                                 autoFocus={shouldFocus(row.draftId)}
                                                 onAutoFocusApplied={clearFocus}
                                                 onChange={(val) => {
@@ -2238,11 +2239,11 @@ export default function TmzProductTabs({
                                                 type="button"
                                                 className={foStyles.fileItemDel}
                                                 disabled={isReadOnly}
-                                                title="Ўчириш"
+                                                title={t("Ўчириш")}
                                                 onClick={() => {
                                                     if (
                                                         row.serverId != null &&
-                                                        !confirm('Қаторни ўчириш? (сақлашда сервердан ҳам ўчирилади)')
+                                                        !confirm(t("Қаторни ўчириш? (сақлашда сервердан ҳам ўчирилади)"))
                                                     ) {
                                                         return;
                                                     }
@@ -2264,7 +2265,7 @@ export default function TmzProductTabs({
                     </div>
                     {commonWorksCatalog.length === 0 && (
                         <div className={foStyles.hint}>
-                            Справочник «Умумий ишлар» бўш — аввал у ерга элементлар қўшинг.
+                            {t("Справочник «Умумий ишлар» бўш — аввал у ерга элементлар қўшинг.")}
                         </div>
                     )}
                 </div>
@@ -2280,7 +2281,7 @@ export default function TmzProductTabs({
                                 disabled={isReadOnly || (apiMode && normsLoading)}
                                 onClick={addMaterialsRow}
                             >
-                                + Қатор
+                                {t("+ Қатор")}
                             </button>
                             <button
                                 type="button"
@@ -2295,7 +2296,7 @@ export default function TmzProductTabs({
                                     commonMaterialStorageMissing
                                         ? COMMON_STORAGE_MISSING_MSG
                                         : commonMaterialStorageLoading
-                                          ? 'Склад юкланмоқда...'
+                                          ? t("Склад юкланмоқда...")
                                           : undefined
                                 }
                                 onClick={() => {
@@ -2303,12 +2304,12 @@ export default function TmzProductTabs({
                                     setIsMaterialCatalogOpen(true);
                                 }}
                             >
-                                Каталогдан танлаш
+                                {t("Каталогдан танлаш")}
                             </button>
                             <label
                                 className={`${foStyles.btnImport} ${!canImportNorms ? styles.btnImportDisabled : ''}`}
                             >
-                                {importingMaterials ? 'Ўқилмоқда...' : '↑ Excel импорт'}
+                                {importingMaterials ? t("Ўқилмоқда...") : t("↑ Excel импорт")}
                                 <input
                                     type="file"
                                     className={foStyles.uploadInput}
@@ -2322,13 +2323,13 @@ export default function TmzProductTabs({
                         </div>
                         {commonMaterialStorageMissing && (
                             <div className={foStyles.hint} style={{ marginBottom: 8 }}>
-                                {COMMON_STORAGE_MISSING_MSG} — колдик каталогда кўринмайди.
+                                {COMMON_STORAGE_MISSING_MSG} {t("— колдик каталогда кўринмайди.")}
                             </div>
                         )}
                         {materialsDraft.length > 0 && (
                             <div className={foStyles.worksToolbarTotals}>
                                 <div className={foStyles.worksToolbarTotalLine}>
-                                    <span className={foStyles.worksToolbarTotalLabel}>Жами</span>
+                                    <span className={foStyles.worksToolbarTotalLabel}>{t("Жами")}</span>
                                     <span className={foStyles.worksToolbarTotalValue}>
                                         {formatWorksNumberDisplay(String(materialsDraftTableSum), 2)}
                                     </span>
@@ -2341,12 +2342,12 @@ export default function TmzProductTabs({
                             <thead>
                                 <tr>
                                     <th className={foStyles.cellNumHead}>№</th>
-                                    <th>Материал</th>
-                                    <th>Артикул</th>
-                                    <th>Ед. изм</th>
-                                    <th>Количество</th>
-                                    <th>Цена</th>
-                                    <th>Сумма</th>
+                                    <th>{t("Материал")}</th>
+                                    <th>{t("Артикул")}</th>
+                                    <th>{t("Ед. изм")}</th>
+                                    <th>{t("Количество")}</th>
+                                    <th>{t("Цена")}</th>
+                                    <th>{t("Сумма")}</th>
                                     <th style={{ width: 36 }} />
                                 </tr>
                             </thead>
@@ -2354,7 +2355,7 @@ export default function TmzProductTabs({
                                 {materialsDraft.length === 0 && (
                                     <tr>
                                         <td colSpan={8} style={{ textAlign: 'center', color: '#999', padding: 20 }}>
-                                            Материаллар йўқ — «+ Қатор» босинг
+                                            {t("Материаллар йўқ — «+ Қатор» босинг")}
                                         </td>
                                     </tr>
                                 )}
@@ -2370,7 +2371,7 @@ export default function TmzProductTabs({
                                                 }))}
                                                 value={row.materialId}
                                                 onChange={(val) => updateTmzMaterialDraft(row.draftId, 'materialId', val)}
-                                                placeholder="— Материални танланг —"
+                                                placeholder={t("— Материални танланг —")}
                                                 disabled={isReadOnly || (apiMode && normsLoading)}
                                                 autoFocus={shouldFocus(row.draftId)}
                                                 onAutoFocusApplied={clearFocus}
@@ -2404,7 +2405,7 @@ export default function TmzProductTabs({
                                             />
                                         </td>
                                         <td>
-                                            <div className={foStyles.cellDerivedNum} title="Количество × цена">
+                                            <div className={foStyles.cellDerivedNum} title={t("Количество × цена")}>
                                                 {row.total.trim() !== '' ? formatWorksNumberDisplay(row.total, 2) : '—'}
                                             </div>
                                         </td>
@@ -2414,7 +2415,7 @@ export default function TmzProductTabs({
                                                 className={foStyles.fileItemDel}
                                                 onClick={() => removeTmzMaterialRow(row)}
                                                 disabled={isReadOnly || (apiMode && normsLoading)}
-                                                title="Ўчириш"
+                                                title={t("Ўчириш")}
                                             >
                                                 ✕
                                             </button>
@@ -2426,7 +2427,7 @@ export default function TmzProductTabs({
                     </div>
                     {materials.length === 0 && (
                         <div className={foStyles.hint}>
-                            Материаллар справочниги бўш — аввал «Номлар → ТМЗ» да материалларни киритинг.
+                            {t("Материаллар справочниги бўш — аввал «Номлар → ТМЗ» да материалларни киритинг.")}
                         </div>
                     )}
                     <ProductCatalog
@@ -2514,7 +2515,7 @@ export default function TmzProductTabs({
                 <div>
                     {!apiMode ? (
                         <div className={foStyles.hint}>
-                            Полуфабрикатларни сақлаш учун аввал карточкани сақланг.
+                            {t("Полуфабрикатларни сақлаш учун аввал карточкани сақланг.")}
                         </div>
                     ) : (
                         <>
@@ -2526,7 +2527,7 @@ export default function TmzProductTabs({
                                         disabled={isReadOnly || normsLoading}
                                         onClick={addHalfstuffsRow}
                                     >
-                                        + Қатор
+                                        {t("+ Қатор")}
                                     </button>
                                     <button
                                         type="button"
@@ -2541,7 +2542,7 @@ export default function TmzProductTabs({
                                             halfstuffWarehouseMissing
                                                 ? COMMON_STORAGE_MISSING_MSG
                                                 : halfstuffWarehouseLoading
-                                                  ? 'Склад юкланмоқда...'
+                                                  ? t("Склад юкланмоқда...")
                                                   : undefined
                                         }
                                         onClick={() => {
@@ -2549,13 +2550,13 @@ export default function TmzProductTabs({
                                             setIsHalfstuffCatalogOpen(true);
                                         }}
                                     >
-                                        Каталогдан танлаш
+                                        {t("Каталогдан танлаш")}
                                     </button>
                                 </div>
                                 {halfstuffsDraft.length > 0 && (
                                     <div className={foStyles.worksToolbarTotals}>
                                         <div className={foStyles.worksToolbarTotalLine}>
-                                            <span className={foStyles.worksToolbarTotalLabel}>Жами</span>
+                                            <span className={foStyles.worksToolbarTotalLabel}>{t("Жами")}</span>
                                             <span className={foStyles.worksToolbarTotalValue}>
                                                 {formatWorksNumberDisplay(String(halfstuffsDraftTableSum), 2)}
                                             </span>
@@ -2565,7 +2566,7 @@ export default function TmzProductTabs({
                             </div>
                             {halfstuffWarehouseMissing && (
                                 <div className={foStyles.hint} style={{ marginBottom: 8 }}>
-                                    {COMMON_STORAGE_MISSING_MSG} — колдик ва нарх каталогда кўринмайди.
+                                    {COMMON_STORAGE_MISSING_MSG} {t("— колдик ва нарх каталогда кўринмайди.")}
                                 </div>
                             )}
                             <div className={foStyles.worksTableScroll}>
@@ -2573,11 +2574,11 @@ export default function TmzProductTabs({
                                     <thead>
                                         <tr>
                                             <th className={foStyles.cellNumHead}>№</th>
-                                            <th>Ярим тайёр махсулот</th>
-                                            <th>Артикул</th>
-                                            <th>Количество</th>
-                                            <th>Цена</th>
-                                            <th>Сумма</th>
+                                            <th>{t("Ярим тайёр махсулот")}</th>
+                                            <th>{t("Артикул")}</th>
+                                            <th>{t("Количество")}</th>
+                                            <th>{t("Цена")}</th>
+                                            <th>{t("Сумма")}</th>
                                             <th style={{ width: 36 }} />
                                         </tr>
                                     </thead>
@@ -2585,7 +2586,7 @@ export default function TmzProductTabs({
                                         {halfstuffsDraft.length === 0 && (
                                             <tr>
                                                 <td colSpan={7} style={{ textAlign: 'center', color: '#999', padding: 20 }}>
-                                                    Я.Т.М йўқ — «+ Қатор» босинг
+                                                    {t("Я.Т.М йўқ — «+ Қатор» босинг")}
                                                 </td>
                                             </tr>
                                         )}
@@ -2605,7 +2606,7 @@ export default function TmzProductTabs({
                                                         onChange={(val) =>
                                                             updateTmzHalfstuffDraft(row.draftId, 'halfstuffId', val)
                                                         }
-                                                        placeholder="— Я.Т.М танланг —"
+                                                        placeholder={t("— Я.Т.М танланг —")}
                                                         disabled={isReadOnly || normsLoading}
                                                         autoFocus={shouldFocus(row.draftId)}
                                                         onAutoFocusApplied={clearFocus}
@@ -2652,7 +2653,7 @@ export default function TmzProductTabs({
                                                         className={foStyles.fileItemDel}
                                                         onClick={() => removeTmzHalfstuffRow(row)}
                                                         disabled={isReadOnly || normsLoading}
-                                                        title="Ўчириш"
+                                                        title={t("Ўчириш")}
                                                     >
                                                         ✕
                                                     </button>
@@ -2664,7 +2665,7 @@ export default function TmzProductTabs({
                             </div>
                             {halfstuffsCatalog.length === 0 && (
                                 <div className={foStyles.hint}>
-                                    Ярим тайёр махсулотлар бўш — аввал «Номлар → ТМЗ»да киритинг.
+                                    {t("Ярим тайёр махсулотлар бўш — аввал «Номлар → ТМЗ»да киритинг.")}
                                 </div>
                             )}
                             <ProductCatalog
@@ -2728,8 +2729,7 @@ export default function TmzProductTabs({
             {tab === 'components' && (
                 <div>
                     <p className={styles.hint}>
-                        Компонент списывается со склада при производстве (LeaveHalfstuff / LeaveProd).
-                        Нормы дочернего изделия не разворачиваются.
+                        {t("Компонент списывается со склада при производстве (LeaveHalfstuff / LeaveProd).\r\n                        Нормы дочернего изделия не разворачиваются.")}
                     </p>
                     <div className={styles.actions}>
                         <button
@@ -2737,14 +2737,14 @@ export default function TmzProductTabs({
                             disabled={isReadOnly || (apiMode && normsLoading)}
                             onClick={addComponentRow}
                         >
-                            + Қатор
+                            {t("+ Қатор")}
                         </button>
                     </div>
                     <table className={styles.table}>
                         <thead>
                             <tr>
-                                <th>Тайёр / Я.Т.М</th>
-                                <th>Сони</th>
+                                <th>{t("Тайёр / Я.Т.М")}</th>
+                                <th>{t("Сони")}</th>
                                 <th />
                             </tr>
                         </thead>
@@ -2774,7 +2774,7 @@ export default function TmzProductTabs({
                                                 }
                                             }}
                                         >
-                                            <option value={0}>— танланг —</option>
+                                            <option value={0}>{t("— танланг —")}</option>
                                             {products
                                                 .filter(
                                                     (p) =>
@@ -2892,7 +2892,7 @@ export default function TmzProductTabs({
                             alert(
                                 e instanceof Error
                                     ? e.message
-                                    : 'Наценки флагini сақлашда хато',
+                                    : t("Наценки флагini сақлашда хато"),
                             );
                         });
                     }}
@@ -2932,7 +2932,7 @@ export default function TmzProductTabs({
                             alert(
                                 e instanceof Error
                                     ? e.message
-                                    : 'Наценки флагini сақлашда хато',
+                                    : t("Наценки флагini сақлашда хато"),
                             );
                         });
                     }}
@@ -2947,14 +2947,14 @@ export default function TmzProductTabs({
                             disabled={isReadOnly || (apiMode && normsLoading)}
                             onClick={addTechMapRow}
                         >
-                            + Қатор
+                            {t("+ Қатор")}
                         </button>
                     </div>
                     <table className={styles.table}>
                         <thead>
                             <tr>
-                                <th>Тартиб</th>
-                                <th>Цех</th>
+                                <th>{t("Тартиб")}</th>
+                                <th>{t("Цех")}</th>
                                 <th />
                             </tr>
                         </thead>
@@ -3007,7 +3007,7 @@ export default function TmzProductTabs({
                                                 }
                                             }}
                                         >
-                                            <option value={0}>— танланг —</option>
+                                            <option value={0}>{t("— танланг —")}</option>
                                             {productionDepts.map((item) => (
                                                 <option key={item.id} value={item.id}>
                                                     {item.name}
@@ -3045,11 +3045,11 @@ export default function TmzProductTabs({
                 <div className={styles.filesGrid}>
                     <div className={styles.filesColumn}>
                         <div className={styles.fileTitleRow}>
-                            <div className={styles.fileTitle}>Улчаш</div>
+                            <div className={styles.fileTitle}>{t("Улчаш")}</div>
                             <label
                                 className={`${styles.attachFilesBtn} ${styles.attachFilesBtnIcon} ${filesReadOnly || !token ? styles.attachFilesBtnDisabled : ''}`}
-                                title="Файлларни қўшиш"
-                                aria-label="Файлларни қўшиш"
+                                title={t("Файлларни қўшиш")}
+                                aria-label={t("Файлларни қўшиш")}
                             >
                                 <span aria-hidden="true">+</span>
                                 <input
@@ -3063,8 +3063,7 @@ export default function TmzProductTabs({
                             </label>
                         </div>
                         <p className={styles.filesHint}>
-                            Фақат расм (JPEG, PNG, …), PDF ёки Excel (.xls, .xlsx). Юкланган файллар рўйхати карточкага
-                            автоматик сақланади. Янги карточкада аввал пастда «Сақлаш» билан ID олинг.
+                            {t("Фақат расм (JPEG, PNG, …), PDF ёки Excel (.xls, .xlsx). Юкланган файллар рўйхати карточкага\r\n                            автоматик сақланади. Янги карточкада аввал пастда «Сақлаш» билан ID олинг.")}
                         </p>
                         <div className={styles.fileCards}>
                             {scalingFiles.map((file, idx) => {
@@ -3076,7 +3075,7 @@ export default function TmzProductTabs({
                                         <button
                                             type="button"
                                             className={styles.fileThumbBtn}
-                                            title={img ? 'Катта қилиб кўриш' : ''}
+                                            title={img ? t("Катта қилиб кўриш") : ''}
                                             onClick={() => {
                                                 if (img) setPreviewUrl(url);
                                                 else window.open(url, '_blank', 'noopener,noreferrer');
@@ -3100,7 +3099,7 @@ export default function TmzProductTabs({
                                                         else window.open(url, '_blank', 'noopener,noreferrer');
                                                     }}
                                                 >
-                                                    Қараш
+                                                    {t("Қараш")}
                                                 </button>
                                                 <button
                                                     type="button"
@@ -3108,14 +3107,14 @@ export default function TmzProductTabs({
                                                     disabled={isReadOnly}
                                                     onClick={() => void downloadTmzAttachment(rawUrl, fileDisplayName(file), token)}
                                                 >
-                                                    Юклаб олиш
+                                                    {t("Юклаб олиш")}
                                                 </button>
                                                 <button
                                                     type="button"
                                                     className={styles.fileActionBtnDanger}
                                                     disabled={filesReadOnly || filesListSaving}
                                                     onClick={() => void handleRemoveScalingFile(idx)}
-                                                    title="Ўчириш"
+                                                    title={t("Ўчириш")}
                                                 >
                                                     ✕
                                                 </button>
@@ -3128,11 +3127,11 @@ export default function TmzProductTabs({
                     </div>
                     <div className={styles.filesColumn}>
                         <div className={styles.fileTitleRow}>
-                            <div className={styles.fileTitle}>Лойихалаш</div>
+                            <div className={styles.fileTitle}>{t("Лойихалаш")}</div>
                             <label
                                 className={`${styles.attachFilesBtn} ${styles.attachFilesBtnIcon} ${filesReadOnly || !token ? styles.attachFilesBtnDisabled : ''}`}
-                                title="Файлларни қўшиш"
-                                aria-label="Файлларни қўшиш"
+                                title={t("Файлларни қўшиш")}
+                                aria-label={t("Файлларни қўшиш")}
                             >
                                 <span aria-hidden="true">+</span>
                                 <input
@@ -3146,8 +3145,7 @@ export default function TmzProductTabs({
                             </label>
                         </div>
                         <p className={styles.filesHint}>
-                            Фақат расм (JPEG, PNG, …), PDF ёки Excel (.xls, .xlsx). Юкланган файллар рўйхати карточкага
-                            автоматик сақланади. Янги карточкада аввал пастда «Сақлаш» билан ID олинг.
+                            {t("Фақат расм (JPEG, PNG, …), PDF ёки Excel (.xls, .xlsx). Юкланган файллар рўйхати карточкага\r\n                            автоматик сақланади. Янги карточкада аввал пастда «Сақлаш» билан ID олинг.")}
                         </p>
                         <div className={styles.fileCards}>
                             {drawingFiles.map((file, idx) => {
@@ -3159,7 +3157,7 @@ export default function TmzProductTabs({
                                         <button
                                             type="button"
                                             className={styles.fileThumbBtn}
-                                            title={img ? 'Катта қилиб кўриш' : ''}
+                                            title={img ? t("Катта қилиб кўриш") : ''}
                                             onClick={() => {
                                                 if (img) setPreviewUrl(url);
                                                 else window.open(url, '_blank', 'noopener,noreferrer');
@@ -3183,7 +3181,7 @@ export default function TmzProductTabs({
                                                         else window.open(url, '_blank', 'noopener,noreferrer');
                                                     }}
                                                 >
-                                                    Қараш
+                                                    {t("Қараш")}
                                                 </button>
                                                 <button
                                                     type="button"
@@ -3191,14 +3189,14 @@ export default function TmzProductTabs({
                                                     disabled={isReadOnly}
                                                     onClick={() => void downloadTmzAttachment(rawUrl, fileDisplayName(file), token)}
                                                 >
-                                                    Юклаб олиш
+                                                    {t("Юклаб олиш")}
                                                 </button>
                                                 <button
                                                     type="button"
                                                     className={styles.fileActionBtnDanger}
                                                     disabled={filesReadOnly || filesListSaving}
                                                     onClick={() => void handleRemoveDrawingFile(idx)}
-                                                    title="Ўчириш"
+                                                    title={t("Ўчириш")}
                                                 >
                                                     ✕
                                                 </button>
@@ -3216,11 +3214,11 @@ export default function TmzProductTabs({
                             disabled={filesReadOnly || !token || !apiMode || filesListSaving}
                             onClick={() => void handleSaveTmzFilesToCard()}
                         >
-                            {filesListSaving ? 'Сақланмоқда…' : 'Файлларни сақлаш'}
+                            {filesListSaving ? t("Сақланмоқда…") : t("Файлларни сақлаш")}
                         </button>
                         {!apiMode && token ? (
                             <p className={styles.filesSaveHint}>
-                                Файлларни карточкага боглаш учун аввал карточкани сақланг (ID керак).
+                                {t("Файлларни карточкага боглаш учун аввал карточкани сақланг (ID керак).")}
                             </p>
                         ) : null}
                     </div>
@@ -3237,7 +3235,7 @@ export default function TmzProductTabs({
                     <button
                         type="button"
                         className={styles.lightboxClose}
-                        aria-label="Ёпиш"
+                        aria-label={t("Ёпиш")}
                         onClick={() => setPreviewUrl(null)}
                     >
                         ×

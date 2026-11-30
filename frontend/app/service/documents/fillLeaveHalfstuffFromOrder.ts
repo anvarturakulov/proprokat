@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { DocSTATUS, DocTableItem, DocumentModel } from '@/app/interfaces/document.interface';
 import { foApi } from '@/app/service/furnitureOrders/furnitureOrders.service';
 import { getHalfstuffCostPriceClient } from '@/app/service/productCalculations/calculateMaterialsClient';
@@ -14,11 +15,11 @@ export const fillLeaveHalfstuffFromOrder = async (
   enterpriseId: number | null | undefined,
 ) => {
   if (!token) {
-    showMessage('Нет авторизации', 'error', setMainData);
+    showMessage(t("Нет авторизации"), 'error', setMainData);
     return;
   }
   if (currentDocument?.docStatus !== DocSTATUS.OPEN) {
-    showMessage('Заполнение доступно только для открытого документа', 'error', setMainData);
+    showMessage(t("Заполнение доступно только для открытого документа"), 'error', setMainData);
     return;
   }
 
@@ -27,22 +28,22 @@ export const fillLeaveHalfstuffFromOrder = async (
   const docDate = Number(currentDocument?.date || 0);
 
   if (!orderId) {
-    showMessage('Выберите заказ', 'error', setMainData);
+    showMessage(t("Выберите заказ"), 'error', setMainData);
     return;
   }
   if (!senderId) {
-    showMessage('Выберите склад отправителя', 'error', setMainData);
+    showMessage(t("Выберите склад отправителя"), 'error', setMainData);
     return;
   }
   if (!docDate) {
-    showMessage('Укажите дату документа', 'error', setMainData);
+    showMessage(t("Укажите дату документа"), 'error', setMainData);
     return;
   }
 
   const existingItems = currentDocument.docTableItems || [];
   if (existingItems.length > 0) {
     const ok = window.confirm(
-      'Таблица уже содержит строки. Заменить их полуфабрикатами выбранного заказа?',
+      t("Таблица уже содержит строки. Заменить их полуфабрикатами выбранного заказа?"),
     );
     if (!ok) return;
   }
@@ -50,7 +51,7 @@ export const fillLeaveHalfstuffFromOrder = async (
   try {
     const orderHalfstuffs = await foApi.getHalfstuffsByOrder(token, orderId);
     if (!orderHalfstuffs?.length) {
-      showMessage('У заказа нет полуфабрикатов', 'error', setMainData);
+      showMessage(t("У заказа нет полуфабрикатов"), 'error', setMainData);
       return;
     }
 
@@ -100,7 +101,7 @@ export const fillLeaveHalfstuffFromOrder = async (
     showMessage(parts.join('; '), 'success', setMainData);
   } catch (error: any) {
     showMessage(
-      error?.message || 'Ошибка заполнения из заказа',
+      error?.message || t("Ошибка заполнения из заказа"),
       'error',
       setMainData,
     );

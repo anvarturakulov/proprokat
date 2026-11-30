@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import cn from 'classnames';
@@ -187,10 +188,10 @@ const JournalReferenceFilterSelectInner = ({
     );
 
     if (isLoading) {
-        return <div className={styles.loading}>Загрузка...</div>;
+        return <div className={styles.loading}>{t("Загрузка...")}</div>;
     }
     if (error) {
-        return <div className={styles.error}>Ошибка загрузки</div>;
+        return <div className={styles.error}>{t("Ошибка загрузки")}</div>;
     }
 
     const hasValue = value != null;
@@ -238,11 +239,11 @@ const JournalReferenceFilterSelectInner = ({
                             })}
                             onClick={handleClear}
                         >
-                            Танланмаган
+                            {t("Танланмаган")}
                         </div>
 
                         {filteredData.length === 0 ? (
-                            <div className={styles.noResults}>Ничего не найдено</div>
+                            <div className={styles.noResults}>{t("Ничего не найдено")}</div>
                         ) : (
                             filteredData.map((item, index) => {
                                 const displayText = formatDisplayName(
@@ -324,7 +325,7 @@ export const JournalReferenceFilterSelect = (
     }
 
     if (!props.typeReference) {
-        return <div className={styles.error}>Тип справочника не задан</div>;
+        return <div className={styles.error}>{t("Тип справочника не задан")}</div>;
     }
 
     return (

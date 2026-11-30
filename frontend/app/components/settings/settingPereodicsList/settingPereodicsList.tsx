@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import styles from './settingPereodicsList.module.css';
 import { useEffect, useCallback, useMemo } from 'react';
 import { useAppContext } from '@/app/context/app.context';
@@ -78,11 +79,11 @@ export default function SettingPereodicsList(): JSX.Element {
     }, [updateDataForSettingPereodicsList, mutate, setMainData]);
 
     if (isLoading) {
-        return <div className={styles.loadingBox}>Юкланмоқда...</div>;
+        return <div className={styles.loadingBox}>{t("Юкланмоқда...")}</div>;
     }
 
     if (error) {
-        return <div className={styles.loadingBox}>Хатолик юз берди</div>;
+        return <div className={styles.loadingBox}>{t("Хатолик юз берди")}</div>;
     }
 
     return (
@@ -92,9 +93,9 @@ export default function SettingPereodicsList(): JSX.Element {
                     <thead className={styles.thead}>
                         <tr>
                             <th className={styles.rowId}>№</th>
-                            <th className={styles.date}>Сана</th>
-                            <th className={styles.value}>Қиймат</th>
-                            <th className={styles.rowAction}>Амал</th>
+                            <th className={styles.date}>{t("Сана")}</th>
+                            <th className={styles.value}>{t("Қиймат")}</th>
+                            <th className={styles.rowAction}>{t("Амал")}</th>
                         </tr>
                     </thead>
                     <tbody className={styles.tbody}>
@@ -118,7 +119,7 @@ export default function SettingPereodicsList(): JSX.Element {
                                         }}
                                         role="button"
                                         tabIndex={0}
-                                        aria-label="Ўчириш"
+                                        aria-label={t("Ўчириш")}
                                     />
                                 </td>
                             </tr>

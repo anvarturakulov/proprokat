@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import {
@@ -28,7 +30,7 @@ export const TableHeader = memo<TableHeaderProps>(({
   referenceType,
   imageSort = 'none',
   onToggleImageSort,
-}) => {
+}) => { useLang();
   const { mainData } = useAppContext();
   const { user } = mainData.users;
   const isAdmin = user?.role === UserRoles.ADMINGLOBAL;
@@ -42,7 +44,7 @@ export const TableHeader = memo<TableHeaderProps>(({
       <th className={styles.iconColumn}></th>
       {(!isTMZ || TMZ_LIST_SHOW_ID) && <th className={styles.rowId}>ID</th>}
       {isTMZ && TMZ_LIST_SHOW_ARTICLE && (
-        <th className={cn(styles.types, styles.article)}>Артикул</th>
+        <th className={cn(styles.types, styles.article)}>{t("Артикул")}</th>
       )}
       <th
         className={cn(
@@ -53,13 +55,13 @@ export const TableHeader = memo<TableHeaderProps>(({
         onDoubleClick={isTMZ ? onToggleImageSort : undefined}
         title={
           isTMZ
-            ? 'Икки марта босинг: расм бўйича (қўшимча ТМБ тури, ном) / ўчириш'
+            ? t("Икки марта босинг: расм бўйича (қўшимча ТМБ тури, ном) / ўчириш")
             : undefined
         }
       >
-        Расм{isTMZ ? imageSortIndicator(imageSort) : null}
+        {t("Расм")}{isTMZ ? imageSortIndicator(imageSort) : null}
       </th>
-      <th className={cn(styles.name, isPartners && styles.namePartners)}>Номи</th>
+      <th className={cn(styles.name, isPartners && styles.namePartners)}>{t("Номи")}</th>
       {config && config.columns.map((column, index) => {
         const field = config.fields[index];
         return (
@@ -69,11 +71,11 @@ export const TableHeader = memo<TableHeaderProps>(({
         );
       })}
       {isAdmin && isTMZ && TMZ_LIST_SHOW_ENTERPRISE_CODE && (
-        <th className={styles.enterpriseIdColumn}>Код орг.</th>
+        <th className={styles.enterpriseIdColumn}>{t("Код орг.")}</th>
       )}
-      {isAdmin && !isTMZ && <th className={styles.enterpriseColumn}>Организация</th>}
+      {isAdmin && !isTMZ && <th className={styles.enterpriseColumn}>{t("Организация")}</th>}
       {!isPartners && !isWorks && (!isTMZ || TMZ_LIST_SHOW_COMMENT) && (
-        <th className={styles.comment}>Изох</th>
+        <th className={styles.comment}>{t("Изох")}</th>
       )}
       <th className={styles.rowAction}>...</th>
     </tr>

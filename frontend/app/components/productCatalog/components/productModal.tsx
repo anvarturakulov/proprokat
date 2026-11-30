@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import cn from 'classnames';
@@ -384,10 +385,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <h2 className={styles.productName}>{product.name}</h2>
               <div className={styles.productMeta}>
                 <span>
-                  Артикул: <strong>{product.article?.trim() || '—'}</strong>
+                  {t("Артикул:")} <strong>{product.article?.trim() || '—'}</strong>
                 </span>
                 <span>
-                  Ед. изм.: <strong>{product.refValues?.unit?.trim() || 'шт'}</strong>
+                  {t("Ед. изм.:")} <strong>{product.refValues?.unit?.trim() || t("шт")}</strong>
                 </span>
               </div>
               {product.comment && (
@@ -399,7 +400,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             {!isTemplate && (
               <div className={styles.priceSection}>
                 <span className={styles.price}>
-                  {numberValue(displayPrice)} сум
+                  {numberValue(displayPrice)} {t("сум")}
                 </span>
                 {/* {quantity > 1 && (
                   <span className={styles.totalPrice}>
@@ -413,22 +414,22 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             {!isTemplate && stockData && (
               <div className={styles.stockInfo}>
                 <div className={styles.stockItem}>
-                  <span className={styles.stockLabel}>Колдикда:</span>
+                  <span className={styles.stockLabel}>{t("Колдикда:")}</span>
                   <div className={styles.stockValue}>
                     <span className={styles.stockValueQuantity}>
-                      {numberValue(stockData.availableQuantity)} {product.refValues?.unit || 'шт'} &nbsp;
+                      {numberValue(stockData.availableQuantity)} {product.refValues?.unit || t("шт")} &nbsp;
                     </span>
                     <span className={styles.stockValueSum}>
-                      {numberValue(stockData.availableSum)} сум
+                      {numberValue(stockData.availableSum)} {t("сум")}
                     </span>
                   </div>
                 </div>
                 
                 {product.refValues?.countInBox && (
                   <div className={styles.stockItem}>
-                    <span className={styles.stockLabel}>В коробке:</span>
+                    <span className={styles.stockLabel}>{t("В коробке:")}</span>
                     <span className={styles.stockValue}>
-                       {formatNumberForDisplay(product.refValues.countInBox)} {product.refValues?.unit || 'шт'}
+                       {formatNumberForDisplay(product.refValues.countInBox)} {product.refValues?.unit || t("шт")}
                     </span>
                   </div>
                 )}
@@ -445,7 +446,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     setQuantityText(formatQuantityText(quantity, false, quantityFractionDigits));
                   }}
                 >
-                  По {product.refValues?.unit || 'шт'}
+                  {t("По")} {product.refValues?.unit || t("шт")}
                 </button>
                 <button 
                   className={cn(styles.modeSwitchButton, { [styles.active]: isBoxMode })}
@@ -454,7 +455,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     setQuantityText(formatQuantityText(boxCount, true, quantityFractionDigits));
                   }}
                 >
-                  По коробкам
+                  {t("По коробкам")}
                 </button>
               </div>
             )}
@@ -464,7 +465,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               {/* Количество */}
               <div className={styles.quantitySection}>
                 <label className={styles.quantityLabel}>
-                  {isBoxMode ? `Количество коробок (по ${product.refValues?.countInBox || 1} ${product.refValues?.unit || 'шт'}):` : 'Количество:'}
+                  {isBoxMode ? t("Количество коробок (по {{v0}} {{v1}}):", { v0: product.refValues?.countInBox || 1, v1: product.refValues?.unit || 'шт' }) : t("Количество:")}
                 </label>
                 <div className={styles.quantityControls}>
                   <button 
@@ -497,7 +498,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 </div>
                 {isBoxMode && (
                   <div className={styles.quantityNote}>
-                    Итого: {quantity.toFixed(2)} {product.refValues?.unit || 'шт'}
+                    {t("Итого:")} {quantity.toFixed(2)} {product.refValues?.unit || t("шт")}
                   </div>
                 )}
               </div>
@@ -507,8 +508,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 <div className={styles.priceInputSection}>
                   <label className={styles.priceInputLabel}>
                     {documentType === DocumentType.ReturnTovarFromClient
-                      ? 'Сотиш нархи:'
-                      : 'Цена за единицу:'}
+                      ? t("Сотиш нархи:")
+                      : t("Цена за единицу:")}
                   </label>
                   <div className={styles.priceInputContainer}>
                     <input
@@ -521,9 +522,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       onBlur={commitPriceInput}
                       onKeyDown={handlePriceKeyDown}
                       className={styles.priceInput}
-                      placeholder="Введите цену"
+                      placeholder={t("Введите цену")}
                     />
-                    <span className={styles.priceInputSuffix}>сум</span>
+                    <span className={styles.priceInputSuffix}>{t("сум")}</span>
                   </div>
                 </div>
               )}
@@ -544,10 +545,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               disabled={isButtonDisabled}
             >
               <span className={styles.buttonIcon}>🛒</span>
-              {isTemplate ? 'Кушиш' : catalogMode === 'replace' ? 'Алмаштириш' : 'Жадвалга кушиш'}
+              {isTemplate ? t("Кушиш") : catalogMode === 'replace' ? t("Алмаштириш") : t("Жадвалга кушиш")}
               {!isTemplate && (
                 <span className={styles.buttonPrice}>
-                  {numberValue(totalPrice)} сум
+                  {numberValue(totalPrice)} {t("сум")}
                 </span>
               )}
             </button>

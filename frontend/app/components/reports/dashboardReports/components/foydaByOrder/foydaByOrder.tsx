@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useState } from 'react';
 import { FoydaByOrderProps } from './foydaByOrder.props';
 import styles from './foydaByOrder.module.css';
@@ -102,7 +103,7 @@ export const FoydaByOrder = ({ className, data, ...props }: FoydaByOrderProps): 
     return (
         <>
             <div className={styles.title}>
-                ФОЙДА ХИСОБИ (ЗАКАЗЛАР БУЙИЧА)
+                {t("ФОЙДА ХИСОБИ (ЗАКАЗЛАР БУЙИЧА)")}
                 {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
             <div className={styles.tableContainer} data-report-scroll>
@@ -110,17 +111,17 @@ export const FoydaByOrder = ({ className, data, ...props }: FoydaByOrderProps): 
                     <thead>
                         <tr>
                             <td>№</td>
-                            <td>Заказ</td>
-                            <td>Сотув</td>
-                            <td>Пуллик харажат</td>
-                            <td>Хом ашё</td>
-                            <td>Ярим тайёр махсулот</td>
-                            <td>Таъминотчи</td>
-                            <td>Иш хаки</td>
-                            <td>Умум харажатлар</td>
-                            <td>Жами харажатлар</td>
-                            <td>Фойда</td>
-                            <td>Рентабеллик</td>
+                            <td>{t("Заказ")}</td>
+                            <td>{t("Сотув")}</td>
+                            <td>{t("Пуллик харажат")}</td>
+                            <td>{t("Хом ашё")}</td>
+                            <td>{t("Ярим тайёр махсулот")}</td>
+                            <td>{t("Таъминотчи")}</td>
+                            <td>{t("Иш хаки")}</td>
+                            <td>{t("Умум харажатлар")}</td>
+                            <td>{t("Жами харажатлар")}</td>
+                            <td>{t("Фойда")}</td>
+                            <td>{t("Рентабеллик")}</td>
                         </tr>
                     </thead>
                     <tbody>
@@ -134,11 +135,11 @@ export const FoydaByOrder = ({ className, data, ...props }: FoydaByOrderProps): 
                                 className={item.isOverhead || item.isUnallocatedIncome ? styles.overheadRow : ''}
                             >
                                 <td>{index + 1}</td>
-                                <td className={styles.orderName}>{item.orderLabel || 'Не указано'}</td>
+                                <td className={styles.orderName}>{item.orderLabel || t("Не указано")}</td>
                                 <td
                                     className={clickableClass(item.income || 0)}
                                     onClick={() => openIncomeDetails(item)}
-                                    title={item.income ? 'Детализация' : undefined}
+                                    title={item.income ? t("Детализация") : undefined}
                                 >
                                     {numberValue(item.income || 0)}
                                 </td>
@@ -147,7 +148,7 @@ export const FoydaByOrder = ({ className, data, ...props }: FoydaByOrderProps): 
                                         key={column}
                                         className={`${clickableClass(item[column] || 0)} ${EXPENSE_TYPE_MAPPING[column] ? styles.expenseCell : ''}`}
                                         onClick={() => openExpenseDetails(column, item)}
-                                        title={item[column] ? 'Детализация' : undefined}
+                                        title={item[column] ? t("Детализация") : undefined}
                                     >
                                         {numberValue(item[column] || 0)}
                                     </td>
@@ -164,7 +165,7 @@ export const FoydaByOrder = ({ className, data, ...props }: FoydaByOrderProps): 
                         ))}
                         <tr className={styles.totalRow}>
                             <td></td>
-                            <td>ЖАМИ</td>
+                            <td>{t("ЖАМИ")}</td>
                             <td>{numberValue(totalIncome)}</td>
                             <td>{numberValue(totalCashExpenses)}</td>
                             <td>{numberValue(totalMaterialExpenses)}</td>

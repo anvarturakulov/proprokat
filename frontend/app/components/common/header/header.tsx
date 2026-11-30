@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import styles from './header.module.css'
 import { HeaderProps } from './header.props'
 import DateIco from './date.svg'
@@ -61,8 +62,8 @@ export default function Header({
     const journalMetaText = journalMetaLoaded
         ? getJournalMetaText(journalMeta)
         : isJournalMetaLoading
-            ? `${JOURNAL_META_PLACEHOLDER}...`
-            : JOURNAL_META_PLACEHOLDER
+            ? `${t(JOURNAL_META_PLACEHOLDER)}...`
+            : t(JOURNAL_META_PLACEHOLDER)
     
     // Загружаем предприятия для отображения названия предприятия
     const token = user?.token;
@@ -234,15 +235,15 @@ export default function Header({
             <div className={styles.headerBox}>
                 <div className={styles.headerTitleBox}>
                     <div className={styles.headerTitleRow}>
-                        <div className={styles.headerTitle}>{contentTitle}</div>
+                        <div className={styles.headerTitle}>{t(contentTitle || '')}</div>
                         {contentName === DocumentType.OrderToolsToClient && (
-                            <span className={cn(styles.docTypeBadge, styles.docTypeBadgeBlue)}>БУЮРТМА</span>
+                            <span className={cn(styles.docTypeBadge, styles.docTypeBadgeBlue)}>{t("БУЮРТМА")}</span>
                         )}
                         {contentName === DocumentType.TransferToolsToClient && (
-                            <span className={cn(styles.docTypeBadge, styles.docTypeBadgeGreen)}>ТОПШИРИШ</span>
+                            <span className={cn(styles.docTypeBadge, styles.docTypeBadgeGreen)}>{t("ТОПШИРИШ")}</span>
                         )}
                         {contentName === DocumentType.ReceiveToolsFromClient && (
-                            <span className={cn(styles.docTypeBadge, styles.docTypeBadgeRed)}>КАЙТАРИШ</span>
+                            <span className={cn(styles.docTypeBadge, styles.docTypeBadgeRed)}>{t("КАЙТАРИШ")}</span>
                         )}
                     </div>
                     <div className={styles.headerTitleText}>
@@ -259,7 +260,7 @@ export default function Header({
                             type="button"
                             className={styles.readyOrdersHint}
                             onClick={() => setMainData && setMainData('showReadyRentalOrdersModal', true)}
-                            title="Ёпиш мумкин бўлган буюртмалар"
+                            title={t("Ёпиш мумкин бўлган буюртмалар")}
                         >
                             <span className={styles.readyOrdersCount}>
                                 {readyRentalPayload?.orders?.length || 0}
@@ -301,7 +302,7 @@ export default function Header({
                                     onClick={onBack}
                                     disabled={uploadingDashboard}
                                 >
-                                    Орқага
+                                    {t("Орқага")}
                                 </button>
                             )}
                             {onRefresh && (
@@ -311,7 +312,7 @@ export default function Header({
                                     onClick={onRefresh}
                                     disabled={uploadingDashboard}
                                 >
-                                    {uploadingDashboard ? 'Юкланмокда...' : 'Янгилаш'}
+                                    {uploadingDashboard ? t("Юкланмокда...") : t("Янгилаш")}
                                 </button>
                             )}
                             {onPrint && (
@@ -321,7 +322,7 @@ export default function Header({
                                     onClick={onPrint}
                                     disabled={uploadingDashboard}
                                 >
-                                    Чоп этиш
+                                    {t("Чоп этиш")}
                                 </button>
                             )}
                         </div>
@@ -338,7 +339,7 @@ export default function Header({
                     {showDocumentWindow && <div></div>}
                     {showEnterpriseSelector && enterprises && Array.isArray(enterprises) && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                            <label style={{ fontSize: '14px', fontWeight: '500' }}>Корхона:</label>
+                            <label style={{ fontSize: '14px', fontWeight: '500' }}>{t("Корхона:")}</label>
                             <select
                                 style={{
                                     padding: '5px 10px',
@@ -350,7 +351,7 @@ export default function Header({
                                 value={selectedEnterpriseId === null || selectedEnterpriseId === undefined ? 'all' : selectedEnterpriseId.toString()}
                                 onChange={handleEnterpriseChange}
                             >
-                                <option value="all">Барча корхоналар</option>
+                                <option value="all">{t("Барча корхоналар")}</option>
                                 {enterprises
                                     .filter((enterprise: any) => !enterprise.markToDeleted && enterprise.isActive !== false)
                                     .map((enterprise: any) => (
@@ -369,14 +370,14 @@ export default function Header({
                                     [styles.filterBtnActive]: activeFilterCount > 0,
                                 })}
                                 onClick={onFilterClick}
-                                title="Фильтр"
+                                title={t("Фильтр")}
                             >
-                                Фильтр{activeFilterCount > 0 ? `: ${activeFilterCount}` : ''}
+                                {t("Фильтр")}{activeFilterCount > 0 ? `: ${activeFilterCount}` : ''}
                             </button>
                         )}
                         {onPrint && (
                             <button className={styles.printBtn} onClick={onPrint}>
-                                🖨 Реестр
+                                {t("🖨 Реестр")}
                             </button>
                         )}
                         {showDateBtn && (
@@ -404,7 +405,7 @@ export default function Header({
             {showFloatingPanel && (
                 <div className={styles.floatingPanel}>
                     <div className={styles.floatingInfo}>
-                        <span className={styles.floatingTitle}>{contentTitle}</span>
+                        <span className={styles.floatingTitle}>{t(contentTitle || '')}</span>
                         <span className={styles.floatingSubtitle}>
                             {getSecondText(contentType)}
                         </span>
@@ -434,7 +435,7 @@ export default function Header({
                                 type="button"
                                 className={styles.readyOrdersHint}
                                 onClick={() => setMainData && setMainData('showReadyRentalOrdersModal', true)}
-                                title="Ёпиш мумкин бўлган буюртмалар"
+                                title={t("Ёпиш мумкин бўлган буюртмалар")}
                             >
                                 <span className={styles.readyOrdersCount}>
                                     {readyRentalPayload?.orders?.length || 0}

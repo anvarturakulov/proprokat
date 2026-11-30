@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { createPortal } from 'react-dom';
 import { useEffect } from 'react';
@@ -87,30 +88,30 @@ export function MatOborotEntriesModal({
           <h2 id="mat-oborot-entries-title" className={styles.title}>
             {title}
           </h2>
-          <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Ёпиш">
+          <button type="button" className={styles.closeBtn} onClick={onClose} aria-label={t("Ёпиш")}>
             ×
           </button>
         </div>
-        <p className={styles.subtitle}>Проводки / операции</p>
+        <p className={styles.subtitle}>{t("Проводки / операции")}</p>
 
         <div className={styles.body}>
           {loading ? (
-            <div className={styles.loading}>Маълумот юкланмокда...</div>
+            <div className={styles.loading}>{t("Маълумот юкланмокда...")}</div>
           ) : entries.length === 0 ? (
-            <div className={styles.empty}>Маълумот топилмади</div>
+            <div className={styles.empty}>{t("Маълумот топилмади")}</div>
           ) : (
             <div className={styles.tableWrap}>
               <table className={styles.table}>
                 <thead>
                   <tr>
                     <th className={styles.numCol}>№</th>
-                    <th className={styles.dateCol}>Сана</th>
-                    <th className={styles.docCol}>Хужжат</th>
-                    <th>Дебет</th>
-                    <th>Кредит</th>
-                    <th className={styles.amountCol}>Сон</th>
-                    <th className={styles.amountCol}>Сумма</th>
-                    <th className={styles.commentCol}>Изох</th>
+                    <th className={styles.dateCol}>{t("Сана")}</th>
+                    <th className={styles.docCol}>{t("Хужжат")}</th>
+                    <th>{t("Дебет")}</th>
+                    <th>{t("Кредит")}</th>
+                    <th className={styles.amountCol}>{t("Сон")}</th>
+                    <th className={styles.amountCol}>{t("Сумма")}</th>
+                    <th className={styles.commentCol}>{t("Изох")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -136,7 +137,7 @@ export function MatOborotEntriesModal({
                         className={styles.row}
                         role="button"
                         tabIndex={0}
-                        title="Хужжатни очиш"
+                        title={t("Хужжатни очиш")}
                         onClick={() => {
                           if (docId > 0) onSelectDocument(docId);
                         }}
@@ -188,7 +189,7 @@ export function MatOborotEntriesModal({
 
         {!loading && entries.length > 0 ? (
           <div className={styles.footer}>
-            <p className={styles.footerHint}>Қаторни босинг — хужжат очiladi</p>
+            <p className={styles.footerHint}>{t("Қаторни босинг — хужжат очiladi")}</p>
           </div>
         ) : null}
       </div>

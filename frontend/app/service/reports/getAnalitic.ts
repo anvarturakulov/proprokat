@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { showMessage } from '../common/showMessage';
 import axios from 'axios';
 import { Maindata } from '@/app/context/app.context.interfaces';
@@ -124,7 +125,7 @@ export const getAnalitic = (
     headers: { Authorization: `Bearer ${token}` },
   };
 
-  showMessage('Маълумот юкланмокда. Кутуб туринг', 'warm', setMainData);
+  showMessage(t("Маълумот юкланмокда. Кутуб туринг"), 'warm', setMainData);
   axios
     .get(url, config)
     .then(function (response) {

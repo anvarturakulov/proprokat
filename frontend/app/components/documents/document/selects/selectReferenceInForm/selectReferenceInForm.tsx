@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { SelectReferenceInFormProps } from './selectReferenceInForm.props';
 import styles from './selectReferenceInForm.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -494,8 +495,8 @@ export const SelectReferenceInForm = ({
   if (isLoading) {
     return (
       <div className={styles.box}>
-        {label !== '' && <div className={styles.label}>{label}</div>}
-        <div className={styles.select}>Загрузка...</div>
+        {label !== '' && <div className={styles.label}>{t(label)}</div>}
+        <div className={styles.select}>{t("Загрузка...")}</div>
       </div>
     );
   }
@@ -503,8 +504,8 @@ export const SelectReferenceInForm = ({
   if (error) {
     return (
       <div className={styles.box}>
-        {label !== '' && <div className={styles.label}>{label}</div>}
-        <div className={styles.select}>Ошибка загрузки данных</div>
+        {label !== '' && <div className={styles.label}>{t(label)}</div>}
+        <div className={styles.select}>{t("Ошибка загрузки данных")}</div>
       </div>
     );
   }
@@ -512,7 +513,7 @@ export const SelectReferenceInForm = ({
   return (
     <>
       <div className={styles.box}>
-        {label !== '' && <div className={styles.label}>{label}</div>}
+        {label !== '' && <div className={styles.label}>{t(label)}</div>}
         <div className={styles.selectRow}>
           <div className={styles.customSelectContainer} ref={dropdownRef}>
             <div
@@ -535,7 +536,7 @@ export const SelectReferenceInForm = ({
                 className={cn(styles.searchInput, {
                   [styles.defaultSelected]: selected === 'Танланмаган',
                 })}
-                placeholder={selected || 'Выберите элемент...'}
+                placeholder={selected || t("Выберите элемент...")}
                 value={isOpen ? searchTerm : selected}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 onFocus={() => setIsOpen(true)}
@@ -559,12 +560,12 @@ export const SelectReferenceInForm = ({
                     })}
                     onClick={handleDefaultOptionSelect}
                   >
-                    {'Танланмаган'}
+                    {t("Танланмаган")}
                   </div>
 
                   {/* Опции данных */}
                   {filteredData.length === 0 ? (
-                    <div className={styles.noResults}>Ничего не найдено</div>
+                    <div className={styles.noResults}>{t("Ничего не найдено")}</div>
                   ) : (
                     filteredData.map((item: ReferenceModel, index: number) => {
                       const displayText = formatReferenceDisplayName(item, type, typeReference);
@@ -596,7 +597,7 @@ export const SelectReferenceInForm = ({
               className={styles.editButton}
               onClick={handleOpenInlineEdit}
               onMouseDown={(e) => e.preventDefault()}
-              title="Танланганни таҳрирлаш"
+              title={t("Танланганни таҳрирлаш")}
               tabIndex={-1}
             >
               ✎
@@ -608,7 +609,7 @@ export const SelectReferenceInForm = ({
               className={styles.plusButton}
               onClick={handleOpenInlineCreate}
               onMouseDown={(e) => e.preventDefault()}
-              title="Янги элемент кушиш"
+              title={t("Янги элемент кушиш")}
               tabIndex={-1}
             >
               +
@@ -624,8 +625,8 @@ export const SelectReferenceInForm = ({
                 openCatalog();
               }}
               onMouseDown={(e) => e.preventDefault()}
-              title="Каталогни очиш"
-              aria-label="Каталогни очиш"
+              title={t("Каталогни очиш")}
+              aria-label={t("Каталогни очиш")}
               tabIndex={-1}
             >
               <Squares2X2Icon className={styles.catalogButtonIcon} aria-hidden />

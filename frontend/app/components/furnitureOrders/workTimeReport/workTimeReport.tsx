@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { Fragment, useMemo, useState } from 'react';
 import styles from './workTimeReport.module.css';
@@ -89,7 +90,7 @@ export default function WorkTimeReport() {
     if (!enterpriseId) {
         return (
             <div className={styles.container}>
-                <div className={styles.empty}>Корхона танланмаган</div>
+                <div className={styles.empty}>{t("Корхона танланмаган")}</div>
             </div>
         );
     }
@@ -97,13 +98,13 @@ export default function WorkTimeReport() {
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h2>Иш вақти ҳисоботи</h2>
-                <p>Заказ → иш → ходим бўйича трудозатратлар (сумма соатлар)</p>
+                <h2>{t("Иш вақти ҳисоботи")}</h2>
+                <p>{t("Заказ → иш → ходим бўйича трудозатратлар (сумма соатлар)")}</p>
             </div>
 
             <div className={styles.filterRow}>
                 <label className={styles.filterField}>
-                    Дан
+                    {t("Дан")}
                     <input
                         type="date"
                         value={dateFrom}
@@ -111,7 +112,7 @@ export default function WorkTimeReport() {
                     />
                 </label>
                 <label className={styles.filterField}>
-                    Гача
+                    {t("Гача")}
                     <input
                         type="date"
                         value={dateTo}
@@ -124,7 +125,7 @@ export default function WorkTimeReport() {
                     onClick={loadReport}
                     disabled={loading}
                 >
-                    {loading ? 'Юкланмоқда...' : 'Кўрсатиш'}
+                    {loading ? t("Юкланмоқда...") : t("Кўрсатиш")}
                 </button>
             </div>
 
@@ -133,11 +134,11 @@ export default function WorkTimeReport() {
             {orders.length > 0 && (
                 <div className={styles.summary}>
                     <div className={styles.summaryCard}>
-                        <div className={styles.summaryLabel}>Жами трудозатрат</div>
+                        <div className={styles.summaryLabel}>{t("Жами трудозатрат")}</div>
                         <div className={styles.summaryValue}>{formatHours(totalLaborHours)}</div>
                     </div>
                     <div className={styles.summaryCard}>
-                        <div className={styles.summaryLabel}>Заказлар</div>
+                        <div className={styles.summaryLabel}>{t("Заказлар")}</div>
                         <div className={styles.summaryValue}>{orders.length}</div>
                     </div>
                 </div>
@@ -145,7 +146,7 @@ export default function WorkTimeReport() {
 
             {!loading && orders.length === 0 && !error && (
                 <div className={styles.empty}>
-                    Даврни танланг ва «Кўрсатиш» ни босинг
+                    {t("Даврни танланг ва «Кўрсатиш» ни босинг")}
                 </div>
             )}
 
@@ -154,9 +155,9 @@ export default function WorkTimeReport() {
                     <table className={styles.table}>
                         <thead>
                             <tr>
-                                <th>Заказ / иш / ходим</th>
-                                <th className={styles.hoursCell}>Соат</th>
-                                <th>Давр сессии</th>
+                                <th>{t("Заказ / иш / ходим")}</th>
+                                <th className={styles.hoursCell}>{t("Соат")}</th>
+                                <th>{t("Давр сессии")}</th>
                             </tr>
                         </thead>
                         <tbody>

@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useMemo, useState } from 'react';
 import {
@@ -94,27 +95,27 @@ export const ToolsCurrentBalance = ({
   return (
     <div className={styles.container} {...props}>
       <div className={styles.title}>
-        Ускуналар — жорий қолдиқ
+        {t("Ускуналар — жорий қолдиқ")}
         {enterpriseName && <span> - {enterpriseName}</span>}
       </div>
 
       {values?.balanceDate ? (
         <div className={styles.subtitle}>
-          Қолдиқ вақти: {formatDisplayDateTime(values.balanceDate)}
+          {t("Қолдиқ вақти:")} {formatDisplayDateTime(values.balanceDate)}
           {values.warehouseId
-            ? ` · Умум склад: ${values.warehouseName}`
+            ? t(" · Умум склад: {{v0}}", { v0: values.warehouseName })
             : ` · ${values.warehouseName || 'Умум булим топилмади'}`}
         </div>
       ) : (
         <div className={styles.subtitle}>
-          Танланган сана-вақтда ускуналар қолдиғи (омборда — умум склад, мижозда)
+          {t("Танланган сана-вақтда ускуналар қолдиғи (омборда — умум склад, мижозда)")}
         </div>
       )}
 
       <div className={styles.filters}>
         <div className={styles.dateField}>
           <label className={styles.dateLabel} htmlFor="toolsBalanceAsOf">
-            Сана ва вақт
+            {t("Сана ва вақт")}
           </label>
           <input
             id="toolsBalanceAsOf"
@@ -125,14 +126,14 @@ export const ToolsCurrentBalance = ({
           />
         </div>
         <div className={styles.checkboxField}>
-          <span className={styles.checkboxLabel}>Кўрсатиш</span>
+          <span className={styles.checkboxLabel}>{t("Кўрсатиш")}</span>
           <label className={styles.checkboxRow}>
             <input
               type="checkbox"
               checked={showZeros}
               onChange={(e) => setShowZeros(e.target.checked)}
             />
-            Нольларини кўрсатиш
+            {t("Нольларини кўрсатиш")}
           </label>
         </div>
         <button
@@ -140,17 +141,17 @@ export const ToolsCurrentBalance = ({
           className={styles.refreshButton}
           onClick={loadData}
         >
-          Ок
+          {t("Ок")}
         </button>
       </div>
 
       {!values && (
-        <div className={styles.emptyMessage}>Маълумотлар юкланмоқда</div>
+        <div className={styles.emptyMessage}>{t("Маълумотлар юкланмоқда")}</div>
       )}
 
       {values && visibleRows.length === 0 && (
         <div className={styles.emptyMessage}>
-          Қолдиқли ускуналар топилмади
+          {t("Қолдиқли ускуналар топилмади")}
         </div>
       )}
 
@@ -159,12 +160,12 @@ export const ToolsCurrentBalance = ({
           <thead>
             <tr>
               <th className={`${styles.center} ${styles.indexCol}`}>№</th>
-              <th className={styles.articleCol}>Артикул</th>
-              <th>Ускуна</th>
-              <th className={styles.numeric}>Омборда</th>
-              <th className={styles.numeric}>Мижозда</th>
-              <th className={styles.numeric}>Жами</th>
-              <th className={styles.numeric}>Сумма (омбор)</th>
+              <th className={styles.articleCol}>{t("Артикул")}</th>
+              <th>{t("Ускуна")}</th>
+              <th className={styles.numeric}>{t("Омборда")}</th>
+              <th className={styles.numeric}>{t("Мижозда")}</th>
+              <th className={styles.numeric}>{t("Жами")}</th>
+              <th className={styles.numeric}>{t("Сумма (омбор)")}</th>
             </tr>
           </thead>
           <tbody>
@@ -178,7 +179,7 @@ export const ToolsCurrentBalance = ({
                   onClick={() => openAtClientDetails(row)}
                   title={
                     hasAtClient
-                      ? 'Мижоздаги қолдиқни кўриш'
+                      ? t("Мижоздаги қолдиқни кўриш")
                       : undefined
                   }
                 >
@@ -204,7 +205,7 @@ export const ToolsCurrentBalance = ({
             })}
             <tr className={styles.summaryRow}>
               <td colSpan={3} className={styles.center}>
-                Жами
+                {t("Жами")}
               </td>
               <td className={styles.numeric}>
                 {numberValue(visibleTotals.warehouseQty)}

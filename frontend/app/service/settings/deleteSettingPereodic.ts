@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from '../common/showMessage';
 
@@ -16,7 +17,7 @@ export const deleteSettingPereodic = (
     axios.delete(uri, config)
       .then(() => {
         if (setMainData) {
-          showMessage('Қиймат ўчирилди', 'success', setMainData);
+          showMessage(t("Қиймат ўчирилди"), 'success', setMainData);
           setMainData('updateDataForSettingPereodicsList', true);
         }
       })

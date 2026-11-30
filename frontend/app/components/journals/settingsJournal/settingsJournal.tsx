@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import styles from './settingsJournal.module.css'
 import cn from 'classnames';
 import IcoTrash from './ico/trash.svg'
@@ -172,18 +173,18 @@ export default function SettingsJournal({className, ...props}: SettingsJournalPr
                         appearance='ghost'
                         onClick={handleExportUploads}
                         disabled={isExportingUploads}
-                        title='Скачать всю папку uploads в виде ZIP архива (кроме uploads/exports)'
+                        title={t("Скачать всю папку uploads в виде ZIP архива (кроме uploads/exports)")}
                     >
                         {isExportingUploads
-                            ? (exportUploadsProgress || 'Экспорт uploads...')
-                            : 'Скачать uploads'}
+                            ? (exportUploadsProgress || t("Экспорт uploads..."))
+                            : t("Скачать uploads")}
                     </Button>
                     {!singleEnterpriseMode && (
                         <Button 
                             appearance='primary' 
                             onClick={() => setShowGlobalSettings(true)}
                         >
-                            Глобальные настройки интерфейса
+                            {t("Глобальные настройки интерфейса")}
                         </Button>
                     )}
                 </div>
@@ -199,8 +200,8 @@ export default function SettingsJournal({className, ...props}: SettingsJournalPr
                 >
                     <div style={{ maxWidth: '90%', maxHeight: '90%', overflow: 'auto', background: 'white', padding: '20px', borderRadius: '8px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                            <h2>Глобальные настройки интерфейса</h2>
-                            <Button appearance='ghost' onClick={() => setShowGlobalSettings(false)}>Закрыть</Button>
+                            <h2>{t("Глобальные настройки интерфейса")}</h2>
+                            <Button appearance='ghost' onClick={() => setShowGlobalSettings(false)}>{t("Закрыть")}</Button>
                         </div>
                         <GlobalMenuSettingsComponent onClose={() => setShowGlobalSettings(false)} />
                     </div>
@@ -221,22 +222,22 @@ export default function SettingsJournal({className, ...props}: SettingsJournalPr
             <div className={styles.container} >
                 {error && (
                     <div style={{ color: 'red', padding: '20px', textAlign: 'center' }}>
-                        Ошибка загрузки данных: {error.message}
+                        {t("Ошибка загрузки данных:")} {error.message}
                     </div>
                 )}
                 {!data && !error && (
                     <div style={{ color: 'blue', padding: '20px', textAlign: 'center' }}>
-                        Загрузка данных...
+                        {t("Загрузка данных...")}
                     </div>
                 )}
                 {data && data.length === 0 && (
                     <div style={{ color: 'orange', padding: '20px', textAlign: 'center' }}>
-                        Настройки не найдены. Создайте первую настройку.
+                        {t("Настройки не найдены. Создайте первую настройку.")}
                     </div>
                 )}
                 {filteredData && filteredData.length === 0 && data && data.length > 0 && (
                     <div style={{ color: 'orange', padding: '20px', textAlign: 'center' }}>
-                        Нет настроек, доступных для вашей роли.
+                        {t("Нет настроек, доступных для вашей роли.")}
                     </div>
                 )}
                 {filteredData && filteredData.length > 0 && (
@@ -244,13 +245,13 @@ export default function SettingsJournal({className, ...props}: SettingsJournalPr
                         <thead className={styles.thead}>
                             <tr key = {-1}>
                                 <th className={styles.rowId}>№</th>
-                                <th className={styles.key}>Калит</th>
-                                <th className={styles.type}>Тип</th>
-                                <th className={styles.value}>Значение</th>
-                                <th className={styles.description}>Описание</th>
-                                <th className={styles.enterprise}>Организация</th>
-                                <th className={styles.roles}>Роли</th>
-                                <th className={styles.rowAction}>Амал</th>
+                                <th className={styles.key}>{t("Калит")}</th>
+                                <th className={styles.type}>{t("Тип")}</th>
+                                <th className={styles.value}>{t("Значение")}</th>
+                                <th className={styles.description}>{t("Описание")}</th>
+                                <th className={styles.enterprise}>{t("Организация")}</th>
+                                <th className={styles.roles}>{t("Роли")}</th>
+                                <th className={styles.rowAction}>{t("Амал")}</th>
                             </tr>
                         </thead>
                         <tbody className={styles.tbody}>
@@ -276,10 +277,10 @@ export default function SettingsJournal({className, ...props}: SettingsJournalPr
                                     <td className={styles.value}>{getValueDisplay(item.value, item.type)}</td>
                                     <td className={styles.description}>{item.description}</td>
                                     <td className={styles.enterprise}>
-                                        {item.enterprise?.name || 'Глобальная'}
+                                        {item.enterprise?.name || t("Глобальная")}
                                     </td>
                                     <td className={styles.roles}>
-                                        {item.allowedRoles?.join(', ') || 'Все'}
+                                        {item.allowedRoles?.join(', ') || t("Все")}
                                     </td>
                                     <td className={styles.rowAction}>
                                         <IcoView 
@@ -293,13 +294,13 @@ export default function SettingsJournal({className, ...props}: SettingsJournalPr
                                         {item.isPereodic && (
                                             <button
                                                 className={styles.pereodicBtn}
-                                                title="Даврий қийматлар"
+                                                title={t("Даврий қийматлар")}
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     openPereodicsList(item);
                                                 }}
                                             >
-                                                Тарих
+                                                {t("Тарих")}
                                             </button>
                                         )}
                                         {user?.role === UserRoles.ADMINGLOBAL && (

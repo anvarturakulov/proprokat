@@ -7,6 +7,7 @@ import { AUTH_LOGOUT_EVENT, clearStoredUser, getStoredUser, setStoredUser } from
 import { loadEnterpriseMenuConfig } from '@/app/service/enterprises/loadEnterpriseMenuConfig';
 import { User } from '@/app/interfaces/user.interface';
 import { ensureServerNowSynced } from '@/app/utils/serverNow';
+import { useLang } from '@/app/i18n/LanguageProvider';
 
 const appContextDefaultValues: IAppContext = {
   mainData: {...defaultMainData},
@@ -45,7 +46,7 @@ const isUserKey = (key: string, resolvedKey: string) =>
     key === 'user' || key === 'users.user' || resolvedKey === 'users.user';
 
 export function AppProvider({ children }: Props) {
-    
+    const lang = useLang();
     const [data, setData] = useState<Maindata>(defaultMainData);
     const setMainData = useCallback((key: string, value: any) => {
         setData(currentData => {
@@ -145,10 +146,10 @@ export function AppProvider({ children }: Props) {
     };
 
     return (
-        <>
-            <AppContext.Provider value={value}>
+        <AppContext.Provider value={value}>
+            <div data-lang={lang} style={{ display: 'contents' }}>
                 {children}
-            </AppContext.Provider>
-        </>
+            </div>
+        </AppContext.Provider>
     );
 }

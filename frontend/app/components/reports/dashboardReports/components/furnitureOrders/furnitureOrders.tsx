@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useMemo, useState } from 'react';
 import { FurnitureOrdersProps } from './furnitureOrders.props';
@@ -39,7 +40,7 @@ function ProductThumb({
         type="button"
         className={styles.thumbBtn}
         onClick={() => setModalOpen(true)}
-        title="Расмни катталаштириш"
+        title={t("Расмни катталаштириш")}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -179,7 +180,7 @@ export const FurnitureOrders = ({
               data-report-doc-anchor={doc.documentId}
               className={styles.docLink}
               onClick={() => openDocument(doc.documentId)}
-              title="Хужжатни очиш"
+              title={t("Хужжатни очиш")}
             >
               {lines.join('\n')}
             </button>
@@ -214,7 +215,7 @@ export const FurnitureOrders = ({
   return (
     <div className={className} {...props}>
       <div className={styles.title}>
-        Заявкалар (хужжатлар)
+        {t("Заявкалар (хужжатлар)")}
         {enterpriseName ? ` — ${enterpriseName}` : ''}
       </div>
 
@@ -224,7 +225,7 @@ export const FurnitureOrders = ({
           className={`${styles.filterBtn} ${allSelected ? styles.filterBtnActive : ''}`}
           onClick={() => setSelectedStages([])}
         >
-          Барчаси
+          {t("Барчаси")}
         </button>
         {STAGE_OPTIONS.map((stage) => (
           <button
@@ -241,25 +242,25 @@ export const FurnitureOrders = ({
       </div>
 
       {filteredRows.length === 0 ? (
-        <div className={styles.empty}>Танланган статус буйича заказлар йўқ</div>
+        <div className={styles.empty}>{t("Танланган статус буйича заказлар йўқ")}</div>
       ) : (
         <div className={styles.tableContainer} data-report-scroll>
           <table className={styles.table}>
             <thead>
               <tr>
-                <td>Номер</td>
-                <td>Сана</td>
-                <td>Мижоз</td>
-                <td>Расм</td>
-                <td>Тайёр махсулот</td>
-                <td>Сон</td>
-                <td>Хом ашё чикими</td>
-                <td>ЯТМ чикими</td>
-                <td>Тайёр мах. кирими</td>
-                <td>Фактура</td>
-                <td>Файллар</td>
-                <td>Топшириш санаси</td>
-                <td>Холати</td>
+                <td>{t("Номер")}</td>
+                <td>{t("Сана")}</td>
+                <td>{t("Мижоз")}</td>
+                <td>{t("Расм")}</td>
+                <td>{t("Тайёр махсулот")}</td>
+                <td>{t("Сон")}</td>
+                <td>{t("Хом ашё чикими")}</td>
+                <td>{t("ЯТМ чикими")}</td>
+                <td>{t("Тайёр мах. кирими")}</td>
+                <td>{t("Фактура")}</td>
+                <td>{t("Файллар")}</td>
+                <td>{t("Топшириш санаси")}</td>
+                <td>{t("Холати")}</td>
               </tr>
             </thead>
             <tbody>
@@ -283,7 +284,7 @@ export const FurnitureOrders = ({
                       type="button"
                       className={styles.productLink}
                       onClick={() => openMaterialsModal(row)}
-                      title="Хом ашё чикими — режа / факт"
+                      title={t("Хом ашё чикими — режа / факт")}
                     >
                       {row.productName || '—'}
                     </button>

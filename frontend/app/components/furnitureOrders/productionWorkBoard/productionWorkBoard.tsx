@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useMemo, useState } from 'react';
 import useSWR from 'swr';
@@ -124,7 +125,7 @@ export default function ProductionWorkBoard() {
     if (!enterpriseId) {
         return (
             <div className={styles.container}>
-                <div className={styles.empty}>Корхона танланмаган</div>
+                <div className={styles.empty}>{t("Корхона танланмаган")}</div>
             </div>
         );
     }
@@ -132,14 +133,14 @@ export default function ProductionWorkBoard() {
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h2>Ишлар доскаси</h2>
-                <p>Заказлар ва ишлар — цехлар бўйича. Амаллар фақат ўз цехингизда (рухсат бўйича).</p>
+                <h2>{t("Ишлар доскаси")}</h2>
+                <p>{t("Заказлар ва ишлар — цехлар бўйича. Амаллар фақат ўз цехингизда (рухсат бўйича).")}</p>
             </div>
 
             <div className={styles.filterRow}>
                 <input
                     className={styles.filterInput}
-                    placeholder="Қидирув: заказ №, маҳсулот, мижоз"
+                    placeholder={t("Қидирув: заказ №, маҳсулот, мижоз")}
                     value={orderFilter}
                     onChange={(e) => setOrderFilter(e.target.value)}
                 />
@@ -149,16 +150,16 @@ export default function ProductionWorkBoard() {
                         checked={onlyReady}
                         onChange={(e) => setOnlyReady(e.target.checked)}
                     />
-                    Фақат навбатга тайёр
+                    {t("Фақат навбатга тайёр")}
                 </label>
             </div>
 
             {error && (
-                <div style={{ color: 'red', padding: 12 }}>Хатолик: {error.message}</div>
+                <div style={{ color: 'red', padding: 12 }}>{t("Хатолик:")} {error.message}</div>
             )}
-            {isLoading && !board && <div className={styles.loading}>Юкланмоқда...</div>}
+            {isLoading && !board && <div className={styles.loading}>{t("Юкланмоқда...")}</div>}
             {!isLoading && filteredOrders.length === 0 && (
-                <div className={styles.empty}>Ишлаб чиқаришдаги заказлар ёки ишлар топилмади</div>
+                <div className={styles.empty}>{t("Ишлаб чиқаришдаги заказлар ёки ишлар топилмади")}</div>
             )}
 
             {visibleDepartments.length > 0 && filteredOrders.length > 0 && (
@@ -167,7 +168,7 @@ export default function ProductionWorkBoard() {
                         <thead>
                             <tr>
                                 <th className={`${styles.stickyColHeader} ${styles.stickyCol}`}>
-                                    Заказ
+                                    {t("Заказ")}
                                 </th>
                                 {visibleDepartments.map((dept) => (
                                     <th key={dept.id} className={styles.deptCol}>
@@ -183,23 +184,23 @@ export default function ProductionWorkBoard() {
                                     <tr key={order.id} className={styles.orderRow}>
                                         <td className={styles.stickyCol}>
                                             <div className={styles.orderTitleRow}>
-                                                <span>Заказ #{order.orderNumber}</span>
+                                                <span>{t("Заказ #")}{order.orderNumber}</span>
                                                 <span className={styles.worksCountBadge}>
-                                                    {activeWorksCount} иш
+                                                    {activeWorksCount} {t("иш")}
                                                 </span>
                                             </div>
                                             <div className={styles.orderMeta}>
                                                 {(order.productName || '—').toUpperCase()}
                                             </div>
                                             <div className={styles.orderMeta}>
-                                                Мижоз: {(order.clientName || '—').toUpperCase()}
+                                                {t("Мижоз:")} {(order.clientName || '—').toUpperCase()}
                                             </div>
                                             <div className={styles.orderMeta}>
-                                                Муддат: {formatBoardDate(order.deadlineDate)}
+                                                {t("Муддат:")} {formatBoardDate(order.deadlineDate)}
                                             </div>
                                             {order.activeDeptIds.length > 0 && (
                                                 <span className={styles.activeDeptBadge}>
-                                                    Жорий:{' '}
+                                                    {t("Жорий:")}{' '}
                                                     {order.activeDeptIds
                                                         .map((id) => deptNameById.get(id) ?? `#${id}`)
                                                         .join(', ')}
@@ -233,7 +234,7 @@ export default function ProductionWorkBoard() {
                                                                 })
                                                             }
                                                         >
-                                                            {deptWorksCount} иш
+                                                            {deptWorksCount} {t("иш")}
                                                         </button>
                                                     ) : (
                                                         <span className={styles.cellEmpty}>—</span>
@@ -252,7 +253,7 @@ export default function ProductionWorkBoard() {
                 filteredOrders.length > 0 &&
                 visibleDepartments.length === 0 && (
                     <div className={styles.empty}>
-                        Кўрсатиш учун фаол ёки кутилаётган ишлар бўйича цех топилмади
+                        {t("Кўрсатиш учун фаол ёки кутилаётган ишлар бўйича цех топилмади")}
                     </div>
                 )}
 

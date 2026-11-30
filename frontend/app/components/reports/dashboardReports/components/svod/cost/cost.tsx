@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { CostProps } from './cost.props';
 import { CostItem } from './costItem/costItem';
 import styles from './cost.module.css';
@@ -35,18 +36,18 @@ export const Cost = ({className, data, ...props }: CostProps) :JSX.Element => {
 
     return (
        <>
-            <div className={styles.title}>Таннарх буйича маълумот</div>
+            <div className={styles.title}>{t("Таннарх буйича маълумот")}</div>
             <table className={styles.table}>
                 <thead className={styles.thead}>
                     <tr>
                         <td>№</td>
-                        <td>Цех номи</td>
-                        <td>Ишлаб чикар. сон</td>
-                        <td>Хамир сони</td>
-                        <td>Жами савдо</td>
-                        <td>Жами харажат</td>
-                        <td>Жами фойда</td>
-                        <td>Таннарх</td>
+                        <td>{t("Цех номи")}</td>
+                        <td>{t("Ишлаб чикар. сон")}</td>
+                        <td>{t("Хамир сони")}</td>
+                        <td>{t("Жами савдо")}</td>
+                        <td>{t("Жами харажат")}</td>
+                        <td>{t("Жами фойда")}</td>
+                        <td>{t("Таннарх")}</td>
                     </tr>
                 </thead>
                 <tbody>
@@ -59,7 +60,7 @@ export const Cost = ({className, data, ...props }: CostProps) :JSX.Element => {
                     }
                     <tr>
                         <td className={styles.totalTd}></td>
-                        <td className={styles.totalTd}>Жами</td>
+                        <td className={styles.totalTd}>{t("Жами")}</td>
                         <td className={styles.totalTd}>{numberValue(totalCount)}</td>
                         <td className={styles.totalTd}>{numberValue(totalHamirCount)}</td>
                         <td className={styles.totalTd}>{numberValue(totalSale)}</td>

@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -67,9 +68,9 @@ export default function FinishWorkQtyModal({ work, busy, onConfirm, onClose }: P
             >
                 <div className={styles.header}>
                     <div className={styles.headerMain}>
-                        <div className={styles.badge}>Тасдиқлаш</div>
+                        <div className={styles.badge}>{t("Тасдиқлаш")}</div>
                         <h3 id="finish-work-qty-title" className={styles.title}>
-                            Ишни якунлаш
+                            {t("Ишни якунлаш")}
                         </h3>
                     </div>
                     <button
@@ -87,18 +88,18 @@ export default function FinishWorkQtyModal({ work, busy, onConfirm, onClose }: P
                     <div className={styles.workCard}>
                         <div className={styles.workName}>{work.workName}</div>
                         <div className={styles.workMeta}>
-                            {work.lineIndex != null && <>Иш #{work.lineIndex}</>}
+                            {work.lineIndex != null && <>{t("Иш #")}{work.lineIndex}</>}
                             {work.lineIndex != null && unitLabel && ' · '}
                             {unitLabel}
                         </div>
                     </div>
 
                     {!hasPlannedCount ? (
-                        <p className={styles.warning}>Режа миқдори киритилмаган. Администраторга мурожаат қилинг.</p>
+                        <p className={styles.warning}>{t("Режа миқдори киритилмаган. Администраторга мурожаат қилинг.")}</p>
                     ) : (
                         <>
                             <div className={styles.plannedSection}>
-                                <div className={styles.plannedLabel}>Режадаги миқдор</div>
+                                <div className={styles.plannedLabel}>{t("Режадаги миқдор")}</div>
                                 <div className={styles.plannedValue}>
                                     {plannedCountDisplay}
                                     <span className={styles.plannedUnit}>{unitLabel}</span>
@@ -107,7 +108,7 @@ export default function FinishWorkQtyModal({ work, busy, onConfirm, onClose }: P
 
                             <div className={styles.qtySection}>
                                 <label className={styles.qtyLabel} htmlFor="finish-work-qty-input">
-                                    Тасдиқлаш учун миқдор
+                                    {t("Тасдиқлаш учун миқдор")}
                                 </label>
                                 <div className={styles.qtyRow}>
                                     <input
@@ -133,15 +134,15 @@ export default function FinishWorkQtyModal({ work, busy, onConfirm, onClose }: P
                             </div>
 
                             <p className={styles.hint}>
-                                Масалан, режада <strong>{plannedCountDisplay}</strong> бўлса —{' '}
-                                <strong>{Math.round(plannedCount!)}</strong> деб киритишингиз мумкин.
+                                {t("Масалан, режада")} <strong>{plannedCountDisplay}</strong> {t("бўлса —")}{' '}
+                                <strong>{Math.round(plannedCount!)}</strong> {t("деб киритишингиз мумкин.")}
                             </p>
                         </>
                     )}
 
                     {(error || qtyInvalid) && (
                         <p className={styles.error}>
-                            {error || 'Миқдорни тўғри киритинг'}
+                            {error || t("Миқдорни тўғри киритинг")}
                         </p>
                     )}
                 </div>
@@ -153,7 +154,7 @@ export default function FinishWorkQtyModal({ work, busy, onConfirm, onClose }: P
                         onClick={onClose}
                         disabled={busy}
                     >
-                        Бекор
+                        {t("Бекор")}
                     </button>
                     <button
                         type="button"
@@ -161,7 +162,7 @@ export default function FinishWorkQtyModal({ work, busy, onConfirm, onClose }: P
                         onClick={handleSubmit}
                         disabled={busy || !hasPlannedCount || qty.trim() === '' || qtyInvalid}
                     >
-                        {busy ? 'Кутинг…' : 'Якунлаш'}
+                        {busy ? t("Кутинг…") : t("Якунлаш")}
                     </button>
                 </div>
             </div>

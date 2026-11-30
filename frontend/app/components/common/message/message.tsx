@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { MessageProps } from "./message.props";
 import styles from './message.module.css';
 import cn from 'classnames';
@@ -39,7 +40,7 @@ export const Message = ({className, ...props}: MessageProps): JSX.Element => {
                     <div>
                         {
                             typeof message == 'string' &&
-                            <div className={styles.content}>{message}</div>
+                            <div className={styles.content}>{t(message)}</div>
                         }
                     </div>
                 </div>
@@ -57,10 +58,10 @@ export const Message = ({className, ...props}: MessageProps): JSX.Element => {
                         {
                             message && message.length > 0 ? (
                                 message.map((item: EntryItem, index: number) => {
-                                    const documentDescription = getDescriptionDocument(String(item.documentType)) || String(item.documentType);
+                                    const documentDescription = t(getDescriptionDocument(String(item.documentType)) || String(item.documentType));
                                     const finalDescription = item.fullDescription || item.description;
-                                    const descriptionText = finalDescription ? `, изох: ${finalDescription}` : '';
-                                    const countText = item.count > 0 ? `, сон: ${numberValue(item.count)}` : '';
+                                    const descriptionText = finalDescription ? t(", изох: {{text}}", { text: finalDescription }) : '';
+                                    const countText = item.count > 0 ? t(", сон: {{count}}", { count: numberValue(item.count) }) : '';
                                     
                                     // Формируем текст: Цех - Материал
                                     // Берем цех из дебета (первое субконто), материал из кредита (второе субконто)
@@ -78,12 +79,12 @@ export const Message = ({className, ...props}: MessageProps): JSX.Element => {
                                     
                                     return (
                                         <div className={styles.item} key={index}>
-                                            {`${index+1}. сана: ${secondsToDateString(item.date)}${countText}, сумма: ${numberValue(item.total)} (${documentDescription})${subcontoText}${descriptionText}`}
+                                            {t("{{v0}}. сана: {{v1}}{{v2}}, сумма: {{v3}} ({{v4}}){{v5}}{{v6}}", { v0: index+1, v1: secondsToDateString(item.date), v2: countText, v3: numberValue(item.total), v4: documentDescription, v5: subcontoText, v6: descriptionText })}
                                         </div>
                                     )
                                 })
                             ) : (
-                                <div className={styles.item}>Маълумот топилмади</div>
+                                <div className={styles.item}>{t("Маълумот топилмади")}</div>
                             )
                         }
                     </div>

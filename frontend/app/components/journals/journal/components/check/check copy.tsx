@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import React, { useRef, useCallback } from 'react';
 import { useAppContext } from '@/app/context/app.context';
 import { DocumentModel, DocTableItem } from '@/app/interfaces/document.interface';
@@ -217,11 +218,11 @@ export const Check: React.FC<CheckProps> = ({
           }} 
           className={styles.printBtn}
         >
-          🖨️ Печать чека
+          {t("🖨️ Печать чека")}
         </button>
         {onClose && (
           <button onClick={onClose} className={styles.closeBtn}>
-            ✕ Закрыть
+            {t("✕ Закрыть")}
           </button>
         )}
       </div>
@@ -233,30 +234,30 @@ export const Check: React.FC<CheckProps> = ({
             &apos;ZAVOD JBI-7&apos;
           </div>
           <div className={styles.receiptTitle}>
-            ЧЕК
+            {t("ЧЕК")}
           </div>
         </div>
 
         {/* Информация о документе */}
         <div className={styles.documentInfo}>
           <div className={styles.infoRow}>
-            <span>Номер:</span>
+            <span>{t("Номер:")}</span>
             <span>{documentData.id}</span>
           </div>
           <div className={styles.infoRow}>
-            <span>Сана:</span>
+            <span>{t("Сана:")}</span>
             <span>{secondsToDateString(documentData.date)}</span>
           </div>
           <div className={styles.infoRow}>
-            <span>Получатель:</span>
+            <span>{t("Получатель:")}</span>
             <span>{receiverName}</span>
           </div>
           <div className={styles.infoRow}>
-            <span>Отправитель:</span>
+            <span>{t("Отправитель:")}</span>
             <span>{senderName}</span>
           </div>
           <div className={styles.infoRow}>
-            <span>Оператор:</span>
+            <span>{t("Оператор:")}</span>
             <span>{userName}</span>
           </div>
         </div>
@@ -264,10 +265,10 @@ export const Check: React.FC<CheckProps> = ({
         {/* Таблица товаров */}
         <div className={styles.itemsTable}>
           <div className={styles.tableHeader}>
-            <div className={styles.colName}>Товар</div>
-            <div className={styles.colCount}>Кол-во</div>
-            <div className={styles.colPrice}>Цена</div>
-            <div className={styles.colTotal}>Сумма</div>
+            <div className={styles.colName}>{t("Товар")}</div>
+            <div className={styles.colCount}>{t("Кол-во")}</div>
+            <div className={styles.colPrice}>{t("Цена")}</div>
+            <div className={styles.colTotal}>{t("Сумма")}</div>
           </div>
           
           {documentData.docTableItems?.map((item: DocTableItem, index: number) => {
@@ -286,23 +287,23 @@ export const Check: React.FC<CheckProps> = ({
         {/* Итоги */}
         <div className={styles.totals}>
           <div className={styles.totalRow}>
-            <span>Жами сони:</span>
+            <span>{t("Жами сони:")}</span>
             <span>{totalCount}</span>
           </div>
           <div className={styles.totalRow}>
-            <span>Жами сумма:</span>
-            <span>{totalSum.toLocaleString()} сум</span>
+            <span>{t("Жами сумма:")}</span>
+            <span>{totalSum.toLocaleString()} {t("сум")}</span>
           </div>
           {documentData.docValues?.cashFromPartner && (
             <div className={styles.totalRow}>
-              <span>Аванс:</span>
-              <span>{documentData.docValues.cashFromPartner.toLocaleString()} сум</span>
+              <span>{t("Аванс:")}</span>
+              <span>{documentData.docValues.cashFromPartner.toLocaleString()} {t("сум")}</span>
             </div>
           )}
           {documentData.docValues?.cashFromPartner && (
             <div className={styles.totalRow}>
-              <span>Қолдиқ:</span>
-              <span>{(totalSum - documentData.docValues.cashFromPartner).toLocaleString()} сум</span>
+              <span>{t("Қолдиқ:")}</span>
+              <span>{(totalSum - documentData.docValues.cashFromPartner).toLocaleString()} {t("сум")}</span>
             </div>
           )}
         </div>
@@ -310,10 +311,10 @@ export const Check: React.FC<CheckProps> = ({
         {/* Подпись */}
         <div className={styles.footer}>
           <div className={styles.signature}>
-            Подпись оператора: _________________
+            {t("Подпись оператора: _________________")}
           </div>
           <div className={styles.thankYou}>
-            Рахмат!
+            {t("Рахмат!")}
           </div>
         </div>
       </div>

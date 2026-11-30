@@ -17,6 +17,7 @@ import LoadingIco from '@/app/components/common/loading.svg'
 import loadingStyles from '@/app/components/common/loading.module.css'
 import { UserMenuProps } from '../workersMenu/workersMenu.props';
 import { UserRoles } from '@/app/interfaces/user.interface';
+import { t } from '@/app/i18n/t';
 import { getDefinedItemIdForReceiver, getDefinedItemIdForSender } from '../../documents/document/docValues/doc.values.functions';
 import { defaultDocument, defaultReportOptions } from '@/app/context/app.context.helpers.constants';
 import { getDefaultDocumentDateMs } from '@/app/utils/dateInput';
@@ -102,7 +103,7 @@ export default function UserMenu({menuData, className, ...props}:UserMenuProps):
                                     onClick={() => onClickSubItem(elem.title, elem.description, elem.type, mainData)}
                                     key={elem.title}
                                 >
-                                    {elem.description? elem.description : elem.title}
+                                    {t(elem.description || elem.title)}
                                 </li>
                             }
                         </>

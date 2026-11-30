@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useMemo, useState } from 'react';
 import axios from 'axios';
@@ -121,7 +122,7 @@ export const ClientOperationsSummary = (): JSX.Element | null => {
           onClick={handleRefresh}
           disabled={loading}
         >
-          {loading ? '...' : 'Янгилаш'}
+          {loading ? '...' : t("Янгилаш")}
         </button>
       </div>
 

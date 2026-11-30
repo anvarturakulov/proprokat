@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useReactToPrint } from 'react-to-print';
@@ -727,7 +728,7 @@ export default function ClientContractForm({
         return (
             <div className={styles.saleCell}>
                 <span className={done ? styles.saleDone : styles.saleEmpty}>
-                    {done ? row.saleDocLabel || 'Бажарилган' : 'Бажарилмаган'}
+                    {done ? row.saleDocLabel || t("Бажарилган") : t("Бажарилмаган")}
                 </span>
                 <button
                     type="button"
@@ -742,7 +743,7 @@ export default function ClientContractForm({
                         })
                     }
                 >
-                    {done ? 'Ўзгартириш…' : 'Танлаш…'}
+                    {done ? t("Ўзгартириш…") : t("Танлаш…")}
                 </button>
             </div>
         );
@@ -751,7 +752,7 @@ export default function ClientContractForm({
     if (loading) {
         return (
             <div className={styles.modal}>
-                <p className={styles.title}>Юкланмоқда…</p>
+                <p className={styles.title}>{t("Юкланмоқда…")}</p>
             </div>
         );
     }
@@ -764,14 +765,14 @@ export default function ClientContractForm({
         >
             <div className={styles.modalHeader}>
                 <h3 className={styles.title}>
-                    {effectiveId ? 'Шартнома' : 'Янги шартнома'}
+                    {effectiveId ? t("Шартнома") : t("Янги шартнома")}
                 </h3>
                 <button
                     type="button"
                     className={`${styles.closeBtn} no-print`}
                     onClick={onClose}
-                    aria-label="Ёпиш"
-                    title="Ёпиш"
+                    aria-label={t("Ёпиш")}
+                    title={t("Ёпиш")}
                 >
                     ×
                 </button>
@@ -779,7 +780,7 @@ export default function ClientContractForm({
 
             <div className={styles.gridTop}>
                 <div className={styles.field}>
-                    <label className={styles.label}>Шартнома рақами *</label>
+                    <label className={styles.label}>{t("Шартнома рақами *")}</label>
                     <input
                         ref={contractNumberRef}
                         className={styles.input}
@@ -793,7 +794,7 @@ export default function ClientContractForm({
                     />
                 </div>
                 <div className={styles.field}>
-                    <label className={styles.label}>Шартнома санаси *</label>
+                    <label className={styles.label}>{t("Шартнома санаси *")}</label>
                     <input
                         type="date"
                         className={styles.input}
@@ -825,17 +826,17 @@ export default function ClientContractForm({
             </div>
 
             <div className={styles.sectionBlock}>
-                <div className={styles.sectionTitle}>Буюртмалар</div>
+                <div className={styles.sectionTitle}>{t("Буюртмалар")}</div>
                 <div className={styles.tableWrap}>
                     <table className={`${styles.table} ${styles.tableExcel}`}>
                         <thead>
                             <tr>
                                 <th className={styles.colNum}>№</th>
-                                <th>Буюртма</th>
-                                <th className={styles.colQty}>Сони</th>
-                                <th className={styles.colPrice}>Нарх</th>
-                                <th className={styles.colTotal}>Жами</th>
-                                <th className={styles.colSale}>Реализация</th>
+                                <th>{t("Буюртма")}</th>
+                                <th className={styles.colQty}>{t("Сони")}</th>
+                                <th className={styles.colPrice}>{t("Нарх")}</th>
+                                <th className={styles.colTotal}>{t("Жами")}</th>
+                                <th className={styles.colSale}>{t("Реализация")}</th>
                                 <th className={styles.colDel} />
                             </tr>
                         </thead>
@@ -869,7 +870,7 @@ export default function ClientContractForm({
                                                         setPickerRowKey(row.key);
                                                     }
                                                 }}
-                                                title="Буюртмани танлаш"
+                                                title={t("Буюртмани танлаш")}
                                             >
                                                 {row.furnitureOrderId ? (
                                                     <span className={styles.nameWithMeta}>
@@ -884,7 +885,7 @@ export default function ClientContractForm({
                                                         ) : null}
                                                     </span>
                                                 ) : (
-                                                    '— буюртмани танланг —'
+                                                    t("— буюртмани танланг —")
                                                 )}
                                             </div>
                                             <button
@@ -892,8 +893,8 @@ export default function ClientContractForm({
                                                 className={catalogStyles.catalogBtn}
                                                 disabled={!clientId}
                                                 onClick={() => setPickerRowKey(row.key)}
-                                                title="Буюртмани танлаш"
-                                                aria-label="Буюртмани танлаш"
+                                                title={t("Буюртмани танлаш")}
+                                                aria-label={t("Буюртмани танлаш")}
                                             >
                                                 <Squares2X2Icon
                                                     className={catalogStyles.catalogBtnIcon}
@@ -940,24 +941,24 @@ export default function ClientContractForm({
                 </div>
                 <div className={styles.rowActions}>
                     <button type="button" className={styles.btnSm} onClick={addOrderRow}>
-                        + Буюртма қатори
+                        {t("+ Буюртма қатори")}
                     </button>
                 </div>
             </div>
 
             <div className={styles.sectionBlock}>
-                <div className={styles.sectionTitle}>ТМЦ</div>
+                <div className={styles.sectionTitle}>{t("ТМЦ")}</div>
                 <div className={styles.tableWrap}>
                     <table className={`${styles.table} ${styles.tableExcel}`}>
                         <thead>
                             <tr>
                                 <th className={styles.colNum}>№</th>
-                                <th className={styles.colKind}>Тури</th>
-                                <th>Номенклатура</th>
-                                <th className={styles.colQty}>Сони</th>
-                                <th className={styles.colPrice}>Нарх</th>
-                                <th className={styles.colTotal}>Жами</th>
-                                <th className={styles.colSale}>Реализация</th>
+                                <th className={styles.colKind}>{t("Тури")}</th>
+                                <th>{t("Номенклатура")}</th>
+                                <th className={styles.colQty}>{t("Сони")}</th>
+                                <th className={styles.colPrice}>{t("Нарх")}</th>
+                                <th className={styles.colTotal}>{t("Жами")}</th>
+                                <th className={styles.colSale}>{t("Реализация")}</th>
                                 <th className={styles.colDel} />
                             </tr>
                         </thead>
@@ -1123,23 +1124,23 @@ export default function ClientContractForm({
                 </div>
                 <div className={styles.rowActions}>
                     <button type="button" className={styles.btnSm} onClick={addTmcRow}>
-                        + ТМЦ қатори
+                        {t("+ ТМЦ қатори")}
                     </button>
                 </div>
             </div>
 
             <div className={styles.sectionBlock}>
-                <div className={styles.sectionTitle}>Хизматлар</div>
+                <div className={styles.sectionTitle}>{t("Хизматлар")}</div>
                 <div className={styles.tableWrap}>
                     <table className={`${styles.table} ${styles.tableExcel}`}>
                         <thead>
                             <tr>
                                 <th className={styles.colNum}>№</th>
-                                <th>Хизмат тури</th>
-                                <th className={styles.colQty}>Сони</th>
-                                <th className={styles.colPrice}>Нарх</th>
-                                <th className={styles.colTotal}>Жами</th>
-                                <th className={styles.colSale}>Реализация</th>
+                                <th>{t("Хизмат тури")}</th>
+                                <th className={styles.colQty}>{t("Сони")}</th>
+                                <th className={styles.colPrice}>{t("Нарх")}</th>
+                                <th className={styles.colTotal}>{t("Жами")}</th>
+                                <th className={styles.colSale}>{t("Реализация")}</th>
                                 <th className={styles.colDel} />
                             </tr>
                         </thead>
@@ -1224,29 +1225,29 @@ export default function ClientContractForm({
                 </div>
                 <div className={styles.rowActions}>
                     <button type="button" className={styles.btnSm} onClick={addServiceRow}>
-                        + Хизмат қатори
+                        {t("+ Хизмат қатори")}
                     </button>
                 </div>
             </div>
 
             <div className={styles.footerTotals}>
                 <div>
-                    Буюртмалар:{' '}
-                    <strong>{sumOrderPrices.toLocaleString('ru-RU')} сўм</strong>
+                    {t("Буюртмалар:")}{' '}
+                    <strong>{sumOrderPrices.toLocaleString('ru-RU')} {t("сўм")}</strong>
                 </div>
                 <div>
-                    ТМЦ: <strong>{sumTmc.toLocaleString('ru-RU')} сўм</strong>
+                    {t("ТМЦ:")} <strong>{sumTmc.toLocaleString('ru-RU')} {t("сўм")}</strong>
                 </div>
                 <div>
-                    Хизматлар:{' '}
-                    <strong>{sumServices.toLocaleString('ru-RU')} сўм</strong>
+                    {t("Хизматлар:")}{' '}
+                    <strong>{sumServices.toLocaleString('ru-RU')} {t("сўм")}</strong>
                 </div>
                 <div>
-                    Умумий сумма:{' '}
-                    <strong>{grandTotal.toLocaleString('ru-RU')} сўм</strong>
+                    {t("Умумий сумма:")}{' '}
+                    <strong>{grandTotal.toLocaleString('ru-RU')} {t("сўм")}</strong>
                 </div>
                 <div>
-                    Ижро: <strong>{fulfilledCount.done}/{fulfilledCount.total}</strong>
+                    {t("Ижро:")} <strong>{fulfilledCount.done}/{fulfilledCount.total}</strong>
                 </div>
             </div>
 
@@ -1258,17 +1259,17 @@ export default function ClientContractForm({
                     className={`${styles.btnSm} no-print`}
                     onClick={handlePrintContract}
                 >
-                    Шартнома
+                    {t("Шартнома")}
                 </button>
                 <button
                     type="button"
                     className={`${styles.btnSm} no-print`}
                     onClick={handlePrintKp}
                 >
-                    Тижорий таклиф
+                    {t("Тижорий таклиф")}
                 </button>
                 <label className={`${styles.statusSelectWrap} no-print`}>
-                    <span className={styles.statusSelectLabel}>Статус</span>
+                    <span className={styles.statusSelectLabel}>{t("Статус")}</span>
                     <select
                         className={styles.statusSelect}
                         value={
@@ -1280,9 +1281,9 @@ export default function ClientContractForm({
                             setStatus(e.target.value as ClientContractStatus)
                         }
                     >
-                        <option value={ClientContractStatus.DRAFT}>Қоралама</option>
-                        <option value={ClientContractStatus.APPROVED}>Тасдиқланган</option>
-                        <option value={ClientContractStatus.COMPLETED}>Якунланган</option>
+                        <option value={ClientContractStatus.DRAFT}>{t("Қоралама")}</option>
+                        <option value={ClientContractStatus.APPROVED}>{t("Тасдиқланган")}</option>
+                        <option value={ClientContractStatus.COMPLETED}>{t("Якунланган")}</option>
                     </select>
                 </label>
                 <span className={styles.actionsSpacer} />
@@ -1293,11 +1294,11 @@ export default function ClientContractForm({
                         onClick={openDeleteConfirm}
                         disabled={saving || deletingContract}
                     >
-                        {deletingContract ? 'Ўчирилмоқда…' : 'Шартномани ўчириш'}
+                        {deletingContract ? t("Ўчирилмоқда…") : t("Шартномани ўчириш")}
                     </button>
                 )}
                 <button type="button" className={styles.btnCancel} onClick={onClose}>
-                    Ёпиш
+                    {t("Ёпиш")}
                 </button>
                 <button
                     type="button"
@@ -1305,7 +1306,7 @@ export default function ClientContractForm({
                     disabled={saving}
                     onClick={handleSave}
                 >
-                    {saving ? 'Сақланмоқда…' : 'Сақлаш'}
+                    {saving ? t("Сақланмоқда…") : t("Сақлаш")}
                 </button>
             </div>
 
@@ -1384,10 +1385,9 @@ export default function ClientContractForm({
                         className={styles.deleteConfirmBox}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <h3 className={styles.deleteConfirmTitle}>Шартномани ўчириш?</h3>
+                        <h3 className={styles.deleteConfirmTitle}>{t("Шартномани ўчириш?")}</h3>
                         <p className={styles.deleteConfirmText}>
-                            Шартнома ва унинг қаторлари базадан ўчирилади. Буюртмалар ўзи
-                            қолади. Тасдиқлаш учун шартнома рақамини киритинг:{' '}
+                            {t("Шартнома ва унинг қаторлари базадан ўчирилади. Буюртмалар ўзи\r\n                            қолади. Тасдиқлаш учун шартнома рақамини киритинг:")}{' '}
                             <strong>{contractNumber.trim()}</strong>
                         </p>
                         <input
@@ -1401,7 +1401,7 @@ export default function ClientContractForm({
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter') void handleConfirmDeleteContract();
                             }}
-                            placeholder="Шартнома рақами"
+                            placeholder={t("Шартнома рақами")}
                             autoFocus
                             disabled={deletingContract}
                         />
@@ -1415,7 +1415,7 @@ export default function ClientContractForm({
                                 onClick={closeDeleteConfirm}
                                 disabled={deletingContract}
                             >
-                                Бекор қилиш
+                                {t("Бекор қилиш")}
                             </button>
                             <button
                                 type="button"
@@ -1423,7 +1423,7 @@ export default function ClientContractForm({
                                 onClick={() => void handleConfirmDeleteContract()}
                                 disabled={deletingContract || deleteConfirmInput.trim() === ''}
                             >
-                                {deletingContract ? 'Ўчирилмоқда…' : 'Ўчириш'}
+                                {deletingContract ? t("Ўчирилмоқда…") : t("Ўчириш")}
                             </button>
                         </div>
                     </div>

@@ -1,0 +1,39 @@
+.switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #f3f4f6;
+}
+
+.switch button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.switch button:hover {
+  background: #e5e7eb;
+}
+
+.active {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+
+.compact button {
+  padding: 6px 4px;
+  font-size: 12px;
+}
+
+.auth {
+  margin: 0 auto 12px;
+  max-width: 280px;
+}

@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useEffect, useMemo, useState } from 'react';
 import { Squares2X2Icon, XMarkIcon } from '@heroicons/react/24/outline';
@@ -137,16 +138,16 @@ export default function ContractServiceCatalogPicker({
                             setOpen(true);
                         }
                     }}
-                    title="Справочникдан танлаш"
+                    title={t("Справочникдан танлаш")}
                 >
-                    {hasSelection ? displayName : '— справочникдан танланг —'}
+                    {hasSelection ? displayName : t("— справочникдан танланг —")}
                 </div>
                 {hasSelection && onClear ? (
                     <button
                         type="button"
                         className={cellStyles.clearBtn}
                         onClick={onClear}
-                        title="Танловни тозалаш"
+                        title={t("Танловни тозалаш")}
                     >
                         <XMarkIcon className={cellStyles.clearBtnIcon} aria-hidden />
                     </button>
@@ -155,8 +156,8 @@ export default function ContractServiceCatalogPicker({
                     type="button"
                     className={cellStyles.catalogBtn}
                     onClick={() => setOpen(true)}
-                    title="Справочникни очиш"
-                    aria-label="Справочникни очиш"
+                    title={t("Справочникни очиш")}
+                    aria-label={t("Справочникни очиш")}
                 >
                     <Squares2X2Icon className={cellStyles.catalogBtnIcon} aria-hidden />
                 </button>
@@ -172,25 +173,25 @@ export default function ContractServiceCatalogPicker({
                         className={dialogStyles.dialog}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <h3 className={dialogStyles.title}>Хизмат турини танланг</h3>
+                        <h3 className={dialogStyles.title}>{t("Хизмат турини танланг")}</h3>
                         <div className={dialogStyles.body}>
                             <input
                                 className={styles.search}
                                 autoFocus
-                                placeholder="Қидириш…"
+                                placeholder={t("Қидириш…")}
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                             />
                             <p className={styles.hint}>
-                                Папкани очинг ва хизмат турини танланг
+                                {t("Папкани очинг ва хизмат турини танланг")}
                             </p>
                             {rows.length === 0 ? (
-                                <div className={dialogStyles.empty}>Топилмади</div>
+                                <div className={dialogStyles.empty}>{t("Топилмади")}</div>
                             ) : (
                                 <table className={dialogStyles.table}>
                                     <thead>
                                         <tr>
-                                            <th>Номи</th>
+                                            <th>{t("Номи")}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -236,7 +237,7 @@ export default function ContractServiceCatalogPicker({
                                     className={dialogStyles.btn}
                                     onClick={() => setOpen(false)}
                                 >
-                                    Ёпиш
+                                    {t("Ёпиш")}
                                 </button>
                             </span>
                         </div>

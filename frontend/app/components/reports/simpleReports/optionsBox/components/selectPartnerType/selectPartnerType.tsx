@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { SelectPartnerTypeProps } from './selectPartnerType.props';
 import styles from './selectPartnerType.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -25,7 +26,7 @@ export const SelectPartnerType = ({ className, visible = true, ...props }: Selec
     
     return (
         <div className={styles.box}>
-            <label className={styles.label}>Хамкор тури</label>
+            <label className={styles.label}>{t("Хамкор тури")}</label>
             <select
                 className={styles.select}
                 {...props}
@@ -36,7 +37,7 @@ export const SelectPartnerType = ({ className, visible = true, ...props }: Selec
                     key={-1}
                     data-type={null} 
                     className={styles.chooseMe}
-                    >{'Тангланг =>>>>'}
+                    >{t("Тангланг =>>>>")}
                 </option>
                 <option
                     key={1}
@@ -44,7 +45,7 @@ export const SelectPartnerType = ({ className, visible = true, ...props }: Selec
                     data-type={'CLIENTS'}
                     className={styles.option}
                 >
-                    Мижозлар
+                    {t("Мижозлар")}
                 </option>
                 <option
                     key={2}
@@ -52,7 +53,7 @@ export const SelectPartnerType = ({ className, visible = true, ...props }: Selec
                     data-type={'DEPARTMENTS'}
                     className={styles.option}
                 >
-                    Булимлар
+                    {t("Булимлар")}
                 </option>
                 <option
                     key={3}
@@ -60,7 +61,7 @@ export const SelectPartnerType = ({ className, visible = true, ...props }: Selec
                     data-type={'SUPPLIERS'}
                     className={styles.option}
                 >
-                    Таъминотчилар
+                    {t("Таъминотчилар")}
                 </option>
             </select>
         </div>

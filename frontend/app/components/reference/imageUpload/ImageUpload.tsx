@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t, getLang } from '@/app/i18n/t';
 import React, { memo, useState, useRef, useEffect, useCallback } from 'react';
 import cn from 'classnames';
 import {
@@ -82,7 +84,7 @@ export const ImageUpload = memo<ImageUploadProps>(({
   className,
   disabled = false,
   label = 'ТМБ сурати',
-}) => {
+}) => { useLang();
   const [isUploading, setIsUploading] = useState(false);
   const [preview, setPreview] = useState<string | null>(currentImage || null);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
@@ -95,12 +97,12 @@ export const ImageUpload = memo<ImageUploadProps>(({
 
   const uploadImageFile = useCallback(async (file: File) => {
     if (!file.type.startsWith('image/')) {
-      alert('ТМБ сурати танланг');
+      alert(t("ТМБ сурати танланг"));
       return;
     }
 
     if (file.size > MAX_IMAGE_BYTES) {
-      alert('ТМБ сурати узунлиги 2MB дан ортиқ бўлмаслик керак');
+      alert(t("ТМБ сурати узунлиги 2MB дан ортиқ бўлмаслик керак"));
       return;
     }
 
@@ -128,7 +130,7 @@ export const ImageUpload = memo<ImageUploadProps>(({
       onImageChange(result.imagePath);
     } catch (error) {
       console.error('❌ ТМБ сурати юкланмокда хатолик юз берди:', error);
-      alert('ТМБ сурати юкланмокда хатолик юз берди');
+      alert(t("ТМБ сурати юкланмокда хатолик юз берди"));
       setPreview(currentImage || null);
     } finally {
       setIsUploading(false);
@@ -136,7 +138,7 @@ export const ImageUpload = memo<ImageUploadProps>(({
         fileInputRef.current.value = '';
       }
     }
-  }, [currentImage, onImageChange]);
+  }, [currentImage, onImageChange, getLang()]);
 
   const handleFileSelect = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -166,10 +168,10 @@ export const ImageUpload = memo<ImageUploadProps>(({
           }
         }
       }
-      alert('Буферда расм топилмади. Аввал расмни нусхаланг (PrtSc ёки «Расмни нусхалаш»).');
+      alert(t("Буферда расм топилмади. Аввал расмни нусхаланг (PrtSc ёки «Расмни нусхалаш»)."));
     } catch {
       uploadAreaRef.current?.focus();
-      alert('Буферга кириш рухсат берилмади. Буфердан Ctrl+V ишлатинг ёки браузер рухсатини йўқинг.');
+      alert(t("Буферга кириш рухсат берилмади. Буфердан Ctrl+V ишлатинг ёки браузер рухсатини йўқинг."));
     }
   };
 
@@ -235,7 +237,7 @@ export const ImageUpload = memo<ImageUploadProps>(({
 
   return (
     <div className={cn(styles.container, className)}>
-      <label className={styles.label}>{label}</label>
+      <label className={styles.label}>{t(label)}</label>
 
       <div
         ref={uploadAreaRef}
@@ -250,10 +252,10 @@ export const ImageUpload = memo<ImageUploadProps>(({
           <div className={styles.imagePreview}>
             <img
               src={preview.startsWith('data:') ? preview : getImageUrl(preview)}
-              alt="ТМБ сурати"
+              alt={t("ТМБ сурати")}
               className={styles.image}
               onDoubleClick={handleImageDoubleClick}
-              title="Двойной клик для увеличения"
+              title={t("Двойной клик для увеличения")}
             />
             <div className={styles.imageActions}>
               {iconBtn(
@@ -283,10 +285,10 @@ export const ImageUpload = memo<ImageUploadProps>(({
           >
             <div className={styles.uploadIcon}>📷</div>
             <div className={styles.uploadText}>
-              {isUploading ? 'Юкланмокда...' : 'Расм қўшинг'}
+              {isUploading ? t("Юкланмокда...") : t("Расм қўшинг")}
             </div>
             <div className={styles.uploadHint}>
-              JPEG, PNG, GIF, WebP — 2MB гача
+              {t("JPEG, PNG, GIF, WebP — 2MB гача")}
             </div>
             <div className={styles.placeholderActions}>
               {iconBtn(

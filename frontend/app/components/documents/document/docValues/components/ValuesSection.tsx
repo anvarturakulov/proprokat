@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo, useCallback, useMemo, useEffect, useState } from 'react';
 import cn from 'classnames';
 import { SelectReferenceInForm } from '../../selects/selectReferenceInForm/selectReferenceInForm';
@@ -89,7 +91,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
   setMainData,
   mainData,
   definedIds
-}) => {
+}) => { useLang();
   // Получаем warehouseId в зависимости от типа документа
   const typeDocumentByComeOut = getDocumentTypeByComeOut(currentDocument?.documentType);
   
@@ -399,11 +401,11 @@ const ValuesSection = memo<ValuesSectionProps>(({
         {isOrderAwareDocument && (
           <>
             <div className={styles.linkedSelectBox}>
-              <label className={styles.linkedSelectLabel}>Заказ</label>
+              <label className={styles.linkedSelectLabel}>{t("Заказ")}</label>
               <input
                 type="text"
                 className={styles.linkedSearchInput}
-                placeholder="Поиск: номер заказа, название, клиент"
+                placeholder={t("Поиск: номер заказа, название, клиент")}
                 value={orderSearch}
                 onChange={(e) => setOrderSearch(e.target.value)}
               />
@@ -414,13 +416,13 @@ const ValuesSection = memo<ValuesSectionProps>(({
               >
                 <option value={0}>
                   {isLeaveOnlyOneMaterial
-                    ? 'Выберите заказ'
+                    ? t("Выберите заказ")
                     : documentType === DocumentType.ComeProduct
-                      ? 'Без заказа'
+                      ? t("Без заказа")
                     : documentType === DocumentType.SaleProd ||
                         documentType === DocumentType.ServicesToClients
-                      ? 'Без заказа (продажа без заказа)'
-                        : 'Без заказа (общие расходы)'}
+                      ? t("Без заказа (продажа без заказа)")
+                        : t("Без заказа (общие расходы)")}
                 </option>
                 {filteredLeaveOnlyOneMaterialOrders.map((order) => (
                   <option key={order.id} value={order.id}>
@@ -436,10 +438,10 @@ const ValuesSection = memo<ValuesSectionProps>(({
                     disabled={!currentValues.orderId || !currentValues.senderId}
                     title={
                       !currentValues.orderId
-                        ? 'Сначала выберите заказ'
+                        ? t("Сначала выберите заказ")
                         : !currentValues.senderId
-                          ? 'Сначала выберите склад отправителя'
-                          : 'Заполнить таблицу материалами заказа'
+                          ? t("Сначала выберите склад отправителя")
+                          : t("Заполнить таблицу материалами заказа")
                     }
                     onClick={() =>
                       fillLeaveMaterialFromOrder(
@@ -451,7 +453,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
                       )
                     }
                   >
-                    Заполнить
+                    {t("Заполнить")}
                   </button>
                 )}
               {documentType === DocumentType.LeaveHalfstuff &&
@@ -462,10 +464,10 @@ const ValuesSection = memo<ValuesSectionProps>(({
                     disabled={!currentValues.orderId || !currentValues.senderId}
                     title={
                       !currentValues.orderId
-                        ? 'Сначала выберите заказ'
+                        ? t("Сначала выберите заказ")
                         : !currentValues.senderId
-                          ? 'Сначала выберите склад отправителя'
-                          : 'Заполнить таблицу полуфабрикатами заказа'
+                          ? t("Сначала выберите склад отправителя")
+                          : t("Заполнить таблицу полуфабрикатами заказа")
                     }
                     onClick={() =>
                       fillLeaveHalfstuffFromOrder(
@@ -477,14 +479,14 @@ const ValuesSection = memo<ValuesSectionProps>(({
                       )
                     }
                   >
-                    Заполнить
+                    {t("Заполнить")}
                   </button>
                 )}
             </div>
 
             {isLeaveOnlyOneMaterial && (
               <div className={styles.linkedSelectBox}>
-                <label className={styles.linkedSelectLabel}>Работа</label>
+                <label className={styles.linkedSelectLabel}>{t("Работа")}</label>
                 <select
                   className={styles.linkedSelect}
                   value={currentValues.workId || 0}
@@ -492,7 +494,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
                   disabled={!currentValues.orderId}
                 >
                   <option value={0}>
-                    {currentValues.orderId ? 'Выберите работу' : 'Сначала выберите заказ'}
+                    {currentValues.orderId ? t("Выберите работу") : t("Сначала выберите заказ")}
                   </option>
                   {(leaveOnlyOneMaterialWorks || []).map((work) => (
                     <option key={work.id} value={work.id}>
@@ -598,7 +600,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
             )
           }
         >
-          Тўлдириш (амортизация)
+          {t("Тўлдириш (амортизация)")}
         </button>
       )}
 
@@ -619,7 +621,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
             <div className={styles.toolsPaymentTitleBox}>
               <div className={styles.toolsPaymentTitle}>
                 <CartIco className={styles.toolsPaymentIcoCart} />
-                <div className={styles.toolsPaymentTitleText}>Мижоз туловлари</div>
+                <div className={styles.toolsPaymentTitleText}>{t("Мижоз туловлари")}</div>
               </div>
             </div>
             {contentName === DocumentType.ReceiveToolsFromClient && <MediatorBonusPreview />}
@@ -669,7 +671,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
           <div className={styles.toolsPaymentSection}>
             <div className={styles.toolsPaymentTitleBox}>
               <div className={styles.toolsPaymentTitle}>
-                <div className={styles.toolsPaymentTitleText}>Кушимча хисобланиш</div>
+                <div className={styles.toolsPaymentTitleText}>{t("Кушимча хисобланиш")}</div>
               </div>
             </div>
             <div className={styles.deliveryBox}>
@@ -696,7 +698,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
           <div className={styles.toolsPaymentSection}>
             <div className={styles.toolsPaymentTitleBox}>
               <div className={styles.toolsPaymentTitle}>
-                <div className={styles.toolsPaymentTitleText}>Мижоз хисоб-китоби</div>
+                <div className={styles.toolsPaymentTitleText}>{t("Мижоз хисоб-китоби")}</div>
               </div>
             </div>
             <ClientOperationsSummary />
@@ -706,7 +708,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
               <div className={styles.toolsPaymentTitleBox}>
                 <div className={styles.toolsPaymentTitle}>
                   <div className={styles.toolsPaymentTitleText}>
-                    Ҳамкор хисоб-китоби:{' '}
+                    {t("Ҳамкор хисоб-китоби:")}{' '}
                     {(currentDocument?.docTableItems || [])
                       .filter((i: any) => (i.tableType || 'return') === 'return')
                       .reduce(
@@ -731,7 +733,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
             <div className={styles.toolsPaymentTitleBox}>
               <div className={styles.toolsPaymentTitle}>
                 <CartIco className={styles.toolsPaymentIcoCart} />
-                <div className={styles.toolsPaymentTitleText}>Мижоз туловлари</div>
+                <div className={styles.toolsPaymentTitleText}>{t("Мижоз туловлари")}</div>
               </div>
             </div>
             <div className={styles.cashBox}>
@@ -777,7 +779,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
           <div className={styles.toolsPaymentSection}>
             <div className={styles.toolsPaymentTitleBox}>
               <div className={styles.toolsPaymentTitle}>
-                <div className={styles.toolsPaymentTitleText}>Кушимча хисобланиш</div>
+                <div className={styles.toolsPaymentTitleText}>{t("Кушимча хисобланиш")}</div>
               </div>
             </div>
             <div className={styles.deliveryBoxTwo}>
@@ -797,7 +799,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
           <div className={styles.toolsPaymentSection}>
             <div className={styles.toolsPaymentTitleBox}>
               <div className={styles.toolsPaymentTitle}>
-                <div className={styles.toolsPaymentTitleText}>Мижоз қолдиғи</div>
+                <div className={styles.toolsPaymentTitleText}>{t("Мижоз қолдиғи")}</div>
               </div>
             </div>
             <ClientBalanceInfo />
@@ -809,7 +811,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
         <div className={styles.toolsPaymentSection}>
           <div className={styles.toolsPaymentTitleBox}>
             <div className={styles.toolsPaymentTitle}>
-              <div className={styles.toolsPaymentTitleText}>Мижоз қолдиғи</div>
+              <div className={styles.toolsPaymentTitleText}>{t("Мижоз қолдиғи")}</div>
             </div>
           </div>
           <ClientBalanceInfo />

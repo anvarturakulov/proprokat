@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback } from 'react';
 import { Squares2X2Icon, XMarkIcon } from '@heroicons/react/24/outline';
@@ -73,9 +74,9 @@ export function FinishedProductCatalogPicker({
                             openCatalog();
                         }
                     }}
-                    title={disabled ? undefined : 'Каталогдан танлаш'}
+                    title={disabled ? undefined : t("Каталогдан танлаш")}
                 >
-                    {hasSelection ? displayName : '— каталогдан танланг —'}
+                    {hasSelection ? displayName : t("— каталогдан танланг —")}
                 </div>
                 {hasSelection && onClear ? (
                     <button
@@ -83,10 +84,10 @@ export function FinishedProductCatalogPicker({
                         className={styles.clearBtn}
                         onClick={onClear}
                         disabled={disabled}
-                        title="Танловни тозалаш"
+                        title={t("Танловни тозалаш")}
                     >
                         <XMarkIcon className={styles.clearBtnIcon} aria-hidden />
-                        <span>Очистить</span>
+                        <span>{t("Очистить")}</span>
                     </button>
                 ) : null}
                 <button
@@ -94,8 +95,8 @@ export function FinishedProductCatalogPicker({
                     className={styles.catalogBtn}
                     onClick={openCatalog}
                     disabled={disabled}
-                    title="Каталогни очиш"
-                    aria-label="Каталогни очиш"
+                    title={t("Каталогни очиш")}
+                    aria-label={t("Каталогни очиш")}
                 >
                     <Squares2X2Icon className={styles.catalogBtnIcon} aria-hidden />
                 </button>

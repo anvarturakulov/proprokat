@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import styles from './enterprisesList.module.css';
 import cn from 'classnames';
 import IcoTrash from './ico/trash.svg';
@@ -52,7 +53,7 @@ export default function EnterprisesList({ className }: EnterprisesListProps): JS
 
     const handleDeleteEnterprise = async (id: number | undefined) => {
         if (!id) return;
-        if (confirm('Вы уверены, что хотите пометить это предприятие на удаление?')) {
+        if (confirm(t("Вы уверены, что хотите пометить это предприятие на удаление?"))) {
             await markEnterpriseToDelete(id, token, setMainData);
             mutate();
         }
@@ -69,10 +70,10 @@ export default function EnterprisesList({ className }: EnterprisesListProps): JS
                     <thead className={styles.thead}>
                         <tr>
                             <th className={styles.id}>№</th>
-                            <th>Название</th>
-                            <th>Код</th>
-                            <th>Активно</th>
-                            <th className={styles.rowAction}>Амал</th>
+                            <th>{t("Название")}</th>
+                            <th>{t("Код")}</th>
+                            <th>{t("Активно")}</th>
+                            <th className={styles.rowAction}>{t("Амал")}</th>
                         </tr>
                     </thead>
                     <tbody className={styles.tbody}>
@@ -90,7 +91,7 @@ export default function EnterprisesList({ className }: EnterprisesListProps): JS
                                         <td className={styles.id}>{item.id}</td>
                                         <td>{item.name}</td>
                                         <td>{item.code}</td>
-                                        <td>{item.isActive ? 'Да' : 'Нет'}</td>
+                                        <td>{item.isActive ? t("Да") : t("Нет")}</td>
                                         <td className={styles.rowAction}>
                                             {(user?.role === UserRoles.ADMINGLOBAL) && (
                                                 <IcoTrash

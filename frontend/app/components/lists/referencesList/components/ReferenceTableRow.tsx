@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import { ReferenceModel } from '@/app/interfaces/reference.interface';
@@ -75,7 +77,7 @@ export const ReferenceTableRow = memo<ReferenceTableRowProps>(({
   onDeletePermanent,
   onDuplicate,
   tmzPrices,
-}) => {
+}) => { useLang();
   const { mainData } = useAppContext();
   const { user } = mainData.users;
   const isAdmin = user?.role === UserRoles.ADMINGLOBAL;
@@ -279,7 +281,7 @@ export const ReferenceTableRow = memo<ReferenceTableRowProps>(({
                   void navigator.clipboard.writeText(raw);
                 }}
               >
-                Копировать
+                {t("Копировать")}
               </button>
             </div>
           </td>
@@ -372,7 +374,7 @@ export const ReferenceTableRow = memo<ReferenceTableRowProps>(({
           <IcoView
             className={styles.icoShow}
             onClick={handleFindUsage}
-            title="Боғланишларни топиш"
+            title={t("Боғланишларни топиш")}
           />
           {canDelete && (
             <IcoTrash
@@ -380,7 +382,7 @@ export const ReferenceTableRow = memo<ReferenceTableRowProps>(({
                 [styles.deleted]: item.refValues?.markToDeleted,
               })}
               onClick={handleDeleteClick}
-              title="Клик: ўчиришга белгилаш; Ctrl+клик: тўлиқ ўчириш"
+              title={t("Клик: ўчиришга белгилаш; Ctrl+клик: тўлиқ ўчириш")}
             />
           )}
         </div>

@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { SidebarProps } from './sidebar.props';
 import styles from './sidebar.module.css';
 import cn from 'classnames';
@@ -15,6 +16,7 @@ import { isGlobalRole } from '@/app/utils/roleHelpers';
 import useSWR from 'swr';
 import { getDataForSwr } from '@/app/service/common/getDataForSwr';
 import { getEnterprises } from '@/app/service/enterprises/getEnterprises';
+import { LanguageSwitch } from '@/app/i18n/LanguageSwitch';
 
 export const Sidebar = ({
     className,
@@ -147,13 +149,13 @@ export const Sidebar = ({
                 {!isCollapsed && (
                     <>
                         <h2>KORD ERP</h2>
-                        <div className={styles.enterpriseName}>{`${enterpriseName} (${user?.name})`}</div>
+                        <div className={styles.enterpriseName}>{`${isGlobal ? t('Глобал корхоналар') : enterpriseName} (${user?.name})`}</div>
                     </>
                 )}
                 <button 
                     className={styles.collapseButton}
                     onClick={handleToggleCollapse}
-                    title={isCollapsed ? "Развернуть" : "Свернуть"}
+                    title={isCollapsed ? t("Развернуть") : t("Свернуть")}
                 >
                     {isCollapsed ? <ToggleIcon data-icon="toggle" /> : <CloseIcon data-icon="close" />}
                 </button>
@@ -168,15 +170,16 @@ export const Sidebar = ({
             <div className={cn(styles.footer, {
                 [styles.collapsed]: isCollapsed
             })}>
+                <LanguageSwitch compact={isCollapsed} className={styles.langSwitch} />
                 <div className={styles.itemBox} onClick={() => exit(setMainData)}>
                     <div className={styles.titleIcon}>
                         <ExitIcon/>
                     </div>
                     {!isCollapsed && (
                         <div className={styles.titleBox}>
-                            Чикиш
+                            {t("Чикиш")}
                             <div className={styles.titleText}>
-                                Дастурда ишни якунлаш
+                                {t("Дастурда ишни якунлаш")}
                             </div>
                         </div>
                     )}

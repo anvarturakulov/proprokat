@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { AktSverkaProps } from './aktSverka.props';
 import { AktSverkaItem } from './aktSverkaItem/aktSverkaItem';
 import styles from './aktSverka.module.css';
@@ -43,9 +44,9 @@ export const AktSverka = ({className, ...props }: AktSverkaProps) :JSX.Element =
        <div className={styles.sectionContainer}>
             {
                 !isPartnerSelected ? (
-                    <div className={styles.noData}>Хамкорни танланг</div>
+                    <div className={styles.noData}>{t("Хамкорни танланг")}</div>
                 ) : !aktSverka ? (
-                    <div className={styles.noData}>Загрузка данных...</div>
+                    <div className={styles.noData}>{t("Загрузка данных...")}</div>
                 ) : sortedDatas && sortedDatas.length > 0 ? (
                     sortedDatas.map((element: any, key: number) => {
                         return <AktSverkaItem 
@@ -55,7 +56,7 @@ export const AktSverka = ({className, ...props }: AktSverkaProps) :JSX.Element =
                         />
                     })
                 ) : (
-                    <div className={styles.noData}>Нет данных для отображения</div>
+                    <div className={styles.noData}>{t("Нет данных для отображения")}</div>
                 )
             }
        </div>

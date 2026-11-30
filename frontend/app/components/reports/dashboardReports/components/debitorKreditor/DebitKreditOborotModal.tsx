@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useState } from 'react';
@@ -143,24 +144,24 @@ export function DebitKreditOborotModal({
                 type="button"
                 className={styles.closeBtn}
                 onClick={onClose}
-                aria-label="Ёпиш"
+                aria-label={t("Ёпиш")}
               >
                 ×
               </button>
             </div>
-            <p className={styles.subtitle}>Субконто бўйича оборот</p>
+            <p className={styles.subtitle}>{t("Субконто бўйича оборот")}</p>
 
             <div className={styles.body}>
               {items.length === 0 ? (
-                <div className={styles.empty}>Маълумот топилмади</div>
+                <div className={styles.empty}>{t("Маълумот топилмади")}</div>
               ) : (
                 <div className={styles.tableWrap}>
                   <table className={styles.table}>
                     <thead>
                       <tr>
                         <th className={styles.numCol}>№</th>
-                        <th className={styles.nameCol}>Номи</th>
-                        <th className={styles.amountCol}>Сумма</th>
+                        <th className={styles.nameCol}>{t("Номи")}</th>
+                        <th className={styles.amountCol}>{t("Сумма")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -170,7 +171,7 @@ export function DebitKreditOborotModal({
                           className={styles.row}
                           role="button"
                           tabIndex={0}
-                          title="Проводкаларни кўриш"
+                          title={t("Проводкаларни кўриш")}
                           onClick={() => void openSubcontoEntries(item)}
                           onKeyDown={(e) => {
                             if (e.key === 'Enter' || e.key === ' ') {
@@ -188,7 +189,7 @@ export function DebitKreditOborotModal({
                     <tfoot>
                       <tr>
                         <td colSpan={2} className={styles.footerLabel}>
-                          Жами
+                          {t("Жами")}
                         </td>
                         <td className={styles.amountCol}>
                           {numberValue(items.reduce((acc, i) => acc + i.value, 0))}
@@ -202,7 +203,7 @@ export function DebitKreditOborotModal({
 
             {items.length > 0 ? (
               <div className={styles.footer}>
-                <p className={styles.footerHint}>Қаторни босинг — проводкаларни кўриш</p>
+                <p className={styles.footerHint}>{t("Қаторни босинг — проводкаларни кўриш")}</p>
               </div>
             ) : null}
           </div>

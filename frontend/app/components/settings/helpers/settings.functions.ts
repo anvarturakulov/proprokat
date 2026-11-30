@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { Setting } from '../../../interfaces/settings.interface';
 import { Maindata } from '../../../context/app.context.interfaces';
 import { formatDateForInput } from '@/app/utils/dateInput';
@@ -97,7 +98,7 @@ export const markToDelete = async (
     token?: string, 
     setMainData?: (key: string, value: any) => void
 ) => {
-    if (confirm(`Вы уверены, что хотите удалить настройку "${name}"?`)) {
+    if (confirm(t("Вы уверены, что хотите удалить настройку \"{{v0}}\"?", { v0: name }))) {
         try {
             const url = process.env.NEXT_PUBLIC_DOMAIN + `/api/settings/${id}`;
             const response = await fetch(url, {

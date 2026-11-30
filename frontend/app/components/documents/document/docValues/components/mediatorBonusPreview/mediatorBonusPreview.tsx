@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useMemo, useEffect, useState } from 'react';
 import useSWR from 'swr';
@@ -120,7 +121,7 @@ export const MediatorBonusPreview = () => {
     <div className={styles.wrap}>
       {showHint && (
         <p className={styles.hint}>
-          Хамкорда Хайдовчи/Уста белгиси йук - бонус хисобланмайди
+          {t("Хамкорда Хайдовчи/Уста белгиси йук - бонус хисобланмайди")}
         </p>
       )}
       {incomeBase > 0 && hasMediatorRole && (
@@ -128,13 +129,13 @@ export const MediatorBonusPreview = () => {
           <p className={styles.summary}>
             Sof daromad: {numberValue(incomeBase)}
             {' · '}
-            Ставка ({typeLabel}): {percent}%
+            {t("Ставка (")}{typeLabel}): {percent}%
             {' · '}
-            <span className={styles.bonus}>Бонус: {numberValue(bonus)}</span>
+            <span className={styles.bonus}>{t("Бонус:")} {numberValue(bonus)}</span>
           </p>
           {belowMin && (
             <p className={styles.warning}>
-              Бонус минимал порогdan past — начисление не будет
+              {t("Бонус минимал порогdan past — начисление не будет")}
             </p>
           )}
         </>

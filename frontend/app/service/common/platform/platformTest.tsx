@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import React, { useState } from 'react';
 import { usePlatform } from '@/app/hooks/usePlatforms';
 import { PlatformAdaptive, AdaptiveButton, AdaptiveNavigation } from './platformAdaptive';
@@ -57,7 +58,7 @@ export const PlatformTest: React.FC = () => {
 
   return (
     <div style={{ padding: '20px', maxWidth: '600px', margin: '0 auto' }}>
-      <h2>Тест определения платформы</h2>
+      <h2>{t("Тест определения платформы")}</h2>
       
       {/* Основная информация */}
       <div style={{ 
@@ -67,10 +68,10 @@ export const PlatformTest: React.FC = () => {
         color: isTelegram ? 'white' : 'black',
         borderRadius: '8px'
       }}>
-        <h3>Информация о платформе</h3>
-        <p><strong>Тип платформы:</strong> {platformType}</p>
-        <p><strong>Telegram:</strong> {isTelegram ? 'Да' : 'Нет'}</p>
-        <p><strong>Браузер:</strong> {isBrowser ? 'Да' : 'Нет'}</p>
+        <h3>{t("Информация о платформе")}</h3>
+        <p><strong>{t("Тип платформы:")}</strong> {platformType}</p>
+        <p><strong>Telegram:</strong> {isTelegram ? t("Да") : t("Нет")}</p>
+        <p><strong>{t("Браузер:")}</strong> {isBrowser ? t("Да") : t("Нет")}</p>
         <p><strong>User Agent:</strong> {navigator.userAgent.substring(0, 100)}...</p>
       </div>
 
@@ -83,24 +84,24 @@ export const PlatformTest: React.FC = () => {
           borderRadius: '8px',
           border: '1px solid #2196f3'
         }}>
-          <h3>Информация о Telegram пользователе</h3>
+          <h3>{t("Информация о Telegram пользователе")}</h3>
           {telegramUser ? (
             <div>
               <p><strong>ID:</strong> {telegramUser.id}</p>
-              <p><strong>Имя:</strong> {telegramUser.first_name} {telegramUser.last_name || ''}</p>
-              <p><strong>Username:</strong> {telegramUser.username || 'Не указан'}</p>
-              <p><strong>Язык:</strong> {telegramUser.language_code || 'Не указан'}</p>
+              <p><strong>{t("Имя:")}</strong> {telegramUser.first_name} {telegramUser.last_name || ''}</p>
+              <p><strong>Username:</strong> {telegramUser.username || t("Не указан")}</p>
+              <p><strong>{t("Язык:")}</strong> {telegramUser.language_code || t("Не указан")}</p>
             </div>
           ) : (
-            <p>Информация о пользователе недоступна</p>
+            <p>{t("Информация о пользователе недоступна")}</p>
           )}
           
           {telegramChat && (
             <div style={{ marginTop: '10px' }}>
-              <h4>Информация о чате</h4>
-              <p><strong>ID чата:</strong> {telegramChat.id}</p>
-              <p><strong>Тип:</strong> {telegramChat.type}</p>
-              <p><strong>Название:</strong> {telegramChat.title || 'Не указано'}</p>
+              <h4>{t("Информация о чате")}</h4>
+              <p><strong>{t("ID чата:")}</strong> {telegramChat.id}</p>
+              <p><strong>{t("Тип:")}</strong> {telegramChat.type}</p>
+              <p><strong>{t("Название:")}</strong> {telegramChat.title || t("Не указано")}</p>
             </div>
           )}
         </div>
@@ -108,20 +109,20 @@ export const PlatformTest: React.FC = () => {
 
       {/* Тестовые кнопки */}
       <div style={{ margin: '20px 0' }}>
-        <h3>Тестовые функции</h3>
+        <h3>{t("Тестовые функции")}</h3>
         
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <AdaptiveButton onClick={handleTestAlert} className="test-button">
-            Показать уведомление
+            {t("Показать уведомление")}
           </AdaptiveButton>
           
           <AdaptiveButton onClick={handleTestConfirm} className="test-button">
-            Показать подтверждение
+            {t("Показать подтверждение")}
           </AdaptiveButton>
           
           <PlatformAdaptive telegramOnly>
             <AdaptiveButton onClick={handleSetTheme} className="test-button">
-              Изменить тему
+              {t("Изменить тему")}
             </AdaptiveButton>
           </PlatformAdaptive>
         </div>
@@ -130,12 +131,12 @@ export const PlatformTest: React.FC = () => {
       {/* Отправка данных в Telegram */}
       <PlatformAdaptive telegramOnly>
         <div style={{ margin: '20px 0' }}>
-          <h3>Отправка данных в Telegram</h3>
+          <h3>{t("Отправка данных в Telegram")}</h3>
           <input
             type="text"
             value={testMessage}
             onChange={(e) => setTestMessage(e.target.value)}
-            placeholder="Введите сообщение для отправки"
+            placeholder={t("Введите сообщение для отправки")}
             style={{ 
               width: '100%', 
               padding: '10px', 
@@ -149,7 +150,7 @@ export const PlatformTest: React.FC = () => {
             className="test-button"
             disabled={!testMessage.trim()}
           >
-            Отправить данные
+            {t("Отправить данные")}
           </AdaptiveButton>
         </div>
       </PlatformAdaptive>
@@ -157,10 +158,10 @@ export const PlatformTest: React.FC = () => {
       {/* Адаптивная навигация */}
       <div style={{ margin: '20px 0' }}>
         <AdaptiveNavigation 
-          title="Тестовая страница"
+          title={t("Тестовая страница")}
           onBack={() => showAlert('Нажата кнопка "Назад"')}
         >
-          <p>Это тестовая страница с адаптивной навигацией</p>
+          <p>{t("Это тестовая страница с адаптивной навигацией")}</p>
         </AdaptiveNavigation>
       </div>
 
@@ -176,16 +177,16 @@ export const PlatformTest: React.FC = () => {
           <h3>Telegram Web App API</h3>
           {telegramWebApp ? (
             <div>
-              <p><strong>Версия:</strong> {telegramWebApp.version}</p>
-              <p><strong>Платформа:</strong> {telegramWebApp.platform}</p>
-              <p><strong>Цветовая схема:</strong> {telegramWebApp.colorScheme}</p>
-              <p><strong>Высота viewport:</strong> {telegramWebApp.viewportHeight}px</p>
-              <p><strong>Стабильная высота viewport:</strong> {telegramWebApp.viewportStableHeight}px</p>
-              <p><strong>Расширен:</strong> {telegramWebApp.isExpanded ? 'Да' : 'Нет'}</p>
-              <p><strong>Подтверждение закрытия:</strong> {telegramWebApp.isClosingConfirmationEnabled ? 'Включено' : 'Отключено'}</p>
+              <p><strong>{t("Версия:")}</strong> {telegramWebApp.version}</p>
+              <p><strong>{t("Платформа:")}</strong> {telegramWebApp.platform}</p>
+              <p><strong>{t("Цветовая схема:")}</strong> {telegramWebApp.colorScheme}</p>
+              <p><strong>{t("Высота viewport:")}</strong> {telegramWebApp.viewportHeight}px</p>
+              <p><strong>{t("Стабильная высота viewport:")}</strong> {telegramWebApp.viewportStableHeight}px</p>
+              <p><strong>{t("Расширен:")}</strong> {telegramWebApp.isExpanded ? t("Да") : t("Нет")}</p>
+              <p><strong>{t("Подтверждение закрытия:")}</strong> {telegramWebApp.isClosingConfirmationEnabled ? t("Включено") : t("Отключено")}</p>
             </div>
           ) : (
-            <p>Telegram Web App API недоступен</p>
+            <p>{t("Telegram Web App API недоступен")}</p>
           )}
         </div>
       </PlatformAdaptive>

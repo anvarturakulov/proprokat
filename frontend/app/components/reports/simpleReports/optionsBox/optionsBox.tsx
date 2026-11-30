@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { OptionsBoxProps } from './optionsBox.props';
 import styles from './optionsBox.module.css';
 import { Input } from '@/app/components';
@@ -51,9 +52,9 @@ export default function OptionsBox({ className, ...props }: OptionsBoxProps): JS
 
     return (
         <div className={styles.box}>
-            <h2 className={styles.title}>Хисобот параметрлари</h2>
+            <h2 className={styles.title}>{t("Хисобот параметрлари")}</h2>
             <p className={styles.subtitle}>
-                {contentTitle ? `${contentTitle} — ` : ''}давр ва фильтрларни танланг
+                {contentTitle ? `${contentTitle} — ` : ''}{t("давр ва фильтрларни танланг")}
             </p>
 
             <div className={styles.formFields}>
@@ -125,7 +126,7 @@ export default function OptionsBox({ className, ...props }: OptionsBoxProps): JS
                 onClick={() => generateSimpleReport(setMainData, mainData)}
                 disabled={!isButtonEnabled}
             >
-                {isButtonEnabled ? 'Хисоботни шакллантириш' : 'Санани тулдиринг'}
+                {isButtonEnabled ? t("Хисоботни шакллантириш") : t("Санани тулдиринг")}
             </button>
         </div>
     )

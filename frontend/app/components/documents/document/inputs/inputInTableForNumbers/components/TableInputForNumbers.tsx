@@ -1,3 +1,4 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
 import React, { memo, useState, useCallback } from 'react';
 import cn from 'classnames';
 import { DocTableItem } from '@/app/interfaces/document.interface';
@@ -36,7 +37,7 @@ const TableInputForNumbers = memo<TableInputProps>(({
   errorMessage,
   type: _typeProp,
   ...props
-}) => {
+}) => { useLang();
   const [isFocused, setIsFocused] = useState(false);
   const [editText, setEditText] = useState('');
   const isTriadFormatControl = TRIAD_FORMAT_CONTROLS.includes(nameControl);

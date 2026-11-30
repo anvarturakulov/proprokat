@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import styles from './giving.module.css';
 import { GivingItem} from './givingItem/givingItem';
 
@@ -19,14 +20,14 @@ export const Giving = ({className, data, currentSection, ...props }: GivingProps
     return (
        <>
             <div className={styles.title}>
-                {'НАКД ПУЛ ХАРАЖАТИ'}
+                {t("НАКД ПУЛ ХАРАЖАТИ")}
                 {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
             <table className={styles.table}>
                 <thead>
                     <tr>
-                        <td>Харажат номи</td>
-                        <td>Сумма</td>
+                        <td>{t("Харажат номи")}</td>
+                        <td>{t("Сумма")}</td>
                     </tr>
                 </thead>
                 
@@ -43,7 +44,7 @@ export const Giving = ({className, data, currentSection, ...props }: GivingProps
             
                 <thead>
                     <tr>
-                        <td >Жами</td>
+                        <td >{t("Жами")}</td>
                         <td className={styles.totalTd}>{numberValue(totalByKey('giving', datas))}</td>
                     </tr>
                 </thead>

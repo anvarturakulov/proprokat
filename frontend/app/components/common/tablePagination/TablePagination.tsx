@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import styles from './TablePagination.module.css';
 
@@ -27,7 +28,7 @@ export function TablePagination({
   const to = Math.min(page * pageSize, totalItems);
 
   return (
-    <div className={styles.wrap} role="navigation" aria-label="Пагинация таблицы">
+    <div className={styles.wrap} role="navigation" aria-label={t("Пагинация таблицы")}>
       <span className={styles.range}>
         {from}–{to} / {totalItems}
       </span>

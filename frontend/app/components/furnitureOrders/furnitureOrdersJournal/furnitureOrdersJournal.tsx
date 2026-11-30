@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import useSWR from 'swr';
 import { useReactToPrint } from 'react-to-print';
@@ -219,9 +220,9 @@ export default function FurnitureOrdersJournal() {
         <div className={styles.container}>
             <div className={styles.header}>
                 <div className={styles.headerTop}>
-                    <h2>Мебел ишлаб чикариш — Заявкалар</h2>
+                    <h2>{t("Мебел ишлаб чикариш — Заявкалар")}</h2>
                     <button type="button" className={styles.addButton} onClick={() => setShowForm(true)}>
-                        + Янги заявка
+                        {t("+ Янги заявка")}
                     </button>
                 </div>
                 <div className={styles.filters}>
@@ -232,7 +233,7 @@ export default function FurnitureOrdersJournal() {
                             className={`${styles.filterBtn} ${stageFilter === s ? styles.filterBtnActive : ''}`}
                             onClick={() => setStageFilter(s as any)}
                         >
-                            {s === 'ALL' ? 'Барчаси' : STAGE_LABELS[s as OrderStageType]}
+                            {s === 'ALL' ? t("Барчаси") : STAGE_LABELS[s as OrderStageType]}
                         </button>
                     ))}
                 </div>
@@ -240,7 +241,7 @@ export default function FurnitureOrdersJournal() {
 
             <div className={styles.intervalBar}>
                 <div className={styles.intervalText}>
-                    {getDateRangeText(dateStartForUrl, dateEndForUrl) || 'Оралиқ сана танланмаган'}
+                    {getDateRangeText(dateStartForUrl, dateEndForUrl) || t("Оралиқ сана танланмаган")}
                 </div>
                 <div className={styles.intervalActions}>
                     <button
@@ -248,25 +249,25 @@ export default function FurnitureOrdersJournal() {
                         className={styles.printBtn}
                         onClick={() => handlePrint()}
                         disabled={filteredOrders.length === 0}
-                        title="Реестрни чоп этиш"
+                        title={t("Реестрни чоп этиш")}
                     >
-                        🖨 Реестр
+                        {t("🖨 Реестр")}
                     </button>
                     <button
                         type="button"
                         className={styles.intervalBtn}
                         onClick={handleIntervalClick}
-                        title="Оралиқ санани ўзгартириш"
+                        title={t("Оралиқ санани ўзгартириш")}
                     >
                         <DateIco className={styles.intervalIco} />
-                        <span>Интервал</span>
+                        <span>{t("Интервал")}</span>
                     </button>
                 </div>
             </div>
 
-            {error && <div className={styles.error}>Маълумот юклашда хатолик: {error.message}</div>}
-            {!data && !error && <div className={styles.loading}>Юкланмоқда...</div>}
-            {data && orders.length === 0 && <div className={styles.empty}>Заявкалар топилмади</div>}
+            {error && <div className={styles.error}>{t("Маълумот юклашда хатолик:")} {error.message}</div>}
+            {!data && !error && <div className={styles.loading}>{t("Юкланмоқда...")}</div>}
+            {data && orders.length === 0 && <div className={styles.empty}>{t("Заявкалар топилмади")}</div>}
 
             {data && orders.length > 0 && (
                 <div className={styles.tableWrap}>
@@ -275,18 +276,18 @@ export default function FurnitureOrdersJournal() {
                         <tr
                             className={`${styles.headerRow} ${showColumnFilters || hasActiveColumnFilters ? styles.headerRowFiltersOn : ''}`}
                             onDoubleClick={toggleColumnFilters}
-                            title="Фильтр учун шапкани икки марта босинг"
+                            title={t("Фильтр учун шапкани икки марта босинг")}
                         >
                             <th style={{ width: 60 }}>№</th>
-                            <th style={{ width: 120 }}>Рақам</th>
-                            <th style={{ width: 130 }}>Тип</th>
-                            <th>Мижоз</th>
-                            <th style={{ width: 180 }}>Маҳсулот</th>
-                            <th style={{ width: 130 }}>Этап</th>
-                            <th style={{ width: 100 }}>Сана</th>
-                            <th style={{ width: 100 }}>Муддат</th>
-                            <th style={{ width: 120 }}>Жами</th>
-                            <th>Изоҳ</th>
+                            <th style={{ width: 120 }}>{t("Рақам")}</th>
+                            <th style={{ width: 130 }}>{t("Тип")}</th>
+                            <th>{t("Мижоз")}</th>
+                            <th style={{ width: 180 }}>{t("Маҳсулот")}</th>
+                            <th style={{ width: 130 }}>{t("Этап")}</th>
+                            <th style={{ width: 100 }}>{t("Сана")}</th>
+                            <th style={{ width: 100 }}>{t("Муддат")}</th>
+                            <th style={{ width: 120 }}>{t("Жами")}</th>
+                            <th>{t("Изоҳ")}</th>
                         </tr>
                         {showColumnFilters && (
                             <tr className={styles.filterRow}>
@@ -309,7 +310,7 @@ export default function FurnitureOrdersJournal() {
                                                     <button
                                                         type="button"
                                                         className={styles.clearFiltersBtn}
-                                                        title="Фильтрни тозалаш"
+                                                        title={t("Фильтрни тозалаш")}
                                                         onClick={(e) => {
                                                             e.stopPropagation();
                                                             clearColumnFilters();
@@ -338,7 +339,7 @@ export default function FurnitureOrdersJournal() {
                         {filteredOrders.length === 0 ? (
                             <tr>
                                 <td colSpan={10} className={styles.emptyRow}>
-                                    Фильтр бўйича натижа йўқ
+                                    {t("Фильтр бўйича натижа йўқ")}
                                 </td>
                             </tr>
                         ) : (

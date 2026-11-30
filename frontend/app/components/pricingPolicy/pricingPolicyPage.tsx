@@ -1,4 +1,5 @@
 'use client'
+import { t, getLang } from '@/app/i18n/t';
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useAppContext } from '@/app/context/app.context'
@@ -98,11 +99,11 @@ export function PricingPolicyPage(): JSX.Element {
             setIsNewSnapshot(!exactDateMatch)
             setValues(buildEmptyValues(defs, policy.values))
         } catch {
-            showMessage('Нарх сиёсатини юклаб бўлмади', 'error', setMainData)
+            showMessage(t("Нарх сиёсатини юклаб бўлмади"), 'error', setMainData)
         } finally {
             setLoading(false)
         }
-    }, [token, effectiveDateMs])
+    }, [token, effectiveDateMs, getLang()])
 
     useEffect(() => {
         loadPolicy()
@@ -134,12 +135,12 @@ export function PricingPolicyPage(): JSX.Element {
             }
             if (snapshotId && !isNewSnapshot) {
                 await pricingPolicyApi.updateSnapshot(token, snapshotId, payload)
-                showMessage('Сақланди', 'success', setMainData)
+                showMessage(t("Сақланди"), 'success', setMainData)
             } else {
                 const created = await pricingPolicyApi.createSnapshot(token, payload)
                 setSnapshotId(created.id)
                 setIsNewSnapshot(false)
-                showMessage('Янги снимок яратилди', 'success', setMainData)
+                showMessage(t("Янги снимок яратилди"), 'success', setMainData)
             }
             await loadPolicy()
         } catch (e: unknown) {
@@ -147,7 +148,7 @@ export function PricingPolicyPage(): JSX.Element {
                 (e as { response?: { data?: { message?: string | string[] } } })?.response
                     ?.data?.message
             showMessage(
-                Array.isArray(msg) ? msg.join(', ') : msg || 'Сақлашда хатолик',
+                Array.isArray(msg) ? msg.join(', ') : msg || t("Сақлашда хатолик"),
                 'error',
                 setMainData,
             )
@@ -164,13 +165,13 @@ export function PricingPolicyPage(): JSX.Element {
         if (!canEdit || !token) return
         try {
             await pricingPolicyApi.createDefinition(token, { code, name, includesInCost })
-            showMessage('Қўшилди', 'success', setMainData)
+            showMessage(t("Қўшилди"), 'success', setMainData)
             await loadPolicy()
         } catch (e: unknown) {
             const msg =
                 (e as { response?: { data?: { message?: string | string[] } } })?.response
                     ?.data?.message
-            showMessage(Array.isArray(msg) ? msg.join(', ') : msg || 'Хатолик', 'error', setMainData)
+            showMessage(Array.isArray(msg) ? msg.join(', ') : msg || t("Хатолик"), 'error', setMainData)
         }
     }
 
@@ -185,20 +186,20 @@ export function PricingPolicyPage(): JSX.Element {
             const msg =
                 (e as { response?: { data?: { message?: string | string[] } } })?.response
                     ?.data?.message
-            showMessage(Array.isArray(msg) ? msg.join(', ') : msg || 'Хатолик', 'error', setMainData)
+            showMessage(Array.isArray(msg) ? msg.join(', ') : msg || t("Хатолик"), 'error', setMainData)
             await loadPolicy()
         }
     }
 
     const handleDeleteDefinition = async (id: number) => {
         if (!canEdit || !token) return
-        if (!confirm('Наценкани ўчиришни тасдиқлайсизми?')) return
+        if (!confirm(t("Наценкани ўчиришни тасдиқлайсизми?"))) return
         try {
             await pricingPolicyApi.deleteDefinition(token, id)
-            showMessage('Ўчирилди', 'success', setMainData)
+            showMessage(t("Ўчирилди"), 'success', setMainData)
             await loadPolicy()
         } catch {
-            showMessage('Ўчириб бўлмади', 'error', setMainData)
+            showMessage(t("Ўчириб бўлмади"), 'error', setMainData)
         }
     }
 
@@ -224,21 +225,21 @@ export function PricingPolicyPage(): JSX.Element {
         !loading && isNewSnapshot && snapshotId == null && allValuesZero(values)
 
     if (loading && definitions.length === 0) {
-        return <div className={styles.loading}>Юкланмоқда...</div>
+        return <div className={styles.loading}>{t("Юкланмоқда...")}</div>
     }
 
     return (
         <div className={styles.page}>
             <div className={styles.header}>
                 <div>
-                    <h1 className={styles.title}>Нарх сиёсати</h1>
+                    <h1 className={styles.title}>{t("Нарх сиёсати")}</h1>
                     <p className={styles.subtitle}>
-                        Глобальная матрица наценок по классам (A, B, C). Снимок целиком на дату.
+                        {t("Глобальная матрица наценок по классам (A, B, C). Снимок целиком на дату.")}
                     </p>
                 </div>
                 <div className={styles.toolbar}>
                     <label>
-                        Сана:{' '}
+                        {t("Сана:")}{' '}
                         <input
                             type="date"
                             className={styles.dateInput}
@@ -247,7 +248,7 @@ export function PricingPolicyPage(): JSX.Element {
                         />
                     </label>
                     <button type="button" className={styles.btn} onClick={() => setHistoryOpen(true)}>
-                        Тарих
+                        {t("Тарих")}
                     </button>
                     {canEdit && (
                         <button
@@ -256,7 +257,7 @@ export function PricingPolicyPage(): JSX.Element {
                             disabled={saving}
                             onClick={handleSave}
                         >
-                            {saving ? 'Сақланмоқда...' : isNewSnapshot ? 'Янги снимок' : 'Сақлаш'}
+                            {saving ? t("Сақланмоқда...") : isNewSnapshot ? t("Янги снимок") : t("Сақлаш")}
                         </button>
                     )}
                 </div>
@@ -264,8 +265,7 @@ export function PricingPolicyPage(): JSX.Element {
 
             {showNoSnapshotHint && (
                 <p className={styles.noSnapshotHint}>
-                    Ушбу сана учун снимок сақланмаган. «Тарих» орқали мавжуд снимокни танланг ёки
-                    янги снимок яратинг.
+                    {t("Ушбу сана учун снимок сақланмаган. «Тарих» орқали мавжуд снимокни танланг ёки\r\n                    янги снимок яратинг.")}
                 </p>
             )}
 
@@ -281,7 +281,7 @@ export function PricingPolicyPage(): JSX.Element {
 
             {!canEdit && (
                 <p className={styles.readonlyNote}>
-                    Фақат ADMINGLOBAL, HEADCOMPANY ва GLAVBUX таҳрирлаши мумкин.
+                    {t("Фақат ADMINGLOBAL, HEADCOMPANY ва GLAVBUX таҳрирлаши мумкин.")}
                 </p>
             )}
 

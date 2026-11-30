@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useMemo } from 'react';
 import { useAppContext } from '@/app/context/app.context';
@@ -40,7 +41,7 @@ export default function Taskbar() {
   };
 
   return (
-    <div className={styles.taskbar} role="toolbar" aria-label="Свернутые окна">
+    <div className={styles.taskbar} role="toolbar" aria-label={t("Свернутые окна")}>
       {sorted.map((win) => (
         <button
           key={win.id}
@@ -62,8 +63,8 @@ export default function Taskbar() {
                 handleClose(e as unknown as React.MouseEvent, win.id);
               }
             }}
-            aria-label="Закрыть"
-            title="Закрыть"
+            aria-label={t("Закрыть")}
+            title={t("Закрыть")}
           >
             &#10005;
           </span>

@@ -1,4 +1,5 @@
 'use client'
+import { t, getLang } from '@/app/i18n/t';
 import { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import useSWR from 'swr';
 import { ReferenceProps } from './reference.props';
@@ -386,12 +387,12 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
         const raw = (body.article ?? '').trim();
         const prefixMatch = raw.match(/^[A-Za-z]{2}/);
         if (!prefixMatch) {
-            showMessage('Артикул бошидаги 2 та харфни киритинг (масалан MB)', 'error', setMainData);
+            showMessage(t("Артикул бошидаги 2 та харфни киритинг (масалан MB)"), 'error', setMainData);
             return;
         }
         const prefix = prefixMatch[0];
         if (!user?.token) {
-            showMessage('Сессия истекла, войдите снова', 'error', setMainData);
+            showMessage(t("Сессия истекла, войдите снова"), 'error', setMainData);
             return;
         }
         setArticleGenerateLoading(true);
@@ -409,18 +410,18 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
         } finally {
             setArticleGenerateLoading(false);
         }
-    }, [body.article, body.enterpriseId, body.id, user?.token, setMainData]);
+    }, [body.article, body.enterpriseId, body.id, user?.token, setMainData, getLang()]);
 
     const generateWorksArticle = useCallback(async () => {
         const raw = (body.article ?? '').trim();
         const prefixMatch = raw.match(/^G\d{3}/i);
         if (!prefixMatch) {
-            showMessage('Гуруҳни киритинг (масалан G006 ёки G005)', 'error', setMainData);
+            showMessage(t("Гуруҳни киритинг (масалан G006 ёки G005)"), 'error', setMainData);
             return;
         }
         const prefix = prefixMatch[0].toUpperCase();
         if (!user?.token) {
-            showMessage('Сессия истекла, войдите снова', 'error', setMainData);
+            showMessage(t("Сессия истекла, войдите снова"), 'error', setMainData);
             return;
         }
         setArticleGenerateLoading(true);
@@ -438,7 +439,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
         } finally {
             setArticleGenerateLoading(false);
         }
-    }, [body.article, body.enterpriseId, body.id, user?.token, setMainData]);
+    }, [body.article, body.enterpriseId, body.id, user?.token, setMainData, getLang()]);
 
     const setCheckbox = (checked: boolean, id: string) => {
         setBody((state:ReferenceModel) => {
@@ -761,11 +762,11 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
             >
                 <WindowControls onClose={handleClose} />
                 <p style={{ padding: '16px', color: '#b91c1c' }}>
-                    Ушбу справочник учун рухсатингиз йўқ.
+                    {t("Ушбу справочник учун рухсатингиз йўқ.")}
                 </p>
                 <div className={styles.boxBtn}>
                     <Button appearance="ghost" onClick={handleClose}>
-                        Бекор килиш
+                        {t("Бекор килиш")}
                     </Button>
                 </div>
             </div>
@@ -802,7 +803,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
             )}
             {typeReference === TypeReference.TMZ && !body.isFolder && (
                 <p className={styles.tmzNameHint}>
-                    Номи қисқа ном, ўлчам, ранг ва ишлаб чиқарувчидан автоматик шаклланади
+                    {t("Номи қисқа ном, ўлчам, ранг ва ишлаб чиқарувчидан автоматик шаклланади")}
                 </p>
             )}
             {
@@ -836,7 +837,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                     </div>
                     {Boolean(body.refValues?.importedFromXlsx) && (
                         <div className={styles.importedFromExcelNote}>
-                            Импортирован из Excel
+                            {t("Импортирован из Excel")}
                         </div>
                     )}
                     {Boolean(body.refValues?.isIndividualPerson) && (
@@ -888,7 +889,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 value={body.refValues?.jshshir || ''}
                                 type="text"
                                 id="jshshir"
-                                placeholder="14 рақам"
+                                placeholder={t("14 рақам")}
                                 className={styles.input}
                                 onChange={(e) => changeElements(e)}
                             />
@@ -910,7 +911,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 value={body.refValues?.bankAccount || ''}
                                 type="text"
                                 id="bankAccount"
-                                placeholder="20 рақам"
+                                placeholder={t("20 рақам")}
                                 className={styles.input}
                                 onChange={(e) => changeElements(e)}
                             />
@@ -929,7 +930,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                             value={body.refValues?.inn || ''}
                             type="text"
                             id="inn"
-                            placeholder="9 рақам"
+                            placeholder={t("9 рақам")}
                             className={styles.input}
                             onChange={(e) => changeElements(e)}
                         />
@@ -1030,7 +1031,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                           rel="noopener noreferrer"
                           className={styles.osmLink}
                         >
-                          Харитада кўриш (OpenStreetMap)
+                          {t("Харитада кўриш (OpenStreetMap)")}
                         </a>
                       );
                     })()}
@@ -1089,8 +1090,8 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                         <button
                             type="button"
                             className={styles.articleGenerateBtn}
-                            title="Сформировать"
-                            aria-label="Сформировать артикул"
+                            title={t("Сформировать")}
+                            aria-label={t("Сформировать артикул")}
                             onClick={(e) => {
                                 e.preventDefault();
                                 e.stopPropagation();
@@ -1122,7 +1123,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                         onChange={(e)=>changeElements(e)}
                     />
                     <div className={styles.input}>
-                        <div className={styles.label}>Цех</div>
+                        <div className={styles.label}>{t("Цех")}</div>
                         <select
                             className={styles.select}
                             value={body.refValues?.workDeptId ?? ''}
@@ -1137,7 +1138,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 }));
                             }}
                         >
-                            <option value="">— Цех танланмаган —</option>
+                            <option value="">{t("— Цех танланмаган —")}</option>
                             {productionDepts.map((d: ReferenceModel) => (
                                 <option key={d.id} value={d.id}>{d.name}</option>
                             ))}
@@ -1185,12 +1186,12 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 }}
                                 style={{ pointerEvents: 'auto', zIndex: 10 }}
                             >
-                                📅 Тарих
+                                {t("📅 Тарих")}
                             </button>
                         </div>
                     ) : (
                         <div style={{ marginTop: 8, fontSize: 13, color: '#64748b' }}>
-                            Сақлагандан сўнг нархни «Тарих» орқали киритиш мумкин.
+                            {t("Сақлагандан сўнг нархни «Тарих» орқали киритиш мумкин.")}
                         </div>
                     )}
                 </div>
@@ -1352,8 +1353,8 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                         <button
                             type="button"
                             className={styles.articleGenerateBtn}
-                            title="Сформировать"
-                            aria-label="Сформировать артикул"
+                            title={t("Сформировать")}
+                            aria-label={t("Сформировать артикул")}
                             onClick={(e) => {
                                 e.preventDefault();
                                 e.stopPropagation();
@@ -1413,7 +1414,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                             </>
                         )}
                         <div style={{ width: '100%', gridColumn: '1 / -1' }}>
-                            <div>Ишлаб чиқариш цехлари</div>
+                            <div>{t("Ишлаб чиқариш цехлари")}</div>
                             <div
                                 className={cn(styles.productionDeptList, {
                                     [styles.productionDeptListReadOnly]: isTMZReadOnly,
@@ -1421,7 +1422,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                             >
                                 {productionDepts.length === 0 && (
                                     <div className={styles.productionDeptEmpty}>
-                                        PRODUCTION цехлар топилмади
+                                        {t("PRODUCTION цехлар топилмади")}
                                     </div>
                                 )}
                                 {productionDepts.map((item: ReferenceModel) => {
@@ -1527,7 +1528,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                     className={styles.input} 
                                     onChange={(e)=>changeElements(e)}
                                     disabled={isTMZReadOnly}
-                                    placeholder="Укажите метраж для расчета ЗП"
+                                    placeholder={t("Укажите метраж для расчета ЗП")}
                                 />
                             }
                         </>
@@ -1587,7 +1588,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 }}
                                 style={{ pointerEvents: 'auto', zIndex: 10 }}
                             >
-                                📅 Тарих
+                                {t("📅 Тарих")}
                             </button>
                         </div>
                     )}
@@ -1615,7 +1616,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 }}
                                 style={{ pointerEvents: 'auto', zIndex: 10 }}
                             >
-                                📅 Тарих
+                                {t("📅 Тарих")}
                             </button>
                         </div>
                     )}
@@ -1643,7 +1644,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 }}
                                 style={{ pointerEvents: 'auto', zIndex: 10 }}
                             >
-                                📅 Тарих
+                                {t("📅 Тарих")}
                             </button>
                         </div>
                     )}
@@ -1671,7 +1672,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 }}
                                 style={{ pointerEvents: 'auto', zIndex: 10 }}
                             >
-                                📅 Тарих
+                                {t("📅 Тарих")}
                             </button>
                         </div>
                     )}
@@ -1699,7 +1700,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 }}
                                 style={{ pointerEvents: 'auto', zIndex: 10 }}
                             >
-                                📅 Тарих
+                                {t("📅 Тарих")}
                             </button>
                         </div>
                     )}
@@ -1719,7 +1720,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                         body.refValues?.typeTMZ === TypeTMZ.TOOLS && (
                         <>
                             <div>
-                                <div className={styles.label}>Опалубка элементи</div>
+                                <div className={styles.label}>{t("Опалубка элементи")}</div>
                                 <select
                                     className={styles.select}
                                     id="formworkKind"
@@ -1727,7 +1728,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                     onChange={(e) => changeElements(e)}
                                     disabled={isTMZReadOnly}
                                 >
-                                    <option value="">— Опалубка эмас —</option>
+                                    <option value="">{t("— Опалубка эмас —")}</option>
                                     {Object.values(FormworkKind).map((kind) => (
                                         <option key={kind} value={kind}>
                                             {FORMWORK_KIND_LABELS[kind]}
@@ -1800,7 +1801,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 }}
                                 style={{ pointerEvents: 'auto', zIndex: 10 }}
                             >
-                                📅 Тарих
+                                {t("📅 Тарих")}
                             </button>
                         </div>
                         <div className={styles.priceSection}>
@@ -1824,7 +1825,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 }}
                                 style={{ pointerEvents: 'auto', zIndex: 10 }}
                             >
-                                📅 Тарих
+                                {t("📅 Тарих")}
                             </button>
                         </div>
                         </>
@@ -1869,7 +1870,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                             id={'showOnWebsite'}
                             disabled={isTMZReadOnly}
                         />
-                        <label className={styles.websiteDescLabel} htmlFor="websiteDescription">Сайт учун тавсиф / хусусиятлар</label>
+                        <label className={styles.websiteDescLabel} htmlFor="websiteDescription">{t("Сайт учун тавсиф / хусусиятлар")}</label>
                         <textarea
                             id="websiteDescription"
                             className={styles.websiteTextarea}
@@ -1883,7 +1884,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 }));
                             }}
                             disabled={isTMZReadOnly}
-                            placeholder="Масалан: ўлчамлар, материал, ранг…"
+                            placeholder={t("Масалан: ўлчамлар, материал, ранг…")}
                         />
                     </div>
                 </div>
@@ -1926,7 +1927,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 id={'showOnWebsite'}
                                 disabled={isTMZReadOnly}
                             />
-                            <label className={styles.websiteDescLabel} htmlFor="websiteDescriptionTools">Сайт учун тавсиф / хусусиятлар</label>
+                            <label className={styles.websiteDescLabel} htmlFor="websiteDescriptionTools">{t("Сайт учун тавсиф / хусусиятлар")}</label>
                             <textarea
                                 id="websiteDescriptionTools"
                                 className={styles.websiteTextarea}
@@ -1940,7 +1941,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                     }));
                                 }}
                                 disabled={isTMZReadOnly}
-                                placeholder="Масалан: қувват, ўлчам, ишлаш шароити…"
+                                placeholder={t("Масалан: қувват, ўлчам, ишлаш шароити…")}
                             />
                         </div>
                     }
@@ -1970,7 +1971,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                     {
                         body.refValues?.typeSection === TypeSECTION.PARTNER_TOOLS &&
                         <div className={styles.input}>
-                            <div className={styles.label}>Ҳамкор (субаренда)</div>
+                            <div className={styles.label}>{t("Ҳамкор (субаренда)")}</div>
                             <select
                                 className={styles.select}
                                 value={body.refValues?.partnerId ?? ''}
@@ -1986,7 +1987,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                     }));
                                 }}
                             >
-                                <option value="">— Ҳамкор танланмаган —</option>
+                                <option value="">{t("— Ҳамкор танланмаган —")}</option>
                                 {supplierPartners.map((p: ReferenceModel) => (
                                     <option key={p.id} value={p.id}>{p.name}</option>
                                 ))}
@@ -2146,7 +2147,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                     }
                                 }}
                             >
-                                📅 Тарих
+                                {t("📅 Тарих")}
                             </button>
                             <InputNum
                                 label={'Норма соат'}
@@ -2173,12 +2174,12 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                     }
                                 }}
                             >
-                                📅 Тарих
+                                {t("📅 Тарих")}
                             </button>
                         </div>
                     ) : (
                         <div style={{ marginTop: 8, fontSize: 13, color: '#64748b' }}>
-                            Сақлагандан сўнг оклад ва норма соатни «Тарих» орқали киритиш мумкин.
+                            {t("Сақлагандан сўнг оклад ва норма соатни «Тарих» орқали киритиш мумкин.")}
                         </div>
                     )
                 )
@@ -2190,7 +2191,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                     <Input label={'Изох'} value={body.refValues?.comment} type="text" id='comment' className={styles.input} onChange={(e)=>changeElements(e)} disabled={isTMZReadOnly}/>
                     {!isNewReference && user?.role !== UserRoles.ADMINGLOBAL && (
                         <div style={{ fontSize: '11px', color: '#6b7280', marginTop: '2px', fontStyle: 'italic' }}>
-                            💡Папка мақомини ўзгартириш учун изоҳга «I-am-understand-risk» деб ёзинг.
+                            {t("💡Папка мақомини ўзгартириш учун изоҳга «I-am-understand-risk» деб ёзинг.")}
                         </div>
                     )}
                 </>
@@ -2210,9 +2211,9 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 inlineInstanceId,
                                 inlineMode ? inlineSlot : undefined);
                 }}
-                    >Саклаш</Button>
+                    >{t("Саклаш")}</Button>
             )}
-            <Button appearance='ghost' onClick={() => inlineMode ? handleClose() : cancelSubmit(setMainData)}>Бекор килиш</Button>
+            <Button appearance='ghost' onClick={() => inlineMode ? handleClose() : cancelSubmit(setMainData)}>{t("Бекор килиш")}</Button>
         </div> 
         
     </div>   

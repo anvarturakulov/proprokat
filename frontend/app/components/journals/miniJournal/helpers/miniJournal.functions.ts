@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { Maindata } from '@/app/context/app.context.interfaces';
 import { setProvodkaToDocument } from '@/app/service/documents/setProvodkaToDocument'
 import { DATE_BAN_EDITING_MESSAGE, isDocumentDateBanned } from '@/app/service/settings/dateBanEditing'
@@ -10,12 +11,12 @@ export const setProvodkaByReciever = (
   docDate?: number,
 ) => {
   if (isDocumentDateBanned(docDate, mainData.settings?.dateBanEditing)) {
-    alert(DATE_BAN_EDITING_MESSAGE)
+    alert(t(DATE_BAN_EDITING_MESSAGE))
     return
   }
 
   if (proveden != undefined && proveden == false) {
-    let yes = confirm('Хужжатни кабул киласизми');
+    let yes = confirm(t("Хужжатни кабул киласизми"));
     if ( yes ) {
       setProvodkaToDocument(id, setMainData, mainData)
     } 

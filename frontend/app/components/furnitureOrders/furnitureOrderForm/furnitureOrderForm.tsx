@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import styles from './furnitureOrderForm.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -262,7 +263,7 @@ export default function FurnitureOrderForm({
             <div className={styles.header}>
                 <div className={styles.headerText}>
                     <h3 className={styles.title}>
-                        {isEdit ? 'Заявкани таҳрирлаш' : 'Янги заявка'}
+                        {isEdit ? t("Заявкани таҳрирлаш") : t("Янги заявка")}
                     </h3>
                     <p className={styles.subtitle}>№ {orderNumberLabel}</p>
                 </div>
@@ -271,13 +272,13 @@ export default function FurnitureOrderForm({
                     className={styles.closeBtn}
                     onClick={onClose}
                     disabled={busy}
-                    aria-label="Ёпиш"
+                    aria-label={t("Ёпиш")}
                 >
                     ×
                 </button>
             </div>
 
-            <div className={styles.orderTypeRow} role="group" aria-label="Заказ тури">
+            <div className={styles.orderTypeRow} role="group" aria-label={t("Заказ тури")}>
                 {(['readyPrice', 'individualPrice'] as FurnitureOrderType[]).map((type) => (
                     <button
                         key={type}
@@ -292,10 +293,10 @@ export default function FurnitureOrderForm({
 
             <div className={styles.body}>
                 <section className={styles.section}>
-                    <h4 className={styles.sectionTitle}>Асосий</h4>
+                    <h4 className={styles.sectionTitle}>{t("Асосий")}</h4>
                     <div className={styles.grid}>
                         <div className={`${styles.field} ${styles.fieldFull}`}>
-                            <label className={styles.label}>Мижоз *</label>
+                            <label className={styles.label}>{t("Мижоз *")}</label>
                             <ContractClientSelect
                                 label=""
                                 token={token}
@@ -309,7 +310,7 @@ export default function FurnitureOrderForm({
                             />
                         </div>
                         <div className={styles.field}>
-                            <label className={styles.label}>Сана *</label>
+                            <label className={styles.label}>{t("Сана *")}</label>
                             <input
                                 className={styles.input}
                                 type="date"
@@ -321,7 +322,7 @@ export default function FurnitureOrderForm({
                             />
                         </div>
                         <div className={styles.field}>
-                            <label className={styles.label}>Муддат</label>
+                            <label className={styles.label}>{t("Муддат")}</label>
                             <input
                                 className={styles.input}
                                 type="date"
@@ -330,7 +331,7 @@ export default function FurnitureOrderForm({
                             />
                         </div>
                         <div className={`${styles.field} ${styles.fieldFull}`}>
-                            <label className={styles.label}>Тайёр маҳсулот / Ярим тайёр *</label>
+                            <label className={styles.label}>{t("Тайёр маҳсулот / Ярим тайёр *")}</label>
                             <FinishedProductCatalogPicker
                                 enterpriseId={enterpriseId}
                                 warehouseId={user?.sectionId}
@@ -354,24 +355,24 @@ export default function FurnitureOrderForm({
                                 onPriceChange={setPrice}
                             />
                             {loadingPrice ? (
-                                <span className={styles.hint}>Нарх юкланмоқда…</span>
+                                <span className={styles.hint}>{t("Нарх юкланмоқда…")}</span>
                             ) : null}
                         </div>
                         <div className={`${styles.field} ${styles.fieldFull}`}>
-                            <label className={styles.label}>Изоҳ</label>
+                            <label className={styles.label}>{t("Изоҳ")}</label>
                             <textarea
                                 className={styles.textarea}
                                 rows={3}
                                 value={comment}
                                 onChange={e => setComment(e.target.value)}
-                                placeholder="Қўшимча маълумот..."
+                                placeholder={t("Қўшимча маълумот...")}
                             />
                         </div>
                     </div>
                 </section>
 
                 <section className={styles.section}>
-                    <h4 className={styles.sectionTitle}>Маршрут этаплари</h4>
+                    <h4 className={styles.sectionTitle}>{t("Маршрут этаплари")}</h4>
                     <div className={styles.stagesWrap}>
                         {ALL_STAGE_OPTIONS.map(stage => (
                             <button
@@ -391,10 +392,10 @@ export default function FurnitureOrderForm({
                 {error ? <div className={styles.error}>{error}</div> : null}
                 <div className={styles.actions}>
                     <button type="button" className={styles.btnCancel} onClick={onClose} disabled={busy}>
-                        Бекор
+                        {t("Бекор")}
                     </button>
                     <button type="button" className={styles.btnSave} onClick={handleSave} disabled={busy}>
-                        {saving ? 'Сақланмоқда...' : isEdit ? 'Сақлаш' : 'Яратиш'}
+                        {saving ? t("Сақланмоқда...") : isEdit ? t("Сақлаш") : t("Яратиш")}
                     </button>
                     {isTalabgorEdit && (
                         <button
@@ -403,7 +404,7 @@ export default function FurnitureOrderForm({
                             onClick={handleAdvance}
                             disabled={busy}
                         >
-                            {advancing ? 'Ўтилмоқда...' : 'Кейинги босқичга'}
+                            {advancing ? t("Ўтилмоқда...") : t("Кейинги босқичга")}
                         </button>
                     )}
                 </div>

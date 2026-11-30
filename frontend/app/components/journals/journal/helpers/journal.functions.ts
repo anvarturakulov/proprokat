@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { Maindata } from '@/app/context/app.context.interfaces';
 import { DocSTATUS, DocumentModel, DocumentType } from '@/app/interfaces/document.interface';
 import { ReferenceModel, TypeSECTION } from '@/app/interfaces/reference.interface';
@@ -76,7 +77,7 @@ export const deleteItemDocument = async (
     mainData.settings?.dateBanEditing ??
     (await getDateBanEditingValue(token));
   if (isDocumentDateBanned(docDate, dateBanEditing)) {
-    alert(DATE_BAN_EDITING_MESSAGE)
+    alert(t(DATE_BAN_EDITING_MESSAGE))
     return
   }
 
@@ -85,12 +86,12 @@ export const deleteItemDocument = async (
   // Для документов со статусом PROVEDEN — уполномоченные роли или ZAVSKLAD для своих типов
   if (documentStatus === DocSTATUS.PROVEDEN) {
     if (!canDeleteProvedenDocument(user?.role) && !zavskladOk) {
-      alert('Узр. Хисоботларга кушилган хужжат рахбар ёки бухгалтер томонидан учирилиши мумкин');
+      alert(t("Узр. Хисоботларга кушилган хужжат рахбар ёки бухгалтер томонидан учирилиши мумкин"));
       return;
     }
     // Форма документа уже спрашивает confirm перед reopen
     if (!options?.reopen) {
-      if (!confirm('Проводкани бекор қилиб, хужжатни таҳрирлаш учун очасизми?')) {
+      if (!confirm(t("Проводкани бекор қилиб, хужжатни таҳрирлаш учун очасизми?"))) {
         return;
       }
     }
@@ -110,7 +111,7 @@ export const deleteItemDocument = async (
       (documentStatus === DocSTATUS.PROVEDEN && !isInterEnterprise);
     markToDeleteDocument(id, setMainData, token, mainData, reopenPosted)
   } else {
-    alert('Узр. Факат админлар учириш хукукига эга')
+    alert(t("Узр. Факат админлар учириш хукукига эга"))
   }
 }
 
@@ -148,7 +149,7 @@ export const setProvodkaToDoc = async (id: number | undefined, docDate: number| 
     mainData.settings?.dateBanEditing ??
     (await getDateBanEditingValue(token));
   if (isDocumentDateBanned(docDate, dateBanEditing)) {
-    alert(DATE_BAN_EDITING_MESSAGE)
+    alert(t(DATE_BAN_EDITING_MESSAGE))
     return
   }
 
@@ -186,7 +187,7 @@ export const setProvodkaToDoc = async (id: number | undefined, docDate: number| 
       (immediateProvodka && !(isMoveCash && receiverHasBuxgalter)));
 
   if (docStatus == DocSTATUS.OPEN || pendingAllowSetProvodka) {
-    let yes = confirm('Хужжатга проводка берамизми')
+    let yes = confirm(t("Хужжатга проводка берамизми"))
     
     let docUserId: number | undefined;
     let docType: DocumentType | string | undefined;
@@ -225,14 +226,14 @@ export const setProvodkaToDoc = async (id: number | undefined, docDate: number| 
         setIsDisabled(false)
       }
     } else {
-      alert('Узр. Сиз ушбу хужжатга проводка бера олмайсиз')
+      alert(t("Узр. Сиз ушбу хужжатга проводка бера олмайсиз"))
     }
   } else if (docStatus === DocSTATUS.PENDING) {
     alert(
-      'Бу хужжат тасдиклашни кутмокда. Проводка фақат HEADGLOBAL томонидан тасдиклаш орқали берилади.',
+      t("Бу хужжат тасдиклашни кутмокда. Проводка фақат HEADGLOBAL томонидан тасдиклаш орқали берилади."),
     );
   } else {
-    alert('Аввал, хужжат холатини узгартиринг');
+    alert(t("Аввал, хужжат холатини узгартиринг"));
   }
 }
 
@@ -245,7 +246,7 @@ export const cleanDocs = (dateStart: number, dateEnd: number, token: string | un
   const dateEndInString = dateNumberToString(dateEnd)
   
   if (nowInString == dateEndInString) {
-      if (confirm('Хужжатларни тозалашга бугунги кунги хужжатлар ха кираяпти. Сиз розимизсиз?')) {
+      if (confirm(t("Хужжатларни тозалашга бугунги кунги хужжатлар ха кираяпти. Сиз розимизсиз?"))) {
         deleteComeProducts(dateStart, dateEnd, token, setMainData)
       }
   } else {

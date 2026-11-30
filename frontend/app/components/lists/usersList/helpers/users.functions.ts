@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { banUserById } from '@/app/service/users/banUserById';
 import { getUserById } from '@/app/service/users/getUserById';
 
@@ -11,7 +12,7 @@ export const banRestoreUser = async (
   let reason:string = ''
   if (id) {
     const title = banned ? 'Фойдаланувчини тиклашнинг сабаби?': 'Фойдаланувчини чеклаш сабаби' 
-    let reason = prompt(title)
+    let reason = prompt(t(title))
     if (reason && reason?.length > 0) {
       await banUserById(id, name, reason, setMainData, token);
       

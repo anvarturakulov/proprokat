@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from '../common/showMessage';
 
@@ -16,7 +17,7 @@ export const deleteDocumentPermanent = async (
   try {
     await axios.delete(uri, config);
     if (setMainData) {
-      showMessage('Ҳужжат базадан тўлиқ ўчирилди', 'success', setMainData);
+      showMessage(t("Ҳужжат базадан тўлиқ ўчирилди"), 'success', setMainData);
       setMainData('updateDataForDocumentJournal', true);
     }
   } catch (error: any) {

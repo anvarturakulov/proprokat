@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { PartnersProps } from './partners.props';
 import { PartnersItem } from './partnersItem/partnersItem';
 import styles from './partners.module.css';
@@ -41,15 +42,15 @@ export const Partners = ({className, data, dataType, ...props }: PartnersProps) 
                 <thead className={styles.thead}>
                     <tr>
                         <td rowSpan={2}>№</td>
-                        <td rowSpan={2}>Номи</td>
-                        <td colSpan={2}>Бошл. кол. сумма</td>
-                        <td colSpan={2}>Охирги кол. сумма</td>
+                        <td rowSpan={2}>{t("Номи")}</td>
+                        <td colSpan={2}>{t("Бошл. кол. сумма")}</td>
+                        <td colSpan={2}>{t("Охирги кол. сумма")}</td>
                     </tr>
                     <tr>
-                        <td className={styles.subHead}>Дт</td>
-                        <td className={styles.subHead}>Кт</td>
-                        <td className={styles.subHead}>Дт</td>
-                        <td className={styles.subHead}>Кт</td>
+                        <td className={styles.subHead}>{t("Дт")}</td>
+                        <td className={styles.subHead}>{t("Кт")}</td>
+                        <td className={styles.subHead}>{t("Дт")}</td>
+                        <td className={styles.subHead}>{t("Кт")}</td>
                     </tr>
                 </thead>
                 <tbody>
@@ -62,7 +63,7 @@ export const Partners = ({className, data, dataType, ...props }: PartnersProps) 
                     }
                     <tr>
                         <td className={styles.totalTd}></td>
-                        <td className={styles.totalTd}>Жами</td>
+                        <td className={styles.totalTd}>{t("Жами")}</td>
                         <td className={styles.totalTd}>{totalBoshl.plus}</td>
                         <td className={styles.totalTd}>{totalBoshl.minus}</td>
                         <td className={styles.totalTd}>{totalOxirgi.plus}</td>

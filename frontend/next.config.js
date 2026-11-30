@@ -7,26 +7,26 @@ module.exports = {
         NEXT_PUBLIC_DOMAIN:
             process.env.NEXT_PUBLIC_DOMAIN ||
             (process.env.NODE_ENV === 'production'
-                ? 'https://jbi.kord.uz'
-                : 'http://localhost:7007'),
+                ? 'https://proprokat.kord.uz'
+                : 'http://localhost:7001'),
     },
     images: {
         // Обновлено для Next.js 16 - используем remotePatterns вместо domains
         remotePatterns: [
             {
                 protocol: 'https',
-                hostname: 'jbi.kord.uz',
+                hostname: 'proprokat.kord.uz',
                 pathname: '/api/upload/image/**',
             },
             {
                 protocol: 'https',
-                hostname: 'mebers.kord.uz',
+                hostname: 'proprokat.kord.uz',
                 pathname: '/api/upload/image/**',
             },
             {
                 protocol: 'http',
                 hostname: 'localhost',
-                port: '7007',
+                port: '7001',
                 pathname: '/api/upload/image/**',
             },
         ],

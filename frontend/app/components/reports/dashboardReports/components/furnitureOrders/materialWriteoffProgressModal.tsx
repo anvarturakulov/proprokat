@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { createPortal } from 'react-dom';
 import { useEffect, useMemo, useState } from 'react';
@@ -126,7 +127,7 @@ export function MaterialWriteoffProgressModal({
       <div className={styles.modal} role="dialog" aria-modal="true">
         <div className={styles.head}>
           <div>
-            <h3 className={styles.title}>Хом ашё чикими — режа / факт</h3>
+            <h3 className={styles.title}>{t("Хом ашё чикими — режа / факт")}</h3>
             <p className={styles.subtitle}>
               {orderLabel}
               {productName ? ` · ${productName}` : ''}
@@ -138,21 +139,21 @@ export function MaterialWriteoffProgressModal({
         </div>
 
         <div className={styles.body}>
-          {loading && <div className={styles.loading}>Юкланмоқда...</div>}
+          {loading && <div className={styles.loading}>{t("Юкланмоқда...")}</div>}
           {!loading && error && <div className={styles.error}>{error}</div>}
           {!loading && !error && progress.length === 0 && (
-            <div className={styles.empty}>Маълумот йўқ</div>
+            <div className={styles.empty}>{t("Маълумот йўқ")}</div>
           )}
           {!loading && !error && progress.length > 0 && (
             <div className={styles.progressTable}>
               <div className={styles.progressHead}>
-                <span>Хом ашё</span>
-                <span>Ед.</span>
-                <span>Режа</span>
-                <span>Чиким килинган</span>
-                <span>Колдик</span>
-                <span>Нарх</span>
-                <span>Сумма</span>
+                <span>{t("Хом ашё")}</span>
+                <span>{t("Ед.")}</span>
+                <span>{t("Режа")}</span>
+                <span>{t("Чиким килинган")}</span>
+                <span>{t("Колдик")}</span>
+                <span>{t("Нарх")}</span>
+                <span>{t("Сумма")}</span>
               </div>
               {progress.map((row) => {
                 const id = Number(row.materialId ?? row.halfstuffId);
@@ -165,7 +166,7 @@ export function MaterialWriteoffProgressModal({
                     <span className={styles.materialName}>
                       {row.name || (id ? `#${id}` : '—')}
                       {isExtra && (
-                        <span className={styles.addedBadge}>қўшилган</span>
+                        <span className={styles.addedBadge}>{t("қўшилган")}</span>
                       )}
                     </span>
                     <span>{row.unit || '—'}</span>
@@ -186,7 +187,7 @@ export function MaterialWriteoffProgressModal({
                 );
               })}
               <div className={`${styles.progressRow} ${styles.totalsRow}`}>
-                <span className={styles.materialName}>Жами</span>
+                <span className={styles.materialName}>{t("Жами")}</span>
                 <span />
                 <span>{formatQty(totals.planned)}</span>
                 <span>{formatQty(totals.writtenOff)}</span>

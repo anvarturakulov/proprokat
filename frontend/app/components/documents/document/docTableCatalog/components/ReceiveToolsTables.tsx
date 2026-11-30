@@ -1,4 +1,6 @@
 'use client';
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t, getLang } from '@/app/i18n/t';
 
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -53,7 +55,7 @@ interface ReceiveToolsTablesProps {
   items: DocTableItem[];
 }
 
-const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
+const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => { useLang();
   const { mainData, setMainData } = useAppContext();
   const { currentDocument } = mainData.document;
   const { user } = mainData.users;
@@ -153,7 +155,7 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
 
       const warehouse = doc.docValues?.receiverId;
       if (!warehouse) {
-        alert('Аввал қабул қилувчи складни танланг.');
+        alert(t("Аввал қабул қилувчи складни танланг."));
         return;
       }
 
@@ -171,7 +173,7 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
 
         const totalQuantity = Number(stockData?.totalQuantity) || 0;
         if (totalQuantity <= 0) {
-          alert(`Складда (S29) товар "${product.name}" қолдиғи йўқ.`);
+          alert(t("Складда (S29) товар \"{{v0}}\" қолдиғи йўқ.", { v0: product.name }));
           return;
         }
 
@@ -193,7 +195,7 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
         }
 
         if (price <= 0) {
-          alert(`Товар "${product.name}" учун сотиш нархи (firstPrice) топилмади.`);
+          alert(t("Товар \"{{v0}}\" учун сотиш нархи (firstPrice) топилмади.", { v0: product.name }));
           return;
         }
 
@@ -220,7 +222,7 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
         );
         if (duplicateIndex >= 0) {
           const proceed = window.confirm(
-            `Товар "${product.name}" уже есть в таблице продажи (строка ${duplicateIndex + 1}). Добавить ещё раз?`,
+            t("Товар \"{{v0}}\" уже есть в таблице продажи (строка {{v1}}). Добавить ещё раз?", { v0: product.name, v1: duplicateIndex + 1 }),
           );
           if (!proceed) return;
         }
@@ -234,11 +236,11 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
         alert(
           e instanceof Error
             ? e.message
-            : 'Не удалось получить цену и остаток товара.',
+            : t("Не удалось получить цену и остаток товара."),
         );
       }
     },
-    [setMainData, token, enterpriseId],
+    [setMainData, token, enterpriseId, getLang()],
   );
 
   const { isOpen, openCatalog, closeCatalog, handleSelectProduct } = useProductCatalog({
@@ -248,11 +250,11 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
 
   const handleOpenTovarCatalog = useCallback(() => {
     if (!tovarWarehouseId) {
-      alert('Аввал қабул қилувчи складни танланг.');
+      alert(t("Аввал қабул қилувчи складни танланг."));
       return;
     }
     openCatalog();
-  }, [openCatalog, tovarWarehouseId]);
+  }, [openCatalog, tovarWarehouseId, getLang()]);
 
   const handleCopyToSection = useCallback(
     (documentRowIndex: number, target: ReceiveToolsCopyTarget) => {
@@ -261,20 +263,20 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
 
       const remain = getReceiveToolsCopyRemainQty(returnItem, items || []);
       if (remain <= 0) {
-        showMessage('Копирование недоступно: остаток исчерпан', 'error', setMainData);
+        showMessage(t("Копирование недоступно: остаток исчерпан"), 'error', setMainData);
         return;
       }
 
       const sectionLabel = target === 'brak' ? 'Брак' : 'Мижозга сотиш';
       const rawQty = window.prompt(
-        `«${sectionLabel}» учун миқдор (макс. ${remain}):`,
+        t("«{{v0}}» учун миқдор (макс. {{v1}}):", { v0: sectionLabel, v1: remain }),
         String(remain),
       );
       if (rawQty === null) return;
 
       const parsedQty = Number(rawQty.replace(',', '.'));
       if (!Number.isFinite(parsedQty) || parsedQty <= 0) {
-        showMessage('Миқдор нотўғри', 'error', setMainData);
+        showMessage(t("Миқдор нотўғри"), 'error', setMainData);
         return;
       }
 
@@ -295,7 +297,7 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
       });
       showMessage(`«${sectionLabel}» ga ko'chirildi`, 'success', setMainData);
     },
-    [currentDocument, items, setMainData],
+    [currentDocument, items, setMainData, getLang()],
   );
 
   const toggleSection = useCallback((section: SectionType) => {
@@ -317,7 +319,7 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
           onClick={handleOpenPicker}
           disabled={!isDocumentOpen}
         >
-          + Танлаб олиш
+          {t("+ Танлаб олиш")}
         </button>
       ) : section === 'tovar' ? (
         <button
@@ -326,7 +328,7 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
           onClick={handleOpenTovarCatalog}
           disabled={!isDocumentOpen}
         >
-          + Товар қўшиш
+          {t("+ Товар қўшиш")}
         </button>
       ) : null;
 
@@ -345,14 +347,14 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
             >
               <span className={styles.sectionToggleIcon}>{isExpanded ? '▼' : '▶'}</span>
               <h4>
-                {SECTION_TITLES[section]}
+                {t(SECTION_TITLES[section])}
                 {rowCount > 0 && (
                   <span className={styles.sectionCountBadge}>{rowCount}</span>
                 )}
               </h4>
             </button>
           ) : (
-            <h4>{SECTION_TITLES[section]}</h4>
+            <h4>{t(SECTION_TITLES[section])}</h4>
           )}
           {isDocumentOpen && sectionButton}
         </div>
@@ -362,14 +364,14 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
               <div
                 className={`${styles.box} ${styles.boxReceiveTools} ${styles.receiveToolsColumnHeader}`}
               >
-                <div>Номи</div>
-                <div>Олинган сана</div>
-                <div>Миқдор</div>
-                <div>Соат</div>
-                <div>Тариф</div>
-                <div>Ижара</div>
-                <div>Скидка</div>
-                <div>Суммаси</div>
+                <div>{t("Номи")}</div>
+                <div>{t("Олинган сана")}</div>
+                <div>{t("Миқдор")}</div>
+                <div>{t("Соат")}</div>
+                <div>{t("Тариф")}</div>
+                <div>{t("Ижара")}</div>
+                <div>{t("Скидка")}</div>
+                <div>{t("Суммаси")}</div>
                 <div />
               </div>
             )}
@@ -377,14 +379,14 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
               <div
                 className={`${styles.box} ${styles.boxReceiveTools} ${styles.receiveToolsColumnHeader}`}
               >
-                <div>Номи</div>
-                <div>Колдик</div>
-                <div>Миқдор</div>
+                <div>{t("Номи")}</div>
+                <div>{t("Колдик")}</div>
+                <div>{t("Миқдор")}</div>
                 <div>—</div>
                 <div>—</div>
                 <div>—</div>
-                <div>Нарх</div>
-                <div>Суммаси</div>
+                <div>{t("Нарх")}</div>
+                <div>{t("Суммаси")}</div>
                 <div />
               </div>
             )}
@@ -440,12 +442,12 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => {
       <div className={styles.receiveToolsToolbar}>
         {isDocumentOpen && (
           <button type="button" className={styles.actionBtn} onClick={handleFill}>
-            Тулдириш
+            {t("Тулдириш")}
           </button>
         )}
         {totalRent > 0 && (
           <span className={styles.rentTotal}>
-            Ижарадан даромад: {numberValue(totalRent)} сўм
+            {t("Ижарадан даромад:")} {numberValue(totalRent)} {t("сўм")}
           </span>
         )}
       </div>

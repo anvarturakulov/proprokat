@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { Maindata } from '@/app/context/app.context.interfaces';
 import { defaultDocument } from '@/app/context/app.context.helpers.constants';
 import { DocSTATUS, DocumentModel, DocumentType, DocTableItem } from '@/app/interfaces/document.interface';
@@ -23,7 +24,7 @@ export async function openDuplicateDocumentDraft(
   try {
     const src = await fetchDocumentById(id, token);
     if (!src) {
-      alert('Хужжат юкланмади');
+      alert(t("Хужжат юкланмади"));
       return;
     }
     if (src.isInterEnterprise) {

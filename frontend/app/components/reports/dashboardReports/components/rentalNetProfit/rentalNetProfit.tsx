@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
@@ -278,26 +279,25 @@ export const RentalNetProfit = ({
 
   return (
     <div className={styles.container} {...props}>
-      <div className={styles.title}>Ижара соф фойдаси — {enterpriseName}</div>
+      <div className={styles.title}>{t("Ижара соф фойдаси —")} {enterpriseName}</div>
       <div className={styles.subtitle}>
-        Даромад (90) + Бошка даромад (93) − Себестоимость (91) − Харажатлар (20
-        фақат 91 сиз даромадларга)
+        {t("Даромад (90) + Бошка даромад (93) − Себестоимость (91) − Харажатлар (20\r\n        фақат 91 сиз даромадларга)")}
       </div>
 
       {values.length === 0 && (
-        <div className={styles.emptyMessage}>Маълумот йўқ</div>
+        <div className={styles.emptyMessage}>{t("Маълумот йўқ")}</div>
       )}
 
       {values.length > 0 && (
         <table className={styles.table}>
           <thead>
             <tr>
-              <th>ТМЗ / папка</th>
-              <th>Даромад (90)</th>
-              <th>Бошка даромад (93)</th>
-              <th>Себестоимость (91)</th>
-              <th>Харажатлар (20)</th>
-              <th>Соф фойда</th>
+              <th>{t("ТМЗ / папка")}</th>
+              <th>{t("Даромад (90)")}</th>
+              <th>{t("Бошка даромад (93)")}</th>
+              <th>{t("Себестоимость (91)")}</th>
+              <th>{t("Харажатлар (20)")}</th>
+              <th>{t("Соф фойда")}</th>
               <th>%</th>
             </tr>
           </thead>
@@ -305,7 +305,7 @@ export const RentalNetProfit = ({
             {renderRows(values, 0)}
             {totals && (
               <tr className={styles.totalsRow}>
-                <td className={styles.nameCell}>Жами</td>
+                <td className={styles.nameCell}>{t("Жами")}</td>
                 <td className={styles.numeric}>{numberValue(totals.income)}</td>
                 <td className={styles.numeric}>
                   {numberValue(totals.otherIncome93 ?? 0)}

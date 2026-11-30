@@ -1,3 +1,4 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
 import React, { memo } from 'react';
 import { ReferenceModel } from '@/app/interfaces/reference.interface';
 import { DEFAULT_OPTION } from '../constants/select.constants';
@@ -7,7 +8,7 @@ interface SelectOptionsProps {
   data: ReferenceModel[];
 }
 
-const SelectOptions = memo<SelectOptionsProps>(({ data }) => {
+const SelectOptions = memo<SelectOptionsProps>(({ data }) => { useLang();
   return (
     <>
       {/* Опция по умолчанию */}

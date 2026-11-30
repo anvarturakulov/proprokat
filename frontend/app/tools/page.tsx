@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { Suspense } from 'react';
 import { CatalogClient, TOOLS_CATALOG_CONFIG } from '../catalog/CatalogClient';
 import { getPublicCatalogApiBase } from '../catalog/lib/getApiBase';
@@ -7,7 +8,7 @@ import { fetchPublicToolsCatalog } from './lib/fetchToolsCatalog';
 function ToolsCatalogFallback() {
   return (
     <div className={styles.page}>
-      <p className={styles.muted}>Юкланмоқда…</p>
+      <p className={styles.muted}>{t("Юкланмоқда…")}</p>
     </div>
   );
 }

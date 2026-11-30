@@ -1,3 +1,4 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import { DocumentType } from '@/app/interfaces/document.interface';
@@ -19,7 +20,7 @@ interface CheckBoxSectionProps {
   };
 }
 
-const CheckBoxSection = memo<CheckBoxSectionProps>(({ checkboxStates, contentName }) => {
+const CheckBoxSection = memo<CheckBoxSectionProps>(({ checkboxStates, contentName }) => { useLang();
   const isLeaveCash = contentName === DocumentType.LeaveCash;
 
   return (

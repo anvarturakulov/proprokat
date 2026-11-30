@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import styles from './menu.module.css'
 import {MenuProps} from './menu.props';
 import IcoHome from './icons/ico/home.svg';
@@ -45,7 +46,7 @@ export default function Menu({className, ...props}:MenuProps):JSX.Element {
            <div className={styles.menu}>
             <div className={styles.menuBtn} onClick={() => goToMainPage(setMainData, mainData)}>
               <IcoHome className={styles.icoHome}/>
-              Меню
+              {t("Меню")}
             </div>
             <div className={styles.menuItems}>
               <MenuItems menuData={filteredMenuData}/>

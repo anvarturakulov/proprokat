@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React, { forwardRef } from 'react';
 
@@ -8,7 +9,7 @@ export const DEFAULT_PRINT_COPIES = 2;
 
 /** Спрашивает число копий для печати. null — отмена / невалидное значение. */
 export function askPrintCopyCount(): number | null {
-  const raw = window.prompt('Нусхалар сони:', String(DEFAULT_PRINT_COPIES));
+  const raw = window.prompt(t("Нусхалар сони:"), String(DEFAULT_PRINT_COPIES));
   if (raw == null) return null;
   const n = Number.parseInt(raw.trim(), 10);
   if (!Number.isFinite(n) || n < MIN_PRINT_COPIES || n > MAX_PRINT_COPIES) {

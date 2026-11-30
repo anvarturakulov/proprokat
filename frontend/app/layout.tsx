@@ -3,6 +3,7 @@ import { Roboto } from 'next/font/google'
 import './styles/globals.css'
 import { AppProvider } from './context/app.context'
 import { WebSocketProvider } from './context/websocket.context'
+import { LanguageProvider } from './i18n/LanguageProvider'
 import { InlineReferenceModal } from './components/reference/inlineReferenceModal/inlineReferenceModal'
 import { PereodicsListWindow } from './components/windows/pereodicsListWindow/pereodicsListWindow'
 import { APP_LOCALE } from './config/locale'
@@ -28,13 +29,15 @@ export default function RootLayout({
   return (
     <html lang={APP_LOCALE}>
         <body className={roboto.className} style={cssVars}>
-          <AppProvider>
-            <WebSocketProvider>
-              {children}
-              <InlineReferenceModal />
-              <PereodicsListWindow />
-            </WebSocketProvider>
-          </AppProvider>
+          <LanguageProvider>
+            <AppProvider>
+              <WebSocketProvider>
+                {children}
+                <InlineReferenceModal />
+                <PereodicsListWindow />
+              </WebSocketProvider>
+            </AppProvider>
+          </LanguageProvider>
         </body>
     </html>
   )

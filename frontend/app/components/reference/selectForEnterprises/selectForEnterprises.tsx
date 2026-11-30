@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { SelectForEnterprisesProps } from './selectForEnterprises.props';
 import styles from './selectForEnterprises.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -29,7 +30,7 @@ export const SelectForEnterprises = ({ label, currentEnterpriseId, setEnterprise
     
     return (
         <div className={styles.box}>
-            {label !='' && <div className={styles.label}>{label}</div>}
+            {label !='' && <div className={styles.label}>{t(label)}</div>}
             <select
                 className={cn(styles.select, className)}
                 value={value}
@@ -41,7 +42,7 @@ export const SelectForEnterprises = ({ label, currentEnterpriseId, setEnterprise
                     value="null"
                     className={styles.chooseMe}
                     key = {-1}
-                    >Танланмаган
+                    >{t("Танланмаган")}
                 </option>
                 {data && data.length>0  &&
                 data

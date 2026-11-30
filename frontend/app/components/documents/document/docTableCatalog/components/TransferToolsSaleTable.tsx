@@ -1,4 +1,6 @@
 'use client';
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t, getLang } from '@/app/i18n/t';
 
 import React, { memo, useMemo, useCallback, useRef, useEffect } from 'react';
 import { DocTableItem, DocumentType, DocSTATUS, DocumentModel } from '@/app/interfaces/document.interface';
@@ -29,7 +31,7 @@ const TransferToolsSaleTable = memo<TransferToolsSaleTableProps>(({
   warehouseId: warehouseIdProp,
   rowTableType = 'sale',
   warehouseMissingMessage = 'Аввал жунатувчи складни танланг.',
-}) => {
+}) => { useLang();
   const { mainData, setMainData } = useAppContext();
   const { currentDocument } = mainData.document;
   const { user } = mainData.users;
@@ -53,7 +55,7 @@ const TransferToolsSaleTable = memo<TransferToolsSaleTableProps>(({
 
       const warehouse = warehouseIdProp ?? doc.docValues?.senderId;
       if (!warehouse) {
-        alert(warehouseMissingMessage);
+        alert(t(warehouseMissingMessage));
         return;
       }
 
@@ -71,7 +73,7 @@ const TransferToolsSaleTable = memo<TransferToolsSaleTableProps>(({
 
         const totalQuantity = Number(stockData?.totalQuantity) || 0;
         if (totalQuantity <= 0) {
-          alert(`Складда (S29) товар "${product.name}" қолдиғи йўқ.`);
+          alert(t("Складда (S29) товар \"{{v0}}\" қолдиғи йўқ.", { v0: product.name }));
           return;
         }
 
@@ -93,7 +95,7 @@ const TransferToolsSaleTable = memo<TransferToolsSaleTableProps>(({
         }
 
         if (price <= 0) {
-          alert(`Товар "${product.name}" учун сотиш нархи (firstPrice) топилмади.`);
+          alert(t("Товар \"{{v0}}\" учун сотиш нархи (firstPrice) топилмади.", { v0: product.name }));
           return;
         }
 
@@ -120,7 +122,7 @@ const TransferToolsSaleTable = memo<TransferToolsSaleTableProps>(({
         );
         if (duplicateIndex >= 0) {
           const proceed = window.confirm(
-            `Товар "${product.name}" уже есть в таблице продажи (строка ${duplicateIndex + 1}). Добавить ещё раз?`,
+            t("Товар \"{{v0}}\" уже есть в таблице продажи (строка {{v1}}). Добавить ещё раз?", { v0: product.name, v1: duplicateIndex + 1 }),
           );
           if (!proceed) return;
         }
@@ -134,11 +136,11 @@ const TransferToolsSaleTable = memo<TransferToolsSaleTableProps>(({
         alert(
           e instanceof Error
             ? e.message
-            : 'Не удалось получить цену и остаток товара.',
+            : t("Не удалось получить цену и остаток товара."),
         );
       }
     },
-    [setMainData, token, enterpriseId, warehouseIdProp, warehouseMissingMessage, rowTableType],
+    [setMainData, token, enterpriseId, warehouseIdProp, warehouseMissingMessage, rowTableType, getLang()],
   );
 
   const { isOpen, openCatalog, closeCatalog, handleSelectProduct } = useProductCatalog({
@@ -148,11 +150,11 @@ const TransferToolsSaleTable = memo<TransferToolsSaleTableProps>(({
 
   const handleOpenCatalogAdd = useCallback(() => {
     if (!warehouseId) {
-      alert(warehouseMissingMessage);
+      alert(t(warehouseMissingMessage));
       return;
     }
     openCatalog();
-  }, [openCatalog, warehouseId, warehouseMissingMessage]);
+  }, [openCatalog, warehouseId, warehouseMissingMessage, getLang()]);
 
   const itemsWithRealIndices = useMemo(() => {
     if (!currentDocument?.docTableItems || !items || items.length === 0) {
@@ -175,7 +177,7 @@ const TransferToolsSaleTable = memo<TransferToolsSaleTableProps>(({
       <div className={`${styles.boxHeader} ${styles.titleBox}`}>
         <div className={styles.title}>
           <CartIco className={styles.icoCart} />
-          <div className={styles.titleText}>Мижозга товар сотиш</div>
+          <div className={styles.titleText}>{t("Мижозга товар сотиш")}</div>
         </div>
         {canReplaceInRow && (
           <div className={styles.buttonGroup}>
@@ -184,7 +186,7 @@ const TransferToolsSaleTable = memo<TransferToolsSaleTableProps>(({
               className={styles.addBtn}
               onClick={handleOpenCatalogAdd}
             >
-              + Товар қўшиш
+              {t("+ Товар қўшиш")}
             </button>
           </div>
         )}
@@ -199,7 +201,7 @@ const TransferToolsSaleTable = memo<TransferToolsSaleTableProps>(({
         />
       ) : (
         <div className={styles.materialsEmpty}>
-          Мижозга сотиладиган товарларни қўшинг.
+          {t("Мижозга сотиладиган товарларни қўшинг.")}
         </div>
       )}
       <ProductCatalog

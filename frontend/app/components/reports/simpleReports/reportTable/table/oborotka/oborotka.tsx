@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { OborotkaProps } from './oborotka.props';
 import { OborotkaItem } from './oborotkaItem/oborotkaItem';
 import styles from './oborotka.module.css';
@@ -34,13 +35,13 @@ export const Oborotka = ({className, ...props }: OborotkaProps) :JSX.Element => 
                 <thead>
                     <tr>
                         <td >№</td>
-                        <td className={styles.titleName}>Номи</td>
-                        <td className={styles.titleValue}>Колдик сумма +</td>
-                        <td className={styles.titleValue}>Колдик сумма -</td>
-                        <td className={styles.titleValue}>Дебет сумма</td>
-                        <td className={styles.titleValue}>Кредит сумма</td>
-                        <td className={styles.titleValue}>Колдик сумма +</td>
-                        <td className={styles.titleValue}>Колдик сумма -</td>
+                        <td className={styles.titleName}>{t("Номи")}</td>
+                        <td className={styles.titleValue}>{t("Колдик сумма +")}</td>
+                        <td className={styles.titleValue}>{t("Колдик сумма -")}</td>
+                        <td className={styles.titleValue}>{t("Дебет сумма")}</td>
+                        <td className={styles.titleValue}>{t("Кредит сумма")}</td>
+                        <td className={styles.titleValue}>{t("Колдик сумма +")}</td>
+                        <td className={styles.titleValue}>{t("Колдик сумма -")}</td>
                     </tr>
                 </thead>
                 {

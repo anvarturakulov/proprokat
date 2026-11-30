@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useEffect } from 'react';
 import { InputForDateTimeProps } from './inputForDateTime.props';
@@ -95,7 +96,7 @@ export const InputForDateTime = ({
 
   return (
     <div className={styles.box}>
-      {label !== '' && <div className={styles.label}>{label}</div>}
+      {label !== '' && <div className={styles.label}>{t(label)}</div>}
       <div className={styles.row}>
         <input
           ref={dateInputRef}
@@ -116,11 +117,11 @@ export const InputForDateTime = ({
           onBlur={handleTimeBlur}
           type="text"
           inputMode="numeric"
-          placeholder="ЧЧ:ММ"
+          placeholder={t("ЧЧ:ММ")}
           maxLength={5}
           autoComplete="off"
           defaultValue={timeDefaultValue}
-          aria-label={label ? `${label}, вақт` : 'Вақт'}
+          aria-label={label ? t("{{v0}}, вақт", { v0: label }) : t("Вақт")}
         />
       </div>
     </div>

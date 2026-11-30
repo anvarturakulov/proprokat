@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useMemo, useState } from 'react';
 import useSWR from 'swr';
@@ -150,7 +151,7 @@ export default function OrdersStageBoard() {
     if (!enterpriseId) {
         return (
             <div className={styles.container}>
-                <div className={styles.empty}>Корхона танланмаган</div>
+                <div className={styles.empty}>{t("Корхона танланмаган")}</div>
             </div>
         );
     }
@@ -158,10 +159,10 @@ export default function OrdersStageBoard() {
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h2>Заявкалар доскаси</h2>
-                <p>Заявкалар — этаплар бўйича. Жорий этап бўйича карточка кўрсатилади.</p>
+                <h2>{t("Заявкалар доскаси")}</h2>
+                <p>{t("Заявкалар — этаплар бўйича. Жорий этап бўйича карточка кўрсатилади.")}</p>
                 <div className={styles.intervalRow}>
-                    <span>Давр:</span>
+                    <span>{t("Давр:")}</span>
                     <button
                         type="button"
                         className={styles.intervalBtn}
@@ -175,20 +176,20 @@ export default function OrdersStageBoard() {
             <div className={styles.filterRow}>
                 <input
                     className={styles.filterInput}
-                    placeholder="Қидирув: заказ №, маҳсулот, мижоз"
+                    placeholder={t("Қидирув: заказ №, маҳсулот, мижоз")}
                     value={orderFilter}
                     onChange={(e) => setOrderFilter(e.target.value)}
                 />
             </div>
 
             {error && (
-                <div className={styles.error}>Хатолик: {error.message}</div>
+                <div className={styles.error}>{t("Хатолик:")} {error.message}</div>
             )}
             {isLoading && orders.length === 0 && (
-                <div className={styles.loading}>Юкланмоқда...</div>
+                <div className={styles.loading}>{t("Юкланмоқда...")}</div>
             )}
             {!isLoading && filteredOrders.length === 0 && (
-                <div className={styles.empty}>Танланган даврда заявкалар топилмади</div>
+                <div className={styles.empty}>{t("Танланган даврда заявкалар топилмади")}</div>
             )}
 
             {filteredOrders.length > 0 && (
@@ -199,7 +200,7 @@ export default function OrdersStageBoard() {
                                 <th
                                     className={`${styles.stickyColHeader} ${styles.stickyCol}`}
                                 >
-                                    Заявка
+                                    {t("Заявка")}
                                 </th>
                                 {BOARD_STAGES.map((stage) => (
                                     <th key={stage} className={styles.stageCol}>
@@ -248,7 +249,7 @@ export default function OrdersStageBoard() {
                                                 {clientName}
                                             </div>
                                             <div className={styles.orderMeta}>
-                                                Муддат: {formatDate(order.deadlineDate)}
+                                                {t("Муддат:")} {formatDate(order.deadlineDate)}
                                             </div>
                                         </td>
                                         {BOARD_STAGES.map((stage) => {
@@ -293,7 +294,7 @@ export default function OrdersStageBoard() {
                                                                     styles.orderCardMeta
                                                                 }
                                                             >
-                                                                Муддат:{' '}
+                                                                {t("Муддат:")}{' '}
                                                                 {formatDate(
                                                                     order.deadlineDate,
                                                                 )}
@@ -313,7 +314,7 @@ export default function OrdersStageBoard() {
                                                                         styles.productionHint
                                                                     }
                                                                 >
-                                                                    Жорий цех:{' '}
+                                                                    {t("Жорий цех:")}{' '}
                                                                     {productionDepts}
                                                                 </span>
                                                             )}

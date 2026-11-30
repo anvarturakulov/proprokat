@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo, useState, useEffect, useCallback, useRef } from 'react';
 import cn from 'classnames';
 import styles from '../inputInForm.module.css';
@@ -48,7 +50,7 @@ const FormInput = memo<FormInputProps>(({
   visible = true,
   labelPosition,
   ...props
-}) => {
+}) => { useLang();
   const [displayValue, setDisplayValue] = useState<string>('');
   const [isFocused, setIsFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -156,7 +158,7 @@ const FormInput = memo<FormInputProps>(({
       [styles.boxWithLabel]: label !== '',
       [styles.labelTop]: labelPosition === 'top'
     })}>
-      {label !== '' && <div className={styles.label}>{label}</div>}
+      {label !== '' && <div className={styles.label}>{t(label)}</div>}
       <input
         className={cn(className, styles.input, {
           [styles.comment]: nameControl === 'comment',

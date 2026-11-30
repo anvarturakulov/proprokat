@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t, getLang } from '@/app/i18n/t';
 import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
 import cn from 'classnames';
 import styles from '../docValues.module.css';
@@ -40,7 +42,7 @@ const IconPaste = () => (
   </svg>
 );
 
-export const DocInvoiceImage = memo(() => {
+export const DocInvoiceImage = memo(() => { useLang();
   const isInvoiceImageEnabled = process.env.NEXT_PUBLIC_DOCUMENT_IMAGE_BASIS_ENABLED === 'true';
 
   if (!isInvoiceImageEnabled) {
@@ -91,12 +93,12 @@ export const DocInvoiceImage = memo(() => {
       if (isReadonly || images.length >= MAX_IMAGES) return;
 
       if (!file.type.startsWith('image/')) {
-        alert('Пожалуйста, выберите файл изображения');
+        alert(t("Пожалуйста, выберите файл изображения"));
         return;
       }
 
       if (file.size > MAX_IMAGE_BYTES) {
-        alert('Размер файла не должен превышать 5MB');
+        alert(t("Размер файла не должен превышать 5MB"));
         return;
       }
 
@@ -120,7 +122,7 @@ export const DocInvoiceImage = memo(() => {
           saveImages([...images, newPath].slice(0, MAX_IMAGES));
         }
       } catch {
-        alert('Накладной расмини йуклашда хатолик юз берди');
+        alert(t("Накладной расмини йуклашда хатолик юз берди"));
       } finally {
         setIsUploading(false);
         if (fileInputRef.current) {
@@ -128,7 +130,7 @@ export const DocInvoiceImage = memo(() => {
         }
       }
     },
-    [isReadonly, images, saveImages],
+    [isReadonly, images, saveImages, getLang()],
   );
 
   const handleFileSelect = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -152,10 +154,10 @@ export const DocInvoiceImage = memo(() => {
           }
         }
       }
-      alert('Буферда расм топилмади. Аввал расмни нусхаланг (PrtSc ёки «Расмни нусхалаш»).');
+      alert(t("Буферда расм топилмади. Аввал расмни нусхаланг (PrtSc ёки «Расмни нусхалаш»)."));
     } catch {
       addCardRef.current?.focus();
-      alert('Буферга кириш рухсат берилмади. Буфердан Ctrl+V ишлатинг ёки браузер рухсатини йўқинг.');
+      alert(t("Буферга кириш рухсат берилмади. Буфердан Ctrl+V ишлатинг ёки браузер рухсатини йўқинг."));
     }
   };
 
@@ -182,7 +184,7 @@ export const DocInvoiceImage = memo(() => {
           <div key={`${path}-${index}`} className={styles.invoiceThumbCard}>
             <img
               src={url}
-              alt="Накладной расми"
+              alt={t("Накладной расми")}
               className={styles.invoiceThumbImg}
               onClick={() => setModalUrl(url)}
             />
@@ -190,8 +192,8 @@ export const DocInvoiceImage = memo(() => {
               <button
                 type="button"
                 className={styles.invoiceThumbRemove}
-                title="Учириш"
-                aria-label="Учириш"
+                title={t("Учириш")}
+                aria-label={t("Учириш")}
                 onClick={() => handleRemove(index)}
                 disabled={isUploading}
               >
@@ -209,8 +211,8 @@ export const DocInvoiceImage = memo(() => {
             [styles.invoiceAddCardDisabled]: !canAddMore || isUploading,
           })}
           tabIndex={canAddMore ? 0 : -1}
-          title="Файл танлаш (ёки буфердан Ctrl+V)"
-          aria-label="Расм қўшиш"
+          title={t("Файл танлаш (ёки буфердан Ctrl+V)")}
+          aria-label={t("Расм қўшиш")}
           onPaste={handlePaste}
           onClick={() => canAddMore && !isUploading && fileInputRef.current?.click()}
         >
@@ -224,8 +226,8 @@ export const DocInvoiceImage = memo(() => {
               type="button"
               tabIndex={-1}
               className={styles.invoicePasteBtn}
-              title="Буфердан қўйиш"
-              aria-label="Буфердан қўйиш"
+              title={t("Буфердан қўйиш")}
+              aria-label={t("Буфердан қўйиш")}
               onClick={(e) => {
                 e.stopPropagation();
                 void handlePasteFromClipboard();
@@ -248,7 +250,7 @@ export const DocInvoiceImage = memo(() => {
       {modalUrl && (
         <div className={styles.invoiceModalOverlay} onClick={() => setModalUrl(null)}>
           <div className={styles.invoiceModalContent} onClick={(e) => e.stopPropagation()}>
-            <img src={modalUrl} alt="Накладной расми" className={styles.invoiceModalImage} />
+            <img src={modalUrl} alt={t("Накладной расми")} className={styles.invoiceModalImage} />
             <button
               type="button"
               className={styles.invoiceModalClose}

@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo, useCallback, useRef, useEffect } from 'react';
 import { TypeReference } from '@/app/interfaces/reference.interface';
 import { TmzDictionarySelect } from '@/app/components/reference/tmzDictionarySelect/tmzDictionarySelect';
@@ -33,7 +35,7 @@ export const ProductCatalogSearch = memo<ProductCatalogSearchProps>(({
   onColorFilterChange,
   onManufactureFilterChange,
   referenceEnterpriseId,
-}) => {
+}) => { useLang();
   const articleInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -55,7 +57,7 @@ export const ProductCatalogSearch = memo<ProductCatalogSearchProps>(({
         <input
           ref={articleInputRef}
           type="text"
-          placeholder="Артикул..."
+          placeholder={t("Артикул...")}
           value={articleValue}
           onChange={handleArticleChange}
           className={`${styles.searchInput} ${styles.searchInputArticle}`}
@@ -63,7 +65,7 @@ export const ProductCatalogSearch = memo<ProductCatalogSearchProps>(({
         />
         <input
           type="text"
-          placeholder="Номи бўйича излаш (+(комбинация), -(ёки), !(йук))..."
+          placeholder={t("Номи бўйича излаш (+(комбинация), -(ёки), !(йук))...")}
           value={nameValue}
           onChange={handleNameChange}
           className={`${styles.searchInput} ${styles.searchInputName}`}

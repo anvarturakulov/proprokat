@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useAppContext } from '@/app/context/app.context';
 import { OsOborotItem } from './OsOborotItem';
@@ -12,7 +13,7 @@ export const OsOborot = (): JSX.Element => {
   const sections = osOborot?.[0]?.values ?? [];
 
   if (!sections.length) {
-    return <div className={styles.emptyState}>Асосий воситалар бўйича маълумот йўқ</div>;
+    return <div className={styles.emptyState}>{t("Асосий воситалар бўйича маълумот йўқ")}</div>;
   }
 
   return (

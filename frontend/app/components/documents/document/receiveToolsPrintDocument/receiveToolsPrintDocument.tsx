@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React, { forwardRef } from 'react';
 import {
@@ -68,9 +69,9 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
             <thead>
               <tr>
                 <th style={cellStyle}>№</th>
-                <th style={cellStyle}>Номи</th>
-                <th style={cellStyle}>Миқдор</th>
-                <th style={cellStyle}>Сумма</th>
+                <th style={cellStyle}>{t("Номи")}</th>
+                <th style={cellStyle}>{t("Миқдор")}</th>
+                <th style={cellStyle}>{t("Сумма")}</th>
               </tr>
             </thead>
             <tbody>
@@ -94,7 +95,7 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
 
     const renderReturnTable = () => (
       <>
-        <h3 style={{ marginTop: compact ? 8 : undefined }}>Возврат</h3>
+        <h3 style={{ marginTop: compact ? 8 : undefined }}>{t("Возврат")}</h3>
         {returnItems.length === 0 ? (
           <p>—</p>
         ) : (
@@ -108,13 +109,13 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
             <thead>
               <tr>
                 <th style={cellStyle}>№</th>
-                <th style={cellStyle}>Номи</th>
-                <th style={cellStyle}>Миқдор</th>
-                <th style={cellStyle}>Соат</th>
-                <th style={cellStyle}>Тариф</th>
-                <th style={cellStyle}>Ижара</th>
-                <th style={cellStyle}>Нархи</th>
-                <th style={cellStyle}>Суммаси</th>
+                <th style={cellStyle}>{t("Номи")}</th>
+                <th style={cellStyle}>{t("Миқдор")}</th>
+                <th style={cellStyle}>{t("Соат")}</th>
+                <th style={cellStyle}>{t("Тариф")}</th>
+                <th style={cellStyle}>{t("Ижара")}</th>
+                <th style={cellStyle}>{t("Нархи")}</th>
+                <th style={cellStyle}>{t("Суммаси")}</th>
               </tr>
             </thead>
             <tbody>
@@ -144,7 +145,7 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
       if (tovarItems.length === 0) return null;
       return (
         <>
-          <h3 style={{ marginTop: compact ? 8 : undefined }}>Мижозга товар сотиш</h3>
+          <h3 style={{ marginTop: compact ? 8 : undefined }}>{t("Мижозга товар сотиш")}</h3>
           <table
             style={{
               width: '100%',
@@ -155,10 +156,10 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
             <thead>
               <tr>
                 <th style={cellStyle}>№</th>
-                <th style={cellStyle}>Номи</th>
-                <th style={cellStyle}>Миқдор</th>
-                <th style={cellStyle}>Нарх</th>
-                <th style={cellStyle}>Сумма</th>
+                <th style={cellStyle}>{t("Номи")}</th>
+                <th style={cellStyle}>{t("Миқдор")}</th>
+                <th style={cellStyle}>{t("Нарх")}</th>
+                <th style={cellStyle}>{t("Сумма")}</th>
               </tr>
             </thead>
             <tbody>
@@ -188,33 +189,33 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
         }}
       >
         <h2 style={{ textAlign: 'center', fontSize: compact ? 16 : undefined, margin: '0 0 8px' }}>
-          Акт приёма ускуналар
+          {t("Акт приёма ускуналар")}
         </h2>
         <p>
-          № {document.id} &nbsp;|&nbsp; Дата:{' '}
+          № {document.id} {t("&nbsp;|&nbsp; Дата:")}{' '}
           {formatDisplayDateTime(returnDateTime)}
         </p>
-        <p>Клиент: {clientName || '—'}</p>
-        <p>Склад: {warehouseName || '—'}</p>
-        <p>Асос: {contractBasis || '—'}</p>
-        <p>Ижарадан даромад: {numberValue(totalRent)} сўм</p>
-        <p>Накд: {numberValue(document.docValues?.initialPayment ?? 0)}</p>
-        <p>Пластик: {numberValue(document.docValues?.cashFromPartner ?? 0)}</p>
+        <p>{t("Клиент:")} {clientName || '—'}</p>
+        <p>{t("Склад:")} {warehouseName || '—'}</p>
+        <p>{t("Асос:")} {contractBasis || '—'}</p>
+        <p>{t("Ижарадан даромад:")} {numberValue(totalRent)} {t("сўм")}</p>
+        <p>{t("Накд:")} {numberValue(document.docValues?.initialPayment ?? 0)}</p>
+        <p>{t("Пластик:")} {numberValue(document.docValues?.cashFromPartner ?? 0)}</p>
         <p>
-          USD: {numberValue(document.docValues?.usd ?? 0)} (курс:{' '}
+          USD: {numberValue(document.docValues?.usd ?? 0)} {t("(курс:")}{' '}
           {numberValue(document.docValues?.currency ?? 0)})
         </p>
-        <p>Кайтим: {numberValue(document.docValues?.changeToClient ?? 0)}</p>
-        <p>Насияга: {numberValue(document.docValues?.debtSum ?? 0)}</p>
+        <p>{t("Кайтим:")} {numberValue(document.docValues?.changeToClient ?? 0)}</p>
+        <p>{t("Насияга:")} {numberValue(document.docValues?.debtSum ?? 0)}</p>
         {Number(document.docValues?.deliverySum || 0) > 0 && (
           <p>
-            Доставка: {numberValue(document.docValues?.deliverySum ?? 0)} сўм
+            {t("Доставка:")} {numberValue(document.docValues?.deliverySum ?? 0)} {t("сўм")}
             {delivererName ? ` (${delivererName})` : ''}
           </p>
         )}
         {Number(document.docValues?.defectCost || 0) > 0 && (
           <p>
-            Брак буйича харажатлар: {numberValue(document.docValues?.defectCost ?? 0)} сўм
+            {t("Брак буйича харажатлар:")} {numberValue(document.docValues?.defectCost ?? 0)} {t("сўм")}
           </p>
         )}
 
@@ -231,8 +232,8 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
             justifyContent: 'space-between',
           }}
         >
-          <span>Сдал: _______________</span>
-          <span>Принял: _______________</span>
+          <span>{t("Сдал: _______________")}</span>
+          <span>{t("Принял: _______________")}</span>
         </div>
       </div>
     );

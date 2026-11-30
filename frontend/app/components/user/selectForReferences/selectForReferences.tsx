@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { SelectForReferencesProps } from './selectForReferences.props';
 import styles from './selectForReferences.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -24,7 +25,7 @@ export const SelectForReferences = ({ label, typeReference ,currentItemId, setCl
     
     return (
         <div className={styles.box}>
-            {label !='' && <div className={styles.label}>{label}</div>}
+            {label !='' && <div className={styles.label}>{t(label)}</div>}
             <select
                 className={cn(styles.select)}
                 {...props}

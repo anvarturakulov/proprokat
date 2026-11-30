@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import styles from './personalItem.module.css';
 import { numberValue } from '@/app/service/common/converters';
 import { PersonalItemProps } from './personalItem.props';
@@ -61,7 +62,7 @@ export const PersonalItem = ({className, item, ...props }: PersonalItemProps) :J
                       data-report-doc-anchor={element?.docId || undefined}
                       className={cn({ [styles.clickableRow]: !!element?.docId })}
                       onDoubleClick={() => openDocument(element?.docId)}
-                      title={element?.docId ? 'Хужжатни очиш (икки марта босинг)' : undefined}
+                      title={element?.docId ? t("Хужжатни очиш (икки марта босинг)") : undefined}
                     >
                       <td className={styles.number}>{key+1}</td>
                       <td></td>

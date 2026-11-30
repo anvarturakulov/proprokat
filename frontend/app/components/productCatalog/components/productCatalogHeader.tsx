@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import styles from '../productCatalog.module.css';
@@ -16,7 +18,7 @@ export const ProductCatalogHeader = memo<ProductCatalogHeaderProps>(({
   onViewModeChange,
   onCreateNewProduct,
   catalogMode = 'add',
-}) => {
+}) => { useLang();
   const title =
     catalogMode === 'replace'
       ? 'Номенклатурани алмаштириш / тахрирлаш'
@@ -36,7 +38,7 @@ export const ProductCatalogHeader = memo<ProductCatalogHeaderProps>(({
             type="button"
             onClick={onCreateNewProduct}
             className={styles.addButton}
-            title="Янги"
+            title={t("Янги")}
           >
             +
           </button>
@@ -48,7 +50,7 @@ export const ProductCatalogHeader = memo<ProductCatalogHeaderProps>(({
             })}
             onClick={() => onViewModeChange('grid')}
           >
-            Жадвал
+            {t("Жадвал")}
           </button>
           <button
             className={cn(styles.viewModeButton, {
@@ -56,7 +58,7 @@ export const ProductCatalogHeader = memo<ProductCatalogHeaderProps>(({
             })}
             onClick={() => onViewModeChange('list')}
           >
-            Руйхат
+            {t("Руйхат")}
           </button>
         </div>
         

@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from '../common/showMessage';
 import { Maindata } from '@/app/context/app.context.interfaces';
@@ -66,7 +67,7 @@ export const updateCreateDocument = async (
   const sessionUserId = Number(user?.id) || 0;
   if (!sessionUserId) {
     if (setMainData) {
-      showMessage('Сессия недействительна. Қайта киринг.', 'error', setMainData);
+      showMessage(t("Сессия недействительна. Қайта киринг."), 'error', setMainData);
     }
     onSaveOnlyDone?.();
     return false;
@@ -119,7 +120,7 @@ export const updateCreateDocument = async (
       body.docValues?.receiverId && 
       body.docValues.senderId === body.docValues.receiverId) {
     if (setMainData) {
-      showMessage('Олувчи ва жунатувчибир хил бўлмайди', 'error', setMainData);
+      showMessage(t("Олувчи ва жунатувчибир хил бўлмайди"), 'error', setMainData);
     }
     onSaveOnlyDone?.();
     return false;
@@ -396,7 +397,7 @@ export const updateCreateDocument = async (
             sendError.message ||
             'Ошибка при отправке документа';
           showMessage(
-            `Хужжат сақланди, лекин жўнатишда хато: ${sendMsg}`,
+            t("Хужжат сақланди, лекин жўнатишда хато: {{v0}}", { v0: sendMsg }),
             'error',
             setMainData,
           );

@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React, { forwardRef } from 'react';
 import { DocumentModel } from '@/app/interfaces/document.interface';
@@ -22,27 +23,27 @@ const PayrollPrintDocument = forwardRef<HTMLDivElement, PayrollPrintDocumentProp
 
     return (
       <div ref={ref} style={{ padding: 24, color: '#000', fontFamily: 'sans-serif' }}>
-        <h2 style={{ textAlign: 'center', margin: '0 0 8px' }}>Тўлов ведомости</h2>
+        <h2 style={{ textAlign: 'center', margin: '0 0 8px' }}>{t("Тўлов ведомости")}</h2>
         <div style={{ marginBottom: 12, fontSize: 14 }}>
-          <div>Ҳужжат № {docNumber}</div>
-          <div>Сана: {formatDisplayDate(Number(document.date))}</div>
-          <div>Касса: {cashName || '—'}</div>
-          {document.docValues?.comment ? <div>Изоҳ: {document.docValues.comment}</div> : null}
+          <div>{t("Ҳужжат №")} {docNumber}</div>
+          <div>{t("Сана:")} {formatDisplayDate(Number(document.date))}</div>
+          <div>{t("Касса:")} {cashName || '—'}</div>
+          {document.docValues?.comment ? <div>{t("Изоҳ:")} {document.docValues.comment}</div> : null}
         </div>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
           <thead>
             <tr>
               <th style={{ ...cellStyle, width: 40 }}>№</th>
-              <th style={cellStyle}>Ходим</th>
-              <th style={{ ...cellStyle, width: 140 }}>Сумма</th>
-              <th style={{ ...cellStyle, width: 160 }}>Имзо</th>
+              <th style={cellStyle}>{t("Ходим")}</th>
+              <th style={{ ...cellStyle, width: 140 }}>{t("Сумма")}</th>
+              <th style={{ ...cellStyle, width: 160 }}>{t("Имзо")}</th>
             </tr>
           </thead>
           <tbody>
             {lines.length === 0 ? (
               <tr>
                 <td style={cellStyle} colSpan={4}>
-                  Қаторлар йўқ
+                  {t("Қаторлар йўқ")}
                 </td>
               </tr>
             ) : (
@@ -61,7 +62,7 @@ const PayrollPrintDocument = forwardRef<HTMLDivElement, PayrollPrintDocumentProp
             )}
             <tr>
               <td style={cellStyle} colSpan={2}>
-                <strong>Жами</strong>
+                <strong>{t("Жами")}</strong>
               </td>
               <td style={{ ...cellStyle, textAlign: 'right' }}>
                 <strong>{numberValue(total)}</strong>

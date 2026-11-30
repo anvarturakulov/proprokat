@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useMemo, useState } from 'react';
 import { ClientsContractsWorkProps } from './clientsContractsWork.props';
@@ -181,48 +182,48 @@ export const ClientsContractsWork = ({
   return (
     <div className={className} {...props}>
       <div className={styles.title}>
-        Мижозлар ва шартномалар
+        {t("Мижозлар ва шартномалар")}
         {enterpriseName ? ` — ${enterpriseName}` : ''}
       </div>
 
       <div className={styles.summary}>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Жами мижоз</div>
+          <div className={styles.summaryLabel}>{t("Жами мижоз")}</div>
           <div className={styles.summaryValue}>{values.summary.clientsTotal}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Шартномаси бор</div>
+          <div className={styles.summaryLabel}>{t("Шартномаси бор")}</div>
           <div className={styles.summaryValue}>{values.summary.withContract}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Шартномаси йўқ</div>
+          <div className={styles.summaryLabel}>{t("Шартномаси йўқ")}</div>
           <div className={styles.summaryValue}>{values.summary.withoutContract}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Қарз бошида</div>
+          <div className={styles.summaryLabel}>{t("Қарз бошида")}</div>
           <div className={styles.summaryValue}>
             {numberValue(values.summary.startBalanceTotal)}
           </div>
           <div className={styles.summaryHint}>
-            {values.summary.withStartDebt} мижоз
+            {values.summary.withStartDebt} {t("мижоз")}
           </div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Қарз охирида</div>
+          <div className={styles.summaryLabel}>{t("Қарз охирида")}</div>
           <div className={styles.summaryValue}>
             {numberValue(values.summary.endBalanceTotal)}
           </div>
           <div className={styles.summaryHint}>
-            {values.summary.withEndDebt} мижоз
+            {values.summary.withEndDebt} {t("мижоз")}
           </div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Оборот</div>
+          <div className={styles.summaryLabel}>{t("Оборот")}</div>
           <div className={styles.summaryValue}>
             {numberValue(values.summary.debitTurnoverTotal)}
           </div>
           <div className={styles.summaryHint}>
-            кредит {numberValue(values.summary.creditTurnoverTotal)}
+            {t("кредит")} {numberValue(values.summary.creditTurnoverTotal)}
           </div>
         </div>
       </div>
@@ -232,13 +233,13 @@ export const ClientsContractsWork = ({
           className={styles.search}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Мижоз бўйича қидириш"
+          placeholder={t("Мижоз бўйича қидириш")}
         />
         <button type="button" className={styles.filterBtn} onClick={expandAll}>
-          Очиш ҳаммаси
+          {t("Очиш ҳаммаси")}
         </button>
         <button type="button" className={styles.filterBtn} onClick={collapseAll}>
-          Ёпиш ҳаммаси
+          {t("Ёпиш ҳаммаси")}
         </button>
       </div>
 
@@ -254,8 +255,8 @@ export const ClientsContractsWork = ({
       {filteredClients.length === 0 ? (
         <div className={styles.empty}>
           {values.clients.length === 0
-            ? 'Давр бўйича мижозлар йўқ'
-            : 'Танланган фильтр бўйича мижозлар йўқ'}
+            ? t("Давр бўйича мижозлар йўқ")
+            : t("Танланган фильтр бўйича мижозлар йўқ")}
         </div>
       ) : (
         <div className={styles.list} data-report-scroll>
@@ -273,19 +274,19 @@ export const ClientsContractsWork = ({
                     {client.clientName || `#${client.clientId}`}
                   </span>
                   <span className={styles.money}>
-                    <span className={styles.moneyLabel}>Бошланғич</span>
+                    <span className={styles.moneyLabel}>{t("Бошланғич")}</span>
                     {numberValue(client.startBalance)}
                   </span>
                   <span className={styles.money}>
-                    <span className={styles.moneyLabel}>Дебет</span>
+                    <span className={styles.moneyLabel}>{t("Дебет")}</span>
                     {numberValue(client.debitTurnover)}
                   </span>
                   <span className={styles.money}>
-                    <span className={styles.moneyLabel}>Кредит</span>
+                    <span className={styles.moneyLabel}>{t("Кредит")}</span>
                     {numberValue(client.creditTurnover)}
                   </span>
                   <span className={styles.money}>
-                    <span className={styles.moneyLabel}>Охирги</span>
+                    <span className={styles.moneyLabel}>{t("Охирги")}</span>
                     {numberValue(client.endBalance)}
                   </span>
                   <span className={`${styles.badge} ${contractStyles.badge} ${
@@ -294,8 +295,8 @@ export const ClientsContractsWork = ({
                       : contractStyles.statusDraft
                   }`}>
                     {client.contracts.length
-                      ? `${client.contracts.length} шартнома`
-                      : 'Шартнома йўқ'}
+                      ? t("{{v0}} шартнома", { v0: client.contracts.length })
+                      : t("Шартнома йўқ")}
                   </span>
                   <span className={styles.amount}>
                     {client.linesTotal
@@ -358,7 +359,7 @@ export const ClientsContractsWork = ({
                       );
                     })
                   ) : (
-                    <div className={styles.emptyNested}>Шартномалар йўқ</div>
+                    <div className={styles.emptyNested}>{t("Шартномалар йўқ")}</div>
                   )}
                 </div>
               </div>

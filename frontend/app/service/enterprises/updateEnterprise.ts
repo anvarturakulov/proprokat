@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from '../common/showMessage';
 import { Enterprise } from '@/app/interfaces/enterprise.interface';
@@ -17,7 +18,7 @@ export const updateEnterprise = async (
   try {
     const response = await axios.patch(uri, enterprise, config);
     if (setMainData) {
-      showMessage('Предприятие успешно обновлено', 'success', setMainData);
+      showMessage(t("Предприятие успешно обновлено"), 'success', setMainData);
       setMainData('updateDataForEnterpriseJournal', true);
     }
     return response.data;

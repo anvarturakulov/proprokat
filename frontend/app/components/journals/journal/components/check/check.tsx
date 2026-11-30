@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 import React, { useRef } from 'react';
 import { useAppContext } from '@/app/context/app.context';
 import { DocumentModel, DocTableItem, DocumentType } from '@/app/interfaces/document.interface';
@@ -368,9 +369,9 @@ export const Check: React.FC<CheckProps> = ({
   return (
     <div className={styles.container}>
       <div className={styles.printButton}>
-        <button onClick={handlePrint} className={styles.printBtn}>🖨️ Печать накладной (2 копии)</button>
+        <button onClick={handlePrint} className={styles.printBtn}>{t("🖨️ Печать накладной (2 копии)")}</button>
         {onClose && (
-          <button onClick={onClose} className={styles.closeBtn}>✕ Закрыть</button>
+          <button onClick={onClose} className={styles.closeBtn}>{t("✕ Закрыть")}</button>
         )}
       </div>
 
@@ -383,11 +384,11 @@ export const Check: React.FC<CheckProps> = ({
             </div>
           </div>
           <div className={styles.documentTitle}>
-            <div className={styles.companyName}>ООО "ZAVOD JBI-7"</div>
+            <div className={styles.companyName}>{t("ООО \"ZAVOD JBI-7\"")}</div>
             <h1>{getDocumentTitle()}</h1>
             <div className={styles.documentInfo}>
               <span className={styles.documentNumber}>№ {documentData.id}</span>
-              <span className={styles.documentDate}>от {secondsToDateString(documentData.date)}</span>
+              <span className={styles.documentDate}>{t("от")} {secondsToDateString(documentData.date)}</span>
             </div>
           </div>
         </div>
@@ -395,23 +396,23 @@ export const Check: React.FC<CheckProps> = ({
         {/* Информация об отправителе и получателе */}
         <div className={styles.partiesInfo}>
           <div className={styles.senderInfo}>
-            <h3>Поставщик (Отправитель):</h3>
+            <h3>{t("Поставщик (Отправитель):")}</h3>
             <div className={styles.partyDetails}>
-              <div><strong>Наименование:</strong> {senderName}</div>
-              <div><strong>Адрес:</strong> Окдарё Тараккиёт МФЙ</div>
-              <div><strong>Телефон:</strong> 98 200 41 47</div>
-              <div><strong>ИНН:</strong> 305 396 248</div>
+              <div><strong>{t("Наименование:")}</strong> {senderName}</div>
+              <div><strong>{t("Адрес:")}</strong> {t("Окдарё Тараккиёт МФЙ")}</div>
+              <div><strong>{t("Телефон:")}</strong> 98 200 41 47</div>
+              <div><strong>{t("ИНН:")}</strong> 305 396 248</div>
               {/* <div><strong>Ответственное лицо:</strong> {userName}</div> */}
             </div>
           </div>
           
           <div className={styles.receiverInfo}>
-            <h3>Покупатель (Получатель):</h3>
+            <h3>{t("Покупатель (Получатель):")}</h3>
             <div className={styles.partyDetails}>
-              <div><strong>Наименование:</strong> {receiverName}</div>
-              <div><strong>Адрес:</strong> {receiverAddress !== '-' ? receiverAddress : 'Не указан'}</div>
-              <div><strong>Телефон:</strong> {receiverPhone !== '-' ? receiverPhone : 'Не указан'}</div>
-              <div><strong>ИНН:</strong> {receiverInn !== '-' ? receiverInn : 'Не указан'}</div>
+              <div><strong>{t("Наименование:")}</strong> {receiverName}</div>
+              <div><strong>{t("Адрес:")}</strong> {receiverAddress !== '-' ? receiverAddress : t("Не указан")}</div>
+              <div><strong>{t("Телефон:")}</strong> {receiverPhone !== '-' ? receiverPhone : t("Не указан")}</div>
+              <div><strong>{t("ИНН:")}</strong> {receiverInn !== '-' ? receiverInn : t("Не указан")}</div>
             </div>
           </div>
         </div>
@@ -422,11 +423,11 @@ export const Check: React.FC<CheckProps> = ({
             <thead>
               <tr>
                 <th className={styles.colNumber}>№</th>
-                <th className={styles.colName}>Наименование товара</th>
-                <th className={styles.colUnit}>Ед. изм.</th>
-                <th className={styles.colQuantity}>Кол-во</th>
-                <th className={styles.colPrice}>Цена за ед.</th>
-                <th className={styles.colTotal}>Сумма</th>
+                <th className={styles.colName}>{t("Наименование товара")}</th>
+                <th className={styles.colUnit}>{t("Ед. изм.")}</th>
+                <th className={styles.colQuantity}>{t("Кол-во")}</th>
+                <th className={styles.colPrice}>{t("Цена за ед.")}</th>
+                <th className={styles.colTotal}>{t("Сумма")}</th>
               </tr>
             </thead>
             <tbody>
@@ -452,8 +453,8 @@ export const Check: React.FC<CheckProps> = ({
         <div className={styles.totals}>
           <div className={styles.totalsTable}>
             <div className={styles.totalRow}>
-              <span>Общая сумма:</span>
-              <span>{numberValue(totalSum)} сум</span>
+              <span>{t("Общая сумма:")}</span>
+              <span>{numberValue(totalSum)} {t("сум")}</span>
             </div>
           </div>
         </div>
@@ -463,9 +464,9 @@ export const Check: React.FC<CheckProps> = ({
           <div className={styles.carSection}>
             <div className={styles.carInfo}>
               <div className={styles.carDetails}>
-                <span><strong>Автомашина:</strong> {documentData.docValues?.carId ? carDisplayName : 'Не указана'}</span>
+                <span><strong>{t("Автомашина:")}</strong> {documentData.docValues?.carId ? carDisplayName : t("Не указана")}</span>
                 {documentData.docValues?.driver && (
-                  <span><strong>Хайдовчи:</strong> {documentData.docValues.driver}</span>
+                  <span><strong>{t("Хайдовчи:")}</strong> {documentData.docValues.driver}</span>
                 )}
               </div>
             </div>
@@ -475,23 +476,23 @@ export const Check: React.FC<CheckProps> = ({
         {/* Подписи */}
         <div className={styles.signatures}>
           <div className={styles.signatureBlock}>
-            <div className={styles.signatureTitle}>Поставщик:</div>
+            <div className={styles.signatureTitle}>{t("Поставщик:")}</div>
             <div className={styles.signatureLine}>
-              <span>Подпись: __________</span>
-              <span>Ф.И.О.: {senderPersonName !== 'Аникланмади' ? senderPersonName : userName}</span>
+              <span>{t("Подпись: __________")}</span>
+              <span>{t("Ф.И.О.:")} {senderPersonName !== 'Аникланмади' ? senderPersonName : userName}</span>
             </div>
             <div className={styles.signatureLine}>
-              <span>Дата: {secondsToDateString(documentData.date)}</span>
+              <span>{t("Дата:")} {secondsToDateString(documentData.date)}</span>
             </div>
           </div>
           
           <div className={styles.signatureBlock}>
-            <div className={styles.signatureTitle}>Покупатель:</div>
+            <div className={styles.signatureTitle}>{t("Покупатель:")}</div>
             <div className={styles.signatureLine}>
-              <span>Подпись: _________________</span>
+              <span>{t("Подпись: _________________")}</span>
             </div>
             <div className={styles.signatureLine}>
-              <span>Ф.И.О.: _________________</span>
+              <span>{t("Ф.И.О.: _________________")}</span>
             </div>
           </div>
         </div>
@@ -499,7 +500,7 @@ export const Check: React.FC<CheckProps> = ({
         {/* Дополнительная информация */}
         {documentData.docValues?.comment && (
           <div className={styles.additionalInfo}>
-            <h4>Дополнительная информация:</h4>
+            <h4>{t("Дополнительная информация:")}</h4>
             <p>{documentData.docValues.comment}</p>
           </div>
         )}

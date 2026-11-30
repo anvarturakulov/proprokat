@@ -1,4 +1,6 @@
 'use client'
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo, useState } from 'react';
 import cn from 'classnames';
 import styles from '../gateJournal.module.css';
@@ -77,7 +79,7 @@ const formatProductList = (docTableItems?: Array<{ analiticReference?: { name: s
 export const GateTableRow = memo<GateTableRowProps>(({
     item,
     className
-}) => {
+}) => { useLang();
     const [showPhotoModal, setShowPhotoModal] = useState(false);
     const [showPlatePhotoModal, setShowPlatePhotoModal] = useState(false);
     const [imageError, setImageError] = useState(false);
@@ -126,7 +128,7 @@ export const GateTableRow = memo<GateTableRowProps>(({
             <tr 
                 className={cn(styles.trRow, className)} 
                 onDoubleClick={handleRowDoubleClick}
-                title="Двойной клик для просмотра изображения"
+                title={t("Двойной клик для просмотра изображения")}
                 style={{ cursor: item.imagePath && !imageError ? 'pointer' : 'default' }}
             >
                 <td className={styles.rowId}>{item.id}</td>
@@ -157,17 +159,17 @@ export const GateTableRow = memo<GateTableRowProps>(({
                             onClick={handlePhotoClick}
                             onDoubleClick={handlePhotoClick}
                             onError={handleImageError}
-                            title={`Кликните для просмотра изображения\nURL: ${process.env.NEXT_PUBLIC_DOMAIN}/${item.imagePath}`}
+                            title={t("Кликните для просмотра изображения\nURL: {{v0}}/{{v1}}", { v0: process.env.NEXT_PUBLIC_DOMAIN, v1: item.imagePath })}
                         />
                     ) : item.imagePath && imageError ? (
                         <span 
-                            title={`Ошибка загрузки изображения\nURL: ${process.env.NEXT_PUBLIC_DOMAIN}/${item.imagePath}`} 
+                            title={t("Ошибка загрузки изображения\nURL: {{v0}}/{{v1}}", { v0: process.env.NEXT_PUBLIC_DOMAIN, v1: item.imagePath })} 
                             style={{color: 'red', cursor: 'pointer'}}
                         >
                             ❌
                         </span>
                     ) : (
-                        <span title="Изображение не найдено">-</span>
+                        <span title={t("Изображение не найдено")}>-</span>
                     )}
                 </td>
                 <td className={styles.rowPlatePhoto}>
@@ -179,17 +181,17 @@ export const GateTableRow = memo<GateTableRowProps>(({
                             onClick={handlePlatePhotoClick}
                             onDoubleClick={handlePlatePhotoClick}
                             onError={handlePlateImageError}
-                            title={`Кликните для просмотра изображения номера\nURL: ${process.env.NEXT_PUBLIC_DOMAIN}/${item.plateImagePath}`}
+                            title={t("Кликните для просмотра изображения номера\nURL: {{v0}}/{{v1}}", { v0: process.env.NEXT_PUBLIC_DOMAIN, v1: item.plateImagePath })}
                         />
                     ) : item.plateImagePath && plateImageError ? (
                         <span 
-                            title={`Ошибка загрузки изображения номера\nURL: ${process.env.NEXT_PUBLIC_DOMAIN}/${item.plateImagePath}`} 
+                            title={t("Ошибка загрузки изображения номера\nURL: {{v0}}/{{v1}}", { v0: process.env.NEXT_PUBLIC_DOMAIN, v1: item.plateImagePath })} 
                             style={{color: 'red', cursor: 'pointer'}}
                         >
                             ❌
                         </span>
                     ) : (
-                        <span title="Изображение номера не найдено">-</span>
+                        <span title={t("Изображение номера не найдено")}>-</span>
                     )}
                 </td>
             </tr>

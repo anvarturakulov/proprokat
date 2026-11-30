@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { useMemo } from 'react';
 import styles from './enterpriseIntercompanyReport.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -62,7 +63,7 @@ export const EnterpriseIntercompanyReport = ({ className, data, ...props }: Ente
 
         console.log('handleCellClick:', { columnType, item, storageIds: item.storageIds, finalEnterpriseId });
 
-        showMessage('Маълумот юкланмокда. Кутуб туринг', 'warm', setMainData);
+        showMessage(t("Маълумот юкланмокда. Кутуб туринг"), 'warm', setMainData);
 
         try {
             const config = {
@@ -424,7 +425,7 @@ export const EnterpriseIntercompanyReport = ({ className, data, ...props }: Ente
         } catch (error: any) {
             console.error('Ошибка при загрузке проводок:', error);
             if (setMainData) {
-                showMessage(error.message || 'Ошибка при загрузке проводок', 'error', setMainData);
+                showMessage(error.message || t("Ошибка при загрузке проводок"), 'error', setMainData);
             }
         }
     };
@@ -433,7 +434,7 @@ export const EnterpriseIntercompanyReport = ({ className, data, ...props }: Ente
         return (
             <div className={styles.container}>
                 <div className={styles.noData}>
-                    Нет данных для отображения
+                    {t("Нет данных для отображения")}
                 </div>
             </div>
         );
@@ -444,13 +445,13 @@ export const EnterpriseIntercompanyReport = ({ className, data, ...props }: Ente
             <table className={styles.table}>
                 <thead>
                     <tr>
-                        <th className={styles.enterpriseColumn}>Корхона</th>
-                        <th className={styles.numberColumn}>Пул олган</th>
-                        <th className={styles.numberColumn}>Материал ва хизмат олган</th>
-                        <th className={`${styles.numberColumn} ${styles.totalColumn}`}>Жами олгани</th>
-                        <th className={styles.numberColumn}>Материал ва хизмат берган</th>
-                        <th className={styles.numberColumn}>Пул берган</th>
-                        <th className={`${styles.numberColumn} ${styles.totalColumn}`}>Жами бергани</th>
+                        <th className={styles.enterpriseColumn}>{t("Корхона")}</th>
+                        <th className={styles.numberColumn}>{t("Пул олган")}</th>
+                        <th className={styles.numberColumn}>{t("Материал ва хизмат олган")}</th>
+                        <th className={`${styles.numberColumn} ${styles.totalColumn}`}>{t("Жами олгани")}</th>
+                        <th className={styles.numberColumn}>{t("Материал ва хизмат берган")}</th>
+                        <th className={styles.numberColumn}>{t("Пул берган")}</th>
+                        <th className={`${styles.numberColumn} ${styles.totalColumn}`}>{t("Жами бергани")}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -461,7 +462,7 @@ export const EnterpriseIntercompanyReport = ({ className, data, ...props }: Ente
                                 className={`${styles.numberColumn} ${item.receivedMoney !== 0 ? styles.clickable : ''}`}
                                 onDoubleClick={() => handleCellClick(item, 'receivedMoney', item.receivedMoney)}
                                 style={{ cursor: item.receivedMoney !== 0 ? 'pointer' : 'default' }}
-                                title={item.receivedMoney !== 0 ? 'Двойной клик для просмотра операций' : ''}
+                                title={item.receivedMoney !== 0 ? t("Двойной клик для просмотра операций") : ''}
                             >
                                 {formatNumber(item.receivedMoney)}
                             </td>
@@ -469,7 +470,7 @@ export const EnterpriseIntercompanyReport = ({ className, data, ...props }: Ente
                                 className={`${styles.numberColumn} ${item.receivedMaterials !== 0 ? styles.clickable : ''}`}
                                 onDoubleClick={() => handleCellClick(item, 'receivedMaterials', item.receivedMaterials)}
                                 style={{ cursor: item.receivedMaterials !== 0 ? 'pointer' : 'default' }}
-                                title={item.receivedMaterials !== 0 ? 'Двойной клик для просмотра операций' : ''}
+                                title={item.receivedMaterials !== 0 ? t("Двойной клик для просмотра операций") : ''}
                             >
                                 {formatNumber(item.receivedMaterials)}
                             </td>
@@ -478,7 +479,7 @@ export const EnterpriseIntercompanyReport = ({ className, data, ...props }: Ente
                                 className={`${styles.numberColumn} ${item.gaveMaterials !== 0 ? styles.clickable : ''}`}
                                 onDoubleClick={() => handleCellClick(item, 'gaveMaterials', item.gaveMaterials)}
                                 style={{ cursor: item.gaveMaterials !== 0 ? 'pointer' : 'default' }}
-                                title={item.gaveMaterials !== 0 ? 'Двойной клик для просмотра операций' : ''}
+                                title={item.gaveMaterials !== 0 ? t("Двойной клик для просмотра операций") : ''}
                             >
                                 {formatNumber(item.gaveMaterials)}
                             </td>
@@ -486,7 +487,7 @@ export const EnterpriseIntercompanyReport = ({ className, data, ...props }: Ente
                                 className={`${styles.numberColumn} ${item.gaveMoney !== 0 ? styles.clickable : ''}`}
                                 onDoubleClick={() => handleCellClick(item, 'gaveMoney', item.gaveMoney)}
                                 style={{ cursor: item.gaveMoney !== 0 ? 'pointer' : 'default' }}
-                                title={item.gaveMoney !== 0 ? 'Двойной клик для просмотра операций' : ''}
+                                title={item.gaveMoney !== 0 ? t("Двойной клик для просмотра операций") : ''}
                             >
                                 {formatNumber(item.gaveMoney)}
                             </td>
@@ -495,7 +496,7 @@ export const EnterpriseIntercompanyReport = ({ className, data, ...props }: Ente
                     ))}
                     {/* Итоговая строка */}
                     <tr className={styles.totalRow}>
-                        <td className={styles.enterpriseColumn}><strong>ИТОГО</strong></td>
+                        <td className={styles.enterpriseColumn}><strong>{t("ИТОГО")}</strong></td>
                         <td className={styles.numberColumn}>
                             <strong>{formatNumber(
                                 reportData.reduce((sum: number, item: EnterpriseIntercompanyReportItem) => sum + item.receivedMoney, 0)

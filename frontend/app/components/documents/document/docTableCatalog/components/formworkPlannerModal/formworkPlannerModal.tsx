@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import cn from 'classnames';
@@ -198,7 +199,7 @@ export default function FormworkPlannerModal({
 
   const handleSaveLayout = () => {
     setMainData?.('currentDocument', withFormworkLayout(currentDocument, currentLayoutWithResult()));
-    showMessage('Чизма ҳужжатга сақланди. Ҳужжатни сақлашни унутманг.', 'success', setMainData);
+    showMessage(t("Чизма ҳужжатга сақланди. Ҳужжатни сақлашни унутманг."), 'success', setMainData);
   };
 
   const handleApply = async () => {
@@ -243,20 +244,20 @@ export default function FormworkPlannerModal({
       <div className={styles.dialog}>
         <div className={styles.header}>
           <div>
-            <h3 className={styles.title}>Опалубка ҳисоблагичи</h3>
+            <h3 className={styles.title}>{t("Опалубка ҳисоблагичи")}</h3>
             <p className={styles.subtitle}>
-              Фундамент ўқ чизиқларини чизинг — программа склад қолдиғи бўйича щитлар тўпламини танлайди
+              {t("Фундамент ўқ чизиқларини чизинг — программа склад қолдиғи бўйича щитлар тўпламини танлайди")}
             </p>
           </div>
           <div className={styles.toolGroup}>
-            {loading && <span className={styles.hint}>Склад юкланмоқда…</span>}
+            {loading && <span className={styles.hint}>{t("Склад юкланмоқда…")}</span>}
             {!loading && (
               <span className={cn(styles.stockBadge, { [styles.stockBadgeUnknown]: !stockKnown })}>
-                {stockKnown ? `Склад: ${previewRows?.length ?? 0} позиция` : 'Склад қолдиғи номаълум'}
+                {stockKnown ? t("Склад: {{v0}} позиция", { v0: previewRows?.length ?? 0 }) : t("Склад қолдиғи номаълум")}
               </span>
             )}
             <button type="button" className={styles.toolBtn} onClick={loadPreview} disabled={loading}>
-              ↻ Склад
+              {t("↻ Склад")}
             </button>
           </div>
         </div>
@@ -270,7 +271,7 @@ export default function FormworkPlannerModal({
                   className={cn(styles.tierTab, { [styles.tierTabActive]: view === 'sketch' })}
                   onClick={() => setView('sketch')}
                 >
-                  Чизма
+                  {t("Чизма")}
                 </button>
                 <button
                   type="button"
@@ -278,7 +279,7 @@ export default function FormworkPlannerModal({
                   onClick={() => setView('scheme')}
                   disabled={!result}
                 >
-                  Жойлашув схемаси
+                  {t("Жойлашув схемаси")}
                 </button>
               </div>
               {view === 'scheme' && result && result.tiers.length > 1 && (
@@ -290,7 +291,7 @@ export default function FormworkPlannerModal({
                       className={cn(styles.tierTab, { [styles.tierTabActive]: tier === i })}
                       onClick={() => setTier(i)}
                     >
-                      Ярус {i + 1} · {h}
+                      {t("Ярус")} {i + 1} · {h}
                     </button>
                   ))}
                 </div>
@@ -320,10 +321,10 @@ export default function FormworkPlannerModal({
 
           <div className={styles.rightCol}>
             <div className={styles.card}>
-              <h4 className={styles.cardTitle}>Параметрлар</h4>
+              <h4 className={styles.cardTitle}>{t("Параметрлар")}</h4>
               <div className={styles.params}>
                 <label className={styles.paramField}>
-                  Лента эни, мм
+                  {t("Лента эни, мм")}
                   <input
                     value={stripDraft}
                     onChange={(e) => setStripDraft(e.target.value)}
@@ -333,7 +334,7 @@ export default function FormworkPlannerModal({
                   />
                 </label>
                 <label className={styles.paramField}>
-                  Баландлик, мм
+                  {t("Баландлик, мм")}
                   <input
                     value={heightDraft}
                     onChange={(e) => setHeightDraft(e.target.value)}
@@ -343,7 +344,7 @@ export default function FormworkPlannerModal({
                   />
                 </label>
                 <label className={styles.paramField}>
-                  Рухсат этилган зазор, мм
+                  {t("Рухсат этилган зазор, мм")}
                   <input
                     value={gapDraft}
                     onChange={(e) => setGapDraft(e.target.value)}
@@ -354,7 +355,7 @@ export default function FormworkPlannerModal({
                 </label>
               </div>
               <div className={styles.hint} style={{ marginTop: 8 }}>
-                Контурлар: {geometry.contours.length} · Грани: {geometry.faces.length} · Бурчаклар:{' '}
+                {t("Контурлар:")} {geometry.contours.length} {t("· Грани:")} {geometry.faces.length} {t("· Бурчаклар:")}{' '}
                 {geometry.corners.length}
                 {loadError ? ` · ${loadError}` : ''}
               </div>
@@ -367,16 +368,16 @@ export default function FormworkPlannerModal({
 
             <div className={styles.card}>
               <h4 className={styles.cardTitle}>
-                Опалубка элементлари
-                <span className={styles.hint}>{elements.length} та</span>
+                {t("Опалубка элементлари")}
+                <span className={styles.hint}>{elements.length} {t("та")}</span>
               </h4>
               {elements.length ? (
                 <table className={styles.table}>
                   <thead>
                     <tr>
-                      <th>Номи</th>
-                      <th>Ўлчам</th>
-                      {stockKnown && <th className={styles.num}>Қолдиқ</th>}
+                      <th>{t("Номи")}</th>
+                      <th>{t("Ўлчам")}</th>
+                      {stockKnown && <th className={styles.num}>{t("Қолдиқ")}</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -389,7 +390,7 @@ export default function FormworkPlannerModal({
                             : el.width
                               ? `${el.width}`
                               : el.norm
-                                ? `норма ${el.norm}`
+                                ? t("норма {{v0}}", { v0: el.norm })
                                 : ''}
                         </td>
                         {stockKnown && (
@@ -401,8 +402,7 @@ export default function FormworkPlannerModal({
                 </table>
               ) : (
                 <div className={styles.empty}>
-                  Справочникда опалубка элементлари топилмади. ТМБ (ускуна) карточкасида «Опалубка элементи» ва
-                  ўлчамларни киритинг.
+                  {t("Справочникда опалубка элементлари топилмади. ТМБ (ускуна) карточкасида «Опалубка элементи» ва\r\n                  ўлчамларни киритинг.")}
                 </div>
               )}
             </div>
@@ -415,20 +415,20 @@ export default function FormworkPlannerModal({
 
         <div className={styles.footer}>
           <button type="button" className={styles.btnPrimary} onClick={handleSolve} disabled={loading}>
-            Ҳисоблаш
+            {t("Ҳисоблаш")}
           </button>
           <button type="button" className={styles.btn} onClick={handleSaveLayout}>
-            Чизмани сақлаш
+            {t("Чизмани сақлаш")}
           </button>
           <button type="button" className={styles.btn} onClick={() => printFn()} disabled={!result}>
-            Схемани чоп этиш
+            {t("Схемани чоп этиш")}
           </button>
           <div className={styles.footerEnd}>
             <button type="button" className={styles.btn} onClick={onClose} disabled={applying}>
-              Ёпиш
+              {t("Ёпиш")}
             </button>
             <button type="button" className={styles.btnPrimary} onClick={handleApply} disabled={!canApply || applying}>
-              {applying ? 'Кўчирилмоқда…' : 'Ҳужжатга кўчириш'}
+              {applying ? t("Кўчирилмоқда…") : t("Ҳужжатга кўчириш")}
             </button>
           </div>
         </div>

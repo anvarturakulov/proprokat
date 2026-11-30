@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import type { ReactNode } from 'react';
 import styles from './contractFulfillment.module.css';
@@ -178,7 +179,7 @@ export function SaleDocCell({
       data-report-doc-anchor={saleDoc.id}
       className={styles.docLink}
       onClick={() => onOpen(saleDoc.id)}
-      title="Ҳужжатни очиш"
+      title={t("Ҳужжатни очиш")}
     >
       {`№${saleDoc.id} · ${date}`}
       {type ? `\n${type}` : ''}
@@ -205,13 +206,13 @@ function LineTable({
       </colgroup>
       <thead>
         <tr>
-          <th>Тури</th>
-          <th>Номенклатура</th>
-          <th>Сон</th>
-          <th>Нарх</th>
-          <th>Сумма</th>
-          <th>Реализация</th>
-          <th>Ижро</th>
+          <th>{t("Тури")}</th>
+          <th>{t("Номенклатура")}</th>
+          <th>{t("Сон")}</th>
+          <th>{t("Нарх")}</th>
+          <th>{t("Сумма")}</th>
+          <th>{t("Реализация")}</th>
+          <th>{t("Ижро")}</th>
         </tr>
       </thead>
       <tbody>{children}</tbody>
@@ -240,7 +241,7 @@ function ItemTable({
           </td>
           <td className={styles.center}>
             <span className={line.fulfilled ? styles.doneYes : styles.doneNo}>
-              {line.fulfilled ? 'Ҳа' : 'Йўқ'}
+              {line.fulfilled ? t("Ҳа") : t("Йўқ")}
             </span>
           </td>
         </tr>
@@ -258,7 +259,7 @@ export function ContractFulfillmentDetails({
 }) {
   return (
     <>
-      <div className={styles.blockTitle}>Буюртмалар</div>
+      <div className={styles.blockTitle}>{t("Буюртмалар")}</div>
       {row.orderLines?.length ? (
         <LineTable>
           {row.orderLines.map((line) => (
@@ -297,28 +298,28 @@ export function ContractFulfillmentDetails({
               </td>
               <td className={styles.center}>
                 <span className={line.fulfilled ? styles.doneYes : styles.doneNo}>
-                  {line.fulfilled ? 'Ҳа' : 'Йўқ'}
+                  {line.fulfilled ? t("Ҳа") : t("Йўқ")}
                 </span>
               </td>
             </tr>
           ))}
         </LineTable>
       ) : (
-        <div className={styles.emptyBlock}>Буюртмалар йўқ</div>
+        <div className={styles.emptyBlock}>{t("Буюртмалар йўқ")}</div>
       )}
 
-      <div className={styles.blockTitle}>ТМЦ</div>
+      <div className={styles.blockTitle}>{t("ТМЦ")}</div>
       {row.itemLines?.length ? (
         <ItemTable rows={row.itemLines} onOpen={onOpenDocument} />
       ) : (
-        <div className={styles.emptyBlock}>ТМЦ қаторлари йўқ</div>
+        <div className={styles.emptyBlock}>{t("ТМЦ қаторлари йўқ")}</div>
       )}
 
-      <div className={styles.blockTitle}>Хизматлар</div>
+      <div className={styles.blockTitle}>{t("Хизматлар")}</div>
       {row.serviceLines?.length ? (
         <ItemTable rows={row.serviceLines} onOpen={onOpenDocument} />
       ) : (
-        <div className={styles.emptyBlock}>Хизмат қаторлари йўқ</div>
+        <div className={styles.emptyBlock}>{t("Хизмат қаторлари йўқ")}</div>
       )}
     </>
   );

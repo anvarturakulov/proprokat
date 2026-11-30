@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo, useState, useCallback, useEffect, useRef } from 'react';
 import cn from 'classnames';
 import { Product, StockData } from '@/app/interfaces/product.interface';
@@ -53,7 +55,7 @@ export const ProductCatalogItem = memo<ProductCatalogItemProps>(({
   allowNegativeStock = false,
   catalogMode = 'add',
   isFocused = false,
-}) => {
+}) => { useLang();
   const [quantity, setQuantity] = useState(1);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const itemRef = useRef<HTMLDivElement>(null);
@@ -160,9 +162,9 @@ export const ProductCatalogItem = memo<ProductCatalogItemProps>(({
     const article = product.article?.trim();
     return (
       <div className={styles.itemMeta}>
-        <span>Арт.: {article || '—'}</span>
+        <span>{t("Арт.:")} {article || '—'}</span>
         <span className={styles.itemMetaSep}>·</span>
-        <span>Ед. изм.: {unitLabel}</span>
+        <span>{t("Ед. изм.:")} {unitLabel}</span>
       </div>
     );
   };
@@ -182,7 +184,7 @@ export const ProductCatalogItem = memo<ProductCatalogItemProps>(({
         <div className={styles.stockInfo}>
           <span className={styles.loadingStock}>
             <span className={styles.loadingDot}>●</span>
-            Колдик юкланмокда...
+            {t("Колдик юкланмокда...")}
           </span>
         </div>
       );
@@ -191,10 +193,10 @@ export const ProductCatalogItem = memo<ProductCatalogItemProps>(({
     return (
       <div className={styles.stockInfo}>
         <div className={styles.availableQuantity}>
-          Колдик: <span>{numberValue(stockData.availableQuantity)} {unitLabel}</span>
+          {t("Колдик:")} <span>{numberValue(stockData.availableQuantity)} {unitLabel}</span>
         </div>
         <div className={styles.availableQuantity}>
-          сумма:<span>{numberValue(stockData.availableSum)} сум</span>
+          {t("сумма:")}<span>{numberValue(stockData.availableSum)} {t("сум")}</span>
         </div>
         
       </div>
@@ -211,7 +213,7 @@ export const ProductCatalogItem = memo<ProductCatalogItemProps>(({
 
     return (
       <div className={styles.price}>
-        {numberValue(price)} сум
+        {numberValue(price)} {t("сум")}
       </div>
     );
   };
@@ -228,7 +230,7 @@ export const ProductCatalogItem = memo<ProductCatalogItemProps>(({
             className={styles.productImage}
             onClick={handleImageClick}
             style={{ cursor: 'zoom-in' }}
-            title={productImages.length > 1 ? `Клик для просмотра (${productImages.length} фото)` : 'Клик для увеличения'}
+            title={productImages.length > 1 ? t("Клик для просмотра ({{v0}} фото)", { v0: productImages.length }) : t("Клик для увеличения")}
             onError={(e) => {
               // Если изображение не загрузилось, показываем заглушку
               const target = e.target as HTMLImageElement;
@@ -268,7 +270,7 @@ export const ProductCatalogItem = memo<ProductCatalogItemProps>(({
             }}
             className={styles.addToOrderButton}
           >
-            Танлаш
+            {t("Танлаш")}
           </button>
         </div>
       );
@@ -285,7 +287,7 @@ export const ProductCatalogItem = memo<ProductCatalogItemProps>(({
             onClick={handleOpenProductModal}
             className={styles.addToOrderButton}
           >
-            Танлаш
+            {t("Танлаш")}
           </button>
         </div>
       );
@@ -327,7 +329,7 @@ export const ProductCatalogItem = memo<ProductCatalogItemProps>(({
               onClick={handleOpenProductModal}
               className={styles.addToOrderButton}
             >
-              Танлаш
+              {t("Танлаш")}
             </button>
           </div>
         );
@@ -344,7 +346,7 @@ export const ProductCatalogItem = memo<ProductCatalogItemProps>(({
               onClick={handleOpenProductModal}
               className={styles.addToOrderButton}
             >
-              Танлаш
+              {t("Танлаш")}
             </button>
           </div>
         );
@@ -366,7 +368,7 @@ export const ProductCatalogItem = memo<ProductCatalogItemProps>(({
               onClick={handleOpenProductModal}
               className={styles.addToOrderButton}
             >
-              Танлаш
+              {t("Танлаш")}
             </button>
           </div>
         );

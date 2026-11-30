@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useMemo, useState } from 'react';
 import { ClientDebitCreditProps } from './clientDebitCredit.props';
@@ -100,13 +101,13 @@ export const ClientDebitCredit = ({
   return (
     <div className={`${styles.container} ${className || ''}`} {...props}>
       <div className={styles.title}>
-        Дебитор / кредитор
+        {t("Дебитор / кредитор")}
         {enterpriseName ? ` — ${enterpriseName}` : ''}
       </div>
       <div className={styles.subtitle}>
         {showRental
-          ? 'Ижарада — очиқ партия, бу мижозларга қарз бўйича қўнғироқ қилманг'
-          : 'Таъминотчилар бўйича қолдиқ'}
+          ? t("Ижарада — очиқ партия, бу мижозларга қарз бўйича қўнғироқ қилманг")
+          : t("Таъминотчилар бўйича қолдиқ")}
       </div>
 
       <div className={styles.toolbar}>
@@ -116,59 +117,59 @@ export const ClientDebitCredit = ({
             className={`${styles.filterBtn} ${mode === 'clients' ? styles.filterBtnActive : ''}`}
             onClick={() => setMode('clients')}
           >
-            Мижозлар
+            {t("Мижозлар")}
           </button>
           <button
             type="button"
             className={`${styles.filterBtn} ${mode === 'suppliers' ? styles.filterBtnActive : ''}`}
             onClick={() => setMode('suppliers')}
           >
-            Таъминотчилар
+            {t("Таъминотчилар")}
           </button>
         </div>
         <input
           className={styles.search}
           value={query}
-          placeholder="Номи бўйича қидирув"
+          placeholder={t("Номи бўйича қидирув")}
           onChange={(event) => setQuery(event.target.value)}
         />
       </div>
 
       <div className={styles.summary}>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Сони</div>
+          <div className={styles.summaryLabel}>{t("Сони")}</div>
           <div className={styles.summaryValue}>{rows.length}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Дебет</div>
+          <div className={styles.summaryLabel}>{t("Дебет")}</div>
           <div className={styles.summaryValue}>{numberValue(totals.debit)}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Кредит</div>
+          <div className={styles.summaryLabel}>{t("Кредит")}</div>
           <div className={styles.summaryValue}>{numberValue(totals.credit)}</div>
         </div>
         {showRental ? (
           <div className={styles.summaryCard}>
-            <div className={styles.summaryLabel}>Ижарада</div>
+            <div className={styles.summaryLabel}>{t("Ижарада")}</div>
             <div className={styles.summaryValue}>{totals.rental}</div>
           </div>
         ) : null}
       </div>
 
       {!hasLoaded ? (
-        <div className={styles.empty}>Маълумот юкланмади</div>
+        <div className={styles.empty}>{t("Маълумот юкланмади")}</div>
       ) : rows.length === 0 ? (
-        <div className={styles.empty}>Маълумот топилмади</div>
+        <div className={styles.empty}>{t("Маълумот топилмади")}</div>
       ) : (
         <div className={styles.tableWrap}>
           <table className={styles.table}>
             <thead>
               <tr>
                 <th className={styles.numCol}>№</th>
-                <th className={styles.nameCol}>Номи</th>
-                <th className={styles.amountCol}>Дебет</th>
-                <th className={styles.amountCol}>Кредит</th>
-                {showRental ? <th className={styles.rentalCol}>Ижара</th> : null}
+                <th className={styles.nameCol}>{t("Номи")}</th>
+                <th className={styles.amountCol}>{t("Дебет")}</th>
+                <th className={styles.amountCol}>{t("Кредит")}</th>
+                {showRental ? <th className={styles.rentalCol}>{t("Ижара")}</th> : null}
               </tr>
             </thead>
             <tbody>
@@ -190,9 +191,9 @@ export const ClientDebitCredit = ({
                       {row.hasOpenRental ? (
                         <span
                           className={styles.badge}
-                          title="Очиқ партия — қўнғироқ қилманг"
+                          title={t("Очиқ партия — қўнғироқ қилманг")}
                         >
-                          Ижарада {numberValue(row.openRentalQty)}
+                          {t("Ижарада")} {numberValue(row.openRentalQty)}
                         </span>
                       ) : null}
                     </td>
@@ -203,7 +204,7 @@ export const ClientDebitCredit = ({
             <tfoot>
               <tr className={styles.footer}>
                 <td />
-                <td className={styles.nameCol}>Жами</td>
+                <td className={styles.nameCol}>{t("Жами")}</td>
                 <td className={styles.amountCol}>{numberValue(totals.debit)}</td>
                 <td className={styles.amountCol}>{numberValue(totals.credit)}</td>
                 {showRental ? <td /> : null}

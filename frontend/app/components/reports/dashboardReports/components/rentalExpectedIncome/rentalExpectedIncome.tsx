@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { RentalExpectedIncomeProps } from './rentalExpectedIncome.props';
@@ -131,24 +132,24 @@ export const RentalExpectedIncome = ({
   return (
     <div className={styles.container} {...props}>
       <div className={styles.title}>
-        Ижара — кутилаётган даромад
+        {t("Ижара — кутилаётган даромад")}
         {enterpriseName && <span> - {enterpriseName}</span>}
       </div>
 
       {reportData?.asOf ? (
         <div className={styles.subtitle}>
-          Ҳисоблаш вақти: {formatDisplayDateTime(reportData.asOf)}
-          {' — '}агар шу пайтда қайтарилса
+          {t("Ҳисоблаш вақти:")} {formatDisplayDateTime(reportData.asOf)}
+          {' — '}{t("агар шу пайтда қайтарилса")}
         </div>
       ) : (
         <div className={styles.subtitle}>
-          Кўрсатилган сана-вақтда мижоз қайтарса — ҳисобланган ижара даромади
+          {t("Кўрсатилган сана-вақтда мижоз қайтарса — ҳисобланган ижара даромади")}
         </div>
       )}
 
       <div className={styles.filters}>
         <label className={styles.dateLabel} htmlFor="rentalExpectedAsOf">
-          Сана ва вақт
+          {t("Сана ва вақт")}
         </label>
         <div className={styles.filtersRow}>
           <input
@@ -174,24 +175,24 @@ export const RentalExpectedIncome = ({
             onClick={loadData}
             disabled={loading}
           >
-            {loading ? 'Юкланмокда...' : 'ОК'}
+            {loading ? t("Юкланмокда...") : t("ОК")}
           </button>
         </div>
       </div>
 
       {error && <div className={styles.error}>{error}</div>}
-      {loading && <div className={styles.loading}>Маълумот юкланмокда...</div>}
+      {loading && <div className={styles.loading}>{t("Маълумот юкланмокда...")}</div>}
 
       {!loading && !error && reportData && clients.length === 0 && (
         <div className={styles.emptyMessage}>
-          Очиқ ижарадаги ускуналар топилмади
+          {t("Очиқ ижарадаги ускуналар топилмади")}
         </div>
       )}
 
       {!loading && clients.length > 0 && (
         <>
           <div className={styles.grandTotal}>
-            <span>Жами кутилаётган даромад</span>
+            <span>{t("Жами кутилаётган даромад")}</span>
             <span>{numberValue(reportData?.grandTotal ?? 0)}</span>
           </div>
 
@@ -205,12 +206,12 @@ export const RentalExpectedIncome = ({
                 <table className={styles.table}>
                   <thead>
                     <tr>
-                      <th>Ускуна</th>
-                      <th>Сони</th>
-                      <th>Ҳисоб бошланиши</th>
-                      <th>Соат</th>
-                      <th>Тариф / соат</th>
-                      <th>Даромад</th>
+                      <th>{t("Ускуна")}</th>
+                      <th>{t("Сони")}</th>
+                      <th>{t("Ҳисоб бошланиши")}</th>
+                      <th>{t("Соат")}</th>
+                      <th>{t("Тариф / соат")}</th>
+                      <th>{t("Даромад")}</th>
                     </tr>
                   </thead>
                   <tbody>

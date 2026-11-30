@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { checkBoxForReferenceProps } from './checkBoxForReference.props';
 import styles from './checkBoxForReference.module.css';
 import cn from 'classnames';
@@ -27,7 +28,7 @@ export const CheckBoxForReference = ({ className, checked, setCheckbox, label, i
                 checked={value}
                 id={id}
                 />
-            {label !='' && <label htmlFor={id} className={styles.label}>{label}</label>}
+            {label !='' && <label htmlFor={id} className={styles.label}>{t(label)}</label>}
         </div>
     );
 };

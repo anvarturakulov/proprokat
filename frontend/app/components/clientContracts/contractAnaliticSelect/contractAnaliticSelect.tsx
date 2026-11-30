@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import useSWR from 'swr';
@@ -77,20 +78,20 @@ export default function ContractAnaliticSelect({
                 disabled={disabled}
                 onClick={() => setOpen((v) => !v)}
             >
-                {value ? selectedName : 'Танланг…'}
+                {value ? selectedName : t("Танланг…")}
             </button>
             {open && (
                 <div className={styles.analiticDropdown}>
                     <input
                         className={styles.input}
                         autoFocus
-                        placeholder="Қидириш…"
+                        placeholder={t("Қидириш…")}
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />
                     <div className={styles.analiticList}>
                         {filtered.length === 0 && (
-                            <div className={styles.analiticEmpty}>Топилмади</div>
+                            <div className={styles.analiticEmpty}>{t("Топилмади")}</div>
                         )}
                         {filtered.map((r) => (
                             <button

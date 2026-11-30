@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 import { FinancialProps } from './financial.props';
 import styles from './financial.module.css';
 import { useEffect, useMemo } from 'react';
@@ -48,7 +49,7 @@ export const Financial = ({ className, data, ...props }: FinancialProps): JSX.El
   return (
     <>
       <div className={styles.title}>
-        Пул окими - умум корхона буйича
+        {t("Пул окими - умум корхона буйича")}
         {enterpriseName && <span> - {enterpriseName}</span>}
       </div>
 
@@ -59,23 +60,23 @@ export const Financial = ({ className, data, ...props }: FinancialProps): JSX.El
               <tr
                 onDoubleClick={() => setMainData && setMainData('currentFinancialInnerReportType', 'startBalans')}
               >
-                <td>Давр бошига колдик пуллар</td>
+                <td>{t("Давр бошига колдик пуллар")}</td>
                 <td className={styles.totalTd}>{numberValue(totals.startBalans)}</td>
               </tr>
               <tr>
-                <td>Пул кирими</td>
+                <td>{t("Пул кирими")}</td>
                 <td className={styles.totalTd}></td>
               </tr>
               <tr
                 onDoubleClick={() => setMainData && setMainData('currentFinancialInnerReportType', 'incomeFromClients')}
               >
-                <th>Корхонага кирган пул (мижозлардан) </th>
+                <th>{t("Корхонага кирган пул (мижозлардан)")} </th>
                 <th className={styles.totalTd}>{numberValue(totals.incomeFromClients)}</th>
               </tr>
               <tr
                 onDoubleClick={() => setMainData && setMainData('currentFinancialInnerReportType', 'incomeFromDepartments')}
               >
-                <th>Корхонага кирган пул (ички корхоналардан)</th>
+                <th>{t("Корхонага кирган пул (ички корхоналардан)")}</th>
                 <th className={styles.totalTd}>{numberValue(totals.incomeFromDepartments)}</th>
               </tr>
               {/* <tr
@@ -85,55 +86,55 @@ export const Financial = ({ className, data, ...props }: FinancialProps): JSX.El
                 <th className={styles.totalTd}>{numberValue(totals.incomeOther)}</th>
               </tr> */}
               <tr>
-                <td>Жами</td>
+                <td>{t("Жами")}</td>
                 <td className={styles.totalTd}>{numberValue(totals.incomeAll)}</td>
               </tr>
               <tr>
-                <td>Пул нимага харажат килинди</td>
+                <td>{t("Пул нимага харажат килинди")}</td>
                 <td className={styles.totalTd}></td>
               </tr>
               <tr
                 onDoubleClick={() => setMainData && setMainData('currentFinancialInnerReportType', 'outForZP')}
               >
-                <th>Ходимларга ойлик берилди</th>
+                <th>{t("Ходимларга ойлик берилди")}</th>
                 <th className={styles.totalTd}>{numberValue(totals.outForZP)}</th>
               </tr>
               <tr
                 onDoubleClick={() => setMainData && setMainData('currentFinancialInnerReportType', 'outForCharges')}
               >
-                <th>Корхона учун харажат килинди</th>
+                <th>{t("Корхона учун харажат килинди")}</th>
                 <th className={styles.totalTd}>{numberValue(totals.outForCharges)}</th>
               </tr>
               <tr
                 onDoubleClick={() => setMainData && setMainData('currentFinancialInnerReportType', 'outForSuppliers')}
               >
-                <th>Таъминотчиларга берилди</th>
+                <th>{t("Таъминотчиларга берилди")}</th>
                 <th className={styles.totalTd}>{numberValue(totals.outForSuppliers)}</th>
               </tr>
               <tr
                 onDoubleClick={() => setMainData && setMainData('currentFinancialInnerReportType', 'outForDepartments')}
               >
-                <th>Ички корхоналарга берилди</th>
+                <th>{t("Ички корхоналарга берилди")}</th>
                 <th className={styles.totalTd}>{numberValue(totals.outForDepartments)}</th>
               </tr>
               <tr
                 onDoubleClick={() => setMainData && setMainData('currentFinancialInnerReportType', 'outForFounders')}
               >
-                <th>Таъсисчига берилди</th>
+                <th>{t("Таъсисчига берилди")}</th>
                 <th className={styles.totalTd}>{numberValue(totals.outForFounders)}</th>
               </tr>
               <tr>
-                <td>Жами</td>
+                <td>{t("Жами")}</td>
                 <td className={styles.totalTd}>{numberValue(totals.outAll)}</td>
               </tr>
               <tr>
-                <td>Бугунги пулдан колди</td>
+                <td>{t("Бугунги пулдан колди")}</td>
                 <td className={styles.totalTd}>{numberValue((totals.incomeAll - totals.outAll)>0 ? (totals.incomeAll - totals.outAll): 0)}</td>
               </tr>
               <tr
                 onDoubleClick={() => setMainData && setMainData('currentFinancialInnerReportType', 'endBalans')}
               >
-                <td>Давр охирига колдик пул</td>
+                <td>{t("Давр охирига колдик пул")}</td>
                 <td className={styles.totalTd}>{numberValue(totals.endBalans)}</td>
               </tr>
             </thead>
@@ -143,8 +144,8 @@ export const Financial = ({ className, data, ...props }: FinancialProps): JSX.El
           <table className={styles.table}>
             <thead>
               <tr>
-                <td className={styles.innerName}>Номи</td>
-                <td className={styles.innerValue}>Сумма</td>
+                <td className={styles.innerName}>{t("Номи")}</td>
+                <td className={styles.innerValue}>{t("Сумма")}</td>
               </tr>
               {innerValues.map((element: any, index: number) => (
                 <tr key={index}>
@@ -153,7 +154,7 @@ export const Financial = ({ className, data, ...props }: FinancialProps): JSX.El
                 </tr>
               ))}
               <tr>
-                <td className={styles.innerName}>Жами</td>
+                <td className={styles.innerName}>{t("Жами")}</td>
                 <td className={styles.totalTd}>{numberValue(total(currentFinancialInnerReportType, financialData))}</td>
               </tr>
             </thead>

@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { CheckBoxInFooterProps, ValuesToJournalCheckboxs } from './checkBoxInFooter.props';
 import styles from './checkBoxInFooter.module.css';
 import cn from 'classnames';
@@ -29,7 +30,7 @@ export const CheckBoxInFooter = ({ className, id, label, ...props }: CheckBoxInF
                 checked={journalChechboxs[id]}
                 id={id}
                 />
-            {label !='' && <label htmlFor={id} className={styles.label}>{label}</label>}
+            {label !='' && <label htmlFor={id} className={styles.label}>{t(label)}</label>}
         </div>
     );
 };

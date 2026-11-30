@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useState } from 'react';
 import useSWR from 'swr';
@@ -56,22 +57,22 @@ export default function ContractOrderPickerModal({
     return (
         <div className={styles.overlay} onClick={(e) => e.target === e.currentTarget && onClose()}>
             <div className={styles.dialog} onClick={(e) => e.stopPropagation()}>
-                <h3 className={styles.title}>Буюртмани танланг</h3>
+                <h3 className={styles.title}>{t("Буюртмани танланг")}</h3>
                 <div className={styles.body}>
-                    {error && <div className={styles.empty}>Юклашда хатолик</div>}
-                    {!data && !error && <div className={styles.empty}>Юкланмоқда…</div>}
+                    {error && <div className={styles.empty}>{t("Юклашда хатолик")}</div>}
+                    {!data && !error && <div className={styles.empty}>{t("Юкланмоқда…")}</div>}
                     {orders && orders.length === 0 && (
-                        <div className={styles.empty}>Мавжуд буюртмалар йўқ</div>
+                        <div className={styles.empty}>{t("Мавжуд буюртмалар йўқ")}</div>
                     )}
                     {orders && orders.length > 0 && (
                         <table className={styles.table}>
                             <thead>
                                 <tr>
-                                    <th>Рақам</th>
-                                    <th>Маҳсулот</th>
-                                    <th>Босқич</th>
-                                    <th>Сана</th>
-                                    <th>Жами</th>
+                                    <th>{t("Рақам")}</th>
+                                    <th>{t("Маҳсулот")}</th>
+                                    <th>{t("Босқич")}</th>
+                                    <th>{t("Сана")}</th>
+                                    <th>{t("Жами")}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -106,7 +107,7 @@ export default function ContractOrderPickerModal({
                                         </td>
                                         <td>
                                             {order.total != null
-                                                ? `${order.total.toLocaleString('ru-RU')} сўм`
+                                                ? t("{{v0}} сўм", { v0: order.total.toLocaleString('ru-RU') })
                                                 : '—'}
                                         </td>
                                     </tr>
@@ -121,11 +122,11 @@ export default function ContractOrderPickerModal({
                         className={styles.btnPrimary}
                         onClick={() => setShowNewOrderForm(true)}
                     >
-                        + Янги буюртма
+                        {t("+ Янги буюртма")}
                     </button>
                     <div className={styles.footerEnd}>
                         <button type="button" className={styles.btn} onClick={onClose}>
-                            Бекор қилиш
+                            {t("Бекор қилиш")}
                         </button>
                     </div>
                 </div>

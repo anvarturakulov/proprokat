@@ -29,6 +29,10 @@
     padding: 10px;
 }
 
+.langSwitch {
+    margin-bottom: 8px;
+}
+
 .footer.collapsed .itemBox {
     justify-content: center;
     gap: 0;

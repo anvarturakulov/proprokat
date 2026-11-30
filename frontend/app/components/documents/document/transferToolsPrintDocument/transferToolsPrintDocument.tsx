@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React, { forwardRef } from 'react';
 import {
@@ -83,40 +84,40 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
             margin: '0 0 12px',
           }}
         >
-          Ускуналарни топшириш кабул килиш далолатномаси
+          {t("Ускуналарни топшириш кабул килиш далолатномаси")}
         </h2>
-        <p style={{ textAlign: 'center' }}>Асос: {contractBasis || '—'}</p>
+        <p style={{ textAlign: 'center' }}>{t("Асос:")} {contractBasis || '—'}</p>
         <p>
-          Руйхатга куйиш санаси: {formatDisplayDateTime(document.date)}
+          {t("Руйхатга куйиш санаси:")} {formatDisplayDateTime(document.date)}
           <span style={{ marginLeft: 40 }}>
-            Ижарани хисоблаш санаси: {settlementDate}
+            {t("Ижарани хисоблаш санаси:")} {settlementDate}
           </span>
         </p>
-        <p>Мижоз: {clientName || '—'}</p>
-        <p>Тариф: {getRentTariffTypeLabel(document.docValues?.rentTariffType)}</p>
+        <p>{t("Мижоз:")} {clientName || '—'}</p>
+        <p>{t("Тариф:")} {getRentTariffTypeLabel(document.docValues?.rentTariffType)}</p>
         <p>
-          Кунлик ижара: {numberValue(totalDailyRent)} сўм
+          {t("Кунлик ижара:")} {numberValue(totalDailyRent)} {t("сўм")}
           <span style={{ marginLeft: 40 }}>
-            Доставка: {numberValue(deliverySum)} сўм
+            {t("Доставка:")} {numberValue(deliverySum)} {t("сўм")}
           </span>
           {defectCost > 0 && (
             <span style={{ marginLeft: 40 }}>
-              Брак буйича харажатлар: {numberValue(defectCost)} сўм
+              {t("Брак буйича харажатлар:")} {numberValue(defectCost)} {t("сўм")}
             </span>
           )}
         </p>
-        <p>Корхона тел.: +99899-262-6989, +998 95 090 04 25</p>
+        <p>{t("Корхона тел.: +99899-262-6989, +998 95 090 04 25")}</p>
         {toolItems.length > 0 && (
           <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: compact ? 8 : 16 }}>
             <thead>
               <tr>
                 <th style={thCenter}>№</th>
-                <th style={thCenter}>Номи</th>
-                <th style={thCenter}>Миқдор</th>
-                <th style={thCenter}>Кунлик тариф</th>
-                <th style={thCenter}>Кунлик ижара</th>
-                <th style={thCenter}>Ускуна нархи</th>
-                <th style={thCenter}>Берилаётган ускуналар киймати</th>
+                <th style={thCenter}>{t("Номи")}</th>
+                <th style={thCenter}>{t("Миқдор")}</th>
+                <th style={thCenter}>{t("Кунлик тариф")}</th>
+                <th style={thCenter}>{t("Кунлик ижара")}</th>
+                <th style={thCenter}>{t("Ускуна нархи")}</th>
+                <th style={thCenter}>{t("Берилаётган ускуналар киймати")}</th>
               </tr>
             </thead>
             <tbody>
@@ -145,7 +146,7 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
             <tfoot>
               <tr>
                 <td style={cellBorder} colSpan={2}>
-                  Жами
+                  {t("Жами")}
                 </td>
                 <td style={cellCenter}>{numberValue(totalCount)}</td>
                 <td style={cellRight} />
@@ -159,16 +160,16 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
         {saleItems.length > 0 && (
           <>
             <h3 style={{ marginTop: compact ? 12 : 24 }}>
-              Ускуналарга кушимча бериладиган товарлар
+              {t("Ускуналарга кушимча бериладиган товарлар")}
             </h3>
             <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 8 }}>
               <thead>
                 <tr>
                   <th style={thCenter}>№</th>
-                  <th style={thCenter}>Номи</th>
-                  <th style={thCenter}>Миқдор</th>
-                  <th style={thCenter}>Нарх</th>
-                  <th style={thCenter}>Сумма</th>
+                  <th style={thCenter}>{t("Номи")}</th>
+                  <th style={thCenter}>{t("Миқдор")}</th>
+                  <th style={thCenter}>{t("Нарх")}</th>
+                  <th style={thCenter}>{t("Сумма")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -189,12 +190,12 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
                 ))}
               </tbody>
             </table>
-            <p style={{ marginTop: 8 }}>Жами товар: {numberValue(saleTotal)} сўм</p>
+            <p style={{ marginTop: 8 }}>{t("Жами товар:")} {numberValue(saleTotal)} {t("сўм")}</p>
           </>
         )}
         {paymentParts.length > 0 && (
           <div style={{ marginTop: 12 }}>
-            <p style={{ marginBottom: 4 }}>Мижоз туловлари</p>
+            <p style={{ marginBottom: 4 }}>{t("Мижоз туловлари")}</p>
             <p>{paymentParts.join('   |   ')}</p>
           </div>
         )}
@@ -219,7 +220,7 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
           }}
         >
           <span>{topshirdimLine}</span>
-          <span>Кабул килдим: _______________</span>
+          <span>{t("Кабул килдим: _______________")}</span>
         </div>
       </div>
     );

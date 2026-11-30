@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { SelectForReferencesProps } from './selectForReferences.props';
 import styles from './selectForReferences.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -61,7 +62,7 @@ export const SelectForReferences = ({
 
     return (
         <div className={styles.box}>
-            {label !== '' && <div className={styles.label}>{label}</div>}
+            {label !== '' && <div className={styles.label}>{t(label)}</div>}
             <select
                 className={cn(styles.select, className)}
                 value={selectValue}
@@ -70,7 +71,7 @@ export const SelectForReferences = ({
                 {...props}
             >
                 <option value={ROOT_VALUE} className={styles.chooseMe} key={-1}>
-                    Бирламчи элемент (папка ичида эмас)
+                    {t("Бирламчи элемент (папка ичида эмас)")}
                 </option>
                 {folderOptions.map((item: ReferenceModel) => (
                     <option className={styles.option} key={item.id} value={String(item.id)}>

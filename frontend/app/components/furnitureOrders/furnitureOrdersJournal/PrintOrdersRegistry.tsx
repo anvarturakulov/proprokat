@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { forwardRef } from 'react';
 import {
@@ -39,7 +40,7 @@ export const PrintOrdersRegistry = forwardRef<HTMLDivElement, PrintOrdersRegistr
             <div ref={ref} className={styles.printContainer}>
                 <div className={styles.header}>
                     <div className={styles.title}>
-                        Мебельное производство — Реестр заявок ({stageFilterLabel})
+                        {t("Мебельное производство — Реестр заявок (")}{stageFilterLabel})
                     </div>
                     <div className={styles.dateRange}>{dateRangeText}</div>
                 </div>
@@ -48,15 +49,15 @@ export const PrintOrdersRegistry = forwardRef<HTMLDivElement, PrintOrdersRegistr
                     <thead>
                         <tr>
                             <th>№</th>
-                            <th>Рақам</th>
-                            <th>Тип</th>
-                            <th>Мижоз</th>
-                            <th>Маҳсулот</th>
-                            <th>Этап</th>
-                            <th>Сана</th>
-                            <th>Муддат</th>
-                            <th>Жами</th>
-                            <th>Изоҳ</th>
+                            <th>{t("Рақам")}</th>
+                            <th>{t("Тип")}</th>
+                            <th>{t("Мижоз")}</th>
+                            <th>{t("Маҳсулот")}</th>
+                            <th>{t("Этап")}</th>
+                            <th>{t("Сана")}</th>
+                            <th>{t("Муддат")}</th>
+                            <th>{t("Жами")}</th>
+                            <th>{t("Изоҳ")}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -81,9 +82,9 @@ export const PrintOrdersRegistry = forwardRef<HTMLDivElement, PrintOrdersRegistr
                     </tbody>
                     <tfoot>
                         <tr className={styles.footerRow}>
-                            <td colSpan={8}>Жами заявкалар: {safeOrders.length}</td>
+                            <td colSpan={8}>{t("Жами заявкалар:")} {safeOrders.length}</td>
                             <td className={styles.sumCell} colSpan={2}>
-                                Жами сумма: {totalSum.toLocaleString()}
+                                {t("Жами сумма:")} {totalSum.toLocaleString()}
                             </td>
                         </tr>
                     </tfoot>

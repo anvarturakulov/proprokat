@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { Fragment, useState } from 'react';
 import { numberValue } from '@/app/service/common/converters';
@@ -35,8 +36,8 @@ export const MaterialPlanning = ({
   if (!values) {
     return (
       <div className={styles.container} {...props}>
-        <div className={styles.title}>Материаллар режалаштириш</div>
-        <div className={styles.emptyMessage}>Маълумотлар юкланмоқда</div>
+        <div className={styles.title}>{t("Материаллар режалаштириш")}</div>
+        <div className={styles.emptyMessage}>{t("Маълумотлар юкланмоқда")}</div>
       </div>
     );
   }
@@ -45,9 +46,9 @@ export const MaterialPlanning = ({
     return (
       <div className={styles.container} {...props}>
         <div className={styles.title}>
-          Материаллар режалаштириш (Омбор қолдиғи санаси: {stockDateLabel})
+          {t("Материаллар режалаштириш (Омбор қолдиғи санаси:")} {stockDateLabel})
         </div>
-        <div className={styles.emptyMessage}>Маълумот топилмади</div>
+        <div className={styles.emptyMessage}>{t("Маълумот топилмади")}</div>
       </div>
     );
   }
@@ -67,7 +68,7 @@ export const MaterialPlanning = ({
   return (
     <div className={styles.container} {...props}>
       <div className={styles.title}>
-        Материаллар режалаштириш (Омбор қолдиғи санаси: {stockDateLabel})
+        {t("Материаллар режалаштириш (Омбор қолдиғи санаси:")} {stockDateLabel})
       </div>
 
       <table className={styles.table}>
@@ -75,14 +76,14 @@ export const MaterialPlanning = ({
           <tr>
             <th className={`${styles.center} ${styles.indexCol}`}>№</th>
             <th className={`${styles.center} ${styles.plusCol}`}>+</th>
-            <th>Материал</th>
-            <th>Артикул</th>
-            <th className={styles.unitCol}>Улч. бир.</th>
-            <th className={styles.numeric}>Колдик</th>
-            <th className={styles.numeric}>Заказдаги сон</th>
-            <th className={styles.numeric}>Сарфланган</th>
-            <th className={styles.numeric}>Заказлар буйича талаб</th>
-            <th className={styles.numeric}>Фарк</th>
+            <th>{t("Материал")}</th>
+            <th>{t("Артикул")}</th>
+            <th className={styles.unitCol}>{t("Улч. бир.")}</th>
+            <th className={styles.numeric}>{t("Колдик")}</th>
+            <th className={styles.numeric}>{t("Заказдаги сон")}</th>
+            <th className={styles.numeric}>{t("Сарфланган")}</th>
+            <th className={styles.numeric}>{t("Заказлар буйича талаб")}</th>
+            <th className={styles.numeric}>{t("Фарк")}</th>
           </tr>
         </thead>
         <tbody>
@@ -134,14 +135,14 @@ export const MaterialPlanning = ({
                           <tr>
                             <th className={`${styles.center} ${styles.indexCol}`}>№</th>
                             <th className={styles.plusCol}></th>
-                            <th>Заказ</th>
-                            <th>Мижоз</th>
+                            <th>{t("Заказ")}</th>
+                            <th>{t("Мижоз")}</th>
                             <th className={styles.unitCol}></th>
-                            <th>Махсулот</th>
-                            <th className={styles.numeric}>Заказдаги сон</th>
-                            <th className={styles.numeric}>Сарфланган</th>
-                            <th className={styles.numeric}>Заказлар буйича талаб</th>
-                            <th>Топшириш санаси</th>
+                            <th>{t("Махсулот")}</th>
+                            <th className={styles.numeric}>{t("Заказдаги сон")}</th>
+                            <th className={styles.numeric}>{t("Сарфланган")}</th>
+                            <th className={styles.numeric}>{t("Заказлар буйича талаб")}</th>
+                            <th>{t("Топшириш санаси")}</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -161,7 +162,7 @@ export const MaterialPlanning = ({
                                     {orderIndex + 1}
                                   </td>
                                   <td className={styles.plusCol}></td>
-                                  <td>{order.orderNumber || `Заказ ${order.orderId}`}</td>
+                                  <td>{order.orderNumber || t("Заказ {{v0}}", { v0: order.orderId })}</td>
                                   <td>{order.clientName || '-'}</td>
                                   <td className={styles.unitCol}></td>
                                   <td>{order.productName || '-'}</td>
@@ -181,7 +182,7 @@ export const MaterialPlanning = ({
                           ) : (
                             <tr>
                               <td colSpan={10} className={styles.center}>
-                                Нет детализации по заказам
+                                {t("Нет детализации по заказам")}
                               </td>
                             </tr>
                           )}
@@ -198,10 +199,10 @@ export const MaterialPlanning = ({
 
       {totals && (
         <div className={styles.overallTotals}>
-          Жами: Омбор {numberValue(totals.stockTotal ?? 0)} | Талаб{' '}
-          {numberValue(totals.requiredTotal ?? 0)} | Сарф{' '}
-          {numberValue(totals.consumedTotal ?? 0)} | Қолдиқ талаб{' '}
-          {numberValue(totals.remainingRequiredTotal ?? 0)} | Баланс{' '}
+          {t("Жами: Омбор")} {numberValue(totals.stockTotal ?? 0)} {t("| Талаб")}{' '}
+          {numberValue(totals.requiredTotal ?? 0)} {t("| Сарф")}{' '}
+          {numberValue(totals.consumedTotal ?? 0)} {t("| Қолдиқ талаб")}{' '}
+          {numberValue(totals.remainingRequiredTotal ?? 0)} {t("| Баланс")}{' '}
           {numberValue(totals.balanceAfterCoverage ?? 0)}
         </div>
       )}

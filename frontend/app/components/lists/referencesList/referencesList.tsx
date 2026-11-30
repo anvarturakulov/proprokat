@@ -1,4 +1,6 @@
 'use client'
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t, getLang } from '@/app/i18n/t';
 import React, { useEffect, useMemo, memo, useState, useRef, useCallback } from 'react';
 import cn from 'classnames';
 import { useAppContext } from '@/app/context/app.context';
@@ -59,7 +61,7 @@ function flattenVisibleTree(nodes: TreeNode[], openFolders: Set<number>): TreeNo
   return out;
 }
 
-const ReferencesList = memo<ReferencesListProps>(({className, ...props}): JSX.Element => {
+const ReferencesList = memo<ReferencesListProps>(({className, ...props}): JSX.Element => { useLang();
     
     const {mainData, setMainData} = useAppContext();
     const { showReferenceWindow, selectedEnterpriseId } = mainData.reference;
@@ -344,24 +346,24 @@ const ReferencesList = memo<ReferencesListProps>(({className, ...props}): JSX.El
     const handleExportBasisTest = useCallback(() => {
         const count = exportBasisTestMaterialsXml(sortedData as ReferenceModel[]);
         if (count === 0) {
-            showMessage('Нет материалов для экспорта (typeTMZ=MATERIAL с артикулом)', 'warm', setMainData);
+            showMessage(t("Нет материалов для экспорта (typeTMZ=MATERIAL с артикулом)"), 'warm', setMainData);
             return;
         }
         showMessage(
-            `Скачан basis-materials-test.xml (${count} материал${count === 1 ? '' : 'а'} из справочника)`,
+            `Скачан basis-materials-test.xml (${count} материал${count === 1 ? '' : t("а")} из справочника)`,
             'success',
             setMainData,
         );
-    }, [sortedData, setMainData]);
+    }, [sortedData, setMainData, getLang()]);
 
     const handleExportBasisAll = useCallback(() => {
         const count = exportBasisAllMaterialsXml(sortedData as ReferenceModel[]);
         if (count === 0) {
-            showMessage('Нет материалов для экспорта (typeTMZ=MATERIAL с артикулом)', 'warm', setMainData);
+            showMessage(t("Нет материалов для экспорта (typeTMZ=MATERIAL с артикулом)"), 'warm', setMainData);
             return;
         }
-        showMessage(`Экспортировано материалов: ${count}`, 'success', setMainData);
-    }, [sortedData, setMainData]);
+        showMessage(t("Экспортировано материалов: {{v0}}", { v0: count }), 'success', setMainData);
+    }, [sortedData, setMainData, getLang()]);
 
     const [usageModal, setUsageModal] = useState<{
         itemName: string;
@@ -373,7 +375,7 @@ const ReferencesList = memo<ReferencesListProps>(({className, ...props}): JSX.El
         try {
             const usage = await ReferencesService.getReferenceUsage(item.id, token);
             if (usage.counts.total === 0) {
-                showMessage(`"${item.name}" учун боғланишлар топилмади`, 'success', setMainData);
+                showMessage(t("\"{{v0}}\" учун боғланишлар топилмади", { v0: item.name }), 'success', setMainData);
                 return;
             }
             setUsageModal({ itemName: item.name, usage });
@@ -381,54 +383,54 @@ const ReferencesList = memo<ReferencesListProps>(({className, ...props}): JSX.El
             const message = error instanceof Error ? error.message : 'Боғланишларни қидиришда хатолик';
             showMessage(message, 'error', setMainData);
         }
-    }, [token, setMainData]);
+    }, [token, setMainData, getLang()]);
 
     const handleDeletePermanent = useCallback(async (item: ReferenceModel) => {
         if (!token || !item.id) return;
-        const confirmed = window.confirm(`"${item.name}" ни базадан тўлиқ ўчиришни тасдиқлайсизми?\nТўлиқ ўчириш фақат боғланишлар бўлмаганда амалга оширилади.`);
+        const confirmed = window.confirm(t("\"{{v0}}\" ни базадан тўлиқ ўчиришни тасдиқлайсизми?\nТўлиқ ўчириш фақат боғланишлар бўлмаганда амалга оширилади.", { v0: item.name }));
         if (!confirmed) return;
         try {
             const usage = await ReferencesService.getReferenceUsage(item.id, token);
             if (!usage.canDelete) {
                 showMessage(
-                    `"${item.name}" ни ўчириб бўлмайди: боғланишлар мавжуд (${usage.counts.total})`,
+                    t("\"{{v0}}\" ни ўчириб бўлмайди: боғланишлар мавжуд ({{v1}})", { v0: item.name, v1: usage.counts.total }),
                     'error',
                     setMainData,
                 );
                 return;
             }
             await ReferencesService.deleteReferencePermanent(item.id, token);
-            showMessage(`"${item.name}" базадан тўлиқ ўчирилди`, 'success', setMainData);
+            showMessage(t("\"{{v0}}\" базадан тўлиқ ўчирилди", { v0: item.name }), 'success', setMainData);
             await mutate();
         } catch (error) {
             const message = error instanceof Error ? error.message : 'Справочникни ўчиришда хатолик';
             showMessage(message, 'error', setMainData);
         }
-    }, [token, mutate, setMainData]);
+    }, [token, mutate, setMainData, getLang()]);
 
     const handleMarkToDelete = useCallback(async (item: ReferenceModel) => {
         if (!token || !item.id) return;
         try {
             await ReferencesService.markToDelete(item.id, token);
-            showMessage(`"${item.name}" ўчиришга белгиланди`, 'success', setMainData);
+            showMessage(t("\"{{v0}}\" ўчиришга белгиланди", { v0: item.name }), 'success', setMainData);
             await mutate();
         } catch (error) {
             const message = error instanceof Error ? error.message : 'Справочникни ўчиришга белгилашда хатолик';
             showMessage(message, 'error', setMainData);
         }
-    }, [token, mutate, setMainData]);
+    }, [token, mutate, setMainData, getLang()]);
 
     const handleDuplicate = useCallback(async (item: ReferenceModel) => {
         if (!token || !item.id) return;
         try {
             await ReferencesService.duplicateReference(item.id, token);
-            showMessage(`"${item.name}" нусхаси яратилди`, 'success', setMainData);
+            showMessage(t("\"{{v0}}\" нусхаси яратилди", { v0: item.name }), 'success', setMainData);
             await mutate();
         } catch (error) {
             const message = error instanceof Error ? error.message : 'Справочникни нусхалашда хатолик';
             showMessage(message, 'error', setMainData);
         }
-    }, [token, mutate, setMainData]);
+    }, [token, mutate, setMainData, getLang()]);
 
     useEffect(() => {
         const wasOpen = prevShowReferenceWindowRef.current;
@@ -460,7 +462,7 @@ const ReferencesList = memo<ReferencesListProps>(({className, ...props}): JSX.El
             >
                 {!canViewList ? (
                     <p style={{ padding: '24px', color: '#b91c1c' }}>
-                        Ушбу справочникни кўриш учун рухсатингиз йўқ.
+                        {t("Ушбу справочникни кўриш учун рухсатингиз йўқ.")}
                     </p>
                 ) : (!isValidReferenceType || isLoadingData || isLoadingReferences) ? (
                     <LoadingIco className={loadingStyles.loadingIco} />
@@ -516,7 +518,7 @@ const ReferencesList = memo<ReferencesListProps>(({className, ...props}): JSX.El
                                         colSpan={20}
                                         className={styles.searchEmpty}
                                     >
-                                        {isTMZList ? 'Товарлар топилмади' : 'Маълумот топилмади'}
+                                        {isTMZList ? t("Товарлар топилмади") : t("Маълумот топилмади")}
                                     </td>
                                 </tr>
                             ) : (

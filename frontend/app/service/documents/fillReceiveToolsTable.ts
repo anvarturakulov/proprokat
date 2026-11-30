@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { DocumentModel } from '@/app/interfaces/document.interface';
 import { fetchReceiveToolsPreview } from '@/app/service/documents/fetchReceiveToolsPreview';
 import { buildReceiveToolsReturnRow, getReceiveToolsReturnDateTime } from '@/app/service/documents/receiveToolsRent';
@@ -25,8 +26,8 @@ export const fillReceiveToolsTable = async (
   if (!clientId || !returnDateTime || (!isSublease && !warehouseId)) {
     showMessage(
       isSublease
-        ? 'Клиент и дата возврата обязательны'
-        : 'Клиент, склад и дата возврата обязательны',
+        ? t("Клиент и дата возврата обязательны")
+        : t("Клиент, склад и дата возврата обязательны"),
       'error',
       setMainData,
     );
@@ -34,14 +35,14 @@ export const fillReceiveToolsTable = async (
   }
 
   const hasExistingRows = hasFilledTableRows(currentDocument.docTableItems);
-  if (hasExistingRows && !window.confirm(FILL_RECEIVE_TOOLS_CONFIRM)) {
+  if (hasExistingRows && !window.confirm(t(FILL_RECEIVE_TOOLS_CONFIRM))) {
     return;
   }
 
   try {
     const returnRows = await fetchReceiveToolsPreview(currentDocument, token, enterpriseId);
     if (!returnRows.length) {
-      showMessage('У клиента нет открытых ускуналар', 'error', setMainData);
+      showMessage(t("У клиента нет открытых ускуналар"), 'error', setMainData);
       return;
     }
 
@@ -57,7 +58,7 @@ export const fillReceiveToolsTable = async (
     });
   } catch (error: any) {
     showMessage(
-      error?.response?.data?.message || error.message || 'Ошибка',
+      error?.response?.data?.message || error.message || t("Ошибка"),
       'error',
       setMainData,
     );

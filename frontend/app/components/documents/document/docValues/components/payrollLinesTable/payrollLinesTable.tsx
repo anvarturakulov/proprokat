@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { useEffect, useRef, useState } from 'react';
 import useSWR from 'swr';
 import { useAppContext } from '@/app/context/app.context';
@@ -125,15 +126,15 @@ export const PayrollLinesTable = (): JSX.Element => {
   return (
     <div className={styles.wrap}>
       <div className={styles.head}>
-        <div className={styles.title}>Тўлов ведомости</div>
-        <span className={styles.chip}>Жами {linesTotal.toLocaleString('ru-RU')}</span>
+        <div className={styles.title}>{t("Тўлов ведомости")}</div>
+        <span className={styles.chip}>{t("Жами")} {linesTotal.toLocaleString('ru-RU')}</span>
       </div>
       <div className={styles.tableWrap}>
         <table className={styles.table}>
           <thead>
             <tr>
-              <th>Ходим</th>
-              <th className={styles.colSum}>Сумма</th>
+              <th>{t("Ходим")}</th>
+              <th className={styles.colSum}>{t("Сумма")}</th>
               <th className={styles.colDel}></th>
             </tr>
           </thead>
@@ -141,7 +142,7 @@ export const PayrollLinesTable = (): JSX.Element => {
             {lines.length === 0 && (
               <tr>
                 <td className={styles.empty} colSpan={3}>
-                  Қаторлар йўқ
+                  {t("Қаторлар йўқ")}
                 </td>
               </tr>
             )}
@@ -156,7 +157,7 @@ export const PayrollLinesTable = (): JSX.Element => {
                       patchLine(index, { analiticId: Number(event.target.value) || 0 })
                     }
                   >
-                    <option value={0}>Ходимни танланг</option>
+                    <option value={0}>{t("Ходимни танланг")}</option>
                     {workerOptions.map((item) => (
                       <option key={item.id} value={item.id}>
                         {item.name}
@@ -176,7 +177,7 @@ export const PayrollLinesTable = (): JSX.Element => {
                     type="button"
                     className={styles.remove}
                     disabled={locked}
-                    title="Ўчириш"
+                    title={t("Ўчириш")}
                     onClick={() => updateDocument(lines.filter((_, lineIndex) => lineIndex !== index))}
                   >
                     ×
@@ -204,7 +205,7 @@ export const PayrollLinesTable = (): JSX.Element => {
           }
         >
           <span className={styles.addPlus}>+</span>
-          Қатор қўшиш
+          {t("Қатор қўшиш")}
         </button>
       )}
     </div>

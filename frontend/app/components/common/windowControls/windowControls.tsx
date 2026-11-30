@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import styles from './windowControls.module.css';
 import { IconClose, IconMinimize } from './icons';
@@ -19,8 +20,8 @@ export function WindowControls({ onMinimize, onClose, className, disabled }: Win
           className={`${styles.btn} ${styles.minimizeBtn}`}
           onClick={onMinimize}
           disabled={disabled}
-          title="Свернуть"
-          aria-label="Свернуть"
+          title={t("Свернуть")}
+          aria-label={t("Свернуть")}
         >
           <IconMinimize />
         </button>
@@ -30,8 +31,8 @@ export function WindowControls({ onMinimize, onClose, className, disabled }: Win
         className={`${styles.btn} ${styles.closeBtn}`}
         onClick={onClose}
         disabled={disabled}
-        title="Закрыть"
-        aria-label="Закрыть"
+        title={t("Закрыть")}
+        aria-label={t("Закрыть")}
       >
         <IconClose />
       </button>

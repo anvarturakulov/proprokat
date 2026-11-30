@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import styles from '../docTableCatalog.module.css';
@@ -29,7 +31,7 @@ const TableHeader = memo<TableHeaderProps>(({
   hasIncomeItems,
   isCalculating,
   ...props 
-}) => {
+}) => { useLang();
   const osOutDocTypes: DocumentType[] = [
     DocumentType.AmortizasiyaOS,
     DocumentType.LeaveOS,
@@ -98,7 +100,7 @@ const TableHeader = memo<TableHeaderProps>(({
     <div className={cn(styles.boxHeader, styles.titleBox, {})}>
       <div className={styles.title}>
         <CartIco className={styles.icoCart}/>
-        <div className={styles.titleText}>{title}</div>
+        <div className={styles.titleText}>{t(title)}</div>
       </div>
       {
         docStatus == DocSTATUS.OPEN && isDocumentReady && (
@@ -108,7 +110,7 @@ const TableHeader = memo<TableHeaderProps>(({
                 className={styles.importBtn}
                 onClick={onImportProducts}
                 >
-                📥 Импорт товаров
+                {t("📥 Импорт товаров")}
               </button>
             )}
             {/* Кнопка "Заполнить по норме" скрыта для ComeProduct — материалы вносятся вручную */}
@@ -118,7 +120,7 @@ const TableHeader = memo<TableHeaderProps>(({
                 onClick={onCalculateMaterials}
                 disabled={isCalculating}
                 >
-{isCalculating ? '⏳ Рассчитываем...' : '🧮 Заполнить материалы'}
+{isCalculating ? t("⏳ Рассчитываем...") : t("🧮 Заполнить материалы")}
               </button>
             )}
             {isTransferToolsToClient && onOpenPicker && (
@@ -127,7 +129,7 @@ const TableHeader = memo<TableHeaderProps>(({
                 className={styles.actionBtn}
                 onClick={onOpenPicker}
               >
-                + Танлаб олиш
+                {t("+ Танлаб олиш")}
               </button>
             )}
             {(isTransferToolsToClient || isOrderToolsToClient) && onOpenFormwork && (
@@ -135,16 +137,16 @@ const TableHeader = memo<TableHeaderProps>(({
                 type="button"
                 className={styles.actionBtn}
                 onClick={onOpenFormwork}
-                title="Фундамент чизмаси бўйича опалубка тўпламини ҳисоблаш"
+                title={t("Фундамент чизмаси бўйича опалубка тўпламини ҳисоблаш")}
               >
-                ▦ Опалубка
+                {t("▦ Опалубка")}
               </button>
             )}
             <button 
               className={styles.addBtn}
               onClick={onOpenCatalog}
               >
-              {addButtonLabel}
+              {t(addButtonLabel)}
             </button>
           </div>
         )

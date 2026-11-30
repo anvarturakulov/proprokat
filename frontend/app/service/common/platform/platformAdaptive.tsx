@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import React from 'react';
 import { usePlatform } from '@/app/hooks/usePlatforms';
 
@@ -122,7 +123,7 @@ export const AdaptiveNavigation: React.FC<AdaptiveNavigationProps> = ({
       }}>
         {onBack && (
           <button onClick={onBack} style={{ padding: '5px 10px' }}>
-            ← Назад
+            {t("← Назад")}
           </button>
         )}
         {title && <h2>{title}</h2>}
@@ -152,7 +153,7 @@ export const AdaptiveAlert: React.FC<AdaptiveAlertProps> = ({
       showAlert(message);
     } else {
       // В браузере показываем обычное уведомление
-      alert(message);
+      alert(t(message));
     }
   };
 

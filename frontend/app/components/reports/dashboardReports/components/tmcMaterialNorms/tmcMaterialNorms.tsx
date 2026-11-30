@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { TmcMaterialNormsProps } from './tmcMaterialNorms.props';
 import styles from './tmcMaterialNorms.module.css';
 import { useEffect, useMemo } from 'react';
@@ -86,9 +87,9 @@ export const TmcMaterialNorms = ({className, data, currentSection, ...props }: T
                     <table className={styles.table}>
                         <thead>
                             <tr>
-                                <th className={styles.productColumn}>Махсулотлар</th>
+                                <th className={styles.productColumn}>{t("Махсулотлар")}</th>
                                 {materialsMap.map((material) => (
-                                    <th key={material.id} className={styles.materialColumn} title={material.unit ? `Ед. изм.: ${material.unit}` : ''}>
+                                    <th key={material.id} className={styles.materialColumn} title={material.unit ? t("Ед. изм.: {{v0}}", { v0: material.unit }) : ''}>
                                         <div className={styles.materialHeader}>
                                             <div>{material.name}</div>
                                             {material.unit && <div className={styles.materialUnit}>({material.unit})</div>}
@@ -128,7 +129,7 @@ export const TmcMaterialNorms = ({className, data, currentSection, ...props }: T
                 </div>
             ) : (
                 <div className={styles.emptyMessage}>
-                    Материаллар нормаси топилмади
+                    {t("Материаллар нормаси топилмади")}
                 </div>
             )}
        </>

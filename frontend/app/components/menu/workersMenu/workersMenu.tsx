@@ -18,6 +18,7 @@ import MiniJournal from '../../journals/miniJournal/miniJournal';
 import LoadingIco from '@/app/components/common/loading.svg'
 import loadingStyles from '@/app/components/common/loading.module.css'
 import { UserRoles } from '@/app/interfaces/user.interface';
+import { t } from '@/app/i18n/t';
 import { defaultDocument, defaultReportOptions } from '@/app/context/app.context.helpers.constants';
 import { getDefaultDocumentDateMs } from '@/app/utils/dateInput';
 import { Section } from '../../reports/dashboardReports/components/section/section';
@@ -96,7 +97,7 @@ export default function UserMenu({menuData, className, ...props}:UserMenuProps):
                                         onClick={() => onClickSubItem(elem.title, elem.description, elem.type, mainData)}
                                         key={elem.title}
                                     >
-                                        {elem.description? elem.description : elem.title}
+                                        {t(elem.description || elem.title)}
                                     </li>
                                 )
                             }

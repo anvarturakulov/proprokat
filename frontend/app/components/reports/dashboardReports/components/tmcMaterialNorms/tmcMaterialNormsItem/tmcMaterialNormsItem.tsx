@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { TmcMaterialNormsItemProps } from './tmcMaterialNormsItem.props';
 import styles from './tmcMaterialNormsItem.module.css';
 import { Htag } from '@/app/components';
@@ -26,9 +27,9 @@ export const TmcMaterialNormsItem = ({className, item,  ...props }: TmcMaterialN
                 </div>}
             </Htag>
             <div className={styles.row}>
-                <div className={cn(styles.title, styles.topRow)}>Материал номи</div>
-                <div className={cn(styles.title, styles.topRow, styles.value)}>Норма</div>
-                <div className={cn(styles.title, styles.topRow, styles.value)}>Ўлчов бирлиги</div>
+                <div className={cn(styles.title, styles.topRow)}>{t("Материал номи")}</div>
+                <div className={cn(styles.title, styles.topRow, styles.value)}>{t("Норма")}</div>
+                <div className={cn(styles.title, styles.topRow, styles.value)}>{t("Ўлчов бирлиги")}</div>
             </div>
             {
                 materialNorms.length > 0 ? (
@@ -45,7 +46,7 @@ export const TmcMaterialNormsItem = ({className, item,  ...props }: TmcMaterialN
                     })
                 ) : (
                     <div className={styles.emptyMessage}>
-                        Материаллар нормаси топилмади
+                        {t("Материаллар нормаси топилмади")}
                     </div>
                 )
             }

@@ -1,3 +1,4 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import { DOC_TABLE_LABELS } from '../constants/docTable.constants';
@@ -13,7 +14,7 @@ interface TableHeaderProps {
   };
 }
 
-const TableHeader = memo<TableHeaderProps>(({ tableState }) => {
+const TableHeader = memo<TableHeaderProps>(({ tableState }) => { useLang();
   const { hasWorkers, hasPartners, showBalance, hasCommentInTable, documentIsSaleType } = tableState;
 
   return (

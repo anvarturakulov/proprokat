@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { SvodProps } from './svod.props';
 import styles from './svod.module.css';
 import { useEffect, useMemo } from 'react';
@@ -18,7 +19,7 @@ export const Svod = ({className, data, ...props }: SvodProps) :JSX.Element => {
     if (!datas) {
         return (
             <div className={styles.title}>
-                Умум жамланма - маълумотлар топилмади
+                {t("Умум жамланма - маълумотлар топилмади")}
                 {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
         )
@@ -27,7 +28,7 @@ export const Svod = ({className, data, ...props }: SvodProps) :JSX.Element => {
     return (
        <>
             <div className={styles.title}>
-                Умум жамланма
+                {t("Умум жамланма")}
                 {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
             <div className={styles.box}>

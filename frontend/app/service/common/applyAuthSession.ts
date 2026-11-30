@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { User, workersUsersList } from '@/app/interfaces/user.interface';
 import { loadEnterpriseMenuConfig } from '../enterprises/loadEnterpriseMenuConfig';
 import { showMessage } from './showMessage';
@@ -9,7 +10,7 @@ export const applyAuthSession = async (
 ) => {
   if (workersUsersList.includes(user?.role)) {
     showMessage(
-      'Для рабочих ролей вход доступен только через Telegram Mini App',
+      t("Для рабочих ролей вход доступен только через Telegram Mini App"),
       'error',
       setMainData,
     );

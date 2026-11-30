@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useMemo, useState } from 'react';
 import useSWR from 'swr';
@@ -55,9 +56,9 @@ export default function CuttingBalancesJournal() {
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h2>Раскрой қолдиқлари</h2>
+                <h2>{t("Раскрой қолдиқлари")}</h2>
                 <button type="button" className={styles.refreshBtn} onClick={() => mutate()}>
-                    Янгилаш
+                    {t("Янгилаш")}
                 </button>
             </div>
 
@@ -68,13 +69,13 @@ export default function CuttingBalancesJournal() {
 
             <div className={styles.filters}>
                 <label className={styles.filterLabel}>
-                    Материал
+                    {t("Материал")}
                     <select
                         className={styles.select}
                         value={materialFilter}
                         onChange={e => setMaterialFilter(e.target.value)}
                     >
-                        <option value="">Барчаси</option>
+                        <option value="">{t("Барчаси")}</option>
                         {sheetMaterials.map(m => (
                             <option key={m.id} value={String(m.id)}>
                                 {m.article ? `${m.name} (${m.article})` : m.name}
@@ -84,12 +85,12 @@ export default function CuttingBalancesJournal() {
                 </label>
                 <label className={styles.checkboxLabel}>
                     <input type="checkbox" checked={showZero} onChange={e => setShowZero(e.target.checked)} />
-                    Нол қолдиқларни кўрсатиш
+                    {t("Нол қолдиқларни кўрсатиш")}
                 </label>
             </div>
 
-            {isLoading && <div className={styles.status}>Юкланмоқда...</div>}
-            {error && <div className={styles.statusError}>Хатолик: {String((error as Error).message ?? error)}</div>}
+            {isLoading && <div className={styles.status}>{t("Юкланмоқда...")}</div>}
+            {error && <div className={styles.statusError}>{t("Хатолик:")} {String((error as Error).message ?? error)}</div>}
 
             {!isLoading && !error && (
                 <div className={styles.tableWrap}>
@@ -97,17 +98,17 @@ export default function CuttingBalancesJournal() {
                         <thead>
                             <tr>
                                 <th>№</th>
-                                <th>Материал</th>
-                                <th>Узунлик (мм)</th>
-                                <th>Эни (мм)</th>
-                                <th>Қолдиқ (дона)</th>
+                                <th>{t("Материал")}</th>
+                                <th>{t("Узунлик (мм)")}</th>
+                                <th>{t("Эни (мм)")}</th>
+                                <th>{t("Қолдиқ (дона)")}</th>
                             </tr>
                         </thead>
                         <tbody>
                             {rows.length === 0 && (
                                 <tr>
                                     <td colSpan={5} className={styles.empty}>
-                                        Маълумот йўқ
+                                        {t("Маълумот йўқ")}
                                     </td>
                                 </tr>
                             )}

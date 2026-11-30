@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { CashOperationsItemProps } from './cashOperationsItem.props';
 import styles from './cashOperationsItem.module.css';
 import cn from 'classnames';
@@ -86,8 +87,8 @@ export const CashOperationsItem = ({className, item, references, ...props }: Cas
                         
             <div className={styles.sumBox}>
                 <div className={styles.row}>
-                    <div className={styles.title}>Бошлангич колдик</div>
-                    <div className={styles.value}>{item?.startBalans ? numberValue(item?.startBalans) : 'колдик мавжуд эмас'}</div>
+                    <div className={styles.title}>{t("Бошлангич колдик")}</div>
+                    <div className={styles.value}>{item?.startBalans ? numberValue(item?.startBalans) : t("колдик мавжуд эмас")}</div>
                 </div>
                 
                 {rows.length > 0 && (
@@ -96,13 +97,13 @@ export const CashOperationsItem = ({className, item, references, ...props }: Cas
                             <thead>
                                 <tr>
                                     <th className={styles.tableHeader}>№</th>
-                                    <th className={styles.tableHeader}>Сана</th>
-                                    <th className={styles.tableHeader}>Хужжат тури</th>
-                                    <th className={styles.tableHeader}>Объект</th>
-                                    <th className={styles.tableHeader}>Изох</th>
-                                    <th className={styles.tableHeader}>Фойдаланувчи</th>
-                                    <th className={styles.tableHeader}>Кирим</th>
-                                    <th className={styles.tableHeader}>Чиким</th>
+                                    <th className={styles.tableHeader}>{t("Сана")}</th>
+                                    <th className={styles.tableHeader}>{t("Хужжат тури")}</th>
+                                    <th className={styles.tableHeader}>{t("Объект")}</th>
+                                    <th className={styles.tableHeader}>{t("Изох")}</th>
+                                    <th className={styles.tableHeader}>{t("Фойдаланувчи")}</th>
+                                    <th className={styles.tableHeader}>{t("Кирим")}</th>
+                                    <th className={styles.tableHeader}>{t("Чиким")}</th>
 
                                 </tr>
                             </thead>
@@ -114,7 +115,7 @@ export const CashOperationsItem = ({className, item, references, ...props }: Cas
                                         data-report-doc-anchor={element?.docId || undefined}
                                         className={cn(styles.tableRow, { [styles.clickableRow]: !!element?.docId })}
                                         onDoubleClick={() => openDocument(element?.docId)}
-                                        title={element?.docId ? 'Хужжатни очиш (икки марта босинг)' : undefined}
+                                        title={element?.docId ? t("Хужжатни очиш (икки марта босинг)") : undefined}
                                     >
                                         <td className={cn(styles.tableCell, styles.number)}>{key+1}</td>
                                         <td className={cn(styles.tableCell, styles.date)}>{secondsToDateString(element?.date) || '-'}</td>
@@ -129,7 +130,7 @@ export const CashOperationsItem = ({className, item, references, ...props }: Cas
                             </tbody>
                             <tfoot>
                                 <tr className={cn(styles.tableRow, styles.totalRow)}>
-                                    <td className={cn(styles.tableCell, styles.total)} colSpan={6}>Жами</td>
+                                    <td className={cn(styles.tableCell, styles.total)} colSpan={6}>{t("Жами")}</td>
                                     <td className={cn(styles.tableCell, styles.total)}>
                                         {numberValue(
                                             item.results
@@ -156,14 +157,14 @@ export const CashOperationsItem = ({className, item, references, ...props }: Cas
 
                 {rows.length === 0 && (
                     <div className={styles.resultsTable}>
-                        <div className={styles.empty}>Маълумот мавжуд эмас</div>
+                        <div className={styles.empty}>{t("Маълумот мавжуд эмас")}</div>
                     </div>
                 )}
 
                 
                 <div className={styles.row}>
-                    <div className={styles.title}>Охирги колдик</div> 
-                    <div className={styles.value}>{item?.endBalans ? numberValue(item?.endBalans) : 'колдик мавжуд эмас'}</div>
+                    <div className={styles.title}>{t("Охирги колдик")}</div> 
+                    <div className={styles.value}>{item?.endBalans ? numberValue(item?.endBalans) : t("колдик мавжуд эмас")}</div>
                 </div>  
             </div>
             

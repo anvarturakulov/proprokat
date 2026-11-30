@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { AktSverkaProps } from './aktSverka.props';
 import styles from './aktSverka.module.css';
@@ -136,7 +137,7 @@ export const AktSverka = ({ className, ...props }: AktSverkaProps): JSX.Element 
     <div className={styles.container} {...props}>
       <div className={styles.titleRow}>
         <div className={styles.title}>
-          Солиштирма далолатнома
+          {t("Солиштирма далолатнома")}
           {enterpriseName && <span> - {enterpriseName}</span>}
         </div>
         {showBackToBalance && (
@@ -145,7 +146,7 @@ export const AktSverka = ({ className, ...props }: AktSverkaProps): JSX.Element 
             className={styles.backButton}
             onClick={handleBackToBalance}
           >
-            ← Баланс
+            {t("← Баланс")}
           </button>
         )}
       </div>
@@ -164,15 +165,15 @@ export const AktSverka = ({ className, ...props }: AktSverkaProps): JSX.Element 
           onClick={loadData}
           disabled={loading}
         >
-          {loading ? 'Юкланмокда...' : 'Янгилаш'}
+          {loading ? t("Юкланмокда...") : t("Янгилаш")}
         </button>
       </div>
 
       {error && <div className={styles.error}>{error}</div>}
-      {loading && <div className={styles.loading}>Маълумот юкланмокда...</div>}
+      {loading && <div className={styles.loading}>{t("Маълумот юкланмокда...")}</div>}
 
       {!loading && !error && reportData && values.length === 0 && (
-        <div className={styles.loading}>Маълумот мавжуд эмас</div>
+        <div className={styles.loading}>{t("Маълумот мавжуд эмас")}</div>
       )}
 
       {!loading && values.length > 0 && (

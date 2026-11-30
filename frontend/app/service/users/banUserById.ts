@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from '../common/showMessage';
 
@@ -23,7 +24,7 @@ export const banUserById = (
     axios.patch(uri, body, config)
       .then(function () {
         if (setMainData) {
-          showMessage(`${name} - холати узгартирилди`, 'success', setMainData);
+          showMessage(t("{{v0}} - холати узгартирилди", { v0: name }), 'success', setMainData);
           setMainData('updateDataForRefenceJournal', false);
         }
       })

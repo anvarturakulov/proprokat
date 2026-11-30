@@ -1,4 +1,6 @@
 'use client';
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 
 import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -85,7 +87,7 @@ export const JournalFilterModal = memo<JournalFilterModalProps>(function Journal
     analiticType,
     allDocumentsOrgOptions = [],
     enterprises = [],
-}) {
+}) { useLang();
     const [draft, setDraft] = useState<JournalFilterRule[]>(() =>
         rules.length ? rules.map((r) => ({ ...r })) : createDefaultJournalFilterRules(),
     );
@@ -171,15 +173,15 @@ export const JournalFilterModal = memo<JournalFilterModalProps>(function Journal
             >
                 <div className={styles.header}>
                     <div className={styles.title} id="journal-filter-title">
-                        Фильтр
+                        {t("Фильтр")}
                     </div>
-                    <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Закрыть">
+                    <button type="button" className={styles.closeBtn} onClick={onClose} aria-label={t("Закрыть")}>
                         ×
                     </button>
                 </div>
 
                 <div className={styles.tabs}>
-                    <div className={styles.tab}>Фильтр</div>
+                    <div className={styles.tab}>{t("Фильтр")}</div>
                 </div>
 
                 <div className={styles.body}>
@@ -187,9 +189,9 @@ export const JournalFilterModal = memo<JournalFilterModalProps>(function Journal
                         <thead>
                             <tr>
                                 <th className={styles.colCheck} />
-                                <th className={styles.colField}>Колонка</th>
-                                <th className={styles.colOp}>Условие</th>
-                                <th className={styles.colValue}>Значение</th>
+                                <th className={styles.colField}>{t("Колонка")}</th>
+                                <th className={styles.colOp}>{t("Условие")}</th>
+                                <th className={styles.colValue}>{t("Значение")}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -310,7 +312,7 @@ export const JournalFilterModal = memo<JournalFilterModalProps>(function Journal
                                                         })
                                                     }
                                                 >
-                                                    <option value="">Танланмаган</option>
+                                                    <option value="">{t("Танланмаган")}</option>
                                                     {enterpriseOptions.map((e) => (
                                                         <option key={e.id} value={e.id}>
                                                             {e.name}
@@ -332,7 +334,7 @@ export const JournalFilterModal = memo<JournalFilterModalProps>(function Journal
                                                         })
                                                     }
                                                 >
-                                                    <option value="">Танланмаган</option>
+                                                    <option value="">{t("Танланмаган")}</option>
                                                     {documentTypeOptions.map((opt) => (
                                                         <option key={opt.value} value={opt.value}>
                                                             {opt.label}
@@ -371,7 +373,7 @@ export const JournalFilterModal = memo<JournalFilterModalProps>(function Journal
                                                             ? allDocumentsOrgOptions
                                                             : undefined
                                                     }
-                                                    placeholder="Танланмаган"
+                                                    placeholder={t("Танланмаган")}
                                                 />
                                             ) : (
                                                 <input
@@ -405,17 +407,17 @@ export const JournalFilterModal = memo<JournalFilterModalProps>(function Journal
                         className={cn(styles.btn, styles.clearBtn)}
                         onClick={handleClear}
                     >
-                        Тозалаш
+                        {t("Тозалаш")}
                     </button>
                     <button type="button" className={styles.btn} onClick={onClose}>
-                        Отмена
+                        {t("Отмена")}
                     </button>
                     <button
                         type="button"
                         className={cn(styles.btn, styles.btnPrimary)}
                         onClick={handleApply}
                     >
-                        ОК
+                        {t("ОК")}
                     </button>
                 </div>
             </div>

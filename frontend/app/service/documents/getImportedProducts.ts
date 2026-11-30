@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from '../common/showMessage';
 
@@ -30,7 +31,7 @@ export const getImportedProducts = (
           resolve(response.data.data || []);
         } else {
           if (setMainData) {
-            showMessage(response.data.message || 'Ошибка при получении товаров', 'error', setMainData);
+            showMessage(response.data.message || t("Ошибка при получении товаров"), 'error', setMainData);
           }
           reject(new Error(response.data.message));
         }

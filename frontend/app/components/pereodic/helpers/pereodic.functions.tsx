@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { PereodicModel, ReferenceModel, TypePartners, TypeReference, TypeSECTION, TypeTMZ } from '@/app/interfaces/reference.interface';
 import { showMessage } from '@/app/service/common/showMessage';
 import { updateCreatePereodic } from '@/app/service/references/updateCreatePereodic';
@@ -20,7 +21,7 @@ export const onSubmit = (
 
     const {date, name, value, referenceId} = body
     if (!date || !value || !name || !referenceId) {
-        showMessage('Киритишда хатолик', 'error', setMainData);
+        showMessage(t("Киритишда хатолик"), 'error', setMainData);
         return
     }
     

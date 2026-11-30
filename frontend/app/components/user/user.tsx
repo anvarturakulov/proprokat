@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useEffect, useMemo, useState } from 'react';
 import { UserProps } from './user.props';
 import styles from './user.module.css';
@@ -101,7 +102,7 @@ export const User = ({ className, ...props }: UserProps) :JSX.Element => {
                 </div>
 
                 <div className={styles.nameBox}>
-                    <div>Калит суз</div>
+                    <div>{t("Калит суз")}</div>
                     <input value={body.password} type="text" id='password' className={styles.input} onChange={(e)=>changeElements(e)}/>
                 </div>
             </div> 
@@ -112,7 +113,7 @@ export const User = ({ className, ...props }: UserProps) :JSX.Element => {
             
             <div className={styles.box}>
                 <div className={styles.nameBox}>
-                    <div>Исми</div>
+                    <div>{t("Исми")}</div>
                     <input value={body.name} type="text" id='name' className={styles.input} onChange={(e)=>changeElements(e)}/>
                 </div>
                 <div></div>
@@ -125,7 +126,7 @@ export const User = ({ className, ...props }: UserProps) :JSX.Element => {
                         id='sectionId' 
                         className={styles.input} 
                         onChange={(e)=>changeElements(e)}
-                        placeholder="Танланмаган"
+                        placeholder={t("Танланмаган")}
                     />
                 </div>
                 )}
@@ -137,14 +138,14 @@ export const User = ({ className, ...props }: UserProps) :JSX.Element => {
                         id='telegramId'
                         className={styles.input}
                         onChange={(e)=>changeElements(e)}
-                        title="Для входа в dashboard нужен Start у бота кодов"
+                        title={t("Для входа в dashboard нужен Start у бота кодов")}
                     />
                 </div>
             </div>
 
             <div className={styles.box}>
                 <div className={styles.nameBox}>
-                    <div>Корхона</div>
+                    <div>{t("Корхона")}</div>
                     <select 
                         value={body.enterpriseId || ''} 
                         id='enterpriseId' 
@@ -157,7 +158,7 @@ export const User = ({ className, ...props }: UserProps) :JSX.Element => {
                             }));
                         }}
                     >
-                        <option value="">Танланмаган</option>
+                        <option value="">{t("Танланмаган")}</option>
                         {enterprises?.map((enterprise: any) => (
                             <option key={enterprise.id} value={enterprise.id}>
                                 {enterprise.name}
@@ -169,11 +170,11 @@ export const User = ({ className, ...props }: UserProps) :JSX.Element => {
 
             <div className={styles.box}>
                 <div className={styles.nameBox}>
-                    <div>Чеклов куйилганлик белгиси</div>
+                    <div>{t("Чеклов куйилганлик белгиси")}</div>
                     <input type='checkbox' id='banned' checked={body.banned} className={styles.input} onChange={(e)=>changeElements(e)}/>
                 </div>
                 <div className={styles.nameBox}>
-                    <div>Чеклов буйича изох</div>
+                    <div>{t("Чеклов буйича изох")}</div>
                     <input value={body.banReason} type="text" id='banReason' className={styles.input} onChange={(e)=>changeElements(e)}/>
                 </div>
             </div>
@@ -181,7 +182,7 @@ export const User = ({ className, ...props }: UserProps) :JSX.Element => {
             {!singleEnterpriseMode && (
             <div className={styles.box}>
                 <div className={styles.nameBox}>
-                    <div>Суперкасса (позволяет вводить справочники от имени других организаций)</div>
+                    <div>{t("Суперкасса (позволяет вводить справочники от имени других организаций)")}</div>
                     <input type='checkbox' id='superKassir' checked={body.superKassir || false} className={styles.input} onChange={(e)=>changeElements(e)}/>
                 </div>
             </div>
@@ -190,7 +191,7 @@ export const User = ({ className, ...props }: UserProps) :JSX.Element => {
             {!singleEnterpriseMode && (
             <div className={styles.box}>
                 <div className={styles.nameBox} style={{ width: '100%' }}>
-                    <div>Рухсат берилган омборхоналар (межпредприятийные документы учун)</div>
+                    <div>{t("Рухсат берилган омборхоналар (межпредприятийные документы учун)")}</div>
                     <div style={{ 
                         maxHeight: '200px', 
                         overflowY: 'auto', 
@@ -269,8 +270,8 @@ export const User = ({ className, ...props }: UserProps) :JSX.Element => {
                             isNewUser,
                             setMainData,
                             user?.token)}
-                >Саклаш</Button>
-            <Button appearance='ghost' onClick={() => cancelSubmitUser(setMainData)}>Бекор килиш</Button>
+                >{t("Саклаш")}</Button>
+            <Button appearance='ghost' onClick={() => cancelSubmitUser(setMainData)}>{t("Бекор килиш")}</Button>
         </div> 
     </div>   
     )

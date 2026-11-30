@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { Suspense } from 'react';
 import { fetchPublicCatalog } from './lib/fetchCatalog';
 import { getPublicCatalogApiBase } from './lib/getApiBase';
@@ -7,7 +8,7 @@ import styles from './catalog.module.css';
 function CatalogFallback() {
   return (
     <div className={styles.page}>
-      <p className={styles.muted}>Юкланмоқда…</p>
+      <p className={styles.muted}>{t("Юкланмоқда…")}</p>
     </div>
   );
 }

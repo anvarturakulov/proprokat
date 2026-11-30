@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { SelectReferenceProps } from './selectReference.props';
 import styles from './selectReference.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -334,7 +335,7 @@ export const SelectReference = ({ label, visible, typeReference , className, den
     
     return (
         <div className={cn(styles.box, className, { [styles.denseBox]: dense })}>
-            {label !='' && <div className={styles.label}>{label}</div>} 
+            {label !='' && <div className={styles.label}>{t(label)}</div>} 
             <div className={styles.customSelectContainer} ref={dropdownRef}>
                 <div 
                     className={cn(styles.customSelect, { [styles.dense]: dense })}
@@ -355,8 +356,8 @@ export const SelectReference = ({ label, visible, typeReference , className, den
                         })}
                         placeholder={
                             isOpen && typeReference === TypeReference.PARTNERS
-                                ? '+(комбинация), -(ёки), !(йук)...'
-                                : (selected || 'Выберите элемент...')
+                                ? t("+(комбинация), -(ёки), !(йук)...")
+                                : (selected || t("Выберите элемент..."))
                         }
                         value={isOpen ? searchTerm : selected}
                         onChange={(e) => setSearchTerm(e.target.value)}
@@ -380,7 +381,7 @@ export const SelectReference = ({ label, visible, typeReference , className, den
                                 })}
                                 onClick={handleDefaultOptionSelect}
                             >
-                                {'Танланмаган'}
+                                {t("Танланмаган")}
                             </div>
                             
                             {/* Специальная опция "Барчаси" для DEPARTMENTS */}
@@ -398,7 +399,7 @@ export const SelectReference = ({ label, visible, typeReference , className, den
                             
                             {/* Опции данных */}
                             {filteredData.length === 0 ? (
-                                <div className={styles.noResults}>Ничего не найдено</div>
+                                <div className={styles.noResults}>{t("Ничего не найдено")}</div>
                             ) : (
                                 filteredData.map((item: ReferenceModel) => {
                                     const optionLabel = typeReference === TypeReference.TMZ

@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { DocumentModel } from '@/app/interfaces/document.interface';
 import { showMessage } from '../common/showMessage';
@@ -11,11 +12,11 @@ export const fillAmortizasiyaOsTable = async (
   const senderId = currentDocument?.docValues?.senderId;
   const docDate = currentDocument?.date;
   if (!senderId || !docDate) {
-    showMessage('Склад (жунатувчи) ва санани танланг', 'error', setMainData);
+    showMessage(t("Склад (жунатувчи) ва санани танланг"), 'error', setMainData);
     return;
   }
   if (!enterpriseId) {
-    showMessage('Ташкилот танланмаган', 'error', setMainData);
+    showMessage(t("Ташкилот танланмаган"), 'error', setMainData);
     return;
   }
 
@@ -31,17 +32,17 @@ export const fillAmortizasiyaOsTable = async (
     );
     const lines = Array.isArray(data) ? data : [];
     if (!lines.length) {
-      showMessage('Амортизация учун ОС топилмади', 'error', setMainData);
+      showMessage(t("Амортизация учун ОС топилмади"), 'error', setMainData);
       return;
     }
     setMainData?.('currentDocument', {
       ...currentDocument,
       docTableItems: lines,
     });
-    showMessage(`${lines.length} та қатор тўлдирилди`, 'success', setMainData);
+    showMessage(t("{{v0}} та қатор тўлдирилди", { v0: lines.length }), 'success', setMainData);
   } catch (error: any) {
     showMessage(
-      error?.response?.data?.message || error.message || 'Хатолик',
+      error?.response?.data?.message || error.message || t("Хатолик"),
       'error',
       setMainData,
     );

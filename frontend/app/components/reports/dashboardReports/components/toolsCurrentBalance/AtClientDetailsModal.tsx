@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useEffect, useState } from 'react';
 import { useAppContext } from '@/app/context/app.context';
@@ -102,12 +103,12 @@ export function AtClientDetailsModal({
     <div className={styles.overlay} onClick={onClose}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.header}>
-          <h2>Мижозда қолдиқ: {titleParts.join(' ')}</h2>
+          <h2>{t("Мижозда қолдиқ:")} {titleParts.join(' ')}</h2>
           <button
             type="button"
             className={styles.closeButton}
             onClick={onClose}
-            aria-label="Ёпиш"
+            aria-label={t("Ёпиш")}
           >
             ×
           </button>
@@ -116,30 +117,30 @@ export function AtClientDetailsModal({
         <div className={styles.content}>
           <div className={styles.summary}>
             <span>
-              Қолдиқ вақти:{' '}
+              {t("Қолдиқ вақти:")}{' '}
               <strong>{formatDisplayDateTime(asOf) || '—'}</strong>
             </span>
             <span>
-              Омборда: <strong>{numberValue(warehouseQty)}</strong>
+              {t("Омборда:")} <strong>{numberValue(warehouseQty)}</strong>
             </span>
             <span>
-              Мижозда: <strong>{numberValue(atClientQty)}</strong>
+              {t("Мижозда:")} <strong>{numberValue(atClientQty)}</strong>
             </span>
           </div>
 
-          {loading && <div className={styles.loading}>Юкланмоқда...</div>}
+          {loading && <div className={styles.loading}>{t("Юкланмоқда...")}</div>}
 
           {error && (
             <div className={styles.error}>
               <p>{error}</p>
               <button type="button" onClick={loadDetails}>
-                Қайтиб уриниш
+                {t("Қайтиб уриниш")}
               </button>
             </div>
           )}
 
           {!loading && !error && data && data.clients.length === 0 && (
-            <div className={styles.empty}>Мижозда қолдиқ топилмади</div>
+            <div className={styles.empty}>{t("Мижозда қолдиқ топилмади")}</div>
           )}
 
           {!loading && !error && data && data.clients.length > 0 && (
@@ -147,10 +148,10 @@ export function AtClientDetailsModal({
               <thead>
                 <tr>
                   <th className={styles.center}>№</th>
-                  <th>Мижоз</th>
-                  <th className={styles.numeric}>Сони</th>
-                  <th className={styles.center}>Узатиш санаси</th>
-                  <th className={styles.center}>Хужжат</th>
+                  <th>{t("Мижоз")}</th>
+                  <th className={styles.numeric}>{t("Сони")}</th>
+                  <th className={styles.center}>{t("Узатиш санаси")}</th>
+                  <th className={styles.center}>{t("Хужжат")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -182,7 +183,7 @@ export function AtClientDetailsModal({
                         <td className={styles.center}>
                           {batch.settlementDate != null
                             ? formatDisplayDateOrDash(batch.settlementDate)
-                            : 'номаълум'}
+                            : t("номаълум")}
                         </td>
                         <td className={styles.center}>
                           {batch.transferDocId ? (
@@ -194,7 +195,7 @@ export function AtClientDetailsModal({
                                 e.stopPropagation();
                                 openTransferDocument(batch.transferDocId);
                               }}
-                              title="Узатиш хужжатини очиш"
+                              title={t("Узатиш хужжатини очиш")}
                             >
                               №{batch.transferDocId}
                             </button>
@@ -208,7 +209,7 @@ export function AtClientDetailsModal({
                 })}
                 <tr>
                   <td colSpan={2} className={styles.center}>
-                    <strong>Жами</strong>
+                    <strong>{t("Жами")}</strong>
                   </td>
                   <td className={styles.numeric}>
                     <strong>

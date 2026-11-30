@@ -1,4 +1,6 @@
 'use client'
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo, useRef } from 'react';
 import cn from 'classnames';
 import { DocumentModel, DocSTATUS } from '@/app/interfaces/document.interface';
@@ -35,7 +37,7 @@ export const GateIncomeTableRow = memo<GateIncomeTableRowProps>(({
     deleteItemDocument,
     getDocument,
     className
-}) => {
+}) => { useLang();
     const lastTapRef = useRef<number>(0);
 
     // Обработчик для touch-устройств (двойное касание)
@@ -101,11 +103,11 @@ export const GateIncomeTableRow = memo<GateIncomeTableRowProps>(({
                 [styles.proveden]: item.docStatus == DocSTATUS.PROVEDEN,
                 [styles.open]: item.docStatus == DocSTATUS.OPEN,
             })}>
-                {item.docStatus === DocSTATUS.PROVEDEN ? 'Проведен' : 
-                 item.docStatus === DocSTATUS.OPEN ? 'Открыт' : 
-                 item.docStatus === DocSTATUS.PENDING ? 'Ожидает' :
-                 item.docStatus === DocSTATUS.REJECTED ? 'Отклонен' :
-                 item.docStatus === DocSTATUS.DELETED ? 'Удален' : '-'}
+                {item.docStatus === DocSTATUS.PROVEDEN ? t("Проведен") : 
+                 item.docStatus === DocSTATUS.OPEN ? t("Открыт") : 
+                 item.docStatus === DocSTATUS.PENDING ? t("Ожидает") :
+                 item.docStatus === DocSTATUS.REJECTED ? t("Отклонен") :
+                 item.docStatus === DocSTATUS.DELETED ? t("Удален") : '-'}
             </td>
             <td>{getUserName(item.userId, mainData)}</td>
             <td className={styles.rowAction}>

@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useState } from 'react';
 import useSWR from 'swr';
@@ -77,7 +78,7 @@ const DocumentsJournal = ({
                             {showCount && (
                                 <span>
                                     {doc.count != null && Number.isFinite(Number(doc.count))
-                                        ? `${formatQty(Number(doc.count))} шт.`
+                                        ? t("{{v0}} шт.", { v0: formatQty(Number(doc.count)) })
                                         : '—'}
                                 </span>
                             )}
@@ -104,7 +105,7 @@ const PlanFactCollapse = ({
     onToggle: () => void;
 }) => {
     if (!progress.length) {
-        return <p className={styles.hint}>Нет строк плана по заказу.</p>;
+        return <p className={styles.hint}>{t("Нет строк плана по заказу.")}</p>;
     }
 
     return (
@@ -116,16 +117,16 @@ const PlanFactCollapse = ({
                 aria-expanded={expanded}
             >
                 {expanded ? '▾' : '▸'} {title}
-                <span className={styles.collapseMeta}>{progress.length} поз.</span>
+                <span className={styles.collapseMeta}>{progress.length} {t("поз.")}</span>
             </button>
             {expanded && (
                 <div className={styles.progressTable}>
                     <div className={styles.progressHead}>
-                        <span>ТМЗ</span>
-                        <span>Ед.</span>
-                        <span>Режа</span>
-                        <span>Списано</span>
-                        <span>Остаток</span>
+                        <span>{t("ТМЗ")}</span>
+                        <span>{t("Ед.")}</span>
+                        <span>{t("Режа")}</span>
+                        <span>{t("Списано")}</span>
+                        <span>{t("Остаток")}</span>
                     </div>
                     {progress.map((row) => {
                         const id = Number(row.materialId ?? row.halfstuffId);
@@ -138,7 +139,7 @@ const PlanFactCollapse = ({
                                 <span className={styles.materialName}>
                                     {row.name || (id ? `#${id}` : '—')}
                                     {isExtra && (
-                                        <span className={styles.addedBadge}>қўшилган</span>
+                                        <span className={styles.addedBadge}>{t("қўшилган")}</span>
                                     )}
                                 </span>
                                 <span data-label="Ед.">{row.unit || '—'}</span>
@@ -166,19 +167,19 @@ export default function OrderStoreWorkTab({ order, token }: Props) {
     );
 
     if (isLoading && !data) {
-        return <div className={styles.loading}>Юкланмоқда...</div>;
+        return <div className={styles.loading}>{t("Юкланмоқда...")}</div>;
     }
 
     if (error) {
         return (
             <div className={styles.error}>
-                {error instanceof Error ? error.message : 'Ошибка загрузки омбор ишлари'}
+                {error instanceof Error ? error.message : t("Ошибка загрузки омбор ишлари")}
             </div>
         );
     }
 
     if (!data) {
-        return <div className={styles.hint}>Маълумот йўқ</div>;
+        return <div className={styles.hint}>{t("Маълумот йўқ")}</div>;
     }
 
     const showMaterials =
@@ -210,18 +211,18 @@ export default function OrderStoreWorkTab({ order, token }: Props) {
             {showMaterials && (
                 <section className={styles.section}>
                     <h3 className={styles.sectionTitle}>
-                        {sectionSteps.materials}. Материалы
+                        {sectionSteps.materials}{t(". Материалы")}
                     </h3>
                     {data.materialWriteoffComplete && (
-                        <p className={styles.hint}>Списание материалов завершено по плану заказа.</p>
+                        <p className={styles.hint}>{t("Списание материалов завершено по плану заказа.")}</p>
                     )}
                     <DocumentsJournal
                         documents={data.materialWriteoffDocuments ?? []}
-                        title="Списанные документы"
+                        title={t("Списанные документы")}
                         emptyText="Списанных документов нет"
                     />
                     <PlanFactCollapse
-                        title="Запланировано / фактически списано"
+                        title={t("Запланировано / фактически списано")}
                         progress={data.materialWriteoffProgress ?? []}
                         expanded={materialsPlanOpen}
                         onToggle={() => setMaterialsPlanOpen((v) => !v)}
@@ -232,20 +233,20 @@ export default function OrderStoreWorkTab({ order, token }: Props) {
             {showHalfstuffs && (
                 <section className={styles.section}>
                     <h3 className={styles.sectionTitle}>
-                        {sectionSteps.halfstuffs}. Полуфабрикаты
+                        {sectionSteps.halfstuffs}{t(". Полуфабрикаты")}
                     </h3>
                     {data.halfstuffWriteoffComplete && (
                         <p className={styles.hint}>
-                            Списание полуфабрикатов завершено по плану заказа.
+                            {t("Списание полуфабрикатов завершено по плану заказа.")}
                         </p>
                     )}
                     <DocumentsJournal
                         documents={data.halfstuffWriteoffDocuments ?? []}
-                        title="Списанные документы"
+                        title={t("Списанные документы")}
                         emptyText="Списанных документов нет"
                     />
                     <PlanFactCollapse
-                        title="Запланировано / фактически списано"
+                        title={t("Запланировано / фактически списано")}
                         progress={data.halfstuffWriteoffProgress ?? []}
                         expanded={halfstuffsPlanOpen}
                         onToggle={() => setHalfstuffsPlanOpen((v) => !v)}
@@ -256,14 +257,14 @@ export default function OrderStoreWorkTab({ order, token }: Props) {
             {showReceipt && (
                 <section className={styles.section}>
                     <h3 className={styles.sectionTitle}>
-                        {sectionSteps.receipt}. Приход готовой продукции
+                        {sectionSteps.receipt}{t(". Приход готовой продукции")}
                     </h3>
                     {data.receiptComplete && (
-                        <p className={styles.hint}>Приход оформлен полностью.</p>
+                        <p className={styles.hint}>{t("Приход оформлен полностью.")}</p>
                     )}
                     <DocumentsJournal
                         documents={data.receiptDocuments ?? []}
-                        title="Документы прихода"
+                        title={t("Документы прихода")}
                         showCount
                         preferCostTotal
                         emptyText="Документов прихода нет"
@@ -274,14 +275,14 @@ export default function OrderStoreWorkTab({ order, token }: Props) {
             {showSale && (
                 <section className={styles.section}>
                     <h3 className={styles.sectionTitle}>
-                        {sectionSteps.sale}. Накладные
+                        {sectionSteps.sale}{t(". Накладные")}
                     </h3>
                     {data.saleComplete && (
-                        <p className={styles.hint}>Накладные оформлены полностью.</p>
+                        <p className={styles.hint}>{t("Накладные оформлены полностью.")}</p>
                     )}
                     <DocumentsJournal
                         documents={data.saleDocuments ?? []}
-                        title="Оформленные накладные"
+                        title={t("Оформленные накладные")}
                         showCount
                         emptyText="Накладных нет"
                     />
@@ -289,7 +290,7 @@ export default function OrderStoreWorkTab({ order, token }: Props) {
             )}
 
             {!showMaterials && !showHalfstuffs && !showReceipt && !showSale && (
-                <p className={styles.hint}>По этому заказу нет складских операций.</p>
+                <p className={styles.hint}>{t("По этому заказу нет складских операций.")}</p>
             )}
         </div>
     );

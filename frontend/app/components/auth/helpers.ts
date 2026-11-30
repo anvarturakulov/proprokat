@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { loginToApp, LoginResult } from "@/app/service/common/loginToApp";
 import { loginToAppTelegram } from "@/app/service/common/loginToAppTelegram";
 import { showMessage } from "@/app/service/common/showMessage";
@@ -37,7 +38,7 @@ export const loginByTelegram = (setMainData: Function | undefined) => {
       return loginToApp(body, setMainData)
     }
 
-    showMessage("Кириш учун маълумотларни киритинг", 'error', setMainData)
+    showMessage(t("Кириш учун маълумотларни киритинг"), 'error', setMainData)
     return 'error';
   }
 
@@ -47,7 +48,7 @@ export const onVerifyOtp = async (
   setMainData: Function | undefined,
 ): Promise<boolean> => {
   if (!email.trim() || !/^\d{6}$/.test(code.trim())) {
-    showMessage("Telegramдан келган 6 рақамли кодни киритинг", 'error', setMainData)
+    showMessage(t("Telegramдан келган 6 рақамли кодни киритинг"), 'error', setMainData)
     return false;
   }
   return verifyOtpToApp(email.trim(), code.trim(), setMainData);

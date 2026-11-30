@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import useSWR from 'swr';
 import cn from 'classnames';
@@ -41,7 +42,7 @@ export const ReferredByMediatorSelect = ({
 
   return (
     <div className={styles.box}>
-      <div className={styles.label}>Воситачи (ким орқали келган)</div>
+      <div className={styles.label}>{t("Воситачи (ким орқали келган)")}</div>
       <select
         className={cn(styles.select)}
         value={selectValue}

@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import TrashIco from '../ico/trash.svg';
@@ -54,7 +56,7 @@ const TableRow = memo<TableRowProps>(({
   onCopyToBrak,
   onCopyToSale,
   copyRemainQty,
-}) => {
+}) => { useLang();
   const effectiveDocIndex = documentRowIndex !== undefined ? documentRowIndex : index;
   const { showBalance, hasWorkers, documentIsSaleType, hasCommentInTable } = tableState;
   const { mainData } = useAppContext();
@@ -233,7 +235,7 @@ const TableRow = memo<TableRowProps>(({
           <div
             className={styles.icoCatalog}
             onClick={() => onOpenCatalogForRow!(effectiveDocIndex)}
-            title="Номенклатурани алмаштириш"
+            title={t("Номенклатурани алмаштириш")}
             role="button"
           >
             <CartIco />
@@ -247,16 +249,16 @@ const TableRow = memo<TableRowProps>(({
           <div className={cn(canCopyFromReturn && styles.productHoverZone)}>
             <div className={styles.productNameWrap}>
               <div className={styles.productName}>
-                {product?.name || `Товар ID: ${item.analiticId}`}
+                {product?.name || t("Товар ID: {{v0}}", { v0: item.analiticId })}
                 {isLeaveMaterial && (
                   <span className={styles.costPriceInName}>
-                    {` (колдик: ${formatNumberForDisplay(displayBalance)} ${unit})`}
+                    {t(" (колдик: {{v0}} {{v1}})", { v0: formatNumberForDisplay(displayBalance), v1: unit })}
                   </span>
                 )}
                 {!showOrderFillHints && (
                   <>
-                    <span className={styles.costPriceInName}>{`( т: ${numberValue(item.costPrice)}`}</span>
-                    <span className={styles.costPriceInName}>{` т.с: ${numberValue(item.costTotal)})`}</span>
+                    <span className={styles.costPriceInName}>{t("( т: {{v0}}", { v0: numberValue(item.costPrice) })}</span>
+                    <span className={styles.costPriceInName}>{t(" т.с: {{v0}})", { v0: numberValue(item.costTotal) })}</span>
                   </>
                 )}
               </div>
@@ -264,7 +266,7 @@ const TableRow = memo<TableRowProps>(({
             {(product?.article || canCopyFromReturn) && (
               <div className={styles.productSecondaryRow}>
                 {product?.article && (
-                  <div className={styles.productArticle}>Артикул: {product.article}</div>
+                  <div className={styles.productArticle}>{t("Артикул:")} {product.article}</div>
                 )}
                 {canCopyFromReturn && (
                   <div className={styles.copyActionsHover}>
@@ -275,9 +277,9 @@ const TableRow = memo<TableRowProps>(({
                         e.stopPropagation();
                         onCopyToBrak?.();
                       }}
-                      title="Бракга кўчириш"
+                      title={t("Бракга кўчириш")}
                     >
-                      → Брак
+                      {t("→ Брак")}
                     </button>
                     <button
                       type="button"
@@ -286,9 +288,9 @@ const TableRow = memo<TableRowProps>(({
                         e.stopPropagation();
                         onCopyToSale?.();
                       }}
-                      title="Мижозга сотишга кўчириш"
+                      title={t("Мижозга сотишга кўчириш")}
                     >
-                      → Сотиш
+                      {t("→ Сотиш")}
                     </button>
                   </div>
                 )}
@@ -298,9 +300,9 @@ const TableRow = memo<TableRowProps>(({
           {stockData && (
             <div className={styles.stockInfo}>
               <div className={styles.stockQuantity}>
-                Колдик: {formatNumberForDisplay(stockData.totalQuantity)} {product?.refValues?.unit || 'шт'}
+                {t("Колдик:")} {formatNumberForDisplay(stockData.totalQuantity)} {product?.refValues?.unit || t("шт")}
                 {stockData.totalQuantity > 0 && (
-                  <span className={styles.available}> (бўш: {formatNumberForDisplay(stockData.totalQuantity)} {product?.refValues?.unit || 'шт'})</span>
+                  <span className={styles.available}> {t("(бўш:")} {formatNumberForDisplay(stockData.totalQuantity)} {product?.refValues?.unit || t("шт")})</span>
                 )}
               </div>
               {/* Индикация состояния остатков */}
@@ -315,8 +317,8 @@ const TableRow = memo<TableRowProps>(({
                     {item.count > stockData.totalQuantity ? '⚠️' : '✅'}
                   </span>
                   {item.count > stockData.totalQuantity ? 
-                    `Зиёд булаяпти ${formatNumberForDisplay(item.count - stockData.totalQuantity)}` :
-                    `Мавжуд: ${formatNumberForDisplay(stockData.totalQuantity - item.count)}`
+                    t("Зиёд булаяпти {{v0}}", { v0: formatNumberForDisplay(item.count - stockData.totalQuantity) }) :
+                    t("Мавжуд: {{v0}}", { v0: formatNumberForDisplay(stockData.totalQuantity - item.count) })
                   }
                 </div>
               )}
@@ -354,20 +356,20 @@ const TableRow = memo<TableRowProps>(({
       <div className={styles.countWithPlanHint}>
         {isReturnTovarFromClient ? (
           <div className={styles.priceField}>
-            <span className={styles.priceFieldLabel}>Миқдор</span>
+            <span className={styles.priceFieldLabel}>{t("Миқдор")}</span>
             <InputInTableForNumbers nameControl='count' type='number' itemIndexInTable={effectiveDocIndex} />
           </div>
         ) : (
           <InputInTableForNumbers nameControl='count' type='number' itemIndexInTable={effectiveDocIndex} />
         )}
         {isOrderFillNoStock && (
-          <div className={styles.leaveMaterialPlanHint} title="Нет остатка на складе">
-            нет остатка (план: {formatNumberForDisplay(plannedCount!)})
+          <div className={styles.leaveMaterialPlanHint} title={t("Нет остатка на складе")}>
+            {t("нет остатка (план:")} {formatNumberForDisplay(plannedCount!)})
           </div>
         )}
         {isOrderFillCapped && (
-          <div className={styles.leaveMaterialPlanHint} title="Количество урезано по остатку">
-            план: {formatNumberForDisplay(plannedCount!)} → {formatNumberForDisplay(rowCount)}
+          <div className={styles.leaveMaterialPlanHint} title={t("Количество урезано по остатку")}>
+            {t("план:")} {formatNumberForDisplay(plannedCount!)} → {formatNumberForDisplay(rowCount)}
           </div>
         )}
       </div>
@@ -375,7 +377,7 @@ const TableRow = memo<TableRowProps>(({
         <>
           <InputInTableForNumbers nameControl='hourlyTariff' type='number' itemIndexInTable={effectiveDocIndex} />
           <div className={styles.totalField}>
-            {numberValue(item.dailyRent ?? 0)} / кун
+            {numberValue(item.dailyRent ?? 0)} {t("/ кун")}
           </div>
         </>
       )}
@@ -403,7 +405,7 @@ const TableRow = memo<TableRowProps>(({
         <>
           {isReturnTovarFromClient && (
             <div className={styles.priceField}>
-              <span className={styles.priceFieldLabel}>Таннарх</span>
+              <span className={styles.priceFieldLabel}>{t("Таннарх")}</span>
               <InputInTableForNumbers
                 nameControl="costPrice"
                 type="number"
@@ -419,14 +421,14 @@ const TableRow = memo<TableRowProps>(({
                 itemIndexInTable={effectiveDocIndex}
               />
               <div className={styles.totalField}>
-                {numberValue(item.total ?? 0)} сум
+                {numberValue(item.total ?? 0)} {t("сум")}
               </div>
             </>
           ) : (
             <>
               {isReturnTovarFromClient ? (
                 <div className={styles.priceField}>
-                  <span className={styles.priceFieldLabel}>Сотиш нархи</span>
+                  <span className={styles.priceFieldLabel}>{t("Сотиш нархи")}</span>
                   <InputInTableForNumbers
                     nameControl="price"
                     type="number"
@@ -444,11 +446,11 @@ const TableRow = memo<TableRowProps>(({
               
               {isPriceDisabled && !isReturnTovarFromClient ? (
                 <div className={styles.totalField}>
-                  {numberValue(item.total)} сум
+                  {numberValue(item.total)} {t("сум")}
                 </div>
               ) : isReturnTovarFromClient ? (
                 <div className={styles.priceField}>
-                  <span className={styles.priceFieldLabel}>Сотиш суммаси</span>
+                  <span className={styles.priceFieldLabel}>{t("Сотиш суммаси")}</span>
                   <InputInTableForNumbers
                     nameControl="total"
                     type="number"
@@ -472,11 +474,11 @@ const TableRow = memo<TableRowProps>(({
         className={styles.ico}
         onClick={() => {
           const productName = product?.name || `Товар ID: ${item.analiticId}`;
-          if (window.confirm(`Удалить "${productName}" Товарни хужжатдан учрайми?`)) {
+          if (window.confirm(t("Удалить \"{{v0}}\" Товарни хужжатдан учрайми?", { v0: productName }))) {
             onDelete(effectiveDocIndex);
           }
         }}
-        title="Товарни учириш"
+        title={t("Товарни учириш")}
       >
         <TrashIco />
       </div>

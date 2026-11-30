@@ -1,4 +1,5 @@
 'use client';
+import { t, getLang } from '@/app/i18n/t';
 
 import { useCallback } from 'react';
 import { InputForDateProps } from './inputForDate.props';
@@ -18,7 +19,7 @@ export const InputForDate = ({ label, id, className, ...props }: InputForDatePro
   const onCommit = useCallback(
     (parsed: number) => {
       if (id === 'orderTakingDate' && parsed < nowMs()) {
-        alert('Сана хато киритилди');
+        alert(t("Сана хато киритилди"));
         return;
       }
 
@@ -29,7 +30,7 @@ export const InputForDate = ({ label, id, className, ...props }: InputForDatePro
         });
       }
     },
-    [currentDocument, id, setMainData],
+    [currentDocument, id, setMainData, getLang()],
   );
 
   const { inputRef, defaultValue, handleChange, handleBlur, min, max } =
@@ -37,7 +38,7 @@ export const InputForDate = ({ label, id, className, ...props }: InputForDatePro
 
   return (
     <div className={styles.box}>
-      {label !== '' && <div className={styles.label}>{label}</div>}
+      {label !== '' && <div className={styles.label}>{t(label)}</div>}
       <input
         ref={inputRef}
         className={cn(className, styles.input)}

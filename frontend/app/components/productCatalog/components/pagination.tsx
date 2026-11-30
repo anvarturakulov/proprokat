@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import React from 'react';
 import cn from 'classnames';
 import styles from './pagination.module.css';
@@ -57,10 +58,10 @@ export const Pagination: React.FC<PaginationProps> = ({
     <nav
       className={cn(styles.pagination, className)}
       role="navigation"
-      aria-label="Навигация по страницам каталога"
+      aria-label={t("Навигация по страницам каталога")}
     >
       <div className={styles.paginationInfo}>
-        Показано {startItem}-{endItem} из {totalItems} товаров
+        {t("Показано")} {startItem}-{endItem} {t("из")} {totalItems} {t("товаров")}
       </div>
       
       <div className={styles.paginationControls}>
@@ -69,7 +70,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
         >
-          ← Предыдущая
+          {t("← Предыдущая")}
         </button>
 
         <div className={styles.pageNumbers}>
@@ -96,7 +97,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
         >
-          Следующая →
+          {t("Следующая →")}
         </button>
       </div>
     </nav>

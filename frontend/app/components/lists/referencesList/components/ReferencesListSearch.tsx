@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo, useCallback } from 'react';
 import { TypeReference } from '@/app/interfaces/reference.interface';
 import { TmzDictionarySelect } from '@/app/components/reference/tmzDictionarySelect/tmzDictionarySelect';
@@ -37,7 +39,7 @@ export const ReferencesListSearch = memo<ReferencesListSearchProps>(({
   onManufactureFilterChange,
   referenceEnterpriseId,
   resultCount,
-}) => {
+}) => { useLang();
   const handleArticleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     onArticleChange(e.target.value);
   }, [onArticleChange]);
@@ -54,7 +56,7 @@ export const ReferencesListSearch = memo<ReferencesListSearchProps>(({
         {isTMZList && (
           <input
             type="text"
-            placeholder="Артикул..."
+            placeholder={t("Артикул...")}
             value={articleValue}
             onChange={handleArticleChange}
             className={`${styles.searchInput} ${styles.searchInputArticle}`}
@@ -63,14 +65,14 @@ export const ReferencesListSearch = memo<ReferencesListSearchProps>(({
         )}
         <input
           type="text"
-          placeholder="Номи бўйича излаш (+(комбинация), -(ёки), !(йук))..."
+          placeholder={t("Номи бўйича излаш (+(комбинация), -(ёки), !(йук))...")}
           value={nameValue}
           onChange={handleNameChange}
           className={`${styles.searchInput} ${styles.searchInputName}`}
           autoComplete="off"
         />
         {hasQuery && resultCount != null && resultCount > 0 && (
-          <span className={styles.searchMeta}>Топилди: {resultCount}</span>
+          <span className={styles.searchMeta}>{t("Топилди:")} {resultCount}</span>
         )}
       </div>
       {isTMZList && (

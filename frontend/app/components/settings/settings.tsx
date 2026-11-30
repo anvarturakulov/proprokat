@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useEffect, useMemo, useState } from 'react';
 import { SettingsProps } from './settings.props';
 import styles from './settings.module.css';
@@ -155,7 +156,7 @@ export const Settings = ({ className, ...props }: SettingsProps) :JSX.Element =>
             
             <div className={styles.header}>
                 <h3 className={styles.title}>
-                    {isNewSetting ? 'Янги хусусият тузиш' : 'Хусусиятни таҳрирлаш'}
+                    {isNewSetting ? t("Янги хусусият тузиш") : t("Хусусиятни таҳрирлаш")}
                 </h3>
                 <WindowControls
                     onMinimize={handleMinimize}
@@ -174,18 +175,18 @@ export const Settings = ({ className, ...props }: SettingsProps) :JSX.Element =>
             />
 
             <div className={styles.typeSelector}>
-                <label className={styles.label}>Тип:</label>
+                <label className={styles.label}>{t("Тип:")}</label>
                 <select 
                     value={body.type} 
                     onChange={(e) => changeType(e.target.value as SettingType)}
                     className={styles.select}
                 >
-                    <option value={SettingType.STRING}>Строка</option>
-                    <option value={SettingType.NUMBER}>Число</option>
-                    <option value={SettingType.BOOLEAN}>Логический</option>
+                    <option value={SettingType.STRING}>{t("Строка")}</option>
+                    <option value={SettingType.NUMBER}>{t("Число")}</option>
+                    <option value={SettingType.BOOLEAN}>{t("Логический")}</option>
                     <option value={SettingType.JSON}>JSON</option>
-                    <option value={SettingType.ARRAY}>Массив</option>
-                    <option value={SettingType.DATE}>Дата</option>
+                    <option value={SettingType.ARRAY}>{t("Массив")}</option>
+                    <option value={SettingType.DATE}>{t("Дата")}</option>
                 </select>
             </div>
 
@@ -200,7 +201,7 @@ export const Settings = ({ className, ...props }: SettingsProps) :JSX.Element =>
                                 value: e.target.checked,
                             }))}
                         />
-                        Киймат
+                        {t("Киймат")}
                     </label>
                 </div>
             ) : (
@@ -248,13 +249,13 @@ export const Settings = ({ className, ...props }: SettingsProps) :JSX.Element =>
 
             {isAdminGlobal && (
                 <div className={styles.typeSelector}>
-                    <label className={styles.label}>Организация:</label>
+                    <label className={styles.label}>{t("Организация:")}</label>
                     <select
                         value={(body.enterpriseId ?? '').toString()}
                         onChange={(e) => changeEnterprise(e.target.value)}
                         className={styles.select}
                     >
-                        <option value=''>Глобальная настройка</option>
+                        <option value=''>{t("Глобальная настройка")}</option>
                         {enterprises.map((enterprise) => (
                             <option key={enterprise.id} value={enterprise.id}>
                                 {enterprise.name}
@@ -275,7 +276,7 @@ export const Settings = ({ className, ...props }: SettingsProps) :JSX.Element =>
                                 isPereodic: e.target.checked,
                             }))}
                         />
-                        Даврий (сана бўйича қийматлар)
+                        {t("Даврий (сана бўйича қийматлар)")}
                     </label>
                 </div>
             )}
@@ -297,13 +298,13 @@ export const Settings = ({ className, ...props }: SettingsProps) :JSX.Element =>
                         user?.enterpriseId ?? null
                     )}
                 >
-                    Сақлаш
+                    {t("Сақлаш")}
                 </Button>
                 <Button 
                     appearance='ghost' 
                     onClick={() => cancelSubmit(setMainData)}
                 >
-                    Бекор қилиш
+                    {t("Бекор қилиш")}
                 </Button>
             </div>
         </div>

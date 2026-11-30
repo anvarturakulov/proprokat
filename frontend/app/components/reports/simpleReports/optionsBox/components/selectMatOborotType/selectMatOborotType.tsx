@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { SelectMatOborotTypeProps } from './selectMatOborotType.props';
 import styles from '../selectOborot/selectOborot.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -54,7 +55,7 @@ export const SelectMatOborotType = ({
 
   return (
     <div className={styles.box}>
-      {label !== '' && <div className={styles.label}>{label}</div>}
+      {label !== '' && <div className={styles.label}>{t(label)}</div>}
       <select
         className={styles.select}
         value={currentSchet}

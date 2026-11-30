@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
@@ -35,16 +36,16 @@ export default function PaymentLessThanIncomeModal({
       >
         <div className={styles.header}>
           <div className={styles.headerMain}>
-            <div className={styles.badge}>Диққат</div>
+            <div className={styles.badge}>{t("Диққат")}</div>
             <h3 id="payment-less-than-income-title" className={styles.title}>
-              Тулов суммаси начислениедан кам
+              {t("Тулов суммаси начислениедан кам")}
             </h3>
           </div>
           <button
             type="button"
             className={styles.closeBtn}
             onClick={onClose}
-            aria-label="Ёпиш"
+            aria-label={t("Ёпиш")}
           >
             ×
           </button>
@@ -52,17 +53,17 @@ export default function PaymentLessThanIncomeModal({
 
         <div className={styles.body}>
           <p className={styles.instruction}>
-            Хужжатни ўтказиш учун тўловлар суммаси начислениедан кам бўлмаслиги керак:
+            {t("Хужжатни ўтказиш учун тўловлар суммаси начислениедан кам бўлмаслиги керак:")}
           </p>
           <ul className={styles.optionsList}>
-            <li>Накд + Пластик + (Курс × USD) + Насияга</li>
-            <li>≥ Итог (қайтариш/сотиш + доставка + брак)</li>
+            <li>{t("Накд + Пластик + (Курс × USD) + Насияга")}</li>
+            <li>{t("≥ Итог (қайтариш/сотиш + доставка + брак)")}</li>
           </ul>
         </div>
 
         <div className={styles.footer}>
           <button type="button" className={styles.btnConfirm} onClick={onClose}>
-            Тушундим
+            {t("Тушундим")}
           </button>
         </div>
       </div>

@@ -1,4 +1,6 @@
 'use client'
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { useEffect, useMemo, useState, useCallback, memo } from 'react';
 import { useAppContext } from '@/app/context/app.context';
 import useSWR from 'swr';
@@ -65,7 +67,7 @@ const getTotals = (events: GateEvent[]) => {
     return { total, opened, denied, pending };
 };
 
-const GateJournal = memo<GateJournalProps>(({ className, ...props }): JSX.Element => {
+const GateJournal = memo<GateJournalProps>(({ className, ...props }): JSX.Element => { useLang();
     
     const {mainData, setMainData} = useAppContext();
     const {dateStart, dateEnd} = mainData.journal.interval;
@@ -201,16 +203,16 @@ const GateJournal = memo<GateJournalProps>(({ className, ...props }): JSX.Elemen
                             onClick={onRefresh}
                             disabled={isLoading}
                         >
-                            {isLoading ? 'Обновление...' : 'Обновить данные'}
+                            {isLoading ? t("Обновление...") : t("Обновить данные")}
                         </button>
                         {role === UserRoles.ADMINGLOBAL && (
                             <button 
                                 className={styles.button} 
                                 onClick={handleExportGate}
                                 disabled={isExporting || isLoading}
-                                title="Скачать всю папку uploads/gate в виде ZIP архива"
+                                title={t("Скачать всю папку uploads/gate в виде ZIP архива")}
                             >
-                                {isExporting ? (exportProgress || 'Экспорт...') : 'Скачать папку gate'}
+                                {isExporting ? (exportProgress || t("Экспорт...")) : t("Скачать папку gate")}
                             </button>
                         )}
                     </div>
@@ -229,7 +231,7 @@ const GateJournal = memo<GateJournalProps>(({ className, ...props }): JSX.Elemen
                                         })}
                                         onClick={() => handleSort('eventTime')}
                                     >
-                                        Дата/Время
+                                        {t("Дата/Время")}
                                         {sortConfig.field === 'eventTime' && (
                                             <span className={styles.sortIndicator}>
                                                 {sortConfig.direction === 'asc' ? '↑' : '↓'}
@@ -254,12 +256,12 @@ const GateJournal = memo<GateJournalProps>(({ className, ...props }): JSX.Elemen
                                     >
                                         {filter.vehicleType}
                                     </th>
-                                    <th key='5' className={styles.rowGateAction}>Действие</th>
-                                    <th key='6' className={styles.rowDocument}>Документ выезда</th>
-                                    <th key='7' className={styles.rowReason}>Причина отказа</th>
-                                    <th key='8' className={styles.rowCameraIp}>IP камеры</th>
-                                    <th key='9' className={styles.rowPhoto}>Фото авто</th>
-                                    <th key='10' className={styles.rowPlatePhoto}>Фото номера</th>
+                                    <th key='5' className={styles.rowGateAction}>{t("Действие")}</th>
+                                    <th key='6' className={styles.rowDocument}>{t("Документ выезда")}</th>
+                                    <th key='7' className={styles.rowReason}>{t("Причина отказа")}</th>
+                                    <th key='8' className={styles.rowCameraIp}>{t("IP камеры")}</th>
+                                    <th key='9' className={styles.rowPhoto}>{t("Фото авто")}</th>
+                                    <th key='10' className={styles.rowPlatePhoto}>{t("Фото номера")}</th>
                                 </tr>
                             </thead>
                             <tbody className={styles.tbody}>

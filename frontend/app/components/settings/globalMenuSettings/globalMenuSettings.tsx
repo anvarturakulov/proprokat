@@ -1,4 +1,5 @@
 'use client'
+import { t, getLang } from '@/app/i18n/t';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import styles from '@/app/components/enterprise/menuVisibilitySettings/menuVisibilitySettings.module.css';
 import { MenuData } from '@/app/data/menu';
@@ -177,7 +178,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
     // Сохранение настроек
     const handleSave = useCallback(async () => {
         if (!token) {
-            showMessage('Отсутствует токен', 'error', setMainData);
+            showMessage(t("Отсутствует токен"), 'error', setMainData);
             return;
         }
         
@@ -202,7 +203,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                 
                 const response = await axios.post(globalSettingsUrl, mergedSettings, config);
                 console.log('Настройки сохранены:', response.data);
-                showMessage('Глобальные настройки сохранены', 'success', setMainData);
+                showMessage(t("Глобальные настройки сохранены"), 'success', setMainData);
                 mutate();
                 // Закрываем окно после успешного сохранения
                 if (onClose) {
@@ -218,14 +219,14 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
         
         // Для других ролей проверяем canEdit
         if (!canEdit) {
-            showMessage('Нет прав на редактирование', 'error', setMainData);
+            showMessage(t("Нет прав на редактирование"), 'error', setMainData);
             return;
         }
 
         // Проверяем наличие токена
         if (!token) {
             console.error('Токен отсутствует:', { user, token });
-            showMessage('Токен авторизации отсутствует. Пожалуйста, войдите в систему заново.', 'error', setMainData);
+            showMessage(t("Токен авторизации отсутствует. Пожалуйста, войдите в систему заново."), 'error', setMainData);
             return;
         }
 
@@ -240,7 +241,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
             console.log('Отправка запроса с токеном:', { url: globalSettingsUrl, hasToken: !!token });
             const response = await axios.post(globalSettingsUrl, settings, config);
             console.log('Настройки сохранены:', response.data);
-            showMessage('Глобальные настройки сохранены', 'success', setMainData);
+            showMessage(t("Глобальные настройки сохранены"), 'success', setMainData);
             mutate();
             // Закрываем окно после успешного сохранения
             if (onClose) {
@@ -251,7 +252,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
             const errorMessage = error.response?.data?.message || error.message || 'Ошибка при сохранении настроек';
             showMessage(errorMessage, 'error', setMainData);
         }
-    }, [settings, token, canEdit, setMainData, mutate, globalSettingsUrl, user?.role, onClose]);
+    }, [settings, token, canEdit, setMainData, mutate, globalSettingsUrl, user?.role, onClose, getLang()]);
 
     // Проверяем, отмечен ли элемент
     const isChecked = (role: UserRoles, field: keyof RoleMenuVisibility, value?: any): boolean => {
@@ -270,34 +271,28 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
 
     return (
         <div className={styles.container}>
-            <h3 className={styles.title}>Глобальные настройки видимости меню</h3>
+            <h3 className={styles.title}>{t("Глобальные настройки видимости меню")}</h3>
             <p className={styles.description}>
-                Настройки видимости меню для ролей с глобальной видимостью (GLOBAL роли).
+                {t("Настройки видимости меню для ролей с глобальной видимостью (GLOBAL роли).")}
                 <br />
-                <strong>Примечание:</strong> ADMINGLOBAL исключен из настроек, так как у него все элементы меню видны по умолчанию и все права включены.
+                <strong>{t("Примечание:")}</strong> {t("ADMINGLOBAL исключен из настроек, так как у него все элементы меню видны по умолчанию и все права включены.")}
                 <br />
-                {!canEdit && <strong>Режим просмотра: у вас нет прав на редактирование.</strong>}
+                {!canEdit && <strong>{t("Режим просмотра: у вас нет прав на редактирование.")}</strong>}
             </p>
             
             {globalRoles.length === 0 && (
                 <div style={{ padding: '20px', textAlign: 'center', color: '#666' }}>
-                    Нет ролей для настройки. Все GLOBAL роли имеют полный доступ по умолчанию.
+                    {t("Нет ролей для настройки. Все GLOBAL роли имеют полный доступ по умолчанию.")}
                 </div>
             )}
             
             {/* Отладочная информация */}
             {process.env.NODE_ENV === 'development' && (
                 <div style={{ padding: '10px', background: '#f0f0f0', marginBottom: '20px', fontSize: '12px' }}>
-                    <strong>Отладка:</strong><br />
-                    Всего элементов меню: {allMenuItems.length}<br />
-                    Документы: {itemsByType.documents.length}, 
-                    Отчеты: {itemsByType.reports.length}, 
-                    Inform отчеты: {itemsByType.informReports.length}, 
-                    Справочники: {itemsByType.references.length}, 
-                    Сервисы: {itemsByType.services.length}, 
-                    КПП: {itemsByType.gates.length},
-                    Мебель: {itemsByType.furniture.length}<br />
-                    Ролей для настройки: {globalRoles.length}
+                    <strong>{t("Отладка:")}</strong><br />
+                    {t("Всего элементов меню:")} {allMenuItems.length}<br />
+                    {t("Документы:")} {itemsByType.documents.length}{t(", \n                    Отчеты:")} {itemsByType.reports.length}{t(", \n                    Inform отчеты:")} {itemsByType.informReports.length}{t(", \n                    Справочники:")} {itemsByType.references.length}{t(", \n                    Сервисы:")} {itemsByType.services.length}{t(", \n                    КПП:")} {itemsByType.gates.length}{t(",\n                    Мебель:")} {itemsByType.furniture.length}<br />
+                    {t("Ролей для настройки:")} {globalRoles.length}
                 </div>
             )}
 
@@ -310,13 +305,13 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                     <div key={role} className={styles.roleSection}>
                         <h4 className={styles.roleTitle}>
                             {role}
-                            {isReadOnly && <span style={{ marginLeft: '10px', color: '#666', fontSize: '0.9em' }}>(только просмотр)</span>}
+                            {isReadOnly && <span style={{ marginLeft: '10px', color: '#666', fontSize: '0.9em' }}>{t("(только просмотр)")}</span>}
                         </h4>
 
                         {/* Документы */}
                         {itemsByType.documents.length > 0 && (
                             <div className={styles.typeSection}>
-                                <h5 className={styles.typeTitle}>Документы</h5>
+                                <h5 className={styles.typeTitle}>{t("Документы")}</h5>
                                 <div className={styles.itemsGrid}>
                                 {itemsByType.documents.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -336,7 +331,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                         {/* Отчеты */}
                         {itemsByType.reports.length > 0 && (
                             <div className={styles.typeSection}>
-                                <h5 className={styles.typeTitle}>Отчеты</h5>
+                                <h5 className={styles.typeTitle}>{t("Отчеты")}</h5>
                                 <div className={styles.itemsGrid}>
                                 {itemsByType.reports.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -356,7 +351,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                         {/* Inform отчеты */}
                         {itemsByType.informReports.length > 0 && (
                             <div className={styles.typeSection}>
-                                <h5 className={styles.typeTitle}>Inform отчеты</h5>
+                                <h5 className={styles.typeTitle}>{t("Inform отчеты")}</h5>
                                 <div className={styles.itemsGrid}>
                                 {itemsByType.informReports.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -376,7 +371,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                         {/* Справочники */}
                         {itemsByType.references.length > 0 && (
                             <div className={styles.typeSection}>
-                                <h5 className={styles.typeTitle}>Справочники</h5>
+                                <h5 className={styles.typeTitle}>{t("Справочники")}</h5>
                                 <div className={styles.itemsGrid}>
                                 {itemsByType.references.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -396,7 +391,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                         {/* Сервисы */}
                         {itemsByType.services.length > 0 && (
                             <div className={styles.typeSection}>
-                                <h5 className={styles.typeTitle}>Сервисы</h5>
+                                <h5 className={styles.typeTitle}>{t("Сервисы")}</h5>
                                 <div className={styles.itemsGrid}>
                                 {itemsByType.services.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -416,7 +411,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                         {/* КПП (Gates) */}
                         {itemsByType.gates.length > 0 && (
                             <div className={styles.typeSection}>
-                                <h5 className={styles.typeTitle}>КПП</h5>
+                                <h5 className={styles.typeTitle}>{t("КПП")}</h5>
                                 <div className={styles.itemsGrid}>
                                 {itemsByType.gates.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -436,7 +431,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                         {/* Мебель ишлаб чиқариш */}
                         {itemsByType.furniture.length > 0 && (
                             <div className={styles.typeSection}>
-                                <h5 className={styles.typeTitle}>Мебель ишлаб чиқариш</h5>
+                                <h5 className={styles.typeTitle}>{t("Мебель ишлаб чиқариш")}</h5>
                                 <div className={styles.itemsGrid}>
                                 {itemsByType.furniture.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -455,7 +450,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
 
                         {/* Права на документы */}
                         <div className={styles.typeSection}>
-                            <h5 className={styles.typeTitle}>Права на документы</h5>
+                            <h5 className={styles.typeTitle}>{t("Права на документы")}</h5>
                             <div className={styles.itemsGrid}>
                                 <label className={styles.checkboxLabel}>
                                     <input
@@ -464,7 +459,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                                         onChange={(e) => updateRoleVisibility(role, 'canAddDocuments', undefined, e.target.checked)}
                                         disabled={isReadOnly}
                                     />
-                                    <span>Может добавлять документы</span>
+                                    <span>{t("Может добавлять документы")}</span>
                                 </label>
                                 <label className={styles.checkboxLabel}>
                                     <input
@@ -473,7 +468,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                                         onChange={(e) => updateRoleVisibility(role, 'canEditDocuments', undefined, e.target.checked)}
                                         disabled={isReadOnly}
                                     />
-                                    <span>Может редактировать документы</span>
+                                    <span>{t("Может редактировать документы")}</span>
                                 </label>
                                 <label className={styles.checkboxLabel}>
                                     <input
@@ -482,7 +477,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                                         onChange={(e) => updateRoleVisibility(role, 'canDeleteDocuments', undefined, e.target.checked)}
                                         disabled={isReadOnly}
                                     />
-                                    <span>Может удалять документы</span>
+                                    <span>{t("Может удалять документы")}</span>
                                 </label>
                                 <label className={styles.checkboxLabel}>
                                     <input
@@ -491,7 +486,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                                         onChange={(e) => updateRoleVisibility(role, 'canProcessDocuments', undefined, e.target.checked)}
                                         disabled={isReadOnly}
                                     />
-                                    <span>Может проводить документы</span>
+                                    <span>{t("Может проводить документы")}</span>
                                 </label>
                             </div>
                         </div>
@@ -502,7 +497,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
             {(canEdit || user?.role === UserRoles.HEADGLOBAL) && (
                 <div style={{ marginTop: '20px', textAlign: 'right' }}>
                     <Button appearance='primary' onClick={handleSave}>
-                        Сохранить
+                        {t("Сохранить")}
                     </Button>
                 </div>
             )}

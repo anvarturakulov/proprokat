@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import useSWR from 'swr';
@@ -210,42 +211,42 @@ export default function RentalContractsJournal() {
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h2>Ижара шартномалари</h2>
+                <h2>{t("Ижара шартномалари")}</h2>
                 <button type="button" className={styles.addButton} onClick={openNew}>
-                    + Янги шартнома
+                    {t("+ Янги шартнома")}
                 </button>
             </div>
 
             <div className={styles.intervalBar}>
                 <div className={styles.intervalText}>
-                    {getDateRangeText(dateStartForUrl, dateEndForUrl) || 'Оралиқ сана танланмаган'}
+                    {getDateRangeText(dateStartForUrl, dateEndForUrl) || t("Оралиқ сана танланмаган")}
                 </div>
                 <div className={styles.intervalActions}>
                     <button
                         type="button"
                         className={styles.intervalBtn}
                         onClick={handleIntervalClick}
-                        title="Оралиқ санани ўзгартириш"
+                        title={t("Оралиқ санани ўзгартириш")}
                     >
                         <DateIco className={styles.intervalIco} />
-                        <span>Интервал</span>
+                        <span>{t("Интервал")}</span>
                     </button>
                 </div>
             </div>
 
             {enterpriseId == null && token && (
                 <div className={styles.error}>
-                    Шартномалар учун профилда корхона танланган бўлиши керак.
+                    {t("Шартномалар учун профилда корхона танланган бўлиши керак.")}
                 </div>
             )}
             {error && (
-                <div className={styles.error}>Юклашда хатолик: {error.message}</div>
+                <div className={styles.error}>{t("Юклашда хатолик:")} {error.message}</div>
             )}
             {!data && !error && enterpriseId != null && (
-                <div className={styles.loading}>Юкланмоқда…</div>
+                <div className={styles.loading}>{t("Юкланмоқда…")}</div>
             )}
             {data && contracts.length === 0 && (
-                <div className={styles.empty}>Шартномалар топилмади</div>
+                <div className={styles.empty}>{t("Шартномалар топилмади")}</div>
             )}
 
             {data && contracts.length > 0 && (
@@ -255,14 +256,14 @@ export default function RentalContractsJournal() {
                             <tr
                                 className={`${styles.headerRow} ${showColumnFilters || hasActiveColumnFilters ? styles.headerRowFiltersOn : ''}`}
                                 onDoubleClick={toggleColumnFilters}
-                                title="Фильтр учун шапкани икки марта босинг"
+                                title={t("Фильтр учун шапкани икки марта босинг")}
                             >
-                                <th style={{ width: 120 }}>Шартнома №</th>
-                                <th>Мижоз</th>
-                                <th style={{ width: 110 }}>Бошланиш</th>
-                                <th style={{ width: 110 }}>Тугаш</th>
-                                <th style={{ width: 130 }}>Статус</th>
-                                <th>Изоҳ</th>
+                                <th style={{ width: 120 }}>{t("Шартнома №")}</th>
+                                <th>{t("Мижоз")}</th>
+                                <th style={{ width: 110 }}>{t("Бошланиш")}</th>
+                                <th style={{ width: 110 }}>{t("Тугаш")}</th>
+                                <th style={{ width: 130 }}>{t("Статус")}</th>
+                                <th>{t("Изоҳ")}</th>
                             </tr>
                             {showColumnFilters && (
                                 <tr className={styles.filterRow}>
@@ -287,7 +288,7 @@ export default function RentalContractsJournal() {
                                                         <button
                                                             type="button"
                                                             className={styles.clearFiltersBtn}
-                                                            title="Фильтрни тозалаш"
+                                                            title={t("Фильтрни тозалаш")}
                                                             onClick={(e) => {
                                                                 e.stopPropagation();
                                                                 clearColumnFilters();
@@ -318,7 +319,7 @@ export default function RentalContractsJournal() {
                             {filteredContractsLength === 0 ? (
                                 <tr>
                                     <td colSpan={6} className={styles.emptyRow}>
-                                        Фильтр бўйича натижа йўқ
+                                        {t("Фильтр бўйича натижа йўқ")}
                                     </td>
                                 </tr>
                             ) : (

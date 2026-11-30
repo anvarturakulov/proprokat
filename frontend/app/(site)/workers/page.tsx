@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import styles from './page.module.css'
 import { useAppContext } from '@/app/context/app.context';
 import { useEffect } from 'react';
@@ -7,6 +8,7 @@ import { UserRoles } from '@/app/interfaces/user.interface';
 import WorkerWorksJournal from '@/app/components/furnitureOrders/workerWorksJournal/workerWorksJournal';
 import WorkerStageJournal from '@/app/components/furnitureOrders/workerStageJournal/workerStageJournal';
 import { getStoredUser } from '@/app/service/common/authStorage';
+import { LanguageSwitch } from '@/app/i18n/LanguageSwitch';
 
 export default function Users() {
   
@@ -21,18 +23,19 @@ export default function Users() {
 
   return (
     <div className={styles.container}>
+      <LanguageSwitch />
       {user?.role === UserRoles.PRODUCTION && <WorkerWorksJournal />}
       {(user?.role === UserRoles.SCALING || user?.role === UserRoles.ZAVSKLAD || user?.role === UserRoles.DELIVERY) && (
         <WorkerStageJournal />
       )}
       {user?.role && ![UserRoles.PRODUCTION, UserRoles.SCALING, UserRoles.ZAVSKLAD, UserRoles.DELIVERY].includes(user.role) && (
         <div className={styles.notSupported}>
-          Для роли {user.role} новый рабочий интерфейс пока не настроен.
+          {t("Для роли {{role}} новый рабочий интерфейс пока не настроен.", { role: user.role })}
         </div>
       )}
       {!user?.role && (
         <div className={styles.notSupported}>
-          Пользователь не найден.
+          {t("Пользователь не найден.")}
         </div>
       )}
       </div>

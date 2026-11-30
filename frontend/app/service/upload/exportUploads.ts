@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from '../common/showMessage';
 
@@ -207,7 +208,7 @@ export const exportUploadsFolder = async (
     }
 
     if (setMainData) {
-      showMessage('Экспорт папки uploads успешно скачан', 'success', setMainData);
+      showMessage(t("Экспорт папки uploads успешно скачан"), 'success', setMainData);
     }
   } catch (error: any) {
     const errorMessage = error.message || 'Ошибка при экспорте папки uploads';

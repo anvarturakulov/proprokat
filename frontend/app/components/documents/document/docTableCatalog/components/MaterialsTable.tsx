@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t, getLang } from '@/app/i18n/t';
 import React, { memo, useMemo, useCallback, useState } from 'react';
 import { DocTableItem, DocumentType, DocSTATUS } from '@/app/interfaces/document.interface';
 import { TypeReference } from '@/app/interfaces/reference.interface';
@@ -16,7 +18,7 @@ interface MaterialsTableProps {
   items: DocTableItem[];
 }
 
-const MaterialsTable = memo<MaterialsTableProps>(({ items }) => {
+const MaterialsTable = memo<MaterialsTableProps>(({ items }) => { useLang();
   const { mainData, setMainData } = useAppContext();
   const { currentDocument } = mainData.document;
   const { user } = mainData.users;
@@ -68,7 +70,7 @@ const MaterialsTable = memo<MaterialsTableProps>(({ items }) => {
         );
         if (duplicateIndex >= 0) {
           const proceed = window.confirm(
-            `Материал "${product.name}" уже есть в документе (строка ${duplicateIndex + 1}). Всё равно заменить текущую позицию?`
+            t("Материал \"{{v0}}\" уже есть в документе (строка {{v1}}). Всё равно заменить текущую позицию?", { v0: product.name, v1: duplicateIndex + 1 })
           );
           if (!proceed) return;
         }
@@ -83,9 +85,9 @@ const MaterialsTable = memo<MaterialsTableProps>(({ items }) => {
       setMainData('currentDocument', { ...currentDocument, docTableItems: updated });
     } catch (e) {
       console.error('Ошибка добавления материала:', e);
-      alert('Не удалось получить цену и остаток материала.');
+      alert(t("Не удалось получить цену и остаток материала."));
     }
-  }, [currentDocument, setMainData, token, warehouseId, replaceRowContext, buildMaterialItem]);
+  }, [currentDocument, setMainData, token, warehouseId, replaceRowContext, buildMaterialItem, getLang()]);
 
   const { isOpen, openCatalog, closeCatalog, handleSelectProduct } = useProductCatalog({
     onProductSelected: onMaterialSelected,
@@ -137,13 +139,13 @@ const MaterialsTable = memo<MaterialsTableProps>(({ items }) => {
   return (
     <div className={styles.materialsSection}>
       <div className={styles.materialsHeader}>
-        <h3>Списание материалов</h3>
+        <h3>{t("Списание материалов")}</h3>
         <button
           type="button"
           className={styles.addBtn}
           onClick={handleOpenCatalogAdd}
         >
-          + Добавить материал
+          {t("+ Добавить материал")}
         </button>
       </div>
       {items && items.length > 0 ? (
@@ -156,7 +158,7 @@ const MaterialsTable = memo<MaterialsTableProps>(({ items }) => {
           onOpenCatalogForRow={canReplaceInRow ? handleOpenCatalogForRow : undefined}
         />
       ) : (
-        <div className={styles.materialsEmpty}>Добавьте материалы по кнопке выше.</div>
+        <div className={styles.materialsEmpty}>{t("Добавьте материалы по кнопке выше.")}</div>
       )}
       <ProductCatalog
         isOpen={isOpen}

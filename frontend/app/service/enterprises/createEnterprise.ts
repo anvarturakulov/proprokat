@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from '../common/showMessage';
 import { Enterprise } from '@/app/interfaces/enterprise.interface';
@@ -19,14 +20,14 @@ export const createEnterprise = async (
   try {
     const response = await axios.post(uri, enterpriseData, config);
     if (setMainData) {
-      showMessage('Предприятие успешно создано', 'success', setMainData);
+      showMessage(t("Предприятие успешно создано"), 'success', setMainData);
       setMainData('updateDataForEnterpriseJournal', true);
     }
     return response.data;
   } catch (error: any) {
     if (setMainData) {
       const errorMessage = error.response?.data?.message || error.message || 'Неизвестная ошибка';
-      showMessage(`Ошибка: ${errorMessage}`, 'error', setMainData);
+      showMessage(t("Ошибка: {{v0}}", { v0: errorMessage }), 'error', setMainData);
     }
     throw error;
   }

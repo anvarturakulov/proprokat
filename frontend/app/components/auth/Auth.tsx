@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useEffect, useState } from 'react'
 import styles from './Auth.module.css'
 import { redirect } from 'next/navigation'
@@ -12,6 +13,8 @@ import Script from 'next/script'
 import { detectPlatform } from '@/app/service/common/platform/platformDetector'
 import { onSubmit, onVerifyOtp } from './helpers'
 import { disableTelegramLogs } from '@/app/utils/telegramLogger'
+import { LanguageSwitch } from '@/app/i18n/LanguageSwitch'
+import switchStyles from '@/app/i18n/languageSwitch.module.css'
 
 const defaultBody: BodyForLogin = {
   email: '',
@@ -89,7 +92,7 @@ export default function Auth() {
           redirect('/workers')
           return;
         }
-        alert('Рабочие роли должны входить только через Telegram Mini App');
+        alert(t("Рабочие роли должны входить только через Telegram Mini App"));
         setMainData && setMainData('user', undefined);
         return;
       }
@@ -166,8 +169,9 @@ export default function Auth() {
     <>
         <div className={styles.container}>
             <div className={styles.content}>
+              <LanguageSwitch className={switchStyles.auth} />
               <Htag tag='h1'>{`KORD ERP`}</Htag>
-              <Htag tag='h3'>{`Ишлаб чикариш ва курилишни автоматизация килувчи веб-дастур`}</Htag>
+              <Htag tag='h3'>{t("Ишлаб чикариш ва курилишни автоматизация килувчи веб-дастур")}</Htag>
               {!shouldShowTelegramOnlyLogin && (
                 <div
                   className={styles.authBlock}
@@ -189,18 +193,18 @@ export default function Auth() {
                         className={styles.button}
                         disabled={isSubmitting}
                         onClick={handlePasswordLogin}>
-                          {isSubmitting ? 'Кутинг...' : 'Кириш'}
+                          {isSubmitting ? t("Кутинг...") : t("Кириш")}
                       </button>
                     </>
                   )}
                   {otpStep && (
                     <>
                       <p className={styles.otpHint}>
-                        Код {body.email} фойдаланувчисининг Telegramига юборилди
+                        {t("Код {{email}} фойдаланувчисининг Telegramига юборилди", { email: body.email })}
                       </p>
                       <Input
                         value={otpCode}
-                        placeholder='Telegram коди'
+                        placeholder={t("Telegram коди")}
                         label=''
                         id='otp'
                         inputMode='numeric'
@@ -212,21 +216,21 @@ export default function Auth() {
                         className={styles.button}
                         disabled={isSubmitting}
                         onClick={handleVerifyOtp}>
-                          {isSubmitting ? 'Кутинг...' : 'Тасдиқлаш'}
+                          {isSubmitting ? t("Кутинг...") : t("Тасдиқлаш")}
                       </button>
                       <button
                         className={styles.secondaryButton}
                         disabled={isSubmitting}
                         onClick={handleResendOtp}
                         type='button'>
-                          Кодни қайта юбориш
+                          {t("Кодни қайта юбориш")}
                       </button>
                       <button
                         className={styles.linkButton}
                         disabled={isSubmitting}
                         onClick={handleBackToPassword}
                         type='button'>
-                          Орқага
+                          {t("Орқага")}
                       </button>
                     </>
                   )}
@@ -239,7 +243,7 @@ export default function Auth() {
                     className={styles.button} 
                     disabled={!isSdkLoaded}
                     onClick={() => onSubmit(body, setMainData, 'telegram')}>
-                      {isSdkLoaded ? 'Кириш (Telegram)' : 'Telegram юкланмоқда...'}
+                      {isSdkLoaded ? t("Кириш (Telegram)") : t("Telegram юкланмоқда...")}
                   </button>
                 </div>
               )}

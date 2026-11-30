@@ -1,4 +1,6 @@
 'use client'
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t, getLang } from '@/app/i18n/t';
 import React, { memo, useCallback, useEffect, useMemo } from 'react';
 import { useAppContext } from '@/app/context/app.context';
 import { Product, convertProductToDocTableItem } from '@/app/interfaces/product.interface';
@@ -72,7 +74,7 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
   replaceRowContext = null,
   onReplaceRowContextChange,
   tableTypeOverride,
-}) => {
+}) => { useLang();
   const { mainData, setMainData } = useAppContext();
   const { updateStocks } = useGlobalStockManagement();
   
@@ -89,7 +91,7 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
   const handleProductSelected = useCallback(async (product: Product, quantity: number, customPrice?: number) => {
     // Проверяем, что currentDocument полностью инициализирован
     if (!currentDocument || !currentDocument.documentType || !currentDocument.docValues) {
-      alert('Ошибка: документ не полностью инициализирован. Пожалуйста, подождите или обновите страницу.');
+      alert(t("Ошибка: документ не полностью инициализирован. Пожалуйста, подождите или обновите страницу."));
       return;
     }
     
@@ -158,7 +160,7 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
     } catch (error) {
       // Для документов расхода (out) остатки обязательны для расчета себестоимости
       if (typeDocumentByComeOut === 'out') {
-        alert(`Ошибка получения остатков для товара "${product.name}". Невозможно рассчитать себестоимость.`);
+        alert(t("Ошибка получения остатков для товара \"{{v0}}\". Невозможно рассчитать себестоимость.", { v0: product.name }));
         return; // Прерываем выполнение, так как себестоимость обязательна
       }
       // Для приходных документов и заказов продолжаем без остатка
@@ -179,7 +181,7 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
       );
       if (duplicateIndex >= 0) {
         const proceed = window.confirm(
-          `Товар "${product.name}" уже есть в документе (строка ${duplicateIndex + 1}). Всё равно заменить текущую позицию?`
+          t("Товар \"{{v0}}\" уже есть в документе (строка {{v1}}). Всё равно заменить текущую позицию?", { v0: product.name, v1: duplicateIndex + 1 })
         );
         if (!proceed) return;
       }
@@ -227,7 +229,7 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
         clearReplaceMode();
       } catch (error) {
         const errorMessage = error instanceof Error ? error.message : 'Неизвестная ошибка';
-        alert(`Ошибка при замене товара "${product.name}": ${errorMessage}`);
+        alert(t("Ошибка при замене товара \"{{v0}}\": {{v1}}", { v0: product.name, v1: errorMessage }));
       }
       return;
     }
@@ -317,7 +319,7 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
         updatedDocTableItems = [...actualDocTableItems, newDocTableItem];
       } catch (error) {
         const errorMessage = error instanceof Error ? error.message : 'Неизвестная ошибка';
-        alert(`Ошибка при добавлении товара "${product.name}": ${errorMessage}`);
+        alert(t("Ошибка при добавлении товара \"{{v0}}\": {{v1}}", { v0: product.name, v1: errorMessage }));
         return;
       }
     }
@@ -329,7 +331,7 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
     };
     
     setMainData && setMainData('currentDocument', updatedDocument);
-  }, [currentDocument, setMainData, warehouseId, typeDocumentByComeOut, mainData, updateStocks, replaceRowContext, onReplaceRowContextChange, tableTypeOverride]);
+  }, [currentDocument, setMainData, warehouseId, typeDocumentByComeOut, mainData, updateStocks, replaceRowContext, onReplaceRowContextChange, tableTypeOverride, getLang()]);
 
   const { isOpen, openCatalog, closeCatalog, handleSelectProduct } = useProductCatalog({
     onProductSelected: handleProductSelected,
@@ -394,7 +396,7 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
   if (!currentDocument || !currentDocument.documentType || !currentDocument.docValues) {
     return (
       <div style={{ padding: '20px', textAlign: 'center', color: 'red' }}>
-        Ошибка: документ не полностью инициализирован. Пожалуйста, подождите или обновите страницу.
+        {t("Ошибка: документ не полностью инициализирован. Пожалуйста, подождите или обновите страницу.")}
       </div>
     );
   }

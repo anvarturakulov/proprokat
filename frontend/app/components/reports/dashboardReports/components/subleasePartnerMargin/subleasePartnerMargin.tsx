@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { DetailedHTMLProps, HTMLAttributes, useMemo } from 'react';
 import styles from '../rentalNetProfit/rentalNetProfit.module.css';
@@ -40,16 +41,16 @@ export const SubleasePartnerMargin = ({
 
   return (
     <div className={className}>
-      <div className={styles.title}>Субаренда — ҳамкор бўйича</div>
+      <div className={styles.title}>{t("Субаренда — ҳамкор бўйича")}</div>
       <table className={styles.table}>
         <thead>
           <tr>
-            <th>Ҳамкор</th>
-            <th>Мижоз даромади</th>
-            <th>Ҳамкор харажати</th>
-            <th>Маржа</th>
-            <th>Маржа %</th>
-            <th>Очиқ қолдиқ (дона)</th>
+            <th>{t("Ҳамкор")}</th>
+            <th>{t("Мижоз даромади")}</th>
+            <th>{t("Ҳамкор харажати")}</th>
+            <th>{t("Маржа")}</th>
+            <th>{t("Маржа %")}</th>
+            <th>{t("Очиқ қолдиқ (дона)")}</th>
           </tr>
         </thead>
         <tbody>
@@ -65,7 +66,7 @@ export const SubleasePartnerMargin = ({
           ))}
           <tr className={styles.totalsRow}>
             <td>
-              <strong>Жами</strong>
+              <strong>{t("Жами")}</strong>
             </td>
             <td className={styles.numeric}>
               <strong>{fmt(totals.clientRent)}</strong>

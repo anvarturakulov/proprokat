@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useState } from 'react';
 import styles from './OrderPriceSummary.module.css';
@@ -53,7 +54,7 @@ function PriceInput({
                     onChange(String(normalizeOrderPrice(v)));
                 }
             }}
-            aria-label="Нарх"
+            aria-label={t("Нарх")}
         />
     );
 }
@@ -72,12 +73,12 @@ export function OrderPriceSummary({
 
     return (
         <div className={`${styles.wrap} ${compact ? styles.wrapCompact : ''} ${className ?? ''}`}>
-            <table className={styles.table} aria-label="Миқдор, нарх ва жами">
+            <table className={styles.table} aria-label={t("Миқдор, нарх ва жами")}>
                 <thead>
                     <tr>
-                        <th>Миқдор</th>
-                        <th className={styles.colMoney}>Нарх</th>
-                        <th className={styles.colMoney}>Жами</th>
+                        <th>{t("Миқдор")}</th>
+                        <th className={styles.colMoney}>{t("Нарх")}</th>
+                        <th className={styles.colMoney}>{t("Жами")}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -93,7 +94,7 @@ export function OrderPriceSummary({
                                     step="any"
                                     value={count}
                                     onChange={(e) => onCountChange(e.target.value)}
-                                    aria-label="Миқдор"
+                                    aria-label={t("Миқдор")}
                                 />
                             )}
                         </td>

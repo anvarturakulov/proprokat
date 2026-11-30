@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import useSWR from 'swr';
 import { useAppContext } from '@/app/context/app.context';
@@ -47,7 +48,7 @@ export const RentalContractBasisInfo = (): JSX.Element | null => {
 
   return (
     <div className={styles.box}>
-      <strong className={styles.label}>Асос:</strong>
+      <strong className={styles.label}>{t("Асос:")}</strong>
       <span className={styles.value}>{text}</span>
     </div>
   );

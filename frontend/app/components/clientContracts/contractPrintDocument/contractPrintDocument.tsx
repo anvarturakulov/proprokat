@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { forwardRef } from 'react';
 import styles from './contractPrintDocument.module.css';
@@ -57,32 +58,32 @@ const ContractPrintDocument = forwardRef<HTMLDivElement, ContractPrintDocumentPr
         const numLabel = contractNumber.trim() || '___________';
         return (
             <div ref={ref} className={styles.root}>
-                <h1 className={styles.title}>Мижоз билан шартнома</h1>
+                <h1 className={styles.title}>{t("Мижоз билан шартнома")}</h1>
                 <p className={styles.sub}>
-                    <strong>Шартнома №</strong> {numLabel} &nbsp;&nbsp; <strong>сана:</strong>{' '}
+                    <strong>{t("Шартнома №")}</strong> {numLabel} &nbsp;&nbsp; <strong>{t("сана:")}</strong>{' '}
                     {formatDate(contractDateMs)}
                 </p>
 
                 <div className={styles.block}>
-                    <p className={styles.blockTitle}>1. Томонлар</p>
+                    <p className={styles.blockTitle}>{t("1. Томонлар")}</p>
                     <p className={styles.p}>
-                        <strong>Бажарувчи:</strong> _________________________________
+                        <strong>{t("Бажарувчи:")}</strong> _________________________________
                     </p>
                     <p className={styles.p}>
-                        <strong>Буюртмачи (мижоз):</strong> {clientName || '—'}
+                        <strong>{t("Буюртмачи (мижоз):")}</strong> {clientName || '—'}
                     </p>
                 </div>
 
                 <div className={styles.block}>
-                    <p className={styles.blockTitle}>2. Буюртмалар</p>
+                    <p className={styles.blockTitle}>{t("2. Буюртмалар")}</p>
                     <table className={styles.table}>
                         <thead>
                             <tr>
                                 <th style={{ width: '8%' }}>№</th>
-                                <th>Буюртма (ариза)</th>
-                                <th style={{ width: '12%' }}>Сони</th>
-                                <th style={{ width: '16%' }}>Нарх</th>
-                                <th style={{ width: '16%' }}>Жами</th>
+                                <th>{t("Буюртма (ариза)")}</th>
+                                <th style={{ width: '12%' }}>{t("Сони")}</th>
+                                <th style={{ width: '16%' }}>{t("Нарх")}</th>
+                                <th style={{ width: '16%' }}>{t("Жами")}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -108,16 +109,16 @@ const ContractPrintDocument = forwardRef<HTMLDivElement, ContractPrintDocumentPr
                 </div>
 
                 <div className={styles.block}>
-                    <p className={styles.blockTitle}>3. ТМЦ ва хизматлар</p>
+                    <p className={styles.blockTitle}>{t("3. ТМЦ ва хизматлар")}</p>
                     <table className={styles.table}>
                         <thead>
                             <tr>
                                 <th style={{ width: '8%' }}>№</th>
-                                <th style={{ width: '16%' }}>Тури</th>
-                                <th>Номи</th>
-                                <th style={{ width: '12%' }}>Сони</th>
-                                <th style={{ width: '16%' }}>Нарх</th>
-                                <th style={{ width: '16%' }}>Жами</th>
+                                <th style={{ width: '16%' }}>{t("Тури")}</th>
+                                <th>{t("Номи")}</th>
+                                <th style={{ width: '12%' }}>{t("Сони")}</th>
+                                <th style={{ width: '16%' }}>{t("Нарх")}</th>
+                                <th style={{ width: '16%' }}>{t("Жами")}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -142,19 +143,19 @@ const ContractPrintDocument = forwardRef<HTMLDivElement, ContractPrintDocumentPr
                         </tbody>
                     </table>
                     <p className={styles.p}>
-                        <strong>Буюртмалар жами:</strong> {formatSum(sumOrderPrices)} сўм
+                        <strong>{t("Буюртмалар жами:")}</strong> {formatSum(sumOrderPrices)} {t("сўм")}
                     </p>
                     <p className={styles.p}>
-                        <strong>ТМЦ / хизматлар жами:</strong> {formatSum(expenseTotal)} сўм
+                        <strong>{t("ТМЦ / хизматлар жами:")}</strong> {formatSum(expenseTotal)} {t("сўм")}
                     </p>
                     <p className={styles.p}>
-                        <strong>Умумий тўлов суммаси:</strong> {formatSum(grandTotal)} сўм
+                        <strong>{t("Умумий тўлов суммаси:")}</strong> {formatSum(grandTotal)} {t("сўм")}
                     </p>
                 </div>
 
                 <div className={styles.signRow}>
-                    <div className={styles.signCol}>Бажарувчи / имзо</div>
-                    <div className={styles.signCol}>Буюртмачи / имзо</div>
+                    <div className={styles.signCol}>{t("Бажарувчи / имзо")}</div>
+                    <div className={styles.signCol}>{t("Буюртмачи / имзо")}</div>
                 </div>
             </div>
         );

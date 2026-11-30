@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { MaterialProps } from './material.props';
 import styles from './material.module.css';
 import { MaterialItem } from './materialItem/materialItem';
@@ -19,15 +20,15 @@ export const Material = ({className, data, ...props }: MaterialProps) :JSX.Eleme
     return (
        <>
             <div className={styles.title}>
-            {'УМУМ КОРХОНА БУЙИЧА ХОМ АШЁ ЧИКИМИ'}
+            {t("УМУМ КОРХОНА БУЙИЧА ХОМ АШЁ ЧИКИМИ")}
             {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
             <table className={styles.table}>
                 <thead>
                     <tr>
-                        <td>Махсулот</td>
-                        <td>Сон</td>
-                        <td>Сумма</td>
+                        <td>{t("Махсулот")}</td>
+                        <td>{t("Сон")}</td>
+                        <td>{t("Сумма")}</td>
                     </tr>
                 </thead>
                 
@@ -44,7 +45,7 @@ export const Material = ({className, data, ...props }: MaterialProps) :JSX.Eleme
             
                 <thead>
                     <tr>
-                        <td>Жами</td>
+                        <td>{t("Жами")}</td>
                         <td></td>
                         <td className={styles.totalTd}>{numberValue(totalByKey('summa', datas))}</td>
                     </tr>

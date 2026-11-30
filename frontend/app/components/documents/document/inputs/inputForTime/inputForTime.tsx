@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { InputForTimeProps } from './inputForTime.props';
 import styles from './inputForTime.module.css';
 import cn from 'classnames';
@@ -59,7 +60,7 @@ export const InputForTime = ({label, id, className, ...props }: InputForTimeProp
 
     return (
         <div className={styles.box}>
-            {label !='' && <div className={styles.label}>{label}</div>}
+            {label !='' && <div className={styles.label}>{t(label)}</div>}
             <input
                 className={cn(className, styles.input)}
                 onChange={(e) => changeElements(e, setMainData, mainData)}

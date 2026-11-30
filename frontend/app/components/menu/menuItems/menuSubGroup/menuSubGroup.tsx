@@ -4,6 +4,7 @@ import cn from 'classnames';
 import { MenuSubGroup as MenuSubGroupType } from '../../../../interfaces/menu.interface';
 import { ContentType } from '../../../../interfaces/general.interface';
 import { UserRoles } from '../../../../interfaces/user.interface';
+import { t } from '@/app/i18n/t';
 
 interface MenuSubGroupProps {
     group: MenuSubGroupType;
@@ -36,7 +37,7 @@ export default function MenuSubGroup({
             <div className={cn(styles.groupHeader, {
                 [styles.isOpened]: isOpened
             })}>
-                {group.title}
+                {t(group.title)}
             </div>
             <div className={cn(styles.groupContent, {
                 [styles.isOpened]: isOpened
@@ -59,7 +60,7 @@ export default function MenuSubGroup({
                             })}
                             onClick={() => onSubItemClick(item.title, item.description, item.type)}
                         >
-                            {item.description || item.title}
+                            {t(item.description || item.title)}
                         </div>
                     );
                 })}

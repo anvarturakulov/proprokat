@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useEffect, useState } from 'react';
 import styles from '../contractOrderPickerModal/contractOrderPickerModal.module.css';
@@ -65,27 +66,26 @@ export default function ContractSaleDocPicker({
     return (
         <div className={styles.overlay} onClick={(e) => e.target === e.currentTarget && onClose()}>
             <div className={styles.dialog} onClick={(e) => e.stopPropagation()}>
-                <h3 className={styles.title}>Реализация ҳужжатини танланг</h3>
+                <h3 className={styles.title}>{t("Реализация ҳужжатини танланг")}</h3>
                 <div className={styles.body}>
                     {error && <div className={styles.empty}>{error}</div>}
-                    {rows == null && !error && <div className={styles.empty}>Юкланмоқда…</div>}
+                    {rows == null && !error && <div className={styles.empty}>{t("Юкланмоқда…")}</div>}
                     {rows && rows.length === 0 && !error && (
-                        <div className={styles.empty}>Мос ҳужжатлар топилмади</div>
+                        <div className={styles.empty}>{t("Мос ҳужжатлар топилмади")}</div>
                     )}
                     {rows && rows.length > 0 && (
                         <>
                             <p className={styles.hint}>
-                                Очик ҳужжатлар кўринади, шартномага фақат ўтказилганларни боғлаш
-                                мумкин
+                                {t("Очик ҳужжатлар кўринади, шартномага фақат ўтказилганларни боғлаш\r\n                                мумкин")}
                             </p>
                             <table className={styles.table}>
                                 <thead>
                                     <tr>
                                         <th>ID</th>
-                                        <th>Сана</th>
-                                        <th>Статус</th>
-                                        <th>Изоҳ</th>
-                                        <th>Жами</th>
+                                        <th>{t("Сана")}</th>
+                                        <th>{t("Статус")}</th>
+                                        <th>{t("Изоҳ")}</th>
+                                        <th>{t("Жами")}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -103,7 +103,7 @@ export default function ContractSaleDocPicker({
                                                 title={
                                                     canPick
                                                         ? undefined
-                                                        : 'Фақат ўтказилган ҳужжатни танлаш мумкин'
+                                                        : t("Фақат ўтказилган ҳужжатни танлаш мумкин")
                                                 }
                                             >
                                                 <td>
@@ -122,7 +122,7 @@ export default function ContractSaleDocPicker({
                                                 <td>{row.comment || '—'}</td>
                                                 <td>
                                                     {row.total
-                                                        ? `${row.total.toLocaleString('ru-RU')} сўм`
+                                                        ? t("{{v0}} сўм", { v0: row.total.toLocaleString('ru-RU') })
                                                         : '—'}
                                                 </td>
                                             </tr>
@@ -136,12 +136,12 @@ export default function ContractSaleDocPicker({
                 <div className={styles.footer}>
                     {onClear && (
                         <button type="button" className={styles.btn} onClick={onClear}>
-                            Боғланишни олиб ташлаш
+                            {t("Боғланишни олиб ташлаш")}
                         </button>
                     )}
                     <span className={styles.footerEnd}>
                         <button type="button" className={styles.btn} onClick={onClose}>
-                            Ёпиш
+                            {t("Ёпиш")}
                         </button>
                     </span>
                 </div>

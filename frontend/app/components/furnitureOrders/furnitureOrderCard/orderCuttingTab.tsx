@@ -1,4 +1,5 @@
 'use client';
+import { t, getLang } from '@/app/i18n/t';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -116,11 +117,11 @@ function CuttingTableBlock({
                             disabled={addRowDisabled}
                             title={
                                 addRowDisabled
-                                    ? 'Қаторларни юқоридаги қолдиқлар жадвалидан қўшинг'
+                                    ? t("Қаторларни юқоридаги қолдиқлар жадвалидан қўшинг")
                                     : undefined
                             }
                         >
-                            + Қатор
+                            {t("+ Қатор")}
                         </button>
                         <button
                             type="button"
@@ -129,9 +130,9 @@ function CuttingTableBlock({
                             disabled={saving || !dirty}
                             style={{ marginTop: 0 }}
                         >
-                            {saving ? 'Сақланмоқда...' : 'Сақлаш'}
+                            {saving ? t("Сақланмоқда...") : t("Сақлаш")}
                         </button>
-                        {dirty && <span className={styles.worksDirtyHint}>Сақланмаган ўзгаришлар бор</span>}
+                        {dirty && <span className={styles.worksDirtyHint}>{t("Сақланмаган ўзгаришлар бор")}</span>}
                     </div>
                 </div>
             )}
@@ -191,15 +192,15 @@ function CuttingTableScroll({
                 <thead>
                     <tr>
                         <th className={styles.cellNumHead}>№</th>
-                        <th>Материал</th>
-                        <th>Артикул</th>
-                        <th>Узунлик (мм)</th>
-                        <th>Эни (мм)</th>
-                        <th>Миқдор (дона)</th>
-                        <th className={styles.cuttingAreaCol}>м²</th>
-                        <th>Қолдиқ (ҳозир)</th>
+                        <th>{t("Материал")}</th>
+                        <th>{t("Артикул")}</th>
+                        <th>{t("Узунлик (мм)")}</th>
+                        <th>{t("Эни (мм)")}</th>
+                        <th>{t("Миқдор (дона)")}</th>
+                        <th className={styles.cuttingAreaCol}>{t("м²")}</th>
+                        <th>{t("Қолдиқ (ҳозир)")}</th>
                         {showTransferToOutput && canEdit && (
-                            <th className={styles.cuttingBalancesActionCol}>Действие</th>
+                            <th className={styles.cuttingBalancesActionCol}>{t("Действие")}</th>
                         )}
                         {canEdit && <th style={{ width: 36 }} />}
                     </tr>
@@ -208,7 +209,7 @@ function CuttingTableScroll({
                     {rows.length === 0 && (
                         <tr>
                             <td colSpan={colSpan} style={{ textAlign: 'center', color: '#999', padding: 20 }}>
-                                Қаторлар йўқ
+                                {t("Қаторлар йўқ")}
                             </td>
                         </tr>
                     )}
@@ -224,7 +225,7 @@ function CuttingTableScroll({
                                         options={rowMaterialOptions}
                                         value={row.materialId}
                                         onChange={val => onUpdateRow(row.draftId, 'materialId', val)}
-                                        placeholder="— Материал —"
+                                        placeholder={t("— Материал —")}
                                         autoFocus={focusDraftId === row.draftId}
                                         onAutoFocusApplied={onAutoFocusApplied}
                                     />
@@ -283,7 +284,7 @@ function CuttingTableScroll({
                                                     ? styles.cuttingRowBalanceHintNegative
                                                     : styles.cuttingRowBalanceHint
                                             }
-                                            title="Барча заявкалар бўйича (сақланмаган ўзгаришлар ҳисобга олинган)"
+                                            title={t("Барча заявкалар бўйича (сақланмаган ўзгаришлар ҳисобга олинган)")}
                                         >
                                             {formatWorksNumberDisplay(String(bal), 2)}
                                             {negative ? ' ⚠' : ''}
@@ -296,7 +297,7 @@ function CuttingTableScroll({
                                     <button
                                         type="button"
                                         className={styles.cuttingBalancesTransferBtn}
-                                        title="Приход жадвалига (фақат материал)"
+                                        title={t("Приход жадвалига (фақат материал)")}
                                         disabled={!row.materialId.trim()}
                                         onClick={() => onTransferToOutput?.(row)}
                                     >
@@ -310,7 +311,7 @@ function CuttingTableScroll({
                                         type="button"
                                         className={styles.fileItemDel}
                                         onClick={() => onRemoveRow(row)}
-                                        title="Ўчириш"
+                                        title={t("Ўчириш")}
                                     >
                                         ✕
                                     </button>
@@ -367,7 +368,7 @@ function CuttingBalanceThumb({
                       }
                     : undefined
             }
-            title={onPreview ? 'Расмни катталаштириш' : undefined}
+            title={onPreview ? t("Расмни катталаштириш") : undefined}
         />
     );
 }
@@ -429,19 +430,19 @@ function CuttingBalancesCatalog({
                             <span className={styles.cuttingCatalogGroupInfo}>
                                 <span className={styles.cuttingCatalogGroupName}>{group.name}</span>
                                 <span className={styles.cuttingCatalogGroupArticle}>
-                                    Арт.: {group.article || '—'}
+                                    {t("Арт.:")} {group.article || '—'}
                                 </span>
                             </span>
                             <span className={styles.cuttingCatalogGroupSummary}>
-                                <span className={styles.cuttingCatalogGroupSizes}>{group.sizes.length} ўлчам</span>
+                                <span className={styles.cuttingCatalogGroupSizes}>{group.sizes.length} {t("ўлчам")}</span>
                                 <span
                                     className={
                                         negativeGroup ? styles.cuttingBalancesQtyNegative : undefined
                                     }
                                 >
-                                    Қолдиқ: {formatWorksNumberDisplay(String(group.totalQty), 2)}
+                                    {t("Қолдиқ:")} {formatWorksNumberDisplay(String(group.totalQty), 2)}
                                 </span>
-                                <span>{formatWorksNumberDisplay(String(group.totalAreaM2), 2)} м²</span>
+                                <span>{formatWorksNumberDisplay(String(group.totalAreaM2), 2)} {t("м²")}</span>
                             </span>
                         </button>
                         {isOpen && (
@@ -451,12 +452,12 @@ function CuttingBalancesCatalog({
                                 >
                                     <thead>
                                         <tr>
-                                            <th>Узунлик</th>
-                                            <th>Эни</th>
-                                            <th>Қолдиқ</th>
-                                            <th className={styles.cuttingAreaCol}>м²</th>
+                                            <th>{t("Узунлик")}</th>
+                                            <th>{t("Эни")}</th>
+                                            <th>{t("Қолдиқ")}</th>
+                                            <th className={styles.cuttingAreaCol}>{t("м²")}</th>
                                             {canEdit && (
-                                                <th className={styles.cuttingBalancesActionCol}>Расход</th>
+                                                <th className={styles.cuttingBalancesActionCol}>{t("Расход")}</th>
                                             )}
                                         </tr>
                                     </thead>
@@ -498,10 +499,10 @@ function CuttingBalancesCatalog({
                                                                 className={
                                                                     styles.cuttingBalancesTransferBtn
                                                                 }
-                                                                title="Расход жадвалига қўшиш"
+                                                                title={t("Расход жадвалига қўшиш")}
                                                                 onClick={() => onPickSize(row)}
                                                             >
-                                                                Расходга →
+                                                                {t("Расходга →")}
                                                             </button>
                                                         </td>
                                                     )}
@@ -542,9 +543,9 @@ function CuttingBalancesFilterControls({
     return (
         <div className={styles.cuttingBalancesPanelActions}>
             <label className={styles.cuttingBalancesFilter}>
-                Материал
+                {t("Материал")}
                 <select value={materialFilter} onChange={e => onMaterialFilterChange(e.target.value)}>
-                    <option value="">Барчаси</option>
+                    <option value="">{t("Барчаси")}</option>
                     {materialOptions.map(m => (
                         <option key={m.id} value={m.id}>
                             {m.name}
@@ -553,7 +554,7 @@ function CuttingBalancesFilterControls({
                 </select>
             </label>
             <button type="button" className={styles.cuttingBalancesRefreshBtn} onClick={onRefresh}>
-                Янгилаш
+                {t("Янгилаш")}
             </button>
         </div>
     );
@@ -589,7 +590,7 @@ function CuttingBalancesPanel({
     return (
         <section className={styles.cuttingBalancesPanel}>
             <div className={styles.cuttingBalancesPanelHeader}>
-                <h3 className={styles.cuttingBalancesPanelTitle}>Ҳозирги қолдиқлар (барча заявкалар)</h3>
+                <h3 className={styles.cuttingBalancesPanelTitle}>{t("Ҳозирги қолдиқлар (барча заявкалар)")}</h3>
                 <div className={styles.cuttingBalancesPanelActions}>
                     <CuttingBalancesFilterControls
                         materialFilter={materialFilter}
@@ -601,21 +602,21 @@ function CuttingBalancesPanel({
                         type="button"
                         className={styles.cuttingCatalogOpenBtn}
                         onClick={onOpenCatalog}
-                        title="Каталогни тўлиқ экранда очиш"
+                        title={t("Каталогни тўлиқ экранда очиш")}
                     >
-                        Каталог
+                        {t("Каталог")}
                     </button>
                 </div>
             </div>
             {hasUnsavedChanges && (
                 <p className={styles.cuttingSectionHint} style={{ margin: 0 }}>
-                    Сақланмаган қаторларда «Қолдиқ» — taxminiy (сақланмаган расход/приход ҳисобга олинган). Сақлагандан кейин янгиланг.
+                    {t("Сақланмаган қаторларда «Қолдиқ» — taxminiy (сақланмаган расход/приход ҳисобга олинган). Сақлагандан кейин янгиланг.")}
                 </p>
             )}
-            {isLoading && <div className={styles.cuttingBalancesStatus}>Қолдиқлар юкланмоқда...</div>}
+            {isLoading && <div className={styles.cuttingBalancesStatus}>{t("Қолдиқлар юкланмоқда...")}</div>}
             {error != null ? (
                 <div className={styles.cuttingBalancesStatus} style={{ color: '#c62828' }}>
-                    Хатолик: {error instanceof Error ? error.message : String(error)}
+                    {t("Хатолик:")} {error instanceof Error ? error.message : String(error)}
                 </div>
             ) : null}
             {!isLoading && !error && (
@@ -674,7 +675,7 @@ function CuttingBalancesModal({
         <div className={styles.cuttingCatalogOverlay} onClick={onClose}>
             <div className={styles.cuttingCatalogModal} onClick={e => e.stopPropagation()}>
                 <div className={styles.cuttingCatalogModalHeader}>
-                    <h3 className={styles.cuttingBalancesPanelTitle}>Ҳозирги қолдиқлар (каталог)</h3>
+                    <h3 className={styles.cuttingBalancesPanelTitle}>{t("Ҳозирги қолдиқлар (каталог)")}</h3>
                     <div className={styles.cuttingBalancesPanelActions}>
                         <CuttingBalancesFilterControls
                             materialFilter={materialFilter}
@@ -686,7 +687,7 @@ function CuttingBalancesModal({
                             type="button"
                             className={styles.cuttingCatalogCloseBtn}
                             onClick={onClose}
-                            title="Ёпиш"
+                            title={t("Ёпиш")}
                         >
                             ✕
                         </button>
@@ -694,11 +695,11 @@ function CuttingBalancesModal({
                 </div>
                 <div className={styles.cuttingCatalogModalBody}>
                     {isLoading && (
-                        <div className={styles.cuttingBalancesStatus}>Қолдиқлар юкланмоқда...</div>
+                        <div className={styles.cuttingBalancesStatus}>{t("Қолдиқлар юкланмоқда...")}</div>
                     )}
                     {error != null ? (
                         <div className={styles.cuttingBalancesStatus} style={{ color: '#c62828' }}>
-                            Хатолик: {error instanceof Error ? error.message : String(error)}
+                            {t("Хатолик:")} {error instanceof Error ? error.message : String(error)}
                         </div>
                     ) : null}
                     {!isLoading && !error && (
@@ -758,12 +759,12 @@ function CuttingExpenseQtyModal({
         <div className={styles.cuttingCatalogOverlay} onClick={onClose}>
             <div className={styles.cuttingQtyModal} onClick={e => e.stopPropagation()}>
                 <div className={styles.cuttingCatalogModalHeader}>
-                    <h3 className={styles.cuttingBalancesPanelTitle}>Расходга қўшиш</h3>
+                    <h3 className={styles.cuttingBalancesPanelTitle}>{t("Расходга қўшиш")}</h3>
                     <button
                         type="button"
                         className={styles.cuttingCatalogCloseBtn}
                         onClick={onClose}
-                        title="Ёпиш"
+                        title={t("Ёпиш")}
                     >
                         ✕
                     </button>
@@ -773,18 +774,18 @@ function CuttingExpenseQtyModal({
                         <CuttingBalanceThumb url={imageUrl} name={name} />
                         <div className={styles.cuttingQtyModalInfo}>
                             <div className={styles.cuttingCatalogGroupName}>{name}</div>
-                            <div className={styles.cuttingCatalogGroupArticle}>Арт.: {article}</div>
+                            <div className={styles.cuttingCatalogGroupArticle}>{t("Арт.:")} {article}</div>
                             <div className={styles.cuttingQtyModalSize}>
-                                Ўлчам: {formatWorksNumberDisplay(String(row.length), 2)} ×{' '}
-                                {formatWorksNumberDisplay(String(row.width), 2)} мм
+                                {t("Ўлчам:")} {formatWorksNumberDisplay(String(row.length), 2)} ×{' '}
+                                {formatWorksNumberDisplay(String(row.width), 2)} {t("мм")}
                             </div>
                             <div className={styles.cuttingQtyModalAvailable}>
-                                Мавжуд қолдиқ: {formatWorksNumberDisplay(String(available), 2)} дона
+                                {t("Мавжуд қолдиқ:")} {formatWorksNumberDisplay(String(available), 2)} {t("дона")}
                             </div>
                         </div>
                     </div>
                     <label className={styles.cuttingQtyModalField}>
-                        Расход миқдори (дона)
+                        {t("Расход миқдори (дона)")}
                         <WorkNumericCell
                             value={qty}
                             className={`${styles.cellEditable} ${styles.cellEditableNum} ${styles.cuttingQtyModalInput}`}
@@ -793,7 +794,7 @@ function CuttingExpenseQtyModal({
                     </label>
                     {invalid && qty.trim() !== '' && (
                         <div className={styles.cuttingQtyModalError}>
-                            Миқдор 0 дан катта ва қолдиқдан ошмаслиги керак
+                            {t("Миқдор 0 дан катта ва қолдиқдан ошмаслиги керак")}
                         </div>
                     )}
                 </div>
@@ -803,7 +804,7 @@ function CuttingExpenseQtyModal({
                         className={styles.cuttingBalancesRefreshBtn}
                         onClick={onClose}
                     >
-                        Бекор
+                        {t("Бекор")}
                     </button>
                     <button
                         type="button"
@@ -812,7 +813,7 @@ function CuttingExpenseQtyModal({
                         disabled={invalid}
                         onClick={() => onConfirm(row, qty)}
                     >
-                        Қўшиш
+                        {t("Қўшиш")}
                     </button>
                 </div>
             </div>
@@ -933,7 +934,7 @@ export default function OrderCuttingTab({ order, token, canEdit, materialReferen
         (balance: CuttingBalanceRow, qtyStr: string) => {
             const qty = parseCuttingQty(qtyStr);
             if (qty == null || qty <= 0) {
-                alert('Расход миқдорини киритинг');
+                alert(t("Расход миқдорини киритинг"));
                 return;
             }
             const key = cuttingBalanceKey(balance.materialId, balance.length, balance.width);
@@ -941,7 +942,7 @@ export default function OrderCuttingTab({ order, token, canEdit, materialReferen
             const available = previewBalanceByKey.get(key) ?? balance.remainQty;
             if (qty > available + 0.000001) {
                 alert(
-                    `Қолдиқ yetarli emas. Мавжуд: ${formatWorksNumberDisplay(String(available), 2)} дона`,
+                    t("Қолдиқ yetarli emas. Мавжуд: {{v0}} дона", { v0: formatWorksNumberDisplay(String(available), 2) }),
                 );
                 return;
             }
@@ -970,7 +971,7 @@ export default function OrderCuttingTab({ order, token, canEdit, materialReferen
                 ];
             });
         },
-        [previewBalanceByKey],
+        [previewBalanceByKey, getLang()],
     );
 
     const balanceGroups = useMemo(() => {
@@ -998,7 +999,7 @@ export default function OrderCuttingTab({ order, token, canEdit, materialReferen
 
     const transferIssueToOutput = useCallback((row: DraftCuttingRow) => {
         if (!row.materialId.trim()) {
-            alert('Материал танланмаган');
+            alert(t("Материал танланмаган"));
             return;
         }
         setOutputsDraft(prev => [
@@ -1011,7 +1012,7 @@ export default function OrderCuttingTab({ order, token, canEdit, materialReferen
                 quantity: '',
             },
         ]);
-    }, []);
+    }, [getLang()]);
 
     const persistSection = async (
         kind: 'issues' | 'outputs',
@@ -1021,7 +1022,7 @@ export default function OrderCuttingTab({ order, token, canEdit, materialReferen
     ) => {
         const { toDelete, toCreate, toUpdate } = buildCuttingDiff(baseline, draft);
         if (toDelete.length + toCreate.length + toUpdate.length === 0) {
-            alert('Ўзгаришлар йўқ');
+            alert(t("Ўзгаришлар йўқ"));
             return;
         }
         setSaving(true);
@@ -1128,8 +1129,8 @@ export default function OrderCuttingTab({ order, token, canEdit, materialReferen
             )}
 
             <section className={styles.cuttingSection}>
-                <h3 className={styles.cuttingSectionTitle}>Расход материалов</h3>
-                <p className={styles.cuttingSectionHint}>Раскройга кетган материал (узунлик, эни, миқдор).</p>
+                <h3 className={styles.cuttingSectionTitle}>{t("Расход материалов")}</h3>
+                <p className={styles.cuttingSectionHint}>{t("Раскройга кетган материал (узунлик, эни, миқдор).")}</p>
                 <CuttingTableBlock
                     rows={issuesDraft}
                     canEdit={canEdit}
@@ -1141,7 +1142,7 @@ export default function OrderCuttingTab({ order, token, canEdit, materialReferen
                     onTransferToOutput={transferIssueToOutput}
                     onAddRow={() => setIssuesDraft(prev => [...prev, emptyCuttingDraftRow(`i-${Date.now()}`)])}
                     onRemoveRow={row => {
-                        if (row.serverId != null && !confirm('Ўчириш?')) return;
+                        if (row.serverId != null && !confirm(t("Ўчириш?"))) return;
                         setIssuesDraft(prev => prev.filter(r => r.draftId !== row.draftId));
                     }}
                     onUpdateRow={(id, field, value) => updateDraft(setIssuesDraft, id, field, value)}
@@ -1153,8 +1154,8 @@ export default function OrderCuttingTab({ order, token, canEdit, materialReferen
             </section>
 
             <section className={styles.cuttingSection}>
-                <h3 className={styles.cuttingSectionTitle}>Приход материалов (после раскроя)</h3>
-                <p className={styles.cuttingSectionHint}>Раскройдан қолган ёки складга келган кесимлар.</p>
+                <h3 className={styles.cuttingSectionTitle}>{t("Приход материалов (после раскроя)")}</h3>
+                <p className={styles.cuttingSectionHint}>{t("Раскройдан қолган ёки складга келган кесимлар.")}</p>
                 <CuttingTableBlock
                     rows={outputsDraft}
                     canEdit={canEdit}
@@ -1166,7 +1167,7 @@ export default function OrderCuttingTab({ order, token, canEdit, materialReferen
                         requestFocus(draftId);
                     }}
                     onRemoveRow={row => {
-                        if (row.serverId != null && !confirm('Ўчириш?')) return;
+                        if (row.serverId != null && !confirm(t("Ўчириш?"))) return;
                         setOutputsDraft(prev => prev.filter(r => r.draftId !== row.draftId));
                     }}
                     onUpdateRow={(id, field, value) => updateDraft(setOutputsDraft, id, field, value)}

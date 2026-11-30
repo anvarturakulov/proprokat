@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React, { useMemo } from 'react';
 import { FormworkKind } from '@/app/interfaces/reference.interface';
@@ -251,7 +252,7 @@ export default function FormworkLayoutScheme({
                   display: 'inline-block',
                 }}
               />
-              Складда етишмайди
+              {t("Складда етишмайди")}
             </span>
           )}
           {hasGap && (
@@ -266,7 +267,7 @@ export default function FormworkLayoutScheme({
                   display: 'inline-block',
                 }}
               />
-              Қўшимча вставка (зазор)
+              {t("Қўшимча вставка (зазор)")}
             </span>
           )}
         </div>

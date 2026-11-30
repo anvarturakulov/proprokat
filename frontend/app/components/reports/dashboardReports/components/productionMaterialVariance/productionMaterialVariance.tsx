@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { ProductionMaterialVarianceProps } from './productionMaterialVariance.props';
 import styles from './productionMaterialVariance.module.css';
@@ -29,10 +30,10 @@ export const ProductionMaterialVariance = ({
         return (
             <div className={styles.container} {...props}>
                 <div className={styles.title}>
-                    ИШЛАБ ЧИҚАРИШ: ФАКТ ВА НОРМА (МАТЕРИАЛЛАР)
+                    {t("ИШЛАБ ЧИҚАРИШ: ФАКТ ВА НОРМА (МАТЕРИАЛЛАР)")}
                     {enterpriseName && <span> - {enterpriseName}</span>}
                 </div>
-                <div className={styles.emptyMessage}>Маълумотлар юкланмоқда</div>
+                <div className={styles.emptyMessage}>{t("Маълумотлар юкланмоқда")}</div>
             </div>
         );
     }
@@ -41,11 +42,11 @@ export const ProductionMaterialVariance = ({
         return (
             <div className={styles.container} {...props}>
                 <div className={styles.title}>
-                    ИШЛАБ ЧИҚАРИШ: ФАКТ ВА НОРМА (МАТЕРИАЛЛАР)
+                    {t("ИШЛАБ ЧИҚАРИШ: ФАКТ ВА НОРМА (МАТЕРИАЛЛАР)")}
                     {enterpriseName && <span> - {enterpriseName}</span>}
                 </div>
                 <div className={styles.emptyMessage}>
-                    Танланган даврда маълумотлар топилмади
+                    {t("Танланган даврда маълумотлар топилмади")}
                 </div>
             </div>
         );
@@ -54,25 +55,25 @@ export const ProductionMaterialVariance = ({
     return (
         <div className={styles.container} {...props}>
             <div className={styles.title}>
-                ИШЛАБ ЧИҚАРИШ: ФАКТ ВА НОРМА (МАТЕРИАЛЛАР)
+                {t("ИШЛАБ ЧИҚАРИШ: ФАКТ ВА НОРМА (МАТЕРИАЛЛАР)")}
                 {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
 
             {hasProduction && (
                 <>
                     <div className={styles.sectionTitle}>
-                        Ишлаб чикарилган махсулотлар
+                        {t("Ишлаб чикарилган махсулотлар")}
                     </div>
                     <div className={styles.tableContainer}>
                         <table className={styles.table}>
                             <thead>
                                 <tr>
                                     <th className={styles.center}>№</th>
-                                    <th>Махсулот</th>
-                                    <th className={styles.center}>Ул. бирлик</th>
-                                    <th className={styles.center}>Миқдор</th>
+                                    <th>{t("Махсулот")}</th>
+                                    <th className={styles.center}>{t("Ул. бирлик")}</th>
+                                    <th className={styles.center}>{t("Миқдор")}</th>
                                     <th className={styles.numeric}>
-                                        Сумма (таннарх)
+                                        {t("Сумма (таннарх)")}
                                     </th>
                                 </tr>
                             </thead>
@@ -94,7 +95,7 @@ export const ProductionMaterialVariance = ({
                                 ))}
                                 {values.productionTotals && (
                                     <tr className={styles.totalRow}>
-                                        <td className={styles.center} colSpan={2}>Жами</td>
+                                        <td className={styles.center} colSpan={2}>{t("Жами")}</td>
                                         <td className={styles.center}></td>
                                         <td className={styles.numeric}>
                                             {numberValue(
@@ -117,32 +118,32 @@ export const ProductionMaterialVariance = ({
             {hasMaterials && (
                 <>
                     <div className={styles.sectionTitle}>
-                        Материаллар: факт ва норма
+                        {t("Материаллар: факт ва норма")}
                     </div>
                     <div className={styles.tableContainer}>
                         <table className={styles.table}>
                             <thead>
                                 <tr>
                                     <th className={styles.center}>№</th>
-                                    <th>Материал</th>
-                                    <th className={styles.center}>Ул. бирлик</th>
+                                    <th>{t("Материал")}</th>
+                                    <th className={styles.center}>{t("Ул. бирлик")}</th>
                                     <th className={styles.numeric}>
-                                        Факт (миқд.)
+                                        {t("Факт (миқд.)")}
                                     </th>
                                     <th className={styles.numeric}>
-                                        Факт (сумма)
+                                        {t("Факт (сумма)")}
                                     </th>
                                     <th className={styles.numeric}>
-                                        Норма (миқд.)
+                                        {t("Норма (миқд.)")}
                                     </th>
                                     <th className={styles.numeric}>
-                                        Норма (сумма)
+                                        {t("Норма (сумма)")}
                                     </th>
                                     <th className={styles.numeric}>
-                                        Фарқ (миқд.)
+                                        {t("Фарқ (миқд.)")}
                                     </th>
                                     <th className={styles.numeric}>
-                                        Фарқ (сумма)
+                                        {t("Фарқ (сумма)")}
                                     </th>
                                 </tr>
                             </thead>
@@ -192,7 +193,7 @@ export const ProductionMaterialVariance = ({
                                 ))}
                                 {values.totals && (
                                     <tr className={styles.totalRow}>
-                                        <td className={styles.center} colSpan={2}>Жами</td>
+                                        <td className={styles.center} colSpan={2}>{t("Жами")}</td>
                                         <td className={styles.center}></td>
                                         <td className={styles.numeric}>
                                             {numberValue(

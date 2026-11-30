@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { Fragment, useMemo, useState } from 'react';
 import { WorkAttendanceProps } from './workAttendance.props';
@@ -123,11 +124,11 @@ export const WorkAttendance = ({
   return (
     <div className={`${styles.container} ${className || ''}`} {...props}>
       <div className={styles.title}>
-        Кунлик давомат
+        {t("Кунлик давомат")}
         {enterpriseName ? ` — ${enterpriseName}` : ''}
       </div>
       <div className={styles.subtitle}>
-        Ўтказилган ҳужжатлар. Соатга босинг — кунлар бўйича
+        {t("Ўтказилган ҳужжатлар. Соатга босинг — кунлар бўйича")}
       </div>
 
       <div className={styles.toolbar}>
@@ -135,24 +136,24 @@ export const WorkAttendance = ({
           className={styles.search}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Ходим бўйича қидириш"
+          placeholder={t("Ходим бўйича қидириш")}
         />
       </div>
 
       {!hasLoaded ? null : rows.length === 0 ? (
         <div className={styles.empty}>
           {values.workers.length === 0
-            ? 'Давомат ҳужжатлари йўқ'
-            : 'Топилмади'}
+            ? t("Давомат ҳужжатлари йўқ")
+            : t("Топилмади")}
         </div>
       ) : (
         <div className={styles.tableWrap} data-report-scroll>
           <table className={styles.table}>
             <thead>
               <tr>
-                <th className={styles.nameCol}>Ходим</th>
-                <th className={styles.numCol}>Кунлар</th>
-                <th className={styles.numCol}>Жами соат</th>
+                <th className={styles.nameCol}>{t("Ходим")}</th>
+                <th className={styles.numCol}>{t("Кунлар")}</th>
+                <th className={styles.numCol}>{t("Жами соат")}</th>
               </tr>
             </thead>
             <tbody>
@@ -181,11 +182,11 @@ export const WorkAttendance = ({
                           <table className={styles.innerTable}>
                             <thead>
                               <tr>
-                                <th>Сана</th>
-                                <th>Келди</th>
-                                <th>Кетди</th>
-                                <th>Соат</th>
-                                <th>Ҳужжат</th>
+                                <th>{t("Сана")}</th>
+                                <th>{t("Келди")}</th>
+                                <th>{t("Кетди")}</th>
+                                <th>{t("Соат")}</th>
+                                <th>{t("Ҳужжат")}</th>
                               </tr>
                             </thead>
                             <tbody>
@@ -227,7 +228,7 @@ export const WorkAttendance = ({
             </tbody>
             <tfoot>
               <tr className={styles.footer}>
-                <td>Жами</td>
+                <td>{t("Жами")}</td>
                 <td className={styles.numCol}>{totals.days}</td>
                 <td className={styles.numCol}>
                   {formatGroupedAmount(totals.hours)}

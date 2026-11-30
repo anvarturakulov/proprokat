@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { getImportedProducts, ImportedProduct } from './getImportedProducts';
 import { DocTableItem } from '@/app/interfaces/document.interface';
 import { showMessage } from '../common/showMessage';
@@ -17,7 +18,7 @@ export const importProductsToDocument = async (
     
     if (importedProducts.length === 0) {
       if (setMainData) {
-        showMessage('Нет импортированных товаров для добавления', 'warm', setMainData);
+        showMessage(t("Нет импортированных товаров для добавления"), 'warm', setMainData);
       }
       return;
     }
@@ -52,7 +53,7 @@ export const importProductsToDocument = async (
       console.log('setMainData вызван с docTableItems, ждем обновления...');
 
       showMessage(
-        `Успешно импортировано ${newDocTableItems.length} товаров в документ`, 
+        t("Успешно импортировано {{v0}} товаров в документ", { v0: newDocTableItems.length }), 
         'success', 
         setMainData
       );
@@ -64,7 +65,7 @@ export const importProductsToDocument = async (
     console.error('Ошибка при импорте товаров:', error);
     if (setMainData) {
       showMessage(
-        `Ошибка при импорте товаров: ${error instanceof Error ? error.message : 'Неизвестная ошибка'}`, 
+        `Ошибка при импорте товаров: ${error instanceof Error ? error.message : t("Неизвестная ошибка")}`, 
         'error', 
         setMainData
       );

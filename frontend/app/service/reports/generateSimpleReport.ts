@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { Maindata } from '@/app/context/app.context.interfaces';
 import { ReportType } from '@/app/interfaces/report.interface';
 import { showMessage } from '@/app/service/common/showMessage';
@@ -19,18 +20,18 @@ export const generateSimpleReport = (
   const { startDate, endDate, firstReferenceId } = reportOption;
 
   if (!startDate || !endDate || isNaN(startDate) || isNaN(endDate)) {
-    showMessage('Санани тулдиринг', 'error', setMainData);
+    showMessage(t("Санани тулдиринг"), 'error', setMainData);
     return;
   }
 
   if (startDate > endDate) {
-    showMessage('Бошлангич сана охирги санадан катта бўлмаслиги керак', 'error', setMainData);
+    showMessage(t("Бошлангич сана охирги санадан катта бўлмаслиги керак"), 'error', setMainData);
     return;
   }
 
   if (contentName == ReportType.AktSverka) {
     if (firstReferenceId === null || firstReferenceId === undefined || firstReferenceId === 0) {
-      showMessage('Хамкорни танланг', 'error', setMainData);
+      showMessage(t("Хамкорни танланг"), 'error', setMainData);
       return;
     }
   }

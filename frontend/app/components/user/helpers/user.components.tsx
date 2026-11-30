@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { DataForUserSelect } from './user.constants'
 import styles from '../user.module.css';
 import { UserModel } from '@/app/interfaces/user.interface';
@@ -11,7 +12,7 @@ export const SelectForUser = (list: Array<DataForUserSelect>, body: UserModel,la
   
   return (
     <div>
-      <div className={styles.label}>{label}</div>
+      <div className={styles.label}>{t(label)}</div>
       <select
           className={styles.select}
           onChange={(e) => changeElement(e)}
@@ -24,7 +25,7 @@ export const SelectForUser = (list: Array<DataForUserSelect>, body: UserModel,la
                 value={elem.name}
                 key={i}
               >
-                {elem.title}
+                {t(elem.title)}
               </option>
             );
           })}

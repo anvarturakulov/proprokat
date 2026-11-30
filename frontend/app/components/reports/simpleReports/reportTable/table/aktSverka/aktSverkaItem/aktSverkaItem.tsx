@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import React from 'react';
 import { AktSverkaItemProps } from './aktSverkaItem.props';
 import styles from './aktSverkaItem.module.css';
@@ -60,7 +61,7 @@ export const AktSverkaItem = ({className, item, references, ...props }: AktSverk
                         
             <div className={styles.sumBox}>
                 <div className={styles.row}>
-                    <div className={styles.title}>Бошлангич колдик</div>
+                    <div className={styles.title}>{t("Бошлангич колдик")}</div>
                     <div className={styles.value}>
                         {startSumma}
                     </div>
@@ -72,12 +73,12 @@ export const AktSverkaItem = ({className, item, references, ...props }: AktSverk
                             <thead>
                                 <tr>
                                     <th className={styles.tableHeader}>№</th>
-                                    <th className={styles.tableHeader}>Сана</th>
-                                    <th className={styles.tableHeader}>Хужжат тури</th>
-                                    <th className={styles.tableHeader}>Манба</th>
-                                    <th className={styles.tableHeader}>Изох</th>
-                                    <th className={styles.tableHeader}>Чиким</th>
-                                    <th className={styles.tableHeader}>Кирим</th>
+                                    <th className={styles.tableHeader}>{t("Сана")}</th>
+                                    <th className={styles.tableHeader}>{t("Хужжат тури")}</th>
+                                    <th className={styles.tableHeader}>{t("Манба")}</th>
+                                    <th className={styles.tableHeader}>{t("Изох")}</th>
+                                    <th className={styles.tableHeader}>{t("Чиким")}</th>
+                                    <th className={styles.tableHeader}>{t("Кирим")}</th>
 
                                 </tr>
                             </thead>
@@ -171,7 +172,7 @@ export const AktSverkaItem = ({className, item, references, ...props }: AktSverk
                                             data-report-doc-anchor={element?.docId || undefined}
                                             className={cn(styles.tableRow, { [styles.clickableRow]: !!element?.docId })}
                                             onDoubleClick={() => openDocument(element?.docId)}
-                                            title={element?.docId ? 'Хужжатни очиш (икки марта босинг)' : undefined}
+                                            title={element?.docId ? t("Хужжатни очиш (икки марта босинг)") : undefined}
                                         >
                                             <td className={cn(styles.tableCell, styles.number)}>{key+1}</td>
                                             <td className={cn(styles.tableCell, styles.date)}>{secondsToDateString(element?.date) || '-'}</td>
@@ -185,7 +186,7 @@ export const AktSverkaItem = ({className, item, references, ...props }: AktSverk
                             </tbody>
                             <tfoot>
                                 <tr className={cn(styles.tableRow, styles.totalRow)}>
-                                    <td className={cn(styles.tableCell, styles.total)} colSpan={5}>Жами</td>
+                                    <td className={cn(styles.tableCell, styles.total)} colSpan={5}>{t("Жами")}</td>
                                     <td className={cn(styles.tableCell, styles.total)}>
                                         {numberValue(
                                             item.results
@@ -224,13 +225,13 @@ export const AktSverkaItem = ({className, item, references, ...props }: AktSverk
 
                 {(!item?.results || item?.results.length == 0) && (
                     <div className={styles.resultsTable}>
-                        <div className={styles.empty}>Маълумот мавжуд эмас</div>
+                        <div className={styles.empty}>{t("Маълумот мавжуд эмас")}</div>
                     </div>
                 )}
 
                 
                 <div className={styles.row}>
-                    <div className={styles.title}>Охирги колдик</div> 
+                    <div className={styles.title}>{t("Охирги колдик")}</div> 
                     <div className={styles.value}>{endSumma}</div>
                 </div>  
             </div>

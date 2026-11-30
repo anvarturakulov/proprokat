@@ -1,3 +1,4 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import styles from '../checkBoxInForm.module.css';
@@ -18,7 +19,7 @@ const CheckboxInput = memo<CheckboxInputProps>(({
   checked,
   onChange,
   ...props
-}) => {
+}) => { useLang();
   return (
     <div className={styles.box}>
       <input

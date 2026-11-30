@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useMemo, useState } from 'react';
 import useSWR from 'swr';
 import styles from './workerStageJournal.module.css';
@@ -91,7 +92,7 @@ export default function WorkerStageJournal() {
       await foApi.updateOrder(token, order.id, payload);
       await mutate();
     } catch (e: any) {
-      alert(e.message || 'Ошибка загрузки файлов');
+      alert(e.message || t("Ошибка загрузки файлов"));
     } finally {
       setBusyOrderId(null);
     }
@@ -104,7 +105,7 @@ export default function WorkerStageJournal() {
       await foApi.advanceStage(token, order.id, user.id);
       await mutate();
     } catch (e: any) {
-      alert(e.message || 'Ошибка завершения этапа');
+      alert(e.message || t("Ошибка завершения этапа"));
     } finally {
       setBusyOrderId(null);
     }
@@ -117,7 +118,7 @@ export default function WorkerStageJournal() {
       await foApi.revertStage(token, order.id, user.id);
       await mutate();
     } catch (e: any) {
-      alert(e.message || 'Ошибка возврата на предыдущий этап');
+      alert(e.message || t("Ошибка возврата на предыдущий этап"));
     } finally {
       setBusyOrderId(null);
     }
@@ -126,7 +127,7 @@ export default function WorkerStageJournal() {
   if (!roleConfig) {
     return (
       <div className={styles.container}>
-        <div className={styles.empty}>Роль не поддерживается для stage-журнала.</div>
+        <div className={styles.empty}>{t("Роль не поддерживается для stage-журнала.")}</div>
       </div>
     );
   }
@@ -135,12 +136,12 @@ export default function WorkerStageJournal() {
     <div className={styles.container}>
       <div className={styles.header}>
         <h2>{roleConfig.title}</h2>
-        <p>Этап: {STAGE_LABELS[roleConfig.stage]}</p>
+        <p>{t("Этап:")} {STAGE_LABELS[roleConfig.stage]}</p>
       </div>
 
-      {error && <div className={styles.error}>Хатолик: {error.message}</div>}
-      {!error && !ordersKey && <div className={styles.empty}>Нет данных для загрузки</div>}
-      {!error && ordersKey && sortedOrders.length === 0 && <div className={styles.empty}>Ҳозирча заказлар йўқ</div>}
+      {error && <div className={styles.error}>{t("Хатолик:")} {error.message}</div>}
+      {!error && !ordersKey && <div className={styles.empty}>{t("Нет данных для загрузки")}</div>}
+      {!error && ordersKey && sortedOrders.length === 0 && <div className={styles.empty}>{t("Ҳозирча заказлар йўқ")}</div>}
 
       <div className={styles.grid}>
         {sortedOrders.map((order) => {
@@ -149,13 +150,13 @@ export default function WorkerStageJournal() {
           return (
             <div key={order.id} className={styles.card}>
               <div className={styles.cardHeader}>
-                <div className={styles.orderNumber}>Заказ #{order.orderNumber || order.id}</div>
+                <div className={styles.orderNumber}>{t("Заказ #")}{order.orderNumber || order.id}</div>
                 <span className={styles.stageBadge}>{STAGE_LABELS[roleConfig.stage]}</span>
               </div>
               <div className={styles.productName}>{(order.analitic?.name || 'НАИМЕНОВАНИЕ НЕ УКАЗАНО').toUpperCase()}</div>
               <div className={styles.metaList}>
-                <div className={styles.meta}>Сана: {formatDate(order.orderDate ?? order.createdDate)}</div>
-                <div className={styles.meta}>Мижоз: {(order.client?.name || 'КЛИЕНТ НЕ УКАЗАН').toUpperCase()}</div>
+                <div className={styles.meta}>{t("Сана:")} {formatDate(order.orderDate ?? order.createdDate)}</div>
+                <div className={styles.meta}>{t("Мижоз:")} {(order.client?.name || 'КЛИЕНТ НЕ УКАЗАН').toUpperCase()}</div>
               </div>
 
               {roleConfig.stage === 'STORE' && (
@@ -170,18 +171,18 @@ export default function WorkerStageJournal() {
               )}
 
               <div className={styles.filesBlock}>
-                <div className={styles.filesTitle}>Файлы этапа</div>
-                {files.length === 0 && <div className={styles.filesEmpty}>Файлов пока нет</div>}
+                <div className={styles.filesTitle}>{t("Файлы этапа")}</div>
+                {files.length === 0 && <div className={styles.filesEmpty}>{t("Файлов пока нет")}</div>}
                 {files.map((file) => (
                   <a key={file.url} href={file.url} target="_blank" rel="noreferrer" className={styles.fileItem}>
-                    {file.originalName || file.url.split('/').pop() || 'Файл'}
+                    {file.originalName || file.url.split('/').pop() || t("Файл")}
                   </a>
                 ))}
               </div>
 
               <div className={styles.cardActions}>
                 <label className={styles.uploadBtn}>
-                  + Файл юклаш
+                  {t("+ Файл юклаш")}
                   <input
                     type="file"
                     multiple
@@ -196,7 +197,7 @@ export default function WorkerStageJournal() {
                   disabled={busy}
                   onClick={() => handleCompleteOrder(order)}
                 >
-                  {busy ? 'Сақланмоқда...' : 'Этапни якунлаш'}
+                  {busy ? t("Сақланмоқда...") : t("Этапни якунлаш")}
                 </button>
                 {roleConfig.stage !== 'TALABGOR' && (
                   <button
@@ -204,7 +205,7 @@ export default function WorkerStageJournal() {
                     disabled={busy}
                     onClick={() => handleRevertOrder(order)}
                   >
-                    ← Олдинги босқичга
+                    {t("← Олдинги босқичга")}
                   </button>
                 )}
               </div>

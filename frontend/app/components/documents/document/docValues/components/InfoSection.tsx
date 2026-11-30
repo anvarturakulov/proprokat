@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo, useMemo, useEffect, useCallback } from 'react';
 import { InputForDate } from '../../inputs/inputForDate/inputForDate';
 import { InputForDateTime } from '../../inputs/inputForDateTime/inputForDateTime';
@@ -22,7 +24,7 @@ interface InfoSectionProps {
 const InfoSection = memo<InfoSectionProps>(({
   contentTitle,
   documentId
-}) => {
+}) => { useLang();
   const { mainData, setMainData } = useAppContext();
   const { user } = mainData.users;
   const { isNewDocument, currentDocument, contentName } = mainData.document;
@@ -172,7 +174,7 @@ const InfoSection = memo<InfoSectionProps>(({
     <div className={styles.infoBox}>
       {1 && (
         <div style={{ marginBottom: '10px', padding: '8px', background: '#f0f0f0', borderRadius: '4px', fontSize: '14px' }}>
-          <strong>Корхона:</strong> {userEnterpriseName || documentEnterpriseName}
+          <strong>{t("Корхона:")}</strong> {userEnterpriseName || documentEnterpriseName}
         </div>
       )}
       <div className={styles.dataBox}>
@@ -196,7 +198,7 @@ const InfoSection = memo<InfoSectionProps>(({
             {(contentName === DocumentType.TransferToolsToClient ||
               contentName === DocumentType.OrderToolsToClient) && (
               <div className={styles.rentTariffTypeBox}>
-                <div className={styles.rentTariffTypeLabel}>Тариф ижара</div>
+                <div className={styles.rentTariffTypeLabel}>{t("Тариф ижара")}</div>
                 <div className={styles.rentTariffTypeOptions}>
                   <label className={styles.rentTariffTypeOption}>
                     <input
@@ -207,7 +209,7 @@ const InfoSection = memo<InfoSectionProps>(({
                       disabled={!isTransferTariffEditable}
                       onChange={() => handleRentTariffTypeChange(RentTariffType.CASH)}
                     />
-                    Нақд / физ.шахс
+                    {t("Нақд / физ.шахс")}
                   </label>
                   <label className={styles.rentTariffTypeOption}>
                     <input
@@ -218,7 +220,7 @@ const InfoSection = memo<InfoSectionProps>(({
                       disabled={!isTransferTariffEditable}
                       onChange={() => handleRentTariffTypeChange(RentTariffType.TRANSFER)}
                     />
-                    Перечисление
+                    {t("Перечисление")}
                   </label>
                 </div>
               </div>

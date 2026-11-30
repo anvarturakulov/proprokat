@@ -1,4 +1,5 @@
 'use client'
+import { t, getLang } from '@/app/i18n/t';
 
 import { useCallback, useMemo } from 'react'
 import useSWR from 'swr'
@@ -42,12 +43,12 @@ export function PricingPolicySnapshotsWindow({
 
     const handleDelete = useCallback(
         async (id: number) => {
-            if (!confirm('Снимокни ўчиришни тасдиқлайсизми?')) return
+            if (!confirm(t("Снимокни ўчиришни тасдиқлайсизми?"))) return
             await pricingPolicyApi.deleteSnapshot(token, id)
             mutate()
             onDeleted?.()
         },
-        [token, mutate, onDeleted],
+        [token, mutate, onDeleted, getLang()],
     )
 
     if (!open) return null
@@ -62,10 +63,10 @@ export function PricingPolicySnapshotsWindow({
             >
                 <div className={styles.header}>
                     <div>
-                        <p className={styles.eyebrow}>Тарих</p>
-                        <h2 className={styles.title}>Нарх сиёсати снимклари</h2>
+                        <p className={styles.eyebrow}>{t("Тарих")}</p>
+                        <h2 className={styles.title}>{t("Нарх сиёсати снимклари")}</h2>
                         <p className={styles.hint}>
-                            Қаторга икки марта босинг — сана бўйича юклаш
+                            {t("Қаторга икки марта босинг — сана бўйича юклаш")}
                         </p>
                     </div>
                     <div className={styles.btnsBox}>
@@ -80,15 +81,15 @@ export function PricingPolicySnapshotsWindow({
                     </div>
                 </div>
                 <div className={styles.body}>
-                    {isLoading && <p>Юкланмоқда...</p>}
+                    {isLoading && <p>{t("Юкланмоқда...")}</p>}
                     {!isLoading && (
                         <table className={styles.table}>
                             <thead>
                                 <tr>
                                     <th>№</th>
-                                    <th>Сана</th>
-                                    <th>Изоҳ</th>
-                                    {canEdit && <th>Амал</th>}
+                                    <th>{t("Сана")}</th>
+                                    <th>{t("Изоҳ")}</th>
+                                    {canEdit && <th>{t("Амал")}</th>}
                                 </tr>
                             </thead>
                             <tbody>
@@ -114,7 +115,7 @@ export function PricingPolicySnapshotsWindow({
                                                     className={styles.deleteBtn}
                                                     onClick={() => handleDelete(item.id)}
                                                 >
-                                                    Учириш
+                                                    {t("Учириш")}
                                                 </button>
                                             </td>
                                         )}

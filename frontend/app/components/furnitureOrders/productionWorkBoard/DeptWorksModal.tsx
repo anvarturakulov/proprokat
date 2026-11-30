@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useEffect, useMemo } from 'react';
 import {
@@ -71,10 +72,10 @@ export default function DeptWorksModal({
                             {deptName}
                         </h3>
                         <div className={styles.modalOrderMeta}>
-                            <span>Заказ #{order.orderNumber}</span>
+                            <span>{t("Заказ #")}{order.orderNumber}</span>
                             <span>{(order.productName || '—').toUpperCase()}</span>
-                            <span>Мижоз: {(order.clientName || '—').toUpperCase()}</span>
-                            <span>Муддат: {formatBoardDate(order.deadlineDate)}</span>
+                            <span>{t("Мижоз:")} {(order.clientName || '—').toUpperCase()}</span>
+                            <span>{t("Муддат:")} {formatBoardDate(order.deadlineDate)}</span>
                         </div>
                     </div>
                     <button
@@ -88,7 +89,7 @@ export default function DeptWorksModal({
                 </div>
 
                 {deptWorks.length === 0 ? (
-                    <div className={styles.modalEmpty}>Бу цехда фаол ишлар йўқ</div>
+                    <div className={styles.modalEmpty}>{t("Бу цехда фаол ишлар йўқ")}</div>
                 ) : (
                     <div className={styles.modalWorksList}>
                         {deptWorks.map((work) => (

@@ -1,4 +1,6 @@
 'use client';
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 
 import React, { memo, useState } from 'react';
 import cn from 'classnames';
@@ -31,7 +33,7 @@ export const TmzBalanceCatalogItem = memo<TmzBalanceCatalogItemProps>(({
   isOpen,
   viewMode,
   onToggleFolder,
-}) => {
+}) => { useLang();
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
   const productImages = [
@@ -61,9 +63,9 @@ export const TmzBalanceCatalogItem = memo<TmzBalanceCatalogItemProps>(({
     const article = product.article?.trim();
     return (
       <div className={catalogStyles.itemMeta}>
-        <span>Арт.: {article || '—'}</span>
+        <span>{t("Арт.:")} {article || '—'}</span>
         <span className={catalogStyles.itemMetaSep}>·</span>
-        <span>Ед. изм.: {unitLabel}</span>
+        <span>{t("Ед. изм.:")} {unitLabel}</span>
       </div>
     );
   };
@@ -77,14 +79,14 @@ export const TmzBalanceCatalogItem = memo<TmzBalanceCatalogItemProps>(({
         })}
       >
         <div className={catalogStyles.availableQuantity}>
-          Колдик: <span>{numberValue(qty)} {unitLabel}</span>
+          {t("Колдик:")} <span>{numberValue(qty)} {unitLabel}</span>
         </div>
         <div className={catalogStyles.availableQuantity}>
-          Сумма: <span>{numberValue(sum)} сум</span>
+          {t("Сумма:")} <span>{numberValue(sum)} {t("сум")}</span>
         </div>
         {qty !== 0 && (
           <div className={catalogStyles.availableQuantity}>
-            Нарх: <span>{numberValue(price)} сум</span>
+            {t("Нарх:")} <span>{numberValue(price)} {t("сум")}</span>
           </div>
         )}
       </div>
@@ -102,7 +104,7 @@ export const TmzBalanceCatalogItem = memo<TmzBalanceCatalogItemProps>(({
             className={catalogStyles.productImage}
             onClick={handleImageClick}
             style={{ cursor: 'zoom-in' }}
-            title={productImages.length > 1 ? `Клик для просмотра (${productImages.length} фото)` : 'Клик для увеличения'}
+            title={productImages.length > 1 ? t("Клик для просмотра ({{v0}} фото)", { v0: productImages.length }) : t("Клик для увеличения")}
             onError={(e) => {
               const target = e.target as HTMLImageElement;
               target.style.display = 'none';
@@ -204,7 +206,7 @@ export const TmzBalanceCatalogItem = memo<TmzBalanceCatalogItemProps>(({
           {isFolder ? (
             <span style={{ color: '#9ca3af' }}>—</span>
           ) : (
-            <span>{qty !== 0 ? `${numberValue(price)} сум` : '—'}</span>
+            <span>{qty !== 0 ? t("{{v0}} сум", { v0: numberValue(price) }) : '—'}</span>
           )}
         </div>
         <div className={catalogStyles.stockInfo}>

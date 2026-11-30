@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useCallback, useEffect, useState } from 'react';
 import styles from './settingPereodic.module.css';
 import cn from 'classnames';
@@ -55,7 +56,7 @@ export const SettingPereodic = (): JSX.Element => {
 
     const onSubmit = () => {
         if (!body.date || !body.settingId) {
-            showMessage('Киритишда хатолик', 'error', setMainData);
+            showMessage(t("Киритишда хатолик"), 'error', setMainData);
             return;
         }
         const scopeEnt =
@@ -96,11 +97,11 @@ export const SettingPereodic = (): JSX.Element => {
         })}>
             <p className={styles.formCaption}>
                 {isNewSettingPereodic
-                    ? 'Янги сана учун қиймат қўшиш'
-                    : 'Танланган сана учун қийматни таҳрирлаш'}
+                    ? t("Янги сана учун қиймат қўшиш")
+                    : t("Танланган сана учун қийматни таҳрирлаш")}
             </p>
             <div className={styles.inputRow}>
-                <label className={styles.label}>Сана</label>
+                <label className={styles.label}>{t("Сана")}</label>
                 <input
                     ref={dateInputRef}
                     className={styles.input}
@@ -124,10 +125,10 @@ export const SettingPereodic = (): JSX.Element => {
             />
             <div className={styles.boxBtn}>
                 <Button appearance="primary" onClick={onSubmit}>
-                    Сақлаш
+                    {t("Сақлаш")}
                 </Button>
                 <Button appearance="ghost" onClick={cancelSubmit}>
-                    Бекор қилиш
+                    {t("Бекор қилиш")}
                 </Button>
             </div>
         </div>

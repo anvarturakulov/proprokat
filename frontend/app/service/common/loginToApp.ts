@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from './showMessage';
 import { BodyForLogin } from '@/app/interfaces/user.interface';
@@ -15,12 +16,12 @@ export const loginToApp = async (
     const payload = response.data;
 
     if (payload?.otpRequired) {
-      showMessage('Код Telegramга юборилди', 'success', setMainData);
+      showMessage(t("Код Telegramга юборилди"), 'success', setMainData);
       return 'otp';
     }
 
     if (!payload?.token) {
-      showMessage('Кириш натижаси нотўғри', 'error', setMainData);
+      showMessage(t("Кириш натижаси нотўғри"), 'error', setMainData);
       return 'error';
     }
 

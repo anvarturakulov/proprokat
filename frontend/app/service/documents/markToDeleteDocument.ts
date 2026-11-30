@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from '../common/showMessage';
 import { Maindata } from '@/app/context/app.context.interfaces';
@@ -20,7 +21,7 @@ export const markToDeleteDocument = (
     axios.delete(uri, config)
       .then(async function () {
         if (setMainData) {
-          showMessage(`Хужжат холати узгартирилди`, 'success', setMainData);
+          showMessage(t("Хужжат холати узгартирилди"), 'success', setMainData);
           setMainData('updateDataForDocumentJournal', true);
           
           // Если документ открыт в редакторе, обновляем currentDocument

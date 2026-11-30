@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useState } from 'react';
 import { UserRoles } from '@/app/interfaces/user.interface';
 import styles from './roleSelector.module.css';
@@ -42,15 +43,15 @@ export const RoleSelector = ({ selectedRoles, onRolesChange }: RoleSelectorProps
 
     return (
         <div className={styles.roleSelector}>
-            <label className={styles.label}>Разрешенные роли:</label>
+            <label className={styles.label}>{t("Разрешенные роли:")}</label>
             <div 
                 className={cn(styles.dropdown, { [styles.open]: isOpen })}
                 onClick={() => setIsOpen(!isOpen)}
             >
                 <div className={styles.selected}>
                     {selectedRoles.length > 0 
-                        ? `${selectedRoles.length} танланган лавозимлар`
-                        : 'Лавозимларни танланг'
+                        ? t("{{v0}} танланган лавозимлар", { v0: selectedRoles.length })
+                        : t("Лавозимларни танланг")
                     }
                 </div>
                 <div className={styles.arrow}>▼</div>

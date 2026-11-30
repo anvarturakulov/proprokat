@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import cn from 'classnames';
@@ -386,7 +387,7 @@ export default function FoundationSketchEditor({
             onClick={() => setMode('draw')}
             disabled={readOnly}
           >
-            ✎ Чизиш
+            {t("✎ Чизиш")}
           </button>
           <button
             type="button"
@@ -396,16 +397,16 @@ export default function FoundationSketchEditor({
               finishDrawing();
             }}
           >
-            ⬚ Танлаш
+            {t("⬚ Танлаш")}
           </button>
           <button type="button" className={styles.toolBtn} onClick={undo} disabled={readOnly || !historyRef.current.length}>
-            ↶ Бекор
+            {t("↶ Бекор")}
           </button>
           <button type="button" className={styles.toolBtn} onClick={fit}>
-            ⤢ Сиғдириш
+            {t("⤢ Сиғдириш")}
           </button>
           <button type="button" className={styles.toolBtn} onClick={clearAll} disabled={readOnly || !segments.length}>
-            ✕ Тозалаш
+            {t("✕ Тозалаш")}
           </button>
         </div>
         <div className={styles.toolGroup}>
@@ -414,13 +415,13 @@ export default function FoundationSketchEditor({
           <span className={styles.toolLabel}>B</span>
           <input className={styles.smallInput} value={presetB} onChange={(e) => setPresetB(e.target.value)} disabled={readOnly} />
           <button type="button" className={styles.toolBtn} onClick={() => applyPreset('rect')} disabled={readOnly}>
-            ▭ Тўртбурчак
+            {t("▭ Тўртбурчак")}
           </button>
           <button type="button" className={styles.toolBtn} onClick={() => applyPreset('part')} disabled={readOnly}>
-            ▯▯ Тўсиқли
+            {t("▯▯ Тўсиқли")}
           </button>
           <button type="button" className={styles.toolBtn} onClick={() => applyPreset('l')} disabled={readOnly}>
-            ┗ Г-шакл
+            {t("┗ Г-шакл")}
           </button>
         </div>
       </div>
@@ -520,13 +521,13 @@ export default function FoundationSketchEditor({
         <div className={styles.hint}>
           {mode === 'draw'
             ? drawStart
-              ? 'Иккинчи нуқтани босинг. Esc / ўнг тугма — тугатиш.'
-              : 'Бошланғич нуқтани босинг. Ғилдирак — масштаб, Shift+сичқонча — суриш.'
-            : 'Отрезкани ёки ўлчамни босиб танланг. Delete — ўчириш. Сичқонча — суриш.'}
+              ? t("Иккинчи нуқтани босинг. Esc / ўнг тугма — тугатиш.")
+              : t("Бошланғич нуқтани босинг. Ғилдирак — масштаб, Shift+сичқонча — суриш.")
+            : t("Отрезкани ёки ўлчамни босиб танланг. Delete — ўчириш. Сичқонча — суриш.")}
         </div>
         {selected && (
           <div className={styles.lengthEditor}>
-            <span className={styles.toolLabel}>Узунлик, мм</span>
+            <span className={styles.toolLabel}>{t("Узунлик, мм")}</span>
             <input
               className={styles.smallInput}
               value={lengthDraft}
@@ -537,7 +538,7 @@ export default function FoundationSketchEditor({
               disabled={readOnly}
             />
             <button type="button" className={styles.toolBtn} onClick={applyLength} disabled={readOnly}>
-              Қўллаш
+              {t("Қўллаш")}
             </button>
             <button
               type="button"
@@ -548,12 +549,12 @@ export default function FoundationSketchEditor({
               }}
               disabled={readOnly}
             >
-              Ўчириш
+              {t("Ўчириш")}
             </button>
           </div>
         )}
         <div className={styles.hint}>
-          Лента: {stripWidth} мм · Отрезклар: {segments.length}
+          {t("Лента:")} {stripWidth} {t("мм · Отрезклар:")} {segments.length}
         </div>
       </div>
     </div>

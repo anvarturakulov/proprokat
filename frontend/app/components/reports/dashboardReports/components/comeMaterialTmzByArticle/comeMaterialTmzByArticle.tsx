@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { numberValue } from '@/app/service/common/converters';
 import { ComeMaterialTmzByArticleProps } from './comeMaterialTmzByArticle.props';
@@ -25,8 +26,8 @@ export const ComeMaterialTmzByArticle = ({
   if (!values) {
     return (
       <div className={styles.container} {...props}>
-        <div className={styles.title}>Материал приходи (артикул)</div>
-        <div className={styles.emptyMessage}>Маълумотлар юкланмоқда</div>
+        <div className={styles.title}>{t("Материал приходи (артикул)")}</div>
+        <div className={styles.emptyMessage}>{t("Маълумотлар юкланмоқда")}</div>
       </div>
     );
   }
@@ -36,10 +37,10 @@ export const ComeMaterialTmzByArticle = ({
   if (!materials.length) {
     return (
       <div className={styles.container} {...props}>
-        <div className={styles.title}>Материал приходи (артикул)</div>
-        <div className={styles.subtitle}>Давр: {periodLabel}</div>
+        <div className={styles.title}>{t("Материал приходи (артикул)")}</div>
+        <div className={styles.subtitle}>{t("Давр:")} {periodLabel}</div>
         <div className={styles.emptyMessage}>
-          ComeMaterial ҳужжатлари бўйича материал топилмади
+          {t("ComeMaterial ҳужжатлари бўйича материал топилмади")}
         </div>
       </div>
     );
@@ -47,10 +48,9 @@ export const ComeMaterialTmzByArticle = ({
 
   return (
     <div className={styles.container} {...props}>
-      <div className={styles.title}>Материал приходи (артикул)</div>
+      <div className={styles.title}>{t("Материал приходи (артикул)")}</div>
       <div className={styles.subtitle}>
-        Давр: {periodLabel} · Ҳужжатлар: {totals?.documentsCount ?? 0} ·
-        Материаллар: {totals?.uniqueMaterials ?? 0} · Артикуллар:{' '}
+        {t("Давр:")} {periodLabel} {t("· Ҳужжатлар:")} {totals?.documentsCount ?? 0} {t("·\r\n        Материаллар:")} {totals?.uniqueMaterials ?? 0} {t("· Артикуллар:")}{' '}
         {totals?.uniqueArticles ?? 0}
       </div>
 
@@ -58,13 +58,13 @@ export const ComeMaterialTmzByArticle = ({
         <thead>
           <tr>
             <th className={`${styles.center} ${styles.indexCol}`}>№</th>
-            <th className={styles.articleCol}>Артикул</th>
-            <th>Материал</th>
-            <th className={styles.unitCol}>Улч. бир.</th>
-            <th className={styles.numeric}>Сони</th>
-            <th className={styles.numeric}>Сумма</th>
-            <th className={styles.numeric}>Қаторлар</th>
-            <th className={styles.numeric}>Ҳужжатлар</th>
+            <th className={styles.articleCol}>{t("Артикул")}</th>
+            <th>{t("Материал")}</th>
+            <th className={styles.unitCol}>{t("Улч. бир.")}</th>
+            <th className={styles.numeric}>{t("Сони")}</th>
+            <th className={styles.numeric}>{t("Сумма")}</th>
+            <th className={styles.numeric}>{t("Қаторлар")}</th>
+            <th className={styles.numeric}>{t("Ҳужжатлар")}</th>
           </tr>
         </thead>
         <tbody>
@@ -88,7 +88,7 @@ export const ComeMaterialTmzByArticle = ({
           ))}
           <tr className={styles.summaryRow}>
             <td colSpan={4} className={styles.center}>
-              Жами
+              {t("Жами")}
             </td>
             <td className={styles.numeric}>
               {numberValue(Number(totals?.totalCount) || 0)}

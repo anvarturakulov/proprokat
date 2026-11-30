@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from '../common/showMessage';
 import { Maindata } from '@/app/context/app.context.interfaces';
@@ -71,7 +72,7 @@ export const  setProvodkaToDocument = async (
 
         if (!paymentGatePassed) {
           if (setMainData) {
-            showMessage('Тулов тулдирилмаган', 'error', setMainData);
+            showMessage(t("Тулов тулдирилмаган"), 'error', setMainData);
           }
           return;
         }
@@ -89,7 +90,7 @@ export const  setProvodkaToDocument = async (
       // Если документ должен быть межпредприятийным, но еще не помечен как таковой
       if (interEnterpriseCheck.isInterEnterprise && !document.isInterEnterprise) {
         if (setMainData) {
-          showMessage('Бу хужжат оралика документ. Аввал хужжатни жўнатиш керак.', 'error', setMainData);
+          showMessage(t("Бу хужжат оралика документ. Аввал хужжатни жўнатиш керак."), 'error', setMainData);
         }
         return;
       }
@@ -97,7 +98,7 @@ export const  setProvodkaToDocument = async (
       // Если документ уже межпредприятийный, не позволяем проводить напрямую
       if (document.isInterEnterprise) {
         if (setMainData) {
-          showMessage('Оралика хужжатни тўғридан-тўғри ўтказиб бўлмайди. Аввал хужжатни жўнатиш керак.', 'error', setMainData);
+          showMessage(t("Оралика хужжатни тўғридан-тўғри ўтказиб бўлмайди. Аввал хужжатни жўнатиш керак."), 'error', setMainData);
         }
         return;
       }
@@ -117,7 +118,7 @@ export const  setProvodkaToDocument = async (
   try {
     await axios.patch(uri, temp, config);
     if (setMainData) {
-      showMessage(`Хужжат холати узгартирилди`, 'success', setMainData);
+      showMessage(t("Хужжат холати узгартирилди"), 'success', setMainData);
       setMainData('updateDataForDocumentJournal', true);
     }
     await maybeAlertReadyRentalOrders(mainData, setMainData, postedDocumentType);

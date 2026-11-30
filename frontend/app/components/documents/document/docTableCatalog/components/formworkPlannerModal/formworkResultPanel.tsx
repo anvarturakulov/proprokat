@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React from 'react';
 import cn from 'classnames';
@@ -29,11 +30,11 @@ export const SpecTable = ({ spec, stockKnown }: { spec: FwSpecRow[]; stockKnown:
   <table className={styles.table}>
     <thead>
       <tr>
-        <th>Номи</th>
-        <th className={styles.num}>Керак</th>
-        {stockKnown && <th className={styles.num}>Складда</th>}
-        {stockKnown && <th className={styles.num}>Берилади</th>}
-        {stockKnown && <th className={styles.num}>Етишмайди</th>}
+        <th>{t("Номи")}</th>
+        <th className={styles.num}>{t("Керак")}</th>
+        {stockKnown && <th className={styles.num}>{t("Складда")}</th>}
+        {stockKnown && <th className={styles.num}>{t("Берилади")}</th>}
+        {stockKnown && <th className={styles.num}>{t("Етишмайди")}</th>}
       </tr>
     </thead>
     <tbody>
@@ -51,9 +52,9 @@ export const SpecTable = ({ spec, stockKnown }: { spec: FwSpecRow[]; stockKnown:
                   {r.name}
                   {r.size ? <span style={{ color: '#64748b' }}> · {r.size}</span> : null}
                   {r.idealNeed !== r.need && (
-                    <span style={{ color: '#64748b' }} title="Оптимал вариантда">
+                    <span style={{ color: '#64748b' }} title={t("Оптимал вариантда")}>
                       {' '}
-                      (опт. {fmt(r.idealNeed)})
+                      {t("(опт.")} {fmt(r.idealNeed)})
                     </span>
                   )}
                 </td>
@@ -77,36 +78,36 @@ export const SpecTable = ({ spec, stockKnown }: { spec: FwSpecRow[]; stockKnown:
 );
 
 export default function FormworkResultPanel({ result, compact }: FormworkResultPanelProps) {
-  const t = result.totals;
+  const fw = result.totals;
   const shortageRows = result.spec.filter((r) => r.shortage > 0);
 
   return (
     <>
       <div className={styles.card}>
         <h4 className={styles.cardTitle}>
-          Натижа
+          {t("Натижа")}
           <span className={cn(styles.stockBadge, { [styles.stockBadgeUnknown]: !result.stockKnown })}>
-            {result.stockKnown ? 'Склад қолдиғи ҳисобга олинган' : 'Склад қолдиғи номаълум'}
+            {result.stockKnown ? t("Склад қолдиғи ҳисобга олинган") : t("Склад қолдиғи номаълум")}
           </span>
         </h4>
         <div className={styles.totals}>
           <div>
-            Яруслар: <b>{result.tiers.map((h) => `${h}`).join(' + ')} мм</b>
+            {t("Яруслар:")} <b>{result.tiers.map((h) => `${h}`).join(' + ')} {t("мм")}</b>
           </div>
           <div>
-            Щитлар: <b>{t.panels}</b>
+            {t("Щитлар:")} <b>{fw.panels}</b>
           </div>
           <div>
-            Ташқи контур: <b>{(t.outerLength / 1000).toFixed(2)} м</b>
+            {t("Ташқи контур:")} <b>{(fw.outerLength / 1000).toFixed(2)} {t("м")}</b>
           </div>
           <div>
-            Ички контур: <b>{(t.holeLength / 1000).toFixed(2)} м</b>
+            {t("Ички контур:")} <b>{(fw.holeLength / 1000).toFixed(2)} {t("м")}</b>
           </div>
           <div>
-            Бурчаклар: <b>{t.cornersOuter}</b> ташқи, <b>{t.cornersInner}</b> ички
+            {t("Бурчаклар:")} <b>{fw.cornersOuter}</b> {t("ташқи,")} <b>{fw.cornersInner}</b> {t("ички")}
           </div>
           <div>
-            Стыклар: <b>{t.joints}</b>
+            {t("Стыклар:")} <b>{fw.joints}</b>
           </div>
         </div>
       </div>
@@ -124,13 +125,13 @@ export default function FormworkResultPanel({ result, compact }: FormworkResultP
       {!compact && shortageRows.length > 0 && (
         <div className={styles.card} style={{ borderColor: '#fecaca', background: '#fff5f5' }}>
           <h4 className={styles.cardTitle} style={{ color: '#b91c1c' }}>
-            Складда етишмайди
+            {t("Складда етишмайди")}
           </h4>
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12 }}>
             {shortageRows.map((r) => (
               <li key={r.analiticId}>
                 {r.name}
-                {r.size ? ` (${r.size})` : ''}: <b>{fmt(r.shortage)}</b> дона
+                {r.size ? ` (${r.size})` : ''}: <b>{fmt(r.shortage)}</b> {t("дона")}
               </li>
             ))}
           </ul>
@@ -138,11 +139,11 @@ export default function FormworkResultPanel({ result, compact }: FormworkResultP
       )}
 
       <div className={styles.card}>
-        <h4 className={styles.cardTitle}>Спецификация</h4>
+        <h4 className={styles.cardTitle}>{t("Спецификация")}</h4>
         {result.spec.length ? (
           <SpecTable spec={result.spec} stockKnown={result.stockKnown} />
         ) : (
-          <div className={styles.empty}>Ҳисоблаш учун элементлар йўқ</div>
+          <div className={styles.empty}>{t("Ҳисоблаш учун элементлар йўқ")}</div>
         )}
       </div>
     </>

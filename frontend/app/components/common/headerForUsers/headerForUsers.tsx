@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import styles from './headerForUsers.module.css'
 import { HeaderForUsersProps } from './headerForUsers.props'
 import AddIco from './add.svg'
@@ -27,7 +28,7 @@ export default function HeaderForUser({ className, ...props }: HeaderForUsersPro
                 <div className={styles.box}>
                     <div className={cn(styles.title, 
                                     {[styles.newWindow] : isNewUser})}
-                        >{strFirst}
+                        >{t(strFirst)}
                     </div>
                     
                     <div>
@@ -36,7 +37,7 @@ export default function HeaderForUser({ className, ...props }: HeaderForUsersPro
                             <button
                                 type="button"
                                 className={styles.minimizeBtn}
-                                title="Свернуть"
+                                title={t("Свернуть")}
                                 onClick={() => setMainData && minimizeUser(mainData, setMainData)}
                             >
                                 &#8212;

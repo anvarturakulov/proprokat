@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
@@ -55,14 +56,14 @@ export default function ReadyRentalOrdersModal({
         aria-labelledby="ready-rental-orders-title"
       >
         <div className={styles.header}>
-          <div className={styles.badge}>Буюртма</div>
+          <div className={styles.badge}>{t("Буюртма")}</div>
           <h3 id="ready-rental-orders-title" className={styles.title}>
             {summary.title}
           </h3>
           <p className={styles.note}>{summary.note}</p>
           {!payload?.enoughForAll && orders.length > 1 && (
             <div className={styles.warn}>
-              Қолдиқ ҳаммасига етмайди — битта буюртмани танлаб ёпинг.
+              {t("Қолдиқ ҳаммасига етмайди — битта буюртмани танлаб ёпинг.")}
             </div>
           )}
         </div>
@@ -72,9 +73,9 @@ export default function ReadyRentalOrdersModal({
               <thead>
                 <tr>
                   <th>№</th>
-                  <th>Мижоз</th>
-                  <th>Ускуна</th>
-                  <th className={styles.qtyCol}>Миқдор</th>
+                  <th>{t("Мижоз")}</th>
+                  <th>{t("Ускуна")}</th>
+                  <th className={styles.qtyCol}>{t("Миқдор")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -112,7 +113,7 @@ export default function ReadyRentalOrdersModal({
             className={styles.okBtn}
             onClick={onOk}
           >
-            ОК
+            {t("ОК")}
           </button>
         </div>
       </div>

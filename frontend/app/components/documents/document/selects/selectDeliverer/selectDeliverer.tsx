@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { useAppContext } from '@/app/context/app.context';
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import styles from '../selectMaterialResponsiblePerson/selectMaterialResponsiblePerson.module.css';
@@ -149,11 +150,11 @@ export const SelectDeliverer = ({
       onChange={handleChange}
       disabled={disabled || isLoading || Boolean(error)}
     >
-      {isLoading && <option>Загрузка...</option>}
-      {error && !isLoading && <option>Ошибка загрузки</option>}
+      {isLoading && <option>{t("Загрузка...")}</option>}
+      {error && !isLoading && <option>{t("Ошибка загрузки")}</option>}
       {!isLoading && !error && (
         <>
-          <option value="">Танланмаган</option>
+          <option value="">{t("Танланмаган")}</option>
           {options.map((item: ReferenceModel) => (
             <option key={item.id} value={item.id}>
               {item.name}
@@ -166,7 +167,7 @@ export const SelectDeliverer = ({
 
   return (
     <div className={cn(styles.box, className)}>
-      {label && <div className={styles.label}>{label}</div>}
+      {label && <div className={styles.label}>{t(label)}</div>}
       <div className={docSelectStyles.selectRow}>
         <div className={docSelectStyles.customSelectContainer}>{selectControl}</div>
         {canQuickEdit && (
@@ -175,7 +176,7 @@ export const SelectDeliverer = ({
             className={docSelectStyles.editButton}
             onClick={handleOpenInlineEdit}
             onMouseDown={(e) => e.preventDefault()}
-            title="Танланганни таҳрирлаш"
+            title={t("Танланганни таҳрирлаш")}
             tabIndex={-1}
           >
             ✎
@@ -187,7 +188,7 @@ export const SelectDeliverer = ({
             className={docSelectStyles.plusButton}
             onClick={handleOpenInlineCreate}
             onMouseDown={(e) => e.preventDefault()}
-            title="Янги доставщик кушиш"
+            title={t("Янги доставщик кушиш")}
             tabIndex={-1}
           >
             +

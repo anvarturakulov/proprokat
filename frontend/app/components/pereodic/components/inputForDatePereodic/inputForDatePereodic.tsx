@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback } from 'react';
 import { InputForDatePereodicProps } from './inputForDatePereodic.props';
@@ -47,7 +48,7 @@ export const InputForDatePereodic = ({
 
   return (
     <div className={styles.box}>
-      {label !== '' && <div className={styles.label}>{label}</div>}
+      {label !== '' && <div className={styles.label}>{t(label)}</div>}
       <input
         ref={inputRef}
         className={cn(className, styles.input)}

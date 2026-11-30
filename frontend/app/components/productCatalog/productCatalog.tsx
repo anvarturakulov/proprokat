@@ -1,4 +1,6 @@
 'use client'
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t, getLang } from '@/app/i18n/t';
 import React, { useEffect, useMemo, memo, useState, useCallback, useId, useRef } from 'react';
 import cn from 'classnames';
 import { useAppContext } from '@/app/context/app.context';
@@ -97,7 +99,7 @@ const ProductCatalog = memo<ProductCatalogProps>(({
   focusProduct,
   stockSchet,
   quantityFractionDigits = 2,
-}): JSX.Element => {
+}): JSX.Element => { useLang();
 
   const { mainData, setMainData } = useAppContext();
   const { user } = mainData.users;
@@ -203,13 +205,13 @@ const ProductCatalog = memo<ProductCatalogProps>(({
     if (!setMainData || !token || !product.id) return;
     try {
       await ReferencesService.duplicateReference(product.id, token);
-      showMessage(`"${product.name}" нусхаси яратилди`, 'success', setMainData);
+      showMessage(t("\"{{v0}}\" нусхаси яратилди", { v0: product.name }), 'success', setMainData);
       await mutate(undefined, { revalidate: true });
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Маҳсулотни нусхалашда хатолик';
       showMessage(message, 'error', setMainData);
     }
-  }, [setMainData, token, mutate]);
+  }, [setMainData, token, mutate, getLang()]);
 
   // После создания нового товара из каталога — открыть окно выбора количества/цены.
   // При редактировании (двойной клик) lastCreatedForInline не выставляется — остаёмся в каталоге.
@@ -1003,7 +1005,7 @@ const ProductCatalog = memo<ProductCatalogProps>(({
         {/* Селектор количества элементов на странице */}
         {!loading && !error && displayItems.length > 0 && (viewMode === 'grid' || isFilterActive) && (
           <div className={styles.itemsPerPageSelector}>
-            <label htmlFor="itemsPerPage">Товаров на странице:</label>
+            <label htmlFor="itemsPerPage">{t("Товаров на странице:")}</label>
             <select
               id="itemsPerPage"
               value={itemsPerPage}
@@ -1025,13 +1027,13 @@ const ProductCatalog = memo<ProductCatalogProps>(({
           {loading ? (
             <div className={styles.loading}>
               <LoadingIco className={styles.loadingIco} />
-              <span>Товарлар юкланмокда...</span>
+              <span>{t("Товарлар юкланмокда...")}</span>
             </div>
           ) : error ? (
             <div className={styles.errorState}>
-              <span>❌ Товарлар юкланишида хатолик</span>
+              <span>{t("❌ Товарлар юкланишида хатолик")}</span>
               <button onClick={() => mutate()} className={styles.retryButton}>
-                Кайта уриниш
+                {t("Кайта уриниш")}
               </button>
             </div>
           ) : (
@@ -1058,7 +1060,7 @@ const ProductCatalog = memo<ProductCatalogProps>(({
           ) && (
             <div className={styles.emptyState}>
               <span>
-                {isFilterActive ? 'Товарлар топилмади' : viewMode === 'grid' ? 'Папка пуста' : 'Нет товаров'}
+                {isFilterActive ? t("Товарлар топилмади") : viewMode === 'grid' ? t("Папка пуста") : t("Нет товаров")}
               </span>
             </div>
           )}

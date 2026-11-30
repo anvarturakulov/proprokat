@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { DateWindowProps } from "./dateWindow.props";
 import styles from './dateWindow.module.css';
 import { Button } from '../../common/button/Button';
@@ -20,7 +21,7 @@ export const DateWindow = ({className, ...props}: DateWindowProps): JSX.Element 
       }
     }
     else {
-      alert('Сана киритишда хатолик')
+      alert(t("Сана киритишда хатолик"))
     }
   }
 

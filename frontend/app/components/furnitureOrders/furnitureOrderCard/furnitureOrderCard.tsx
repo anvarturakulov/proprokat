@@ -1,4 +1,5 @@
 'use client'
+import { t, getLang } from '@/app/i18n/t';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import useSWR from 'swr';
 import styles from './furnitureOrderCard.module.css';
@@ -330,7 +331,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
             setDeptSchedule(data);
             setShowGantt(true);
         } catch (e) {
-            alert('Хато: ' + (e as Error).message);
+            alert(t("Хато: ") + (e as Error).message);
         } finally {
             setLoadingGantt(false);
         }
@@ -1020,7 +1021,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
 
     const removeWorkDraftRow = (row: DraftWorkRow) => {
         if (compositionLocked) return;
-        if (row.serverId != null && !confirm('Ишни ўчириш? (сақлашда сервердан ҳам ўчирилади)')) return;
+        if (row.serverId != null && !confirm(t("Ишни ўчириш? (сақлашда сервердан ҳам ўчирилади)"))) return;
         setWorksDraft(prev => prev.filter(r => r.draftId !== row.draftId));
     };
 
@@ -1029,7 +1030,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
         const baseline = order.works ?? [];
         const { toDelete, toCreate, toUpdate } = buildWorksDiff(baseline, worksDraft);
         if (toDelete.length + toCreate.length + toUpdate.length === 0) {
-            alert('Ўзгаришлар йўқ');
+            alert(t("Ўзгаришлар йўқ"));
             return;
         }
         setSavingWorks(true);
@@ -1209,7 +1210,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
 
     const removeMaterialDraftRow = (row: DraftMaterialRow) => {
         if (compositionLocked) return;
-        if (row.serverId != null && !confirm('Материални ўчириш? (сақлашда сервердан ҳам ўчирилади)')) return;
+        if (row.serverId != null && !confirm(t("Материални ўчириш? (сақлашда сервердан ҳам ўчирилади)"))) return;
         setMaterialsDraft(prev => prev.filter(r => r.draftId !== row.draftId));
     };
 
@@ -1223,7 +1224,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
             const { toDelete, toCreate, toUpdate } = buildMaterialsDiff(baseline, draft);
             if (toDelete.length + toCreate.length + toUpdate.length === 0) {
                 if (!options?.silent) {
-                    alert('Ўзгаришлар йўқ');
+                    alert(t("Ўзгаришлар йўқ"));
                 }
                 return null;
             }
@@ -1276,7 +1277,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                 }
             }
         },
-        [token, order.id, compositionLocked],
+        [token, order.id, compositionLocked, getLang()],
     );
 
     const handleSaveMaterials = async () => {
@@ -1358,7 +1359,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
 
     const removeHalfstuffDraftRow = (row: DraftHalfstuffRow) => {
         if (compositionLocked) return;
-        if (row.serverId != null && !confirm('Полуфабрикатни ўчириш? (сақлашда сервердан ҳам ўчирилади)')) return;
+        if (row.serverId != null && !confirm(t("Полуфабрикатни ўчириш? (сақлашда сервердан ҳам ўчирилади)"))) return;
         setHalfstuffsDraft(prev => prev.filter(r => r.draftId !== row.draftId));
     };
 
@@ -1372,7 +1373,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
             const { toDelete, toCreate, toUpdate } = buildHalfstuffsDiff(baseline, draft);
             if (toDelete.length + toCreate.length + toUpdate.length === 0) {
                 if (!options?.silent) {
-                    alert('Ўзгаришлар йўқ');
+                    alert(t("Ўзгаришлар йўқ"));
                 }
                 return null;
             }
@@ -1420,7 +1421,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                 }
             }
         },
-        [token, order.id, compositionLocked],
+        [token, order.id, compositionLocked, getLang()],
     );
 
     const handleSaveHalfstuffs = async () => {
@@ -1516,18 +1517,18 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
             .filter((row) => Number.isFinite(row.deptId) && Number.isFinite(row.sequence) && row.sequence > 0);
 
         if (normalized.length === 0) {
-            alert('Камида битта цех ва босқич рақамини киритинг');
+            alert(t("Камида битта цех ва босқич рақамини киритинг"));
             return;
         }
         if (normalized.length !== techMapDraft.length) {
-            alert('Барча қаторларда цех ва босқич рақами тўлдирилиши керак');
+            alert(t("Барча қаторларда цех ва босқич рақами тўлдирилиши керак"));
             return;
         }
 
         const emptyDepts = normalized.filter((row) => (worksCountByDept.get(row.deptId) ?? 0) === 0);
         if (emptyDepts.length > 0) {
             alert(
-                `Технологик харитада ишлари йўқ цехлар бор (ID: ${emptyDepts.map((row) => row.deptId).join(', ')}). Ишларни цехга бириктиринг ёки цехни ўчиринг.`,
+                t("Технологик харитада ишлари йўқ цехлар бор (ID: {{v0}}). Ишларни цехга бириктиринг ёки цехни ўчиринг.", { v0: emptyDepts.map((row) => row.deptId).join(', ') }),
             );
             return;
         }
@@ -1575,11 +1576,11 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
     const handleImportFromCard = async () => {
         if (compositionLocked) return;
         if (!order.analiticId) {
-            alert('Аввал «Тайёр маҳсулот» майдонида тайёр маҳсулотни танланг');
+            alert(t("Аввал «Тайёр маҳсулот» майдонида тайёр маҳсулотни танланг"));
             return;
         }
         const ok = confirm(
-            'Карточкадан импорт ҳозирги ишлар, умумий ишлар, материаллар, ярим тайёр махсулотлар ва технологик харитани тўлиқ алмаштиради. Давом эттирасизми?',
+            t("Карточкадан импорт ҳозирги ишлар, умумий ишлар, материаллар, ярим тайёр махсулотлар ва технологик харитани тўлиқ алмаштиради. Давом эттирасизми?"),
         );
         if (!ok) return;
         setImportingFromCard(true);
@@ -1658,7 +1659,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
             onUpdated(finalOrder);
             if (!(finalOrder.commonWorks?.length)) {
                 alert(
-                    'Умумий ишлар бўш. Карточка ТМЗда «ИшларУмумий»ни тўлдириб «Нормаларни сақлаш» қилинг, сўнг қайта импорт қилинг.',
+                    t("Умумий ишлар бўш. Карточка ТМЗда «ИшларУмумий»ни тўлдириб «Нормаларни сақлаш» қилинг, сўнг қайта импорт қилинг."),
                 );
             }
         } catch (e: any) {
@@ -1781,8 +1782,8 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
         const fileList = parseFileList(order[field]);
         return (
             <section className={styles.infoSection}>
-                <h3 className={styles.infoFilesSectionTitle}>Файллар — {STAGE_LABELS[stage]}</h3>
-                <p className={styles.infoSectionHint}>Жорий босқич ({STAGE_LABELS[stage]}) учун ҳужжатлар.</p>
+                <h3 className={styles.infoFilesSectionTitle}>{t("Файллар —")} {STAGE_LABELS[stage]}</h3>
+                <p className={styles.infoSectionHint}>{t("Жорий босқич (")}{STAGE_LABELS[stage]}{t(") учун ҳужжатлар.")}</p>
                 <div className={styles.filesSection} style={{ marginTop: 0 }}>
                     <div className={styles.filesHeader}>
                         {canEditCompositionTabs && (
@@ -1793,10 +1794,10 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 checked={uploadVisibleToClient}
                                 onChange={e => setUploadVisibleToClient(e.target.checked)}
                             />
-                            Клиентга кўрсатиш
+                            {t("Клиентга кўрсатиш")}
                         </label>
                         <label className={styles.uploadLabel}>
-                            ↑ Файл юклаш
+                            {t("↑ Файл юклаш")}
                             <input
                                 className={styles.uploadInput}
                                 type="file"
@@ -1808,9 +1809,9 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                             </>
                         )}
                     </div>
-                    {savingInfo && <div className={styles.uploadingHint}>Юкланмоқда...</div>}
+                    {savingInfo && <div className={styles.uploadingHint}>{t("Юкланмоқда...")}</div>}
                     {fileList.length === 0 && !savingInfo && (
-                        <div className={styles.hint}>Ҳали файл юкланмаган</div>
+                        <div className={styles.hint}>{t("Ҳали файл юкланмаган")}</div>
                     )}
                     <div className={styles.fileList}>
                         {fileList.map(file => {
@@ -1835,12 +1836,12 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                 void handleToggleStageFileVisible(field, file.url, e.target.checked);
                                             }}
                                         />
-                                        Клиент
+                                        {t("Клиент")}
                                     </label>
                                     {canEditCompositionTabs && (
                                     <button
                                         className={styles.fileItemDel}
-                                        title="Ўчириш"
+                                        title={t("Ўчириш")}
                                         onClick={() => { void handleRemoveStageFile(file.url, field); }}
                                     >
                                         ×
@@ -1872,7 +1873,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                             {ORDER_TYPE_LABELS[resolvedOrderType]}
                         </span>
                         <span className={styles.orderMetaDates}>
-                            Сана: {formatDate(order.orderDate ?? order.createdDate)} · Муддат:{' '}
+                            {t("Сана:")} {formatDate(order.orderDate ?? order.createdDate)} {t("· Муддат:")}{' '}
                             {formatDate(order.deadlineDate)}
                         </span>
                     </div>
@@ -1884,7 +1885,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                         onClick={openDeleteConfirm}
                         disabled={deletingOrder}
                     >
-                        {deletingOrder ? 'Удаление…' : 'Удалить заявку'}
+                        {deletingOrder ? t("Удаление…") : t("Удалить заявку")}
                     </button>
                     <button className={styles.closeBtn} onClick={onClose}>×</button>
                 </div>
@@ -1923,7 +1924,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                         {canEditOrderDates ? (
                                             <>
                                                 <div className={styles.editField}>
-                                                    <label className={styles.editLabel}>Сана</label>
+                                                    <label className={styles.editLabel}>{t("Сана")}</label>
                                                     <input
                                                         className={styles.editInput}
                                                         type="date"
@@ -1937,20 +1938,20 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                     />
                                                 </div>
                                                 <div className={styles.editField}>
-                                                    <label className={styles.editLabel}>Муддат</label>
+                                                    <label className={styles.editLabel}>{t("Муддат")}</label>
                                                     <input className={styles.editInput} type="date" value={editDeadlineDate} onChange={e => setEditDeadlineDate(e.target.value)} />
                                                 </div>
                                             </>
                                         ) : (
                                             <>
                                                 <div className={styles.editField}>
-                                                    <label className={styles.editLabel}>Сана</label>
+                                                    <label className={styles.editLabel}>{t("Сана")}</label>
                                                     <div className={styles.infoProductReadout}>
                                                         {formatDate(order.orderDate ?? order.createdDate)}
                                                     </div>
                                                 </div>
                                                 <div className={styles.editField}>
-                                                    <label className={styles.editLabel}>Муддат</label>
+                                                    <label className={styles.editLabel}>{t("Муддат")}</label>
                                                     <div className={styles.infoProductReadout}>
                                                         {formatDate(order.deadlineDate)}
                                                     </div>
@@ -1959,7 +1960,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                         )}
                                         {canEditFinishedProduct ? (
                                             <div className={`${styles.editField} ${styles.infoProductField}`}>
-                                                <label className={styles.editLabel}>Тайёр маҳсулот (каталог)</label>
+                                                <label className={styles.editLabel}>{t("Тайёр маҳсулот (каталог)")}</label>
                                                 <FinishedProductCatalogPicker
                                                     enterpriseId={enterpriseId ?? undefined}
                                                     warehouseId={user?.sectionId}
@@ -1976,14 +1977,14 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                             </div>
                                         ) : (
                                             <div className={`${styles.editField} ${styles.infoProductField}`}>
-                                                <label className={styles.editLabel}>Тайёр маҳсулот</label>
+                                                <label className={styles.editLabel}>{t("Тайёр маҳсулот")}</label>
                                                 <div className={styles.infoProductReadout}>
                                                     <div className={styles.infoProductName}>
                                                         {order.analitic?.name ?? editAnaliticDisplayName ?? '—'}
                                                     </div>
                                                     {order.analitic?.article?.trim() ? (
                                                         <span className={styles.infoArticleBadge}>
-                                                            Артикул: {order.analitic.article.trim()}
+                                                            {t("Артикул:")} {order.analitic.article.trim()}
                                                         </span>
                                                     ) : null}
                                                 </div>
@@ -1993,8 +1994,8 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
 
                                     <div className={styles.editPriceRow}>
                                         <label className={styles.editLabel}>
-                                            Миқдор × нарх = жами
-                                            {loadingEditPrice ? ' (нарх юкланмоқда…)' : ''}
+                                            {t("Миқдор × нарх = жами")}
+                                            {loadingEditPrice ? t(" (нарх юкланмоқда…)") : ''}
                                         </label>
                                         <OrderPriceSummary
                                             count={editCount}
@@ -2007,10 +2008,10 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                     </div>
 
                                     <div className={`${styles.editField} ${styles.infoCommentField}`}>
-                                        <label className={styles.editLabel}>Буюртма изоҳи</label>
+                                        <label className={styles.editLabel}>{t("Буюртма изоҳи")}</label>
                                         <textarea
                                             className={styles.editTextarea}
-                                            placeholder="Буюртма учун изоҳ киритинг..."
+                                            placeholder={t("Буюртма учун изоҳ киритинг...")}
                                             value={editComment}
                                             onChange={e => setEditComment(e.target.value)}
                                         />
@@ -2019,7 +2020,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 </div>
                                 <div className={styles.infoFormFooter}>
                                     <button type="button" className={styles.saveInfoBtn} style={{ marginTop: 0 }} onClick={handleSaveInfo} disabled={savingInfo}>
-                                        {savingInfo ? 'Сақланмоқда...' : 'Сақлаш'}
+                                        {savingInfo ? t("Сақланмоқда...") : t("Сақлаш")}
                                     </button>
                                     <div className={styles.infoFormFooterRight}>
                                         {canRevertStage && (
@@ -2029,7 +2030,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                 onClick={handleRevert}
                                                 disabled={reverting || advancing}
                                             >
-                                                {reverting ? 'Қайтилмоқда...' : '← Олдинги босқичга'}
+                                                {reverting ? t("Қайтилмоқда...") : t("← Олдинги босқичга")}
                                             </button>
                                         )}
                                         {canAdvanceStage && currentPipeStage && (
@@ -2039,7 +2040,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                 onClick={handleAdvance}
                                                 disabled={advancing || reverting}
                                             >
-                                                {advancing ? 'Ўтилмоқда...' : `✓ "${STAGE_LABELS[currentPipeStage.stageName]}" босқичини якунла`}
+                                                {advancing ? t("Ўтилмоқда...") : t("✓ \"{{v0}}\" босқичини якунла", { v0: STAGE_LABELS[currentPipeStage.stageName] })}
                                             </button>
                                         )}
                                     </div>
@@ -2066,16 +2067,16 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 {canEditCompositionTabs && (
                                     <>
                                 <button type="button" className={styles.btnAdd} onClick={addWorkDraftRow}>
-                                    + Қатор
+                                    {t("+ Қатор")}
                                 </button>
                                 <button
                                     type="button"
                                     className={styles.importFromCardBtn}
                                     onClick={handleImportFromCard}
                                     disabled={importingFromCard || !order.analiticId}
-                                    title={!order.analiticId ? 'Аввал тайёр маҳсулотни танланг' : 'Ишлар, материаллар ва технологик харитани карточкадан алмаштириш'}
+                                    title={!order.analiticId ? t("Аввал тайёр маҳсулотни танланг") : t("Ишлар, материаллар ва технологик харитани карточкадан алмаштириш")}
                                 >
-                                    {importingFromCard ? 'Импорт...' : 'Карточкадан импорт'}
+                                    {importingFromCard ? t("Импорт...") : t("Карточкадан импорт")}
                                 </button>
                                 <button
                                     type="button"
@@ -2084,10 +2085,10 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                     disabled={savingWorks || !worksDirty}
                                     style={{ marginTop: 0 }}
                                 >
-                                    {savingWorks ? 'Сақланмоқда...' : 'Сақлаш'}
+                                    {savingWorks ? t("Сақланмоқда...") : t("Сақлаш")}
                                 </button>
                                 {worksDirty && (
-                                    <span className={styles.worksDirtyHint}>Сақланмаган ўзгаришлар бор</span>
+                                    <span className={styles.worksDirtyHint}>{t("Сақланмаган ўзгаришлар бор")}</span>
                                 )}
                                     </>
                                 )}
@@ -2096,16 +2097,16 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                     className={styles.infoAnalyticsBtn}
                                     onClick={handleOpenGantt}
                                     disabled={loadingGantt}
-                                    title="Цехлар бўйича юкланишни кўриш"
+                                    title={t("Цехлар бўйича юкланишни кўриш")}
                                 >
                                     <span aria-hidden>📅</span>
-                                    <span>{loadingGantt ? 'Юкланмоқда...' : 'Цехлар юкланишини таҳлил қилиш'}</span>
+                                    <span>{loadingGantt ? t("Юкланмоқда...") : t("Цехлар юкланишини таҳлил қилиш")}</span>
                                 </button>
                             </div>
                             {worksDraft.length > 0 && (
                                 <div className={styles.worksToolbarTotals}>
                                     <div className={styles.worksToolbarTotalLine}>
-                                        <span className={styles.worksToolbarTotalLabel}>Жами</span>
+                                        <span className={styles.worksToolbarTotalLabel}>{t("Жами")}</span>
                                         <span className={styles.worksToolbarTotalValue}>
                                             {formatWorksNumberDisplay(String(worksDraftSalaryInOrderTotal), 2)}
                                         </span>
@@ -2122,32 +2123,32 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 <thead>
                                     <tr>
                                         <th className={styles.cellNumHead}>№</th>
-                                        <th>Артикул</th>
-                                        <th>Номи</th>
-                                        <th className={styles.worksColDept}>Цех</th>
-                                        <th>Ўлч. б.</th>
-                                        <th>Норма</th>
-                                        <th>Тайёр маҳ. миқд.</th>
+                                        <th>{t("Артикул")}</th>
+                                        <th>{t("Номи")}</th>
+                                        <th className={styles.worksColDept}>{t("Цех")}</th>
+                                        <th>{t("Ўлч. б.")}</th>
+                                        <th>{t("Норма")}</th>
+                                        <th>{t("Тайёр маҳ. миқд.")}</th>
                                         <th className={styles.worksLaborColHead}>
                                             <div className={styles.worksLaborStackHead}>
-                                                <div className={styles.worksLaborStackHeadRow}>Иш. ҳажм</div>
-                                                <div className={styles.worksLaborStackHeadRow}>Буюрт. ҳажм</div>
+                                                <div className={styles.worksLaborStackHeadRow}>{t("Иш. ҳажм")}</div>
+                                                <div className={styles.worksLaborStackHeadRow}>{t("Буюрт. ҳажм")}</div>
                                             </div>
                                         </th>
                                         <th className={styles.worksLaborColHead}>
                                             <div className={styles.worksLaborStackHead}>
-                                                <div className={styles.worksLaborStackHeadRow}>Меҳнат (и)</div>
-                                                <div className={styles.worksLaborStackHeadRow}>Меҳнат (б)</div>
+                                                <div className={styles.worksLaborStackHeadRow}>{t("Меҳнат (и)")}</div>
+                                                <div className={styles.worksLaborStackHeadRow}>{t("Меҳнат (б)")}</div>
                                             </div>
                                         </th>
-                                        <th>Норма-соат</th>
+                                        <th>{t("Норма-соат")}</th>
                                         <th className={`${styles.worksLaborColHead} ${styles.colSalaryOrder}`}>
                                             <div className={styles.worksLaborStackHead}>
-                                                <div className={styles.worksLaborStackHeadRow}>Қиймат (и)</div>
-                                                <div className={styles.worksLaborStackHeadRow}>Қиймат (б)</div>
+                                                <div className={styles.worksLaborStackHeadRow}>{t("Қиймат (и)")}</div>
+                                                <div className={styles.worksLaborStackHeadRow}>{t("Қиймат (б)")}</div>
                                             </div>
                                         </th>
-                                        <th>Ҳолат</th>
+                                        <th>{t("Ҳолат")}</th>
                                         <th style={{ width: 36 }} />
                                     </tr>
                                 </thead>
@@ -2155,7 +2156,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                     {worksDraft.length === 0 && (
                                         <tr>
                                             <td colSpan={13} style={{ textAlign: 'center', color: '#999', padding: 20 }}>
-                                                Ишлар йўқ — «+ Қатор» босинг
+                                                {t("Ишлар йўқ — «+ Қатор» босинг")}
                                             </td>
                                         </tr>
                                     )}
@@ -2173,7 +2174,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                     options={getWorkSelectOptionsForRow(row)}
                                                     value={row.workRefId}
                                                     onChange={val => void handleWorkRefPick(row.draftId, val)}
-                                                    placeholder="— Ишни танланг —"
+                                                    placeholder={t("— Ишни танланг —")}
                                                     disabled={compositionLocked}
                                                     autoFocus={shouldFocus(row.draftId)}
                                                     onAutoFocusApplied={clearFocus}
@@ -2203,7 +2204,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                             <td>
                                                 <WorkNumericCell
                                                     value={row.hourRate}
-                                                    title="Ишлаб чиқариш нормаси"
+                                                    title={t("Ишлаб чиқариш нормаси")}
                                                     fractionDigits={4}
                                                     disabled={compositionLocked}
                                                     className={`${styles.cellEditable} ${styles.cellEditableNum}`}
@@ -2213,7 +2214,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                             <td>
                                                 <div
                                                     className={styles.cellDerivedNum}
-                                                    title="Буюртма бўйича тайёр маҳсулот миқдори; иш танланганда автоматик тўлдирилади"
+                                                    title={t("Буюртма бўйича тайёр маҳсулот миқдори; иш танланганда автоматик тўлдирилади")}
                                                 >
                                                     {row.finishedProductQty.trim() !== ''
                                                         ? formatWorksNumberDisplay(row.finishedProductQty, 3)
@@ -2245,7 +2246,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                     <div className={styles.worksLaborStackRow}>
                                                         <WorkNumericCell
                                                             value={row.timeInUnit}
-                                                            title={row.overrides.timeInUnit ? 'Қўлда' : 'Автоматик'}
+                                                            title={row.overrides.timeInUnit ? t("Қўлда") : t("Автоматик")}
                                                             disabled={compositionLocked}
                                                             className={`${styles.cellEditable} ${styles.cellEditableNum}`}
                                                             onChange={v => updateWorkDraft(row.draftId, 'timeInUnit', v)}
@@ -2303,7 +2304,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                     type="button"
                                                     className={styles.fileItemDel}
                                                     onClick={() => removeWorkDraftRow(row)}
-                                                    title="Ўчириш"
+                                                    title={t("Ўчириш")}
                                                 >
                                                     ✕
                                                 </button>
@@ -2316,7 +2317,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                         </div>
                         {productionDepts.length === 0 && (
                             <div className={styles.hint}>
-                                Ишлаб чиқариш цехлари рўйхати бўш — маълумотномада PRODUCTION омборларни текширинг.
+                                {t("Ишлаб чиқариш цехлари рўйхати бўш — маълумотномада PRODUCTION омборларни текширинг.")}
                             </div>
                         )}
                     </>
@@ -2337,7 +2338,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                         requestFocus(row.draftId);
                                     }}
                                 >
-                                    + Қатор
+                                    {t("+ Қатор")}
                                 </button>
                                 <button
                                     type="button"
@@ -2346,11 +2347,11 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                     onClick={handleImportFromCard}
                                     title={
                                         !order.analiticId
-                                            ? 'Аввал тайёр маҳсулотни танланг'
-                                            : 'Умумий ишларни карточкадан алмаштириш'
+                                            ? t("Аввал тайёр маҳсулотни танланг")
+                                            : t("Умумий ишларни карточкадан алмаштириш")
                                     }
                                 >
-                                    {importingFromCard ? 'Импорт...' : 'Карточкадан импорт'}
+                                    {importingFromCard ? t("Импорт...") : t("Карточкадан импорт")}
                                 </button>
                                 <button
                                     type="button"
@@ -2360,7 +2361,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                         if (compositionLocked) return;
                                         if (
                                             commonWorksDraft.length > 0 &&
-                                            !confirm('Жадвалдаги қаторлар алмаштирилади. Давом этишни хоҳлайсизми?')
+                                            !confirm(t("Жадвалдаги қаторлар алмаштирилади. Давом этишни хоҳлайсизми?"))
                                         ) {
                                             return;
                                         }
@@ -2393,7 +2394,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                         })();
                                     }}
                                 >
-                                    Умумий ишларни тулдириш
+                                    {t("Умумий ишларни тулдириш")}
                                 </button>
                                 <button
                                     type="button"
@@ -2428,10 +2429,10 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                         })();
                                     }}
                                 >
-                                    {savingCommonWorks ? 'Сақланмоқда…' : 'Сақлаш'}
+                                    {savingCommonWorks ? t("Сақланмоқда…") : t("Сақлаш")}
                                 </button>
                                 {commonWorksDirty && (
-                                    <span className={styles.worksDirtyHint}>Сақланмаган ўзгаришлар бор</span>
+                                    <span className={styles.worksDirtyHint}>{t("Сақланмаган ўзгаришлар бор")}</span>
                                 )}
                                     </>
                                 )}
@@ -2439,7 +2440,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                             {commonWorksDraft.length > 0 && (
                                 <div className={styles.worksToolbarTotals}>
                                     <div className={styles.worksToolbarTotalLine}>
-                                        <span className={styles.worksToolbarTotalLabel}>Жами (танланган)</span>
+                                        <span className={styles.worksToolbarTotalLabel}>{t("Жами (танланган)")}</span>
                                         <span className={styles.worksToolbarTotalValue}>
                                             {formatWorksNumberDisplay(
                                                 String(orderWorksSumForPricing),
@@ -2455,11 +2456,11 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 <thead>
                                     <tr>
                                         <th style={{ width: 48 }}>✓</th>
-                                        <th>Общая работа</th>
-                                        <th>Ед. изм</th>
-                                        <th>Количество</th>
-                                        <th>Цена</th>
-                                        <th>Сумма</th>
+                                        <th>{t("Общая работа")}</th>
+                                        <th>{t("Ед. изм")}</th>
+                                        <th>{t("Количество")}</th>
+                                        <th>{t("Цена")}</th>
+                                        <th>{t("Сумма")}</th>
                                         <th />
                                     </tr>
                                 </thead>
@@ -2467,7 +2468,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                     {commonWorksDraft.length === 0 && (
                                         <tr>
                                             <td colSpan={7} className={styles.hint}>
-                                                Карточкадан импорт қилинг, «+ Қатор» ёки «Умумий ишларни тулдириш».
+                                                {t("Карточкадан импорт қилинг, «+ Қатор» ёки «Умумий ишларни тулдириш».")}
                                             </td>
                                         </tr>
                                     )}
@@ -2516,7 +2517,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                     className={styles.materialSearchSelect}
                                                     options={selectOptions}
                                                     value={row.commonWorkRefId}
-                                                    placeholder="— Ишни танланг —"
+                                                    placeholder={t("— Ишни танланг —")}
                                                     disabled={compositionLocked}
                                                     autoFocus={shouldFocus(row.draftId)}
                                                     onAutoFocusApplied={clearFocus}
@@ -2626,7 +2627,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                             prev.filter((r) => r.draftId !== row.draftId),
                                                         );
                                                     }}
-                                                    title="Ўчириш"
+                                                    title={t("Ўчириш")}
                                                 >
                                                     ✕
                                                 </button>
@@ -2679,7 +2680,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 {canEditCompositionTabs && (
                                     <>
                                 <button type="button" className={styles.btnAdd} onClick={addMaterialDraftRow}>
-                                    + Қатор
+                                    {t("+ Қатор")}
                                 </button>
                                 <button
                                     type="button"
@@ -2692,7 +2693,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                         commonMaterialStorageMissing
                                             ? COMMON_STORAGE_MISSING_MSG
                                             : commonMaterialStorageLoading
-                                              ? 'Склад юкланмоқда...'
+                                              ? t("Склад юкланмоқда...")
                                               : undefined
                                     }
                                     onClick={() => {
@@ -2700,16 +2701,16 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                         setIsMaterialCatalogOpen(true);
                                     }}
                                 >
-                                    Каталогдан танлаш
+                                    {t("Каталогдан танлаш")}
                                 </button>
                                 <button
                                     type="button"
                                     className={styles.importFromCardBtn}
                                     onClick={handleImportFromCard}
                                     disabled={importingFromCard || !order.analiticId}
-                                    title={!order.analiticId ? 'Аввал тайёр маҳсулотни танланг' : 'Ишлар, материаллар ва технологик харитани карточкадан алмаштириш'}
+                                    title={!order.analiticId ? t("Аввал тайёр маҳсулотни танланг") : t("Ишлар, материаллар ва технологик харитани карточкадан алмаштириш")}
                                 >
-                                    {importingFromCard ? 'Импорт...' : 'Карточкадан импорт'}
+                                    {importingFromCard ? t("Импорт...") : t("Карточкадан импорт")}
                                 </button>
                                 <button
                                     type="button"
@@ -2718,23 +2719,23 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                     disabled={savingMaterials || !materialsDirty}
                                     style={{ marginTop: 0 }}
                                 >
-                                    {savingMaterials ? 'Сақланмоқда...' : 'Сақлаш'}
+                                    {savingMaterials ? t("Сақланмоқда...") : t("Сақлаш")}
                                 </button>
                                 {materialsDirty && (
-                                    <span className={styles.worksDirtyHint}>Сақланмаган ўзгаришлар бор</span>
+                                    <span className={styles.worksDirtyHint}>{t("Сақланмаган ўзгаришлар бор")}</span>
                                 )}
                                     </>
                                 )}
                             </div>
                             {commonMaterialStorageMissing && (
                                 <div className={styles.hint} style={{ marginBottom: 8 }}>
-                                    {COMMON_STORAGE_MISSING_MSG} — колдик каталогда кўринмайди.
+                                    {COMMON_STORAGE_MISSING_MSG} {t("— колдик каталогда кўринмайди.")}
                                 </div>
                             )}
                             {materialsDraft.length > 0 && (
                                 <div className={styles.worksToolbarTotals}>
                                     <div className={styles.worksToolbarTotalLine}>
-                                        <span className={styles.worksToolbarTotalLabel}>Жами</span>
+                                        <span className={styles.worksToolbarTotalLabel}>{t("Жами")}</span>
                                         <span className={styles.worksToolbarTotalValue}>
                                             {formatWorksNumberDisplay(String(materialsDraftSumTotal), 2)}
                                         </span>
@@ -2747,14 +2748,14 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 <thead>
                                     <tr>
                                         <th className={styles.cellNumHead}>№</th>
-                                        <th>Материал</th>
-                                        <th>Артикул</th>
-                                        <th>Ед. изм</th>
-                                        <th>Миқдор</th>
-                                        <th>Тайёр маҳ. миқд.</th>
-                                        <th>Буюртмада</th>
-                                        <th>Нарх</th>
-                                        <th>Сумма</th>
+                                        <th>{t("Материал")}</th>
+                                        <th>{t("Артикул")}</th>
+                                        <th>{t("Ед. изм")}</th>
+                                        <th>{t("Миқдор")}</th>
+                                        <th>{t("Тайёр маҳ. миқд.")}</th>
+                                        <th>{t("Буюртмада")}</th>
+                                        <th>{t("Нарх")}</th>
+                                        <th>{t("Сумма")}</th>
                                         <th style={{ width: 36 }} />
                                     </tr>
                                 </thead>
@@ -2762,7 +2763,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                     {materialsDraft.length === 0 && (
                                         <tr>
                                             <td colSpan={10} style={{ textAlign: 'center', color: '#999', padding: 20 }}>
-                                                Материаллар йўқ — «+ Қатор» босинг
+                                                {t("Материаллар йўқ — «+ Қатор» босинг")}
                                             </td>
                                         </tr>
                                     )}
@@ -2775,7 +2776,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                     options={getMaterialSelectOptionsForRow(row)}
                                                     value={row.materialId}
                                                     onChange={val => updateMaterialDraft(row.draftId, 'materialId', val)}
-                                                    placeholder="— Материални танланг —"
+                                                    placeholder={t("— Материални танланг —")}
                                                     disabled={compositionLocked}
                                                     autoFocus={shouldFocus(row.draftId)}
                                                     onAutoFocusApplied={clearFocus}
@@ -2803,7 +2804,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                             <td>
                                                 <div
                                                     className={styles.cellDerivedNum}
-                                                    title="Буюртма тиражи; материал танланганда қўйилади"
+                                                    title={t("Буюртма тиражи; материал танланганда қўйилади")}
                                                 >
                                                     {row.finishedProductQty.trim() !== ''
                                                         ? formatWorksNumberDisplay(row.finishedProductQty, 3)
@@ -2811,7 +2812,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                 </div>
                                             </td>
                                             <td>
-                                                <div className={styles.cellDerivedNum} title="Миқдор × тайёр маҳсулот миқдори">
+                                                <div className={styles.cellDerivedNum} title={t("Миқдор × тайёр маҳсулот миқдори")}>
                                                     {row.countInOrder.trim() !== ''
                                                         ? formatWorksNumberDisplay(row.countInOrder, 3)
                                                         : '—'}
@@ -2826,7 +2827,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                 />
                                             </td>
                                             <td>
-                                                <div className={styles.cellDerivedNum} title="Буюртмадаги миқдор × нарх">
+                                                <div className={styles.cellDerivedNum} title={t("Буюртмадаги миқдор × нарх")}>
                                                     {row.total.trim() !== ''
                                                         ? formatWorksNumberDisplay(row.total, 2)
                                                         : '—'}
@@ -2838,7 +2839,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                     type="button"
                                                     className={styles.fileItemDel}
                                                     onClick={() => removeMaterialDraftRow(row)}
-                                                    title="Ўчириш"
+                                                    title={t("Ўчириш")}
                                                 >
                                                     ✕
                                                 </button>
@@ -2851,7 +2852,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                         </div>
                         {materialReferences.length === 0 && (
                             <div className={styles.hint}>
-                                Материаллар маълумотномаси бўш — аввал «Номлар → ТМЗ»да материалларни киритинг.
+                                {t("Материаллар маълумотномаси бўш — аввал «Номлар → ТМЗ»да материалларни киритинг.")}
                             </div>
                         )}
                         <ProductCatalog
@@ -2877,7 +2878,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 {canEditCompositionTabs && (
                                     <>
                                 <button type="button" className={styles.btnAdd} onClick={addHalfstuffDraftRow}>
-                                    + Қатор
+                                    {t("+ Қатор")}
                                 </button>
                                 <button
                                     type="button"
@@ -2887,7 +2888,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                         halfstuffWarehouseMissing
                                             ? COMMON_STORAGE_MISSING_MSG
                                             : halfstuffWarehouseLoading
-                                              ? 'Склад юкланмоқда...'
+                                              ? t("Склад юкланмоқда...")
                                               : undefined
                                     }
                                     onClick={() => {
@@ -2895,7 +2896,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                         setIsHalfstuffCatalogOpen(true);
                                     }}
                                 >
-                                    Каталогдан танлаш
+                                    {t("Каталогдан танлаш")}
                                 </button>
                                 <button
                                     type="button"
@@ -2903,7 +2904,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                     onClick={handleImportFromCard}
                                     disabled={importingFromCard || !order.analiticId}
                                 >
-                                    {importingFromCard ? 'Импорт...' : 'Карточкадан импорт'}
+                                    {importingFromCard ? t("Импорт...") : t("Карточкадан импорт")}
                                 </button>
                                 <button
                                     type="button"
@@ -2912,10 +2913,10 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                     disabled={savingHalfstuffs || !halfstuffsDirty}
                                     style={{ marginTop: 0 }}
                                 >
-                                    {savingHalfstuffs ? 'Сақланмоқда...' : 'Сақлаш'}
+                                    {savingHalfstuffs ? t("Сақланмоқда...") : t("Сақлаш")}
                                 </button>
                                 {halfstuffsDirty && (
-                                    <span className={styles.worksDirtyHint}>Сақланмаган ўзгаришлар бор</span>
+                                    <span className={styles.worksDirtyHint}>{t("Сақланмаган ўзгаришлар бор")}</span>
                                 )}
                                     </>
                                 )}
@@ -2923,7 +2924,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                             {halfstuffsDraft.length > 0 && (
                                 <div className={styles.worksToolbarTotals}>
                                     <div className={styles.worksToolbarTotalLine}>
-                                        <span className={styles.worksToolbarTotalLabel}>Жами</span>
+                                        <span className={styles.worksToolbarTotalLabel}>{t("Жами")}</span>
                                         <span className={styles.worksToolbarTotalValue}>
                                             {formatWorksNumberDisplay(String(halfstuffsDraftSumTotal), 2)}
                                         </span>
@@ -2933,7 +2934,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                         </div>
                         {halfstuffWarehouseMissing && (
                             <div className={styles.hint} style={{ marginBottom: 8 }}>
-                                {COMMON_STORAGE_MISSING_MSG} — колдик ва нарх каталогда кўринмайди.
+                                {COMMON_STORAGE_MISSING_MSG} {t("— колдик ва нарх каталогда кўринмайди.")}
                             </div>
                         )}
                         <div className={styles.worksTableScroll}>
@@ -2941,13 +2942,13 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 <thead>
                                     <tr>
                                         <th className={styles.cellNumHead}>№</th>
-                                        <th>Ярим тайёр махсулот</th>
-                                        <th>Артикул</th>
-                                        <th>Миқдор</th>
-                                        <th>Тайёр маҳ. миқд.</th>
-                                        <th>Буюртмада</th>
-                                        <th>Нарх</th>
-                                        <th>Сумма</th>
+                                        <th>{t("Ярим тайёр махсулот")}</th>
+                                        <th>{t("Артикул")}</th>
+                                        <th>{t("Миқдор")}</th>
+                                        <th>{t("Тайёр маҳ. миқд.")}</th>
+                                        <th>{t("Буюртмада")}</th>
+                                        <th>{t("Нарх")}</th>
+                                        <th>{t("Сумма")}</th>
                                         <th style={{ width: 36 }} />
                                     </tr>
                                 </thead>
@@ -2955,7 +2956,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                     {halfstuffsDraft.length === 0 && (
                                         <tr>
                                             <td colSpan={9} style={{ textAlign: 'center', color: '#999', padding: 20 }}>
-                                                Я.Т.М йўқ — «+ Қатор» босинг
+                                                {t("Я.Т.М йўқ — «+ Қатор» босинг")}
                                             </td>
                                         </tr>
                                     )}
@@ -2968,7 +2969,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                     options={getHalfstuffSelectOptionsForRow(row)}
                                                     value={row.halfstuffId}
                                                     onChange={val => updateHalfstuffDraft(row.draftId, 'halfstuffId', val)}
-                                                    placeholder="— Я.Т.М танланг —"
+                                                    placeholder={t("— Я.Т.М танланг —")}
                                                     disabled={compositionLocked}
                                                     autoFocus={shouldFocus(row.draftId)}
                                                     onAutoFocusApplied={clearFocus}
@@ -3023,7 +3024,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                     type="button"
                                                     className={styles.fileItemDel}
                                                     onClick={() => removeHalfstuffDraftRow(row)}
-                                                    title="Ўчириш"
+                                                    title={t("Ўчириш")}
                                                 >
                                                     ✕
                                                 </button>
@@ -3036,7 +3037,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                         </div>
                         {halfstuffReferences.length === 0 && (
                             <div className={styles.hint}>
-                                Ярим тайёр махсулотлар бўш — аввал «Номлар → ТМЗ»да киритинг.
+                                {t("Ярим тайёр махсулотлар бўш — аввал «Номлар → ТМЗ»да киритинг.")}
                             </div>
                         )}
                         <ProductCatalog
@@ -3059,7 +3060,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                 {tab === 'pricing' && (
                     !order.analiticId ? (
                         <div className={styles.hint} style={{ padding: 16 }}>
-                            Нархни кўриш учун тайёр маҳсулотни каталогдан танланг.
+                            {t("Нархни кўриш учун тайёр маҳсулотни каталогдан танланг.")}
                         </div>
                     ) : (
                         <PricingTabPanel
@@ -3121,9 +3122,9 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 className={styles.importFromCardBtn}
                                 onClick={handleImportFromCard}
                                 disabled={importingFromCard || !order.analiticId}
-                                title={!order.analiticId ? 'Аввал тайёр маҳсулотни танланг' : 'Ишлар, материаллар ва технологик харитани карточкадан алмаштириш'}
+                                title={!order.analiticId ? t("Аввал тайёр маҳсулотни танланг") : t("Ишлар, материаллар ва технологик харитани карточкадан алмаштириш")}
                             >
-                                {importingFromCard ? 'Импорт...' : 'Карточкадан импорт'}
+                                {importingFromCard ? t("Импорт...") : t("Карточкадан импорт")}
                             </button>
                             <button
                                 type="button"
@@ -3132,10 +3133,10 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 disabled={savingTechMap || !techMapDirty}
                                 style={{ marginTop: 0 }}
                             >
-                                {savingTechMap ? 'Сақланмоқда...' : 'Сақлаш'}
+                                {savingTechMap ? t("Сақланмоқда...") : t("Сақлаш")}
                             </button>
                             {techMapDirty && (
-                                <span className={styles.worksDirtyHint}>Сақланмаган ўзгаришлар бор</span>
+                                <span className={styles.worksDirtyHint}>{t("Сақланмаган ўзгаришлар бор")}</span>
                             )}
                                 </>
                             )}
@@ -3143,17 +3144,16 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
 
                         {techMapEmptyDeptIds.length > 0 && (
                             <p className={styles.hint} style={{ color: '#b45309', marginBottom: 10 }}>
-                                Диққат: қатордаги цехларда ишлар йўқ (ID: {techMapEmptyDeptIds.join(', ')}).
-                                Ишларни «Ишлар» ёрлиғида бириктиринг ёки цехни ўчиринг — сақлаш блокланади.
+                                {t("Диққат: қатордаги цехларда ишлар йўқ (ID:")} {techMapEmptyDeptIds.join(', ')}{t(").\n                                Ишларни «Ишлар» ёрлиғида бириктиринг ёки цехни ўчиринг — сақлаш блокланади.")}
                             </p>
                         )}
 
                         <div className={styles.techMapTableCard}>
                             <div className={styles.techMapTableHeader}>
-                                <div className={styles.techMapTableTitle}>Технологик харита</div>
+                                <div className={styles.techMapTableTitle}>{t("Технологик харита")}</div>
                                 {canEditCompositionTabs && (
                                 <button type="button" className={styles.btnAdd} onClick={addTechMapRow}>
-                                    + Қатор
+                                    {t("+ Қатор")}
                                 </button>
                                 )}
                             </div>
@@ -3161,9 +3161,9 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 <table className={`${styles.worksTable} ${styles.worksTableBordered}`}>
                                     <thead>
                                         <tr>
-                                            <th style={{ width: 58 }}>Босқич</th>
-                                            <th>Цех</th>
-                                            <th style={{ width: 120 }}>Ҳолат</th>
+                                            <th style={{ width: 58 }}>{t("Босқич")}</th>
+                                            <th>{t("Цех")}</th>
+                                            <th style={{ width: 120 }}>{t("Ҳолат")}</th>
                                             <th style={{ width: 40 }} />
                                         </tr>
                                     </thead>
@@ -3171,7 +3171,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                         {techMapDraft.length === 0 && (
                                             <tr>
                                                 <td colSpan={4} style={{ textAlign: 'center', color: '#999', padding: 20 }}>
-                                                    Қаторлар йўқ
+                                                    {t("Қаторлар йўқ")}
                                                 </td>
                                             </tr>
                                         )}
@@ -3217,7 +3217,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                         onChange={e => updateTechMapRow(row.draftId, 'deptId', e.target.value)}
                                                         ref={el => applyNativeFocus(el, row.draftId, pendingDraftId, clearFocus)}
                                                     >
-                                                        <option value="">— танланг —</option>
+                                                        <option value="">{t("— танланг —")}</option>
                                                         {!hasDeptOption && row.deptId && (
                                                             <option value={row.deptId}>{fallbackDeptLabel}</option>
                                                         )}
@@ -3230,7 +3230,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                 </td>
                                                 <td>
                                                     <span className={styles[QUEUE_STATUS_CLASS[row.status ?? 'PENDING'] ?? 'queueStatusPending']}>
-                                                        {QUEUE_STATUS_LABELS[row.status ?? 'PENDING'] ?? 'Кутилмоқда'}
+                                                        {QUEUE_STATUS_LABELS[row.status ?? 'PENDING'] ?? t("Кутилмоқда")}
                                                     </span>
                                                 </td>
                                                 <td>
@@ -3239,7 +3239,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                         type="button"
                                                         className={styles.fileItemDel}
                                                         onClick={() => removeTechMapRow(row.draftId)}
-                                                        title="Ўчириш"
+                                                        title={t("Ўчириш")}
                                                     >
                                                         ✕
                                                     </button>
@@ -3261,15 +3261,15 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                     <table className={styles.worksTable}>
                         <thead>
                             <tr>
-                                <th style={{ width: 150 }}>Сана</th>
-                                <th style={{ width: 220 }}>Босқич ўзгариши</th>
-                                <th style={{ width: 180 }}>Фойдаланувчи</th>
-                                <th>Изоҳ</th>
+                                <th style={{ width: 150 }}>{t("Сана")}</th>
+                                <th style={{ width: 220 }}>{t("Босқич ўзгариши")}</th>
+                                <th style={{ width: 180 }}>{t("Фойдаланувчи")}</th>
+                                <th>{t("Изоҳ")}</th>
                             </tr>
                         </thead>
                         <tbody>
                             {(!order.stageHistory || order.stageHistory.length === 0) && (
-                                <tr><td colSpan={4} style={{ textAlign: 'center', color: '#999', padding: 20 }}>Тарих йўқ</td></tr>
+                                <tr><td colSpan={4} style={{ textAlign: 'center', color: '#999', padding: 20 }}>{t("Тарих йўқ")}</td></tr>
                             )}
                             {order.stageHistory
                                 ?.slice()
@@ -3313,7 +3313,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 <div key={stage} className={styles.filesStageBlock}>
                                     <div className={styles.filesStageTitle}>{STAGE_LABELS[stage]}</div>
                                     {fileList.length === 0 ? (
-                                        <div className={styles.filesStageEmpty}>Файл йўқ</div>
+                                        <div className={styles.filesStageEmpty}>{t("Файл йўқ")}</div>
                                     ) : (
                                         <div className={styles.filesStageList}>
                                             {fileList.map(file => {
@@ -3332,13 +3332,13 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                                                     void handleToggleStageFileVisible(field, file.url, e.target.checked);
                                                                 }}
                                                             />
-                                                            Клиент
+                                                            {t("Клиент")}
                                                         </label>
                                                         <button
                                                             className={styles.filesStageItemBtn}
                                                             onClick={() => setPreviewUrl(fullUrl)}
                                                         >
-                                                            Кўриш
+                                                            {t("Кўриш")}
                                                         </button>
                                                     </div>
                                                 );
@@ -3367,10 +3367,9 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                     onClick={(e) => { if (e.target === e.currentTarget) closeDeleteConfirm(); }}
                 >
                     <div className={styles.deleteConfirmBox} onClick={(e) => e.stopPropagation()}>
-                        <h3 className={styles.deleteConfirmTitle}>Удалить заявку?</h3>
+                        <h3 className={styles.deleteConfirmTitle}>{t("Удалить заявку?")}</h3>
                         <p className={styles.deleteConfirmText}>
-                            Будут удалены все работы, материалы и журналы. Действие необратимо.
-                            Введите номер заявки <strong>{order.orderNumber}</strong> для подтверждения:
+                            {t("Будут удалены все работы, материалы и журналы. Действие необратимо.\n                            Введите номер заявки")} <strong>{order.orderNumber}</strong> {t("для подтверждения:")}
                         </p>
                         <input
                             type="text"
@@ -3398,7 +3397,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 onClick={closeDeleteConfirm}
                                 disabled={deletingOrder}
                             >
-                                Отмена
+                                {t("Отмена")}
                             </button>
                             <button
                                 type="button"
@@ -3406,7 +3405,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 onClick={() => void handleConfirmDeleteOrder()}
                                 disabled={deletingOrder || deleteConfirmInput.trim() === ''}
                             >
-                                {deletingOrder ? 'Удаление…' : 'Удалить'}
+                                {deletingOrder ? t("Удаление…") : t("Удалить")}
                             </button>
                         </div>
                     </div>
@@ -3429,7 +3428,7 @@ export default function FurnitureOrderCard({ order, onClose, onUpdated, onDelete
                                 <div className={styles.previewDownloadIcon}>📄</div>
                                 <div className={styles.previewDownloadName}>{previewUrl.split('/').pop()}</div>
                                 <a className={styles.previewDownloadBtn} href={previewUrl} download>
-                                    ↓ Юклаб олиш
+                                    {t("↓ Юклаб олиш")}
                                 </a>
                             </div>
                         )}

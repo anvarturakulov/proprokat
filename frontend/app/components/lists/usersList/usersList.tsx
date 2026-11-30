@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import styles from './usersList.module.css'
 import cn from 'classnames';
 import IcoBan from './ico/ban.svg'
@@ -41,10 +42,10 @@ export default function UsersList({className, ...props}:UsersListProps):JSX.Elem
                     <thead className={styles.thead}>
                         <tr>
                             <th className={styles.id}>№</th>
-                            <th>Номи</th>
+                            <th>{t("Номи")}</th>
                             <th>Email</th>
-                            <th>Тури</th>
-                            <th className={styles.rowAction}>Амал</th>
+                            <th>{t("Тури")}</th>
+                            <th className={styles.rowAction}>{t("Амал")}</th>
                         </tr>
                     </thead>
                     <tbody className={styles.tbody}>

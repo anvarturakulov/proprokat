@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo, useMemo } from 'react';
 import cn from 'classnames';
 import { DocTableItem, DocumentType } from '@/app/interfaces/document.interface';
@@ -12,7 +14,7 @@ interface TableFooterProps {
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-const TableFooter = memo<TableFooterProps>(({ items, className, documentType }) => {
+const TableFooter = memo<TableFooterProps>(({ items, className, documentType }) => { useLang();
   const totals = useMemo(() => {
     if (!items || items.length === 0) {
       return {
@@ -51,23 +53,23 @@ const TableFooter = memo<TableFooterProps>(({ items, className, documentType }) 
       <div className={styles.footerContent}>
         <div className={styles.footerStats}>
           <div className={styles.footerStatItem}>
-            <span className={styles.footerStatLabel}>ТОВАРЛАР:</span>
+            <span className={styles.footerStatLabel}>{t("ТОВАРЛАР:")}</span>
             <span className={styles.footerStatValue}>{totals.itemsCount}</span>
           </div>
           
           <div className={styles.footerStatItem}>
-            <span className={styles.footerStatLabel}>ЖАМИ СОН:</span>
+            <span className={styles.footerStatLabel}>{t("ЖАМИ СОН:")}</span>
             <span className={styles.footerStatValue}>{numberValue(totals.totalQuantity)}</span>
           </div>
           
           <div className={styles.footerStatItem}>
-            <span className={styles.footerStatLabel}>ЖАМИ СУММА:</span>
-            <span className={styles.footerStatValueMain}>{numberValue(totals.totalSum)} сум</span>
+            <span className={styles.footerStatLabel}>{t("ЖАМИ СУММА:")}</span>
+            <span className={styles.footerStatValueMain}>{numberValue(totals.totalSum)} {t("сум")}</span>
           </div>
 
           <div className={styles.footerStatItem}>
-            <span className={styles.footerStatLabel}>КУНЛИК ЖАМИ:</span>
-            <span className={styles.footerStatValueMain}>{numberValue(totals.totalDailyRent)} сум</span>
+            <span className={styles.footerStatLabel}>{t("КУНЛИК ЖАМИ:")}</span>
+            <span className={styles.footerStatValueMain}>{numberValue(totals.totalDailyRent)} {t("сум")}</span>
           </div>
         </div>
       </div>

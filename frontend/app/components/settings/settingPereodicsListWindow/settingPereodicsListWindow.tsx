@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import styles from './settingPereodicsListWindow.module.css';
 import { useAppContext } from '@/app/context/app.context';
 import AddIco from '../../windows/pereodicsListWindow/ico/add.svg';
@@ -67,19 +68,19 @@ export const SettingPereodicsListWindow = (): JSX.Element | null => {
             >
                 <div className={styles.header}>
                     <div className={styles.titleBlock}>
-                        <p className={styles.eyebrow}>Даврий қийматлар</p>
+                        <p className={styles.eyebrow}>{t("Даврий қийматлар")}</p>
                         <h2 className={styles.title}>
                             <span className={styles.refName}>{settingKeyForPereodicsList}</span>
                         </h2>
                         <p className={styles.hint}>
-                            Қаторга икки марта босиб — таҳрир; ➕ — янги сана учун қиймат.
+                            {t("Қаторга икки марта босиб — таҳрир; ➕ — янги сана учун қиймат.")}
                         </p>
                     </div>
                     <div className={styles.btnsBox}>
                         <button
                             type="button"
                             className={styles.iconBtn}
-                            aria-label="Янги қиймат қўшиш"
+                            aria-label={t("Янги қиймат қўшиш")}
                             onClick={addNewElement}
                         >
                             <AddIco className={styles.icoSvg} />
@@ -87,7 +88,7 @@ export const SettingPereodicsListWindow = (): JSX.Element | null => {
                         <button
                             type="button"
                             className={styles.iconBtn}
-                            aria-label="Ёпиш"
+                            aria-label={t("Ёпиш")}
                             onClick={closeWindow}
                         >
                             <CloseIco className={styles.icoSvg} />

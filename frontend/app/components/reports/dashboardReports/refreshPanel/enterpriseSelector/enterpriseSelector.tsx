@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 import { useAppContext } from '@/app/context/app.context';
 import { useMemo } from 'react';
 import { isGlobalRole } from '@/app/utils/roleHelpers';
@@ -69,13 +70,13 @@ export const EnterpriseSelector = ({ className, ...props }: { className?: string
 
   return (
     <div className={cn(styles.box, className)} {...props}>
-      <label className={styles.label}>Корхона:</label>
+      <label className={styles.label}>{t("Корхона:")}</label>
       <select
         className={styles.select}
         value={currentEnterpriseId === null || currentEnterpriseId === undefined ? 'all' : currentEnterpriseId.toString()}
         onChange={handleChange}
       >
-        <option value="all">Барча корхоналар</option>
+        <option value="all">{t("Барча корхоналар")}</option>
         {enterprises
           .filter((enterprise: any) => !enterprise.markToDeleted)
           .map((enterprise: any) => (

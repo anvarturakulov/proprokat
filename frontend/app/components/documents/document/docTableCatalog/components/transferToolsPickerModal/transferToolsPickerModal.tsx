@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { DocTableItem, DocumentModel } from '@/app/interfaces/document.interface';
@@ -140,25 +141,25 @@ export default function TransferToolsPickerModal({
   return (
     <div className={styles.overlay}>
       <div className={styles.dialog}>
-        <h3 className={styles.title}>Складдаги ускуналарни танлаб олиш</h3>
+        <h3 className={styles.title}>{t("Складдаги ускуналарни танлаб олиш")}</h3>
         <p className={styles.subtitle}>
-          Склад қолдиғи бўйича ускуналар. Топшириш миқдорини киритинг.
+          {t("Склад қолдиғи бўйича ускуналар. Топшириш миқдорини киритинг.")}
         </p>
 
         <div className={styles.body}>
           {loading && <div className={styles.empty}>Yuklanmoqda…</div>}
           {!loading && loadError && <div className={styles.error}>{loadError}</div>}
           {!loading && !loadError && sortedRows.length === 0 && (
-            <div className={styles.empty}>Складда қолдиқли ускуналар йўқ</div>
+            <div className={styles.empty}>{t("Складда қолдиқли ускуналар йўқ")}</div>
           )}
           {!loading && !loadError && sortedRows.length > 0 && (
             <table className={styles.table}>
               <thead>
                 <tr>
-                  <th className={styles.colName}>Номи</th>
-                  <th className={styles.colNum}>Тариф</th>
-                  <th className={styles.colNum}>Қолдиқ</th>
-                  <th className={styles.colQty}>Топширилади</th>
+                  <th className={styles.colName}>{t("Номи")}</th>
+                  <th className={styles.colNum}>{t("Тариф")}</th>
+                  <th className={styles.colNum}>{t("Қолдиқ")}</th>
+                  <th className={styles.colQty}>{t("Топширилади")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -168,7 +169,7 @@ export default function TransferToolsPickerModal({
                   return (
                     <tr key={row.analiticId}>
                       <td className={styles.colName}>{name}</td>
-                      <td className={styles.colNum}>{numberValue(dailyTariff)} сўм</td>
+                      <td className={styles.colNum}>{numberValue(dailyTariff)} {t("сўм")}</td>
                       <td className={styles.colNum}>{row.remainQty}</td>
                       <td className={styles.colQty}>
                         <input
@@ -197,11 +198,11 @@ export default function TransferToolsPickerModal({
             onClick={handleFillAll}
             disabled={loading || applying || rows.length === 0}
           >
-            Ҳаммасини тулдириш
+            {t("Ҳаммасини тулдириш")}
           </button>
           <div className={styles.footerEnd}>
             <button type="button" className={styles.btn} onClick={onClose} disabled={applying}>
-              Бекор қилиш
+              {t("Бекор қилиш")}
             </button>
             <button
               type="button"
@@ -209,7 +210,7 @@ export default function TransferToolsPickerModal({
               onClick={handleApply}
               disabled={loading || applying || !hasSelection}
             >
-              Ҳужжатга кучириш
+              {t("Ҳужжатга кучириш")}
             </button>
           </div>
         </div>

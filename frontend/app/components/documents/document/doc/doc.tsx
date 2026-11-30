@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import { DocProps } from './doc.props';
 import styles from './doc.module.css';
@@ -163,7 +164,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
             ...currentDocument
         }
         if (isDocumentDateBanned(body.date, dateBanEditing)) {
-            alert(DATE_BAN_EDITING_MESSAGE)
+            alert(t(DATE_BAN_EDITING_MESSAGE))
             releaseSaving()
             return false
         }
@@ -188,7 +189,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
         
         // HEADGLOBAL и GUEST могут только просматривать
         if (user?.role == UserRoles.HEADGLOBAL || user?.role == UserRoles.GUEST) {
-            alert('Узр. Сиз факат кўриш хукукига эгасиз')
+            alert(t("Узр. Сиз факат кўриш хукукига эгасиз"))
             releaseSaving()
             return false
         }
@@ -210,7 +211,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
             body.docValues?.senderId && 
             body.docValues?.receiverId && 
             body.docValues.senderId === body.docValues.receiverId) {
-            showMessage('Олувчи ва жунатувчи бир хил бўлмайди', 'error', setMainData);
+            showMessage(t("Олувчи ва жунатувчи бир хил бўлмайди"), 'error', setMainData);
             releaseSaving()
             return false
         }
@@ -219,7 +220,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
             const countValue = Number(body.docValues?.count || 0);
             const remainCount = Number(body.docValues?.remainCount || 0);
             if (countValue > remainCount) {
-                showMessage(`Количество не может быть больше остатка (${remainCount})`, 'error', setMainData);
+                showMessage(t("Количество не может быть больше остатка ({{v0}})", { v0: remainCount }), 'error', setMainData);
                 releaseSaving();
                 return false;
             }
@@ -426,7 +427,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
         ) {
             if (
                 confirm(
-                    'Проводкани бекор килишни хохлайсизми? Барча проводкалар, stocks ва oborots бекор килинади.',
+                    t("Проводкани бекор килишни хохлайсизми? Барча проводкалар, stocks ва oborots бекор килинади."),
                 )
             ) {
                 cancelInterEnterpriseProvodka(currentDocument.id, setMainData, mainData);
@@ -435,7 +436,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
         }
 
         if (
-            confirm('Проводкани бекор қилиб, хужжатни таҳрирлаш учун очасизми?')
+            confirm(t("Проводкани бекор қилиб, хужжатни таҳрирлаш учун очасизми?"))
         ) {
             deleteItemDocument(
                 currentDocument.id,
@@ -522,7 +523,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
             // Обновляем документ в контексте
             if (setMainData) {
                 setMainData('currentDocument', updatedDocument);
-                showMessage('Таннарх успешно кайта хисобланди', 'success', setMainData);
+                showMessage(t("Таннарх успешно кайта хисобланди"), 'success', setMainData);
             }
             
             console.log('✅ [FRONTEND] ========== ЗАВЕРШЕНИЕ ПЕРЕСЧЕТА СЕБЕСТОИМОСТИ ==========\n');
@@ -543,11 +544,11 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
         const file = e.target.files?.[0]
         if (!file) return
         if (!user?.token) {
-            showMessage('Нет токена пользователя', 'error', setMainData)
+            showMessage(t("Нет токена пользователя"), 'error', setMainData)
             return
         }
         if (!Array.isArray(allReferences)) {
-            showMessage('Справочники ещё не загружены, попробуйте чуть позже', 'warm', setMainData)
+            showMessage(t("Справочники ещё не загружены, попробуйте чуть позже"), 'warm', setMainData)
             if (remainsFileInputRef.current) remainsFileInputRef.current.value = ''
             return
         }
@@ -556,7 +557,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
         const receiverId = currentDocument?.docValues?.receiverId
         if (!senderId || !receiverId) {
             const proceed = window.confirm(
-                'Жунатувчи (sender) ва/ёки олувчи (receiver) танланмаган. Импортни давом эттирамизми? Хужжатни саклашдан олдин уларни киритинг.'
+                t("Жунатувчи (sender) ва/ёки олувчи (receiver) танланмаган. Импортни давом эттирамизми? Хужжатни саклашдан олдин уларни киритинг.")
             )
             if (!proceed) {
                 if (remainsFileInputRef.current) remainsFileInputRef.current.value = ''
@@ -618,11 +619,11 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
         const file = e.target.files?.[0]
         if (!file) return
         if (!user?.token) {
-            showMessage('Нет токена пользователя', 'error', setMainData)
+            showMessage(t("Нет токена пользователя"), 'error', setMainData)
             return
         }
         if (!Array.isArray(allReferences)) {
-            showMessage('Справочники ещё не загружены, попробуйте чуть позже', 'warm', setMainData)
+            showMessage(t("Справочники ещё не загружены, попробуйте чуть позже"), 'warm', setMainData)
             if (osRemainsFileInputRef.current) osRemainsFileInputRef.current.value = ''
             return
         }
@@ -631,7 +632,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
         const receiverId = currentDocument?.docValues?.receiverId
         if (!senderId || !receiverId) {
             const proceed = window.confirm(
-                'Жунатувчи (sender) ва/ёки олувчи (receiver) танланмаган. Импортни давом эттирамизми? Хужжатни саклашдан олдин уларни киритинг.'
+                t("Жунатувчи (sender) ва/ёки олувчи (receiver) танланмаган. Импортни давом эттирамизми? Хужжатни саклашдан олдин уларни киритинг.")
             )
             if (!proceed) {
                 if (osRemainsFileInputRef.current) osRemainsFileInputRef.current.value = ''
@@ -693,11 +694,11 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
         const file = e.target.files?.[0]
         if (!file) return
         if (!user?.token) {
-            showMessage('Нет токена пользователя', 'error', setMainData)
+            showMessage(t("Нет токена пользователя"), 'error', setMainData)
             return
         }
         if (!Array.isArray(allReferences)) {
-            showMessage('Справочники ещё не загружены, попробуйте чуть позже', 'warm', setMainData)
+            showMessage(t("Справочники ещё не загружены, попробуйте чуть позже"), 'warm', setMainData)
             if (attrsFileInputRef.current) attrsFileInputRef.current.value = ''
             return
         }
@@ -756,9 +757,9 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                             className={styles.button}
                             disabled={disabled || isRecalculating}
                             onClick={handleRecalculateCosts}
-                            title="Таннархни кайта хисоблаш"
+                            title={t("Таннархни кайта хисоблаш")}
                         >
-                            {isRecalculating ? 'Кайта хисобланмокда...' : '💰 Таннархни кайта хисоблаш'}
+                            {isRecalculating ? t("Кайта хисобланмокда...") : t("💰 Таннархни кайта хисоблаш")}
                         </button>
                     )}
 
@@ -777,11 +778,11 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                                 className={styles.button}
                                 disabled={disabled || isImportingRemains}
                                 onClick={handleImportRemainsClick}
-                                title="Колдикларни xlsx файлдан киритиш (вакт.)"
+                                title={t("Колдикларни xlsx файлдан киритиш (вакт.)")}
                             >
                                 {isImportingRemains
                                     ? formatImportProgressLabel(importRemainsProgress)
-                                    : 'Ввод остатков (xlsx)'}
+                                    : t("Ввод остатков (xlsx)")}
                             </button>
                         </>
                     )}
@@ -801,20 +802,20 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                                 download="yangiMat.xlsx"
                                 className={styles.button}
                                 style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
-                                title="Образец файла для импорта характеристик материалов"
+                                title={t("Образец файла для импорта характеристик материалов")}
                             >
-                                Скачать образец
+                                {t("Скачать образец")}
                             </a>
                             <button
                                 type="button"
                                 className={styles.button}
                                 disabled={disabled || isImportingAttrs}
                                 onClick={handleImportAttrsClick}
-                                title="Ўлчам, ранг ва ишлаб чиқарувчи xlsx файлдан янгилаш"
+                                title={t("Ўлчам, ранг ва ишлаб чиқарувчи xlsx файлдан янгилаш")}
                             >
                                 {isImportingAttrs
                                     ? formatImportProgressLabel(importAttrsProgress)
-                                    : 'Импорт ўлчам/ранг (xlsx)'}
+                                    : t("Импорт ўлчам/ранг (xlsx)")}
                             </button>
                         </>
                     )}
@@ -833,11 +834,11 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                                 className={styles.button}
                                 disabled={disabled || isImportingOsRemains}
                                 onClick={handleImportOsRemainsClick}
-                                title="Асосий воситалар колдигини xlsx файлдан киритиш"
+                                title={t("Асосий воситалар колдигини xlsx файлдан киритиш")}
                             >
                                 {isImportingOsRemains
                                     ? formatImportProgressLabel(importOsRemainsProgress)
-                                    : 'Ввод остатков (xlsx)'}
+                                    : t("Ввод остатков (xlsx)")}
                             </button>
                         </>
                     )}
@@ -848,7 +849,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                         disabled = {disabled || isRecalculating || isImportingRemains || isImportingAttrs || isImportingOsRemains} 
                         onClick={() => onSubmit(mainData, setMainData, true)}
                         data-document-save
-                        title="Сақлаш (проводкасиз)"
+                        title={t("Сақлаш (проводкасиз)")}
                         onKeyDown={(e) => {
                             if (e.key === 'ArrowRight') {
                                 if (docBoxRef.current && focusNextFocusable(docBoxRef.current, e.currentTarget)) {
@@ -862,7 +863,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                                 <polyline points="17 21 17 13 7 13 7 21"/>
                                 <polyline points="7 3 7 8 15 8"/>
                             </svg>
-                            Саклаш
+                            {t("Саклаш")}
                     </button>
 
                     <button 
@@ -870,7 +871,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                         className={styles.buttonOk}
                         disabled = {disabled || isRecalculating || isImportingRemains || isImportingAttrs || isImportingOsRemains} 
                         onClick={() => onSubmit(mainData, setMainData, false)}
-                        title="Сақлаш ва ўтказиш"
+                        title={t("Сақлаш ва ўтказиш")}
                         onKeyDown={(e) => {
                             if (e.key === 'ArrowLeft') {
                                 if (docBoxRef.current && focusPreviousFocusable(docBoxRef.current, e.currentTarget)) {
@@ -882,7 +883,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                 <polyline points="20 6 9 17 4 12"/>
                             </svg>
-                            {disabled ? 'Сақланмоқда...' : 'OK'}
+                            {disabled ? t("Сақланмоқда...") : 'OK'}
                     </button>
                     
                     <button
@@ -893,13 +894,13 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                             if (savingRef.current) return;
                             cancelSubmit(setMainData, mainData);
                         }}
-                        title="Бекор қилиш"
+                        title={t("Бекор қилиш")}
                     >
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <line x1="18" y1="6" x2="6" y2="18"/>
                                 <line x1="6" y1="6" x2="18" y2="18"/>
                             </svg>
-                            Бекор килиш
+                            {t("Бекор килиш")}
                     </button>
                 </>
             }
@@ -911,9 +912,9 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                     className={styles.button}
                     disabled={creatingTransfer}
                     onClick={handleCreateTransferFromOrder}
-                    title="Топшириш яратиш"
+                    title={t("Топшириш яратиш")}
                 >
-                    {creatingTransfer ? 'Яратилмоқда...' : 'Топшириш яратиш'}
+                    {creatingTransfer ? t("Яратилмоқда...") : t("Топшириш яратиш")}
                 </button>
             )}
             {currentDocument.documentType === DocumentType.TransferToolsToClient && (
@@ -921,9 +922,9 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                     type="button"
                     className={styles.button}
                     onClick={() => handleTransferToolsPrint()}
-                    title="Чоп этиш"
+                    title={t("Чоп этиш")}
                 >
-                    🖨️ Чоп этиш
+                    {t("🖨️ Чоп этиш")}
                 </button>
             )}
             {currentDocument.documentType === DocumentType.ReceiveToolsFromClient && (
@@ -931,9 +932,9 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                     type="button"
                     className={styles.button}
                     onClick={() => handleReceiveToolsPrint()}
-                    title="Чоп этиш"
+                    title={t("Чоп этиш")}
                 >
-                    Чоп этиш
+                    {t("Чоп этиш")}
                 </button>
             )}
             {isPayroll && (
@@ -941,9 +942,9 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                     type="button"
                     className={styles.button}
                     onClick={() => handlePayrollPrint()}
-                    title="Ведомость чоп этиш"
+                    title={t("Ведомость чоп этиш")}
                 >
-                    Ведомость
+                    {t("Ведомость")}
                 </button>
             )}
         </div>
@@ -1004,10 +1005,10 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                         className={styles.buttonReopen}
                         disabled={disabled}
                         onClick={handleReopenProveden}
-                        title="Проводкани бекор қилиш ва таҳрирлаш учун очиш"
+                        title={t("Проводкани бекор қилиш ва таҳрирлаш учун очиш")}
                     >
                         <IcoTrash className={styles.icoTrashReopen} aria-hidden />
-                        Проводкани бекор қилиш
+                        {t("Проводкани бекор қилиш")}
                     </button>
                 </div>
             )}

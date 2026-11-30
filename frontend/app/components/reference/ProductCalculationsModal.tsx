@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import React, { useState, useEffect } from 'react';
 import { Product } from '@/app/interfaces/product.interface';
 import { ReferenceModel } from '@/app/interfaces/reference.interface';
@@ -60,9 +61,9 @@ export const ProductCalculationsModal: React.FC<ProductCalculationsModalProps> =
       
       // Показываем пользователю более понятное сообщение об ошибке
       if (error instanceof TypeError && error.message.includes('fetch failed')) {
-        alert('Сервердан юклашда хатолик юз берди. Интернет манзилини текширинг.');
+        alert(t("Сервердан юклашда хатолик юз берди. Интернет манзилини текширинг."));
       } else {
-        alert(`Материаллар юклашда хатолик юз берди: ${error instanceof Error ? error.message : 'Маълумотларни текширинг.'}`);
+        alert(`Материаллар юклашда хатолик юз берди: ${error instanceof Error ? error.message : t("Маълумотларни текширинг.")}`);
       }
     } finally {
       setLoading(false);
@@ -114,7 +115,7 @@ export const ProductCalculationsModal: React.FC<ProductCalculationsModalProps> =
     // Получаем enterpriseId из пользователя
     const enterpriseId = mainData.users.user?.enterpriseId;
     if (!enterpriseId) {
-      alert('Хатолик: фойдаланувчи корхонасини аниқлашда хатолик юз берди. Системага киришга такрорланг.');
+      alert(t("Хатолик: фойдаланувчи корхонасини аниқлашда хатолик юз берди. Системага киришга такрорланг."));
       return;
     }
 
@@ -125,7 +126,7 @@ export const ProductCalculationsModal: React.FC<ProductCalculationsModalProps> =
     );
 
     if (validCalculations.length === 0) {
-      alert('Бир нечта танланмаган маълумотлар мавжуд. Маълумотларни текширинг.');
+      alert(t("Бир нечта танланмаган маълумотлар мавжуд. Маълумотларни текширинг."));
       return;
     }
 
@@ -196,7 +197,7 @@ export const ProductCalculationsModal: React.FC<ProductCalculationsModalProps> =
         }
       }
       
-      alert(errorMessage);
+      alert(t(errorMessage));
     } finally {
       setSaving(false);
     }
@@ -208,7 +209,7 @@ export const ProductCalculationsModal: React.FC<ProductCalculationsModalProps> =
     <div className={styles.overlay}>
       <div className={styles.modal}>
         <div className={styles.header}>
-          <h2>Махсулот калькуляцияси: {product.name}</h2>
+          <h2>{t("Махсулот калькуляцияси:")} {product.name}</h2>
           <button className={styles.closeButton} onClick={onClose}>×</button>
         </div>
 
@@ -218,9 +219,9 @@ export const ProductCalculationsModal: React.FC<ProductCalculationsModalProps> =
               className={styles.addButton}
               onClick={addCalculation}
               disabled={loading || !materials || materials.length === 0}
-              title={`Юкланмокда: ${loading}, Материаллар: ${materials?.length || 0}`}
+              title={t("Юкланмокда: {{v0}}, Материаллар: {{v1}}", { v0: loading, v1: materials?.length || 0 })}
             >
-              {loading ? 'Юкланмокда...' : '+ Материални қўшиш'}
+              {loading ? t("Юкланмокда...") : t("+ Материални қўшиш")}
             </button>
           </div>
 
@@ -228,12 +229,12 @@ export const ProductCalculationsModal: React.FC<ProductCalculationsModalProps> =
             {calculations && calculations.length > 0 && calculations.map((calculation, index) => (
               <div key={index} className={styles.calculationItem}>
                 <div className={styles.field}>
-                  <label>Материал:</label>
+                  <label>{t("Материал:")}</label>
                   <select
                     value={calculation.materialId}
                     onChange={(e) => updateCalculation(index, 'materialId', Number(e.target.value))}
                   >
-                    <option value={0}>Выберите материал</option>
+                    <option value={0}>{t("Выберите материал")}</option>
                     {materials.map(material => (
                       <option key={material.id} value={material.id}>
                         {material.name}
@@ -243,7 +244,7 @@ export const ProductCalculationsModal: React.FC<ProductCalculationsModalProps> =
                 </div>
 
                 <div className={styles.field}>
-                  <label>Харажат нормаси:</label>
+                  <label>{t("Харажат нормаси:")}</label>
                   <input
                     type="number"
                     step="0.001"
@@ -258,7 +259,7 @@ export const ProductCalculationsModal: React.FC<ProductCalculationsModalProps> =
                   className={styles.removeButton}
                   onClick={() => removeCalculation(index)}
                 >
-                  Учириш
+                  {t("Учириш")}
                 </button>
               </div>
             ))}
@@ -267,9 +268,9 @@ export const ProductCalculationsModal: React.FC<ProductCalculationsModalProps> =
           {(!calculations || calculations.length === 0) && (
             <div className={styles.emptyState}>
               <p>
-                {loading ? 'Маълумотлар юкланмокда...' : 
-                 (!materials || materials.length === 0) ? 'Материаллар топилмади. Дастурда материаллар борлигини текширинг (TMZ тури MATERIAL бўлганлар).' :
-                 'Махсулот калькуляцияси мавжуд эмас. Материални қўшиш учун "Материални қўшиш" тугмасини босинг.'}
+                {loading ? t("Маълумотлар юкланмокда...") : 
+                 (!materials || materials.length === 0) ? t("Материаллар топилмади. Дастурда материаллар борлигини текширинг (TMZ тури MATERIAL бўлганлар).") :
+                 t("Махсулот калькуляцияси мавжуд эмас. Материални қўшиш учун \"Материални қўшиш\" тугмасини босинг.")}
               </p>
             </div>
           )}
@@ -281,14 +282,14 @@ export const ProductCalculationsModal: React.FC<ProductCalculationsModalProps> =
             onClick={onClose}
             disabled={saving}
           >
-            Бекор қилиш
+            {t("Бекор қилиш")}
           </button>
           <button 
             className={styles.saveButton}
             onClick={handleSave}
             disabled={saving || !calculations || calculations.length === 0}
           >
-            {saving ? 'Сакланмокда...' : 'Саклаш'}
+            {saving ? t("Сакланмокда...") : t("Саклаш")}
           </button>
         </div>
       </div>

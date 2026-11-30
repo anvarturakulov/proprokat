@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from '../common/showMessage';
 import { Maindata } from '@/app/context/app.context.interfaces';
@@ -20,7 +21,7 @@ export const sendInterEnterpriseDocument = async (
     axios.post(uri, { enterpriseId: user?.enterpriseId }, config)
       .then(function () {
         if (setMainData) {
-          showMessage(`Хужжат жўнатилди`, 'success', setMainData);
+          showMessage(t("Хужжат жўнатилди"), 'success', setMainData);
           setMainData('updateDataForDocumentJournal', true);
         }
       })
@@ -49,7 +50,7 @@ export const cancelSendingInterEnterpriseDocument = async (
     axios.post(uri, { enterpriseId: user?.enterpriseId }, config)
       .then(function () {
         if (setMainData) {
-          showMessage(`Жўнатиш бекор килинди`, 'success', setMainData);
+          showMessage(t("Жўнатиш бекор килинди"), 'success', setMainData);
           setMainData('updateDataForDocumentJournal', true);
         }
       })
@@ -83,7 +84,7 @@ export const acceptInterEnterpriseDocument = async (
     axios.post(uri, { enterpriseId }, config)
       .then(function () {
         if (setMainData) {
-          showMessage(`Хужжат кабул килинди ва проводка берилди`, 'success', setMainData);
+          showMessage(t("Хужжат кабул килинди ва проводка берилди"), 'success', setMainData);
           setMainData('updateDataForDocumentJournal', true);
         }
       })
@@ -112,7 +113,7 @@ export const approveInternalDocument = async (
     axios.post(uri, {}, config)
       .then(function () {
         if (setMainData) {
-          showMessage(`Хужжат тасдикланди ва проводка берилди`, 'success', setMainData);
+          showMessage(t("Хужжат тасдикланди ва проводка берилди"), 'success', setMainData);
           setMainData('updateDataForDocumentJournal', true);
         }
       })
@@ -141,7 +142,7 @@ export const sendInternalDocumentToPending = async (
     axios.post(uri, {}, config)
       .then(function () {
         if (setMainData) {
-          showMessage(`Хужжат тасдиқлаш учун жўнатилди`, 'success', setMainData);
+          showMessage(t("Хужжат тасдиқлаш учун жўнатилди"), 'success', setMainData);
           setMainData('updateDataForDocumentJournal', true);
         }
       })
@@ -171,7 +172,7 @@ export const rejectInterEnterpriseDocument = async (
     axios.post(uri, { enterpriseId: user?.enterpriseId, reason }, config)
       .then(function () {
         if (setMainData) {
-          showMessage(`Хужжат рад этилди`, 'success', setMainData);
+          showMessage(t("Хужжат рад этилди"), 'success', setMainData);
           setMainData('updateDataForDocumentJournal', true);
         }
       })
@@ -200,7 +201,7 @@ export const returnInterEnterpriseDocumentToWork = async (
     axios.post(uri, { enterpriseId: user?.enterpriseId }, config)
       .then(function () {
         if (setMainData) {
-          showMessage(`Хужжат ишга кайтарилди`, 'success', setMainData);
+          showMessage(t("Хужжат ишга кайтарилди"), 'success', setMainData);
           setMainData('updateDataForDocumentJournal', true);
         }
       })
@@ -231,7 +232,7 @@ export const cancelInterEnterpriseProvodka = async (
       .then(async function (response) {
         console.log('[FRONTEND] cancelInterEnterpriseProvodka - Успешный ответ:', response.data);
         if (setMainData) {
-          showMessage(`Проводка бекор килинди`, 'success', setMainData);
+          showMessage(t("Проводка бекор килинди"), 'success', setMainData);
           setMainData('updateDataForDocumentJournal', true);
 
           const { currentDocument } = mainData?.document || {};

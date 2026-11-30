@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
@@ -36,16 +37,16 @@ export default function IndividualClientWarningModal({
       >
         <div className={styles.header}>
           <div className={styles.headerMain}>
-            <div className={styles.badge}>Диққат</div>
+            <div className={styles.badge}>{t("Диққат")}</div>
             <h3 id="individual-client-warning-title" className={styles.title}>
-              Мижоз маълумотлари тўлиқ эмас
+              {t("Мижоз маълумотлари тўлиқ эмас")}
             </h3>
           </div>
           <button
             type="button"
             className={styles.closeBtn}
             onClick={onClose}
-            aria-label="Ёпиш"
+            aria-label={t("Ёпиш")}
           >
             ×
           </button>
@@ -56,7 +57,7 @@ export default function IndividualClientWarningModal({
             <p className={styles.partnerName}>{partnerName}</p>
           ) : null}
           <p className={styles.instruction}>
-            Қуйидаги маълумотларни тўлдиринг:
+            {t("Қуйидаги маълумотларни тўлдиринг:")}
           </p>
           <ul className={styles.errorList}>
             {errors.map((error) => (
@@ -67,7 +68,7 @@ export default function IndividualClientWarningModal({
 
         <div className={styles.footer}>
           <button type="button" className={styles.btnConfirm} onClick={onClose}>
-            Тушундим
+            {t("Тушундим")}
           </button>
         </div>
       </div>

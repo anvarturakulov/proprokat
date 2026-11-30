@@ -1,3 +1,4 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import styles from './Button.module.css';
@@ -14,7 +15,7 @@ export const BtnOpenCatalog = memo<BtnOpenCatalogProps>(({
   className,
   disabled = false,
   children = 'Каталогни очиш'
-}) => {
+}) => { useLang();
   return (
     <button
       onClick={onClick}

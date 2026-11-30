@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import React, { useState, useEffect } from 'react';
 import { useAppContext } from '@/app/context/app.context';
 import axios from 'axios';
@@ -141,21 +142,21 @@ export const IncomeDetailsModal: React.FC<IncomeDetailsModalProps> = ({
         <div className={styles.overlay} onClick={onClose}>
             <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.header}>
-                    <h2>Детализация дохода: {workshopName}</h2>
+                    <h2>{t("Детализация дохода:")} {workshopName}</h2>
                     <button className={styles.closeButton} onClick={onClose}>×</button>
                 </div>
 
                 <div className={styles.content}>
                     {loading && (
                         <div className={styles.loading}>
-                            <p>Загрузка данных...</p>
+                            <p>{t("Загрузка данных...")}</p>
                         </div>
                     )}
 
                     {error && (
                         <div className={styles.error}>
-                            <p>Ошибка: {error}</p>
-                            <button onClick={loadIncomeDetails}>Повторить</button>
+                            <p>{t("Ошибка:")} {error}</p>
+                            <button onClick={loadIncomeDetails}>{t("Повторить")}</button>
                         </div>
                     )}
 
@@ -163,12 +164,12 @@ export const IncomeDetailsModal: React.FC<IncomeDetailsModalProps> = ({
                         <>
                             <div className={styles.summary}>
                                 <div className={styles.summaryItem}>
-                                    <span className={styles.summaryLabel}>Итого доход:</span>
+                                    <span className={styles.summaryLabel}>{t("Итого доход:")}</span>
                                     <span className={styles.summaryValue}>{numberValue(data.summary)}</span>
                                 </div>
                                 {data.summary !== expectedIncome && (
                                     <div className={styles.summaryWarning}>
-                                        ⚠️ Ожидалось: {numberValue(expectedIncome)} (разница: {numberValue(Math.abs(data.summary - expectedIncome))})
+                                        {t("⚠️ Ожидалось:")} {numberValue(expectedIncome)} {t("(разница:")} {numberValue(Math.abs(data.summary - expectedIncome))})
                                     </div>
                                 )}
                             </div>
@@ -181,7 +182,7 @@ export const IncomeDetailsModal: React.FC<IncomeDetailsModalProps> = ({
                                         setSelectedProductId(null);
                                     }}
                                 >
-                                    По документам ({data.byDocuments.length})
+                                    {t("По документам (")}{data.byDocuments.length})
                                 </button>
                                 <button
                                     className={`${styles.tab} ${activeTab === 'products' ? styles.activeTab : ''}`}
@@ -190,7 +191,7 @@ export const IncomeDetailsModal: React.FC<IncomeDetailsModalProps> = ({
                                         setSelectedProductId(null);
                                     }}
                                 >
-                                    По продукции ({data.byProducts.length})
+                                    {t("По продукции (")}{data.byProducts.length})
                                 </button>
                             </div>
 
@@ -199,20 +200,20 @@ export const IncomeDetailsModal: React.FC<IncomeDetailsModalProps> = ({
                                     <table className={styles.table}>
                                         <thead>
                                             <tr>
-                                                <th>Дата</th>
-                                                <th>Документ</th>
-                                                <th>Товар</th>
-                                                <th>Кол-во</th>
-                                                <th>Цена</th>
-                                                <th>Сумма</th>
-                                                {data.byDocuments.some(d => d.priceSource) && <th>Источник цены</th>}
+                                                <th>{t("Дата")}</th>
+                                                <th>{t("Документ")}</th>
+                                                <th>{t("Товар")}</th>
+                                                <th>{t("Кол-во")}</th>
+                                                <th>{t("Цена")}</th>
+                                                <th>{t("Сумма")}</th>
+                                                {data.byDocuments.some(d => d.priceSource) && <th>{t("Источник цены")}</th>}
                                             </tr>
                                         </thead>
                                         <tbody>
                                             {filteredDocuments.length === 0 ? (
                                                 <tr>
                                                     <td colSpan={data.byDocuments.some(d => d.priceSource) ? 7 : 6} className={styles.emptyCell}>
-                                                        Нет данных
+                                                        {t("Нет данных")}
                                                     </td>
                                                 </tr>
                                             ) : (
@@ -237,7 +238,7 @@ export const IncomeDetailsModal: React.FC<IncomeDetailsModalProps> = ({
                                             <tfoot>
                                                 <tr>
                                                     <td colSpan={data.byDocuments.some(d => d.priceSource) ? 5 : 4} className={styles.footerLabel}>
-                                                        Итого:
+                                                        {t("Итого:")}
                                                     </td>
                                                     <td className={styles.footerTotal}>
                                                         {numberValue(filteredDocuments.reduce((sum, item) => sum + item.total, 0))}
@@ -255,19 +256,19 @@ export const IncomeDetailsModal: React.FC<IncomeDetailsModalProps> = ({
                                     <table className={styles.table}>
                                         <thead>
                                             <tr>
-                                                <th>Товар</th>
-                                                <th>Кол-во</th>
-                                                <th>Средняя цена</th>
-                                                <th>Сумма</th>
-                                                <th>Документов</th>
-                                                <th>Действия</th>
+                                                <th>{t("Товар")}</th>
+                                                <th>{t("Кол-во")}</th>
+                                                <th>{t("Средняя цена")}</th>
+                                                <th>{t("Сумма")}</th>
+                                                <th>{t("Документов")}</th>
+                                                <th>{t("Действия")}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             {data.byProducts.length === 0 ? (
                                                 <tr>
                                                     <td colSpan={6} className={styles.emptyCell}>
-                                                        Нет данных
+                                                        {t("Нет данных")}
                                                     </td>
                                                 </tr>
                                             ) : (
@@ -286,7 +287,7 @@ export const IncomeDetailsModal: React.FC<IncomeDetailsModalProps> = ({
                                                                     setSelectedProductId(item.productId);
                                                                 }}
                                                             >
-                                                                Показать документы
+                                                                {t("Показать документы")}
                                                             </button>
                                                         </td>
                                                     </tr>
@@ -297,7 +298,7 @@ export const IncomeDetailsModal: React.FC<IncomeDetailsModalProps> = ({
                                             <tfoot>
                                                 <tr>
                                                     <td colSpan={3} className={styles.footerLabel}>
-                                                        Итого:
+                                                        {t("Итого:")}
                                                     </td>
                                                     <td className={styles.footerTotal}>
                                                         {numberValue(data.byProducts.reduce((sum, item) => sum + item.totalSum, 0))}
@@ -312,8 +313,8 @@ export const IncomeDetailsModal: React.FC<IncomeDetailsModalProps> = ({
 
                             {selectedProductId && activeTab === 'documents' && (
                                 <div className={styles.filterInfo}>
-                                    <span>Показаны документы для товара: {data.byProducts.find(p => p.productId === selectedProductId)?.productName}</span>
-                                    <button onClick={() => setSelectedProductId(null)}>Сбросить фильтр</button>
+                                    <span>{t("Показаны документы для товара:")} {data.byProducts.find(p => p.productId === selectedProductId)?.productName}</span>
+                                    <button onClick={() => setSelectedProductId(null)}>{t("Сбросить фильтр")}</button>
                                 </div>
                             )}
                         </>
@@ -322,7 +323,7 @@ export const IncomeDetailsModal: React.FC<IncomeDetailsModalProps> = ({
 
                 <div className={styles.footer}>
                     <button className={styles.closeBtn} onClick={onClose}>
-                        Закрыть
+                        {t("Закрыть")}
                     </button>
                 </div>
             </div>

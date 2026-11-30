@@ -1,4 +1,5 @@
 'use client';
+import { t, getLang } from '@/app/i18n/t';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import useSWR, { mutate as globalMutate } from 'swr';
@@ -213,7 +214,7 @@ export const TmzDictionarySelect = ({
     if (!editableElement || isSaving) return;
     const trimmed = editName.trim();
     if (!trimmed) {
-      showMessage('Қийматни тулдиринг', 'error', setMainData);
+      showMessage(t("Қийматни тулдиринг"), 'error', setMainData);
       return;
     }
     if (trimmed === (editableElement.name ?? '').trim()) {
@@ -238,7 +239,7 @@ export const TmzDictionarySelect = ({
     } finally {
       setIsSaving(false);
     }
-  }, [editableElement, isSaving, editName, dictionaryType, token, mutateOptions, onChange, setMainData, handleCancelEdit]);
+  }, [editableElement, isSaving, editName, dictionaryType, token, mutateOptions, onChange, setMainData, handleCancelEdit, getLang()]);
 
   const lastCreatedForInline = mainData.reference?.lastCreatedForInline;
   useEffect(() => {
@@ -339,8 +340,8 @@ export const TmzDictionarySelect = ({
   if (error && hasBeenOpened) {
     return (
       <div className={cn(selectStyles.box, className)}>
-        {label !== '' && <div className={selectStyles.label}>{label}</div>}
-        <div className={selectStyles.select}>Хатолик</div>
+        {label !== '' && <div className={selectStyles.label}>{t(label)}</div>}
+        <div className={selectStyles.select}>{t("Хатолик")}</div>
       </div>
     );
   }
@@ -348,7 +349,7 @@ export const TmzDictionarySelect = ({
   if (isEditing && editableElement) {
     return (
       <div className={cn(selectStyles.box, className)}>
-        {label !== '' && <div className={selectStyles.label}>{label}</div>}
+        {label !== '' && <div className={selectStyles.label}>{t(label)}</div>}
         <div className={selectStyles.inlineEditRow}>
           <input
             ref={editInputRef}
@@ -372,7 +373,7 @@ export const TmzDictionarySelect = ({
             className={selectStyles.inlineEditSave}
             onClick={() => void handleSaveEdit()}
             onMouseDown={(e) => e.preventDefault()}
-            title="Сақлаш"
+            title={t("Сақлаш")}
             disabled={isSaving}
             tabIndex={-1}
           >
@@ -383,7 +384,7 @@ export const TmzDictionarySelect = ({
             className={selectStyles.inlineEditCancel}
             onClick={handleCancelEdit}
             onMouseDown={(e) => e.preventDefault()}
-            title="Бекор қилиш"
+            title={t("Бекор қилиш")}
             disabled={isSaving}
             tabIndex={-1}
           >
@@ -398,7 +399,7 @@ export const TmzDictionarySelect = ({
 
   return (
     <div className={cn(selectStyles.box, className)}>
-      {label !== '' && <div className={selectStyles.label}>{label}</div>}
+      {label !== '' && <div className={selectStyles.label}>{t(label)}</div>}
       <div className={selectStyles.selectRow}>
         <div className={selectStyles.customSelectContainer} ref={dropdownRef}>
           <div
@@ -434,7 +435,7 @@ export const TmzDictionarySelect = ({
             <div className={selectStyles.dropdown}>
               <div className={selectStyles.optionsList}>
                 {isLoading ? (
-                  <div className={selectStyles.noResults}>Юкланмоқда...</div>
+                  <div className={selectStyles.noResults}>{t("Юкланмоқда...")}</div>
                 ) : (
                   <>
                     <div
@@ -444,10 +445,10 @@ export const TmzDictionarySelect = ({
                       })}
                       onClick={() => handleSelect(null)}
                     >
-                      Танланмаган
+                      {t("Танланмаган")}
                     </div>
                     {filteredOptions.length === 0 ? (
-                      <div className={selectStyles.noResults}>Топилмади</div>
+                      <div className={selectStyles.noResults}>{t("Топилмади")}</div>
                     ) : (
                       <>
                         {visibleOptions.map((item, index) => (
@@ -465,7 +466,7 @@ export const TmzDictionarySelect = ({
                         ))}
                         {hiddenOptionsCount > 0 && (
                           <div className={selectStyles.noResults}>
-                            Яна {hiddenOptionsCount} та… қидирувдан фойдаланинг
+                            {t("Яна")} {hiddenOptionsCount} {t("та… қидирувдан фойдаланинг")}
                           </div>
                         )}
                       </>
@@ -482,7 +483,7 @@ export const TmzDictionarySelect = ({
             className={selectStyles.editButton}
             onClick={handleStartEdit}
             onMouseDown={(e) => e.preventDefault()}
-            title="Танланганни таҳрирлаш"
+            title={t("Танланганни таҳрирлаш")}
             tabIndex={-1}
           >
             ✎
@@ -494,7 +495,7 @@ export const TmzDictionarySelect = ({
             className={selectStyles.plusButton}
             onClick={handleOpenInlineCreate}
             onMouseDown={(e) => e.preventDefault()}
-            title="Янги қўшиш"
+            title={t("Янги қўшиш")}
             tabIndex={-1}
           >
             +

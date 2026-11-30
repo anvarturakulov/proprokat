@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { SubleaseExpectedIncomeProps } from './subleaseExpectedIncome.props';
@@ -130,25 +131,24 @@ export const SubleaseExpectedIncome = ({
   return (
     <div className={styles.container} {...props}>
       <div className={styles.title}>
-        Субаренда — кутилаётган даромад
+        {t("Субаренда — кутилаётган даромад")}
         {enterpriseName && <span> - {enterpriseName}</span>}
       </div>
 
       {reportData?.asOf ? (
         <div className={styles.subtitle}>
-          Ҳисоблаш вақти: {formatDisplayDateTime(reportData.asOf)}
-          {' — '}агар шу пайтда қайтарилса
+          {t("Ҳисоблаш вақти:")} {formatDisplayDateTime(reportData.asOf)}
+          {' — '}{t("агар шу пайтда қайтарилса")}
         </div>
       ) : (
         <div className={styles.subtitle}>
-          Кўрсатилган сана-вақтда мижоз қайтарса — мижоздан даромад, ҳамкорга
-          тўлаш суммаси ва маржа
+          {t("Кўрсатилган сана-вақтда мижоз қайтарса — мижоздан даромад, ҳамкорга\r\n          тўлаш суммаси ва маржа")}
         </div>
       )}
 
       <div className={styles.filters}>
         <label className={styles.dateLabel} htmlFor="subleaseExpectedAsOf">
-          Сана ва вақт
+          {t("Сана ва вақт")}
         </label>
         <div className={styles.filtersRow}>
           <input
@@ -174,17 +174,17 @@ export const SubleaseExpectedIncome = ({
             onClick={loadData}
             disabled={loading}
           >
-            {loading ? 'Юкланмокда...' : 'ОК'}
+            {loading ? t("Юкланмокда...") : t("ОК")}
           </button>
         </div>
       </div>
 
       {error && <div className={styles.error}>{error}</div>}
-      {loading && <div className={styles.loading}>Маълумот юкланмокда...</div>}
+      {loading && <div className={styles.loading}>{t("Маълумот юкланмокда...")}</div>}
 
       {!loading && !error && reportData && clients.length === 0 && (
         <div className={styles.emptyMessage}>
-          Очиқ субарендадаги ускуналар топилмади
+          {t("Очиқ субарендадаги ускуналар топилмади")}
         </div>
       )}
 
@@ -193,18 +193,18 @@ export const SubleaseExpectedIncome = ({
           <div className={styles.grandTotals}>
             <div className={styles.grandTotalsItem}>
               <span className={styles.grandTotalsItemLabel}>
-                Мижоздан даромад:
+                {t("Мижоздан даромад:")}
               </span>
               <span>{numberValue(reportData?.grandTotalClientRent ?? 0)}</span>
             </div>
             <div className={styles.grandTotalsItem}>
               <span className={styles.grandTotalsItemLabel}>
-                Ҳамкорга тўлаш суммаси:
+                {t("Ҳамкорга тўлаш суммаси:")}
               </span>
               <span>{numberValue(reportData?.grandTotalPartnerCost ?? 0)}</span>
             </div>
             <div className={styles.grandTotalsItem}>
-              <span className={styles.grandTotalsItemLabel}>Маржа:</span>
+              <span className={styles.grandTotalsItemLabel}>{t("Маржа:")}</span>
               <span>{numberValue(reportData?.grandTotalMargin ?? 0)}</span>
             </div>
           </div>
@@ -213,16 +213,16 @@ export const SubleaseExpectedIncome = ({
             <table className={styles.table}>
               <thead>
                 <tr>
-                  <th>Мижоз</th>
-                  <th>Ускуна</th>
-                  <th>Сони</th>
-                  <th>Ҳисоб бошланиши</th>
-                  <th>Соат</th>
-                  <th>Тариф мижоз</th>
-                  <th>Тариф ҳамкор</th>
-                  <th>Мижоздан даромад</th>
-                  <th>Ҳамкорга тўлаш суммаси</th>
-                  <th>Маржа</th>
+                  <th>{t("Мижоз")}</th>
+                  <th>{t("Ускуна")}</th>
+                  <th>{t("Сони")}</th>
+                  <th>{t("Ҳисоб бошланиши")}</th>
+                  <th>{t("Соат")}</th>
+                  <th>{t("Тариф мижоз")}</th>
+                  <th>{t("Тариф ҳамкор")}</th>
+                  <th>{t("Мижоздан даромад")}</th>
+                  <th>{t("Ҳамкорга тўлаш суммаси")}</th>
+                  <th>{t("Маржа")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -262,7 +262,7 @@ export const SubleaseExpectedIncome = ({
                     ))}
                     <tr className={styles.subtotalRow}>
                       <td colSpan={7}>
-                        <strong>Жами ({client.clientName})</strong>
+                        <strong>{t("Жами (")}{client.clientName})</strong>
                       </td>
                       <td className={styles.numeric}>
                         <strong>{numberValue(client.totalClientRent)}</strong>

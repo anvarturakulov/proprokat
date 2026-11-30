@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 export default function Error({
   error,
@@ -24,9 +25,9 @@ export default function Error({
       margin: '50px auto'
       
     }}>
-      <h1 style={{ color: '#d32f2f' }}>Ошибка приложения</h1>
+      <h1 style={{ color: '#d32f2f' }}>{t("Ошибка приложения")}</h1>
       <p style={{ color: '#666', margin: '20px 0', fontSize: '18px' }}>
-        {error.message || 'Произошла неизвестная ошибка'}
+        {error.message || t("Произошла неизвестная ошибка")}
       </p>
       
       <details style={{ 
@@ -37,7 +38,7 @@ export default function Error({
         borderRadius: '5px'
       }}>
         <summary style={{ cursor: 'pointer', fontWeight: 'bold' }}>
-          Детали ошибки (для разработчика)
+          {t("Детали ошибки (для разработчика)")}
         </summary>
         <pre style={{ 
           background: '#fff', 
@@ -65,7 +66,7 @@ export default function Error({
             marginRight: '10px'
           }}
         >
-          Попробовать снова
+          {t("Попробовать снова")}
         </button>
         <button 
           onClick={() => window.location.href = '/'}
@@ -79,7 +80,7 @@ export default function Error({
             fontSize: '16px'
           }}
         >
-          На главную
+          {t("На главную")}
         </button>
       </div>
     </div>

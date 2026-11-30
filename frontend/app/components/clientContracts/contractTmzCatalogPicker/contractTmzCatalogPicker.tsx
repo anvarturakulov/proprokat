@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback } from 'react';
 import { Squares2X2Icon, XMarkIcon } from '@heroicons/react/24/outline';
@@ -111,16 +112,16 @@ export default function ContractTmzCatalogPicker({
                             openCatalog();
                         }
                     }}
-                    title="Каталогдан танлаш"
+                    title={t("Каталогдан танлаш")}
                 >
-                    {hasSelection ? displayName : '— каталогдан танланг —'}
+                    {hasSelection ? displayName : t("— каталогдан танланг —")}
                 </div>
                 {hasSelection && onClear ? (
                     <button
                         type="button"
                         className={styles.clearBtn}
                         onClick={onClear}
-                        title="Танловни тозалаш"
+                        title={t("Танловни тозалаш")}
                     >
                         <XMarkIcon className={styles.clearBtnIcon} aria-hidden />
                     </button>
@@ -129,8 +130,8 @@ export default function ContractTmzCatalogPicker({
                     type="button"
                     className={styles.catalogBtn}
                     onClick={openCatalog}
-                    title="Каталогни очиш"
-                    aria-label="Каталогни очиш"
+                    title={t("Каталогни очиш")}
+                    aria-label={t("Каталогни очиш")}
                 >
                     <Squares2X2Icon className={styles.catalogBtnIcon} aria-hidden />
                 </button>

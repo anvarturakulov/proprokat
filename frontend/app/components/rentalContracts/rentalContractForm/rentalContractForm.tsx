@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useReactToPrint } from 'react-to-print';
@@ -239,19 +240,19 @@ export default function RentalContractForm({
     return (
         <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.header}>
-                <h3>{contractId ? 'Ижара шартномаси' : 'Янги ижара шартномаси'}</h3>
+                <h3>{contractId ? t("Ижара шартномаси") : t("Янги ижара шартномаси")}</h3>
                 <button type="button" className={styles.closeBtn} onClick={onClose}>
                     ×
                 </button>
             </div>
 
-            {loading ? <p>Юкланмоқда…</p> : null}
+            {loading ? <p>{t("Юкланмоқда…")}</p> : null}
             {error ? <div className={styles.error}>{error}</div> : null}
 
             {!loading && (
                 <>
                     <div className={styles.field}>
-                        <label>Шартнома №</label>
+                        <label>{t("Шартнома №")}</label>
                         <input
                             type="text"
                             value={contractNumber}
@@ -265,7 +266,7 @@ export default function RentalContractForm({
                         />
                         {!contractId && previewNumber ? (
                             <div className={styles.numberHint}>
-                                Автоматик рақам: {previewNumber}
+                                {t("Автоматик рақам:")} {previewNumber}
                             </div>
                         ) : null}
                     </div>
@@ -283,7 +284,7 @@ export default function RentalContractForm({
 
                     <div className={styles.row}>
                         <div className={styles.field}>
-                            <label>Бошланиш санаси</label>
+                            <label>{t("Бошланиш санаси")}</label>
                             <input
                                 type="date"
                                 value={contractDate}
@@ -291,7 +292,7 @@ export default function RentalContractForm({
                             />
                         </div>
                         <div className={styles.field}>
-                            <label>Тугаш санаси</label>
+                            <label>{t("Тугаш санаси")}</label>
                             <input
                                 type="date"
                                 value={endDate}
@@ -301,26 +302,26 @@ export default function RentalContractForm({
                     </div>
 
                     <div className={styles.field}>
-                        <label>Статус</label>
+                        <label>{t("Статус")}</label>
                         <select
                             value={status}
                             onChange={(e) =>
                                 setStatus(e.target.value as RentalContractStatus)
                             }
                         >
-                            <option value={RentalContractStatus.DRAFT}>Қоралама</option>
-                            <option value={RentalContractStatus.APPROVED}>Тасдиқланган</option>
-                            <option value={RentalContractStatus.COMPLETED}>Якунланган</option>
-                            <option value={RentalContractStatus.CANCELLED}>Бекор қилинган</option>
+                            <option value={RentalContractStatus.DRAFT}>{t("Қоралама")}</option>
+                            <option value={RentalContractStatus.APPROVED}>{t("Тасдиқланган")}</option>
+                            <option value={RentalContractStatus.COMPLETED}>{t("Якунланган")}</option>
+                            <option value={RentalContractStatus.CANCELLED}>{t("Бекор қилинган")}</option>
                         </select>
                     </div>
 
                     <div className={styles.field}>
-                        <label>Изоҳ</label>
+                        <label>{t("Изоҳ")}</label>
                         <textarea
                             value={comment}
                             onChange={(e) => setComment(e.target.value)}
-                            placeholder={clientName ? `Мижоз: ${clientName}` : undefined}
+                            placeholder={clientName ? t("Мижоз: {{v0}}", { v0: clientName }) : undefined}
                         />
                     </div>
 
@@ -331,7 +332,7 @@ export default function RentalContractForm({
                             onClick={() => handlePrintContract()}
                             disabled={!clientId || saving}
                         >
-                            Шартнома
+                            {t("Шартнома")}
                         </button>
                         <button
                             type="button"
@@ -339,7 +340,7 @@ export default function RentalContractForm({
                             onClick={() => void handleSave()}
                             disabled={saving}
                         >
-                            {saving ? 'Сақланмоқда…' : 'Сақлаш'}
+                            {saving ? t("Сақланмоқда…") : t("Сақлаш")}
                         </button>
                         {contractId ? (
                             <button
@@ -348,11 +349,11 @@ export default function RentalContractForm({
                                 onClick={openDeleteConfirm}
                                 disabled={saving || deletingContract}
                             >
-                                {deletingContract ? 'Ўчирилмоқда…' : 'Ўчириш'}
+                                {deletingContract ? t("Ўчирилмоқда…") : t("Ўчириш")}
                             </button>
                         ) : null}
                         <button type="button" className={styles.cancelBtn} onClick={onClose}>
-                            Бекор
+                            {t("Бекор")}
                         </button>
                     </div>
 
@@ -374,11 +375,10 @@ export default function RentalContractForm({
                         onClick={(e) => e.stopPropagation()}
                     >
                         <h3 className={styles.deleteConfirmTitle}>
-                            Шартномани ўчириш?
+                            {t("Шартномани ўчириш?")}
                         </h3>
                         <p className={styles.deleteConfirmText}>
-                            Ижара шартномаси базадан ўчирилади. Амални қайтариб
-                            бўлмайди. Тасдиқлаш учун шартнома рақамини киритинг:{' '}
+                            {t("Ижара шартномаси базадан ўчирилади. Амални қайтариб\r\n                            бўлмайди. Тасдиқлаш учун шартнома рақамини киритинг:")}{' '}
                             <strong>{contractNumber.trim()}</strong>
                         </p>
                         <input
@@ -394,7 +394,7 @@ export default function RentalContractForm({
                                     void handleConfirmDeleteContract();
                                 }
                             }}
-                            placeholder="Шартнома рақами"
+                            placeholder={t("Шартнома рақами")}
                             autoFocus
                             disabled={deletingContract}
                         />
@@ -410,7 +410,7 @@ export default function RentalContractForm({
                                 onClick={closeDeleteConfirm}
                                 disabled={deletingContract}
                             >
-                                Бекор қилиш
+                                {t("Бекор қилиш")}
                             </button>
                             <button
                                 type="button"
@@ -421,7 +421,7 @@ export default function RentalContractForm({
                                     deleteConfirmInput.trim() === ''
                                 }
                             >
-                                {deletingContract ? 'Ўчирилмоқда…' : 'Ўчириш'}
+                                {deletingContract ? t("Ўчирилмоқда…") : t("Ўчириш")}
                             </button>
                         </div>
                     </div>

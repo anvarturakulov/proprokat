@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
@@ -229,7 +230,7 @@ export const SearchableTableSelect = ({
             </div>
 
             {filteredOptions.length === 0 ? (
-                <div className={styles.noResults}>Топилмади</div>
+                <div className={styles.noResults}>{t("Топилмади")}</div>
             ) : (
                 filteredOptions.map((opt, idx) => (
                     <div

@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { useAppContext } from '../context/app.context';
 import { PlatformType } from '../service/common/platform/platformDetector';
 
@@ -101,7 +102,7 @@ export const usePlatform = () => {
         platformInfo.telegramWebApp.showAlert(message, callback);
       } else {
         // Fallback для браузера
-        alert(message);
+        alert(t(message));
         if (callback) callback();
       }
     },
@@ -111,7 +112,7 @@ export const usePlatform = () => {
         platformInfo.telegramWebApp.showConfirm(message, callback);
       } else {
         // Fallback для браузера
-        const confirmed = confirm(message);
+        const confirmed = confirm(t(message));
         if (callback) callback(confirmed);
       }
     }

@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useState } from 'react';
 import { FoydaByProductionProps } from './foydaByProduction.props';
 import styles from './foydaByProduction.module.css';
@@ -68,7 +69,7 @@ export const FoydaByProduction = ({ className, data, ...props }: FoydaByProducti
             ? (selectedEnterpriseId as any)?.id 
             : selectedEnterpriseId;
         
-        showMessage('Маълумот юкланмокда. Кутуб туринг', 'warm', setMainData);
+        showMessage(t("Маълумот юкланмокда. Кутуб туринг"), 'warm', setMainData);
         
         try {
             let url = `${process.env.NEXT_PUBLIC_DOMAIN}/api/reports/expense-entries?` +
@@ -120,7 +121,7 @@ export const FoydaByProduction = ({ className, data, ...props }: FoydaByProducti
         } catch (error: any) {
             console.error('Ошибка при загрузке проводок:', error);
             if (setMainData) {
-                showMessage(error.message || 'Ошибка при загрузке проводок', 'error', setMainData);
+                showMessage(error.message || t("Ошибка при загрузке проводок"), 'error', setMainData);
             }
         }
     };
@@ -141,7 +142,7 @@ export const FoydaByProduction = ({ className, data, ...props }: FoydaByProducti
     return (
         <>
             <div className={styles.title}>
-                ФОЙДА ХИСОБИ (ЦЕХЛАР БУЙИЧА)
+                {t("ФОЙДА ХИСОБИ (ЦЕХЛАР БУЙИЧА)")}
                 {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
             <div className={styles.tableContainer} data-report-scroll>
@@ -149,29 +150,29 @@ export const FoydaByProduction = ({ className, data, ...props }: FoydaByProducti
                     <thead>
                         <tr>
                             <td>№</td>
-                            <td>Цех</td>
-                            <td>Ишлаб чик. махсулот (сотиш нархида)</td>
-                            <td>Пуллик харажатлар</td>
-                            <td>Хом ашёлар харажатлари</td>
-                            <td>Ички булимлардан келган харажатлар</td>
-                            <td>Электроэнергия ва таъминот. келган харажатлар</td>
-                            <td>Иш хаки харажатлари</td>
-                            <td>Жорий харажатлар</td>
-                            <td>Жорий фойда</td>
-                            <td>ИТР ва умумий харажатлар</td>
-                            <td>Жами харажатлар</td>
-                            <td>Фойда</td>
+                            <td>{t("Цех")}</td>
+                            <td>{t("Ишлаб чик. махсулот (сотиш нархида)")}</td>
+                            <td>{t("Пуллик харажатлар")}</td>
+                            <td>{t("Хом ашёлар харажатлари")}</td>
+                            <td>{t("Ички булимлардан келган харажатлар")}</td>
+                            <td>{t("Электроэнергия ва таъминот. келган харажатлар")}</td>
+                            <td>{t("Иш хаки харажатлари")}</td>
+                            <td>{t("Жорий харажатлар")}</td>
+                            <td>{t("Жорий фойда")}</td>
+                            <td>{t("ИТР ва умумий харажатлар")}</td>
+                            <td>{t("Жами харажатлар")}</td>
+                            <td>{t("Фойда")}</td>
                         </tr>
                     </thead>
                     <tbody>
                         {reportData.map((item: any, index: number) => (
                             <tr key={item.workshopId || index}>
                                 <td>{index + 1}</td>
-                                <td className={styles.workshopName}>{item.workshopName || 'Не указано'}</td>
+                                <td className={styles.workshopName}>{item.workshopName || t("Не указано")}</td>
                                 <td 
                                     className={`${item.income && item.income !== 0 ? styles.clickable : ''}`}
                                     onClick={() => handleIncomeClick(item)}
-                                    title={item.income && item.income !== 0 ? 'Кликните для детализации' : ''}
+                                    title={item.income && item.income !== 0 ? t("Кликните для детализации") : ''}
                                 >
                                     {numberValue(item.income || 0)}
                                 </td>
@@ -214,7 +215,7 @@ export const FoydaByProduction = ({ className, data, ...props }: FoydaByProducti
                         ))}
                         <tr className={styles.totalRow}>
                             <td></td>
-                            <td>ЖАМИ</td>
+                            <td>{t("ЖАМИ")}</td>
                             <td>{numberValue(totalIncome)}</td>
                             <td>{numberValue(totalCashExpenses)}</td>
                             <td>{numberValue(totalMaterialExpenses)}</td>

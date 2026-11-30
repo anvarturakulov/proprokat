@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import styles from './productCatalogNavigation.module.css';
@@ -17,7 +19,7 @@ export const ProductCatalogNavigation = memo<ProductCatalogNavigationProps>(({
   folderPath,
   onNavigateToFolder,
   className
-}) => {
+}) => { useLang();
   const canGoUp = folderPath.length > 1;
   
   const handleGoUp = () => {
@@ -34,9 +36,9 @@ export const ProductCatalogNavigation = memo<ProductCatalogNavigationProps>(({
         className={cn(styles.upButton, { [styles.disabled]: !canGoUp })}
         onClick={handleGoUp}
         disabled={!canGoUp}
-        title={canGoUp ? 'Перейти в родительскую папку' : 'Вы находитесь в корневой папке'}
+        title={canGoUp ? t("Перейти в родительскую папку") : t("Вы находитесь в корневой папке")}
       >
-        ↑ Тепага
+        {t("↑ Тепага")}
       </button>
 
       {/* Breadcrumbs - путь к текущей папке */}

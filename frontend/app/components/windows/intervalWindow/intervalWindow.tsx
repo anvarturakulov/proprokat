@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { IntervalProps } from "./intervalWindow.props";
 import styles from './intervalWindow.module.css';
 import { Button } from '../../common/button/Button';
@@ -50,7 +51,7 @@ export const IntervalWindow = ({className, ...props}: IntervalProps): JSX.Elemen
       }
     }
     else {
-      alert('Сана киритишда хатолик')
+      alert(t("Сана киритишда хатолик"))
     }
   }
 
@@ -72,7 +73,7 @@ export const IntervalWindow = ({className, ...props}: IntervalProps): JSX.Elemen
                 aria-modal="true"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div>Интервал саналарини киритинг</div>
+                <div>{t("Интервал саналарини киритинг")}</div>
                 <input 
                   type='date' 
                   className={styles.input} 
@@ -96,8 +97,8 @@ export const IntervalWindow = ({className, ...props}: IntervalProps): JSX.Elemen
                   max={dateEndInput.max}
                 />
                 <div className={styles.btnBox}>
-                  <Button appearance='primary' onClick={() => saveData(interval, setMainData)}> Саклаш </Button>
-                  <Button appearance='ghost' onClick={() => closeWindow(setMainData)}> Чикиш </Button>
+                  <Button appearance='primary' onClick={() => saveData(interval, setMainData)}> {t("Саклаш")} </Button>
+                  <Button appearance='ghost' onClick={() => closeWindow(setMainData)}> {t("Чикиш")} </Button>
                 </div>
               </div>
             </div>

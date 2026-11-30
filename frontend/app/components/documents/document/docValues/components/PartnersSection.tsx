@@ -1,4 +1,6 @@
 'use client';
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { SelectReferenceInForm } from '../../selects/selectReferenceInForm/selectReferenceInForm';
@@ -47,7 +49,7 @@ const PartnersSection = memo<PartnersSectionProps>(({
   options,
   currentValues,
   definedIds
-}) => {
+}) => { useLang();
   const { mainData, setMainData } = useAppContext();
   const { currentDocument, contentName } = mainData.document;
   const user = mainData.users.user;
@@ -290,12 +292,12 @@ const PartnersSection = memo<PartnersSectionProps>(({
 
       {showDoNotIssueBanner ? (
         <div className={styles.doNotIssueBanner} role="alert">
-          <p className={styles.doNotIssueTitle}>Диққат! Бу мижозга товар жўнатманг</p>
+          <p className={styles.doNotIssueTitle}>{t("Диққат! Бу мижозга товар жўнатманг")}</p>
           {issueWarningPartner?.name ? (
             <p className={styles.doNotIssueName}>{issueWarningPartner.name}</p>
           ) : null}
           <p className={styles.doNotIssueText}>
-            Корхона алоҳида белги билан белгиланган. Юкни чиқаришни яна бир бор ўйлаб кўринг.
+            {t("Корхона алоҳида белги билан белгиланган. Юкни чиқаришни яна бир бор ўйлаб кўринг.")}
           </p>
         </div>
       ) : null}

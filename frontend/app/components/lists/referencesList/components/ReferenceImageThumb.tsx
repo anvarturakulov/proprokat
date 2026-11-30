@@ -1,4 +1,6 @@
 'use client';
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 
 import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import cn from 'classnames';
@@ -37,7 +39,7 @@ function BrokenImageIcon() {
 }
 
 export const ReferenceImageThumb = memo<ReferenceImageThumbProps>(
-  ({ isFolder, refValues, alt }) => {
+  ({ isFolder, refValues, alt }) => { useLang();
     const storedPath = pickTmzGalleryImagePath(refValues);
     const src = storedPath ? resolveTmzProductImageUrl(storedPath) : null;
     const galleryUrls = useMemo(() => getTmzGalleryImageUrls(refValues), [refValues]);
@@ -73,7 +75,7 @@ export const ReferenceImageThumb = memo<ReferenceImageThumbProps>(
 
     if (!storedPath) {
       return (
-        <div className={styles.imagePlaceholder} aria-hidden title="Расм йўқ">
+        <div className={styles.imagePlaceholder} aria-hidden title={t("Расм йўқ")}>
           📦
         </div>
       );
@@ -83,8 +85,8 @@ export const ReferenceImageThumb = memo<ReferenceImageThumbProps>(
       return (
         <div
           className={cn(styles.imagePlaceholder, styles.imagePlaceholderBroken)}
-          title="Расм юкланмади"
-          aria-label="Расм юкланмади"
+          title={t("Расм юкланмади")}
+          aria-label={t("Расм юкланмади")}
         >
           <BrokenImageIcon />
         </div>

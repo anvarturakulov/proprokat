@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { showMessage } from '../common/showMessage';
 import axios from 'axios';
 import { Maindata } from '@/app/context/app.context.interfaces';
@@ -15,7 +16,7 @@ export const getMatOborot = (
 
   if (!isMatOborotSchet(schet)) {
     if (setMainData) {
-      showMessage('ТМБ турини танланг', 'error', setMainData);
+      showMessage(t("ТМБ турини танланг"), 'error', setMainData);
       setMainData('uploadingDashboard', false);
     }
     return;

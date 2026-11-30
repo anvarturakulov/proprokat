@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import cn from 'classnames';
@@ -346,8 +347,8 @@ export const TmzMainWarehouseBalance = ({
   if (!values) {
     return (
       <div className={styles.container} {...props}>
-        <div className={styles.title}>Асосий омбор — ТМЗ қолдиқлари</div>
-        <div className={styles.emptyMessage}>Маълумотлар юкланмоқда</div>
+        <div className={styles.title}>{t("Асосий омбор — ТМЗ қолдиқлари")}</div>
+        <div className={styles.emptyMessage}>{t("Маълумотлар юкланмоқда")}</div>
       </div>
     );
   }
@@ -355,7 +356,7 @@ export const TmzMainWarehouseBalance = ({
   if (values.warehouseId == null) {
     return (
       <div className={styles.container} {...props}>
-        <div className={styles.title}>Асосий омбор — ТМЗ қолдиқлари</div>
+        <div className={styles.title}>{t("Асосий омбор — ТМЗ қолдиқлари")}</div>
         <div className={styles.emptyMessage}>{values.warehouseName}</div>
       </div>
     );
@@ -367,9 +368,9 @@ export const TmzMainWarehouseBalance = ({
     <div className={styles.container} {...props}>
       <div className={styles.header}>
         <div className={styles.titleBlock}>
-          <div className={styles.title}>Асосий омбор — ТМЗ қолдиқлари</div>
+          <div className={styles.title}>{t("Асосий омбор — ТМЗ қолдиқлари")}</div>
           <div className={styles.subtitle}>
-            {values.warehouseName} · Колдик санаси: {balanceDateLabel}
+            {values.warehouseName} {t("· Колдик санаси:")} {balanceDateLabel}
           </div>
         </div>
         <div className={styles.viewModeToggle}>
@@ -378,14 +379,14 @@ export const TmzMainWarehouseBalance = ({
             className={cn(styles.viewModeButton, { [styles.active]: viewMode === 'grid' })}
             onClick={() => setViewMode('grid')}
           >
-            Сетка
+            {t("Сетка")}
           </button>
           <button
             type="button"
             className={cn(styles.viewModeButton, { [styles.active]: viewMode === 'list' })}
             onClick={() => setViewMode('list')}
           >
-            Рўйхат
+            {t("Рўйхат")}
           </button>
         </div>
       </div>
@@ -416,7 +417,7 @@ export const TmzMainWarehouseBalance = ({
 
         {!loading && !error && displayItems.length > 0 && (viewMode === 'grid' || isFilterActive) && (
           <div className={styles.itemsPerPageSelector}>
-            <label htmlFor="tmzBalanceItemsPerPage">Товаров на странице:</label>
+            <label htmlFor="tmzBalanceItemsPerPage">{t("Товаров на странице:")}</label>
             <select
               id="tmzBalanceItemsPerPage"
               value={itemsPerPage}
@@ -438,13 +439,13 @@ export const TmzMainWarehouseBalance = ({
           {loading ? (
             <div className={styles.loadingMessage}>
               <LoadingIco className={styles.loadingIco} />
-              <span>Товарлар юкланмоқда...</span>
+              <span>{t("Товарлар юкланмоқда...")}</span>
             </div>
           ) : error ? (
             <div className={styles.errorMessage}>
-              <span>Товарлар юкланишида хатолик</span>
+              <span>{t("Товарлар юкланишида хатолик")}</span>
               <button type="button" onClick={() => mutate()} className={styles.retryButton}>
-                Кайта уриниш
+                {t("Кайта уриниш")}
               </button>
             </div>
           ) : (
@@ -471,7 +472,7 @@ export const TmzMainWarehouseBalance = ({
                 ? displayItems.length === 0
                 : treeData.length === 0) && (
               <div className={styles.emptyMessage}>
-                {isFilterActive ? 'Товарлар топилмади' : viewMode === 'grid' ? 'Папка пуста' : 'Нет товаров'}
+                {isFilterActive ? t("Товарлар топилмади") : viewMode === 'grid' ? t("Папка пуста") : t("Нет товаров")}
               </div>
             )}
 

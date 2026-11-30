@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useEffect, useState } from 'react';
 import { PereodicProps } from './pereodic.props';
 import styles from './pereodic.module.css';
@@ -64,7 +65,7 @@ export const Pereodic = ({ className, ...props }: PereodicProps) :JSX.Element =>
             {[styles.boxClose] : !showPereodicWindow})}>
 
             <p className={styles.formCaption}>
-                {isNewPereodic ? 'Янги сана учун қиймат қўшиш' : 'Танланган сана учун қийматни таҳрирлаш'}
+                {isNewPereodic ? t("Янги сана учун қиймат қўшиш") : t("Танланган сана учун қийматни таҳрирлаш")}
             </p>
             <InputForDatePereodic label={'Сана'} id='date'/>
             <Input label={'Киймат'} value={body.value} type="number" id='value' className={styles.input} onChange={(e)=>changeElements(e)}/>
@@ -76,8 +77,8 @@ export const Pereodic = ({ className, ...props }: PereodicProps) :JSX.Element =>
                                 setMainData,
                                 user?.token,
                                 user?.enterpriseId)}
-                    >Саклаш</Button>
-                <Button appearance='ghost' onClick={() => cancelSubmit(setMainData)}>Бекор килиш</Button>
+                    >{t("Саклаш")}</Button>
+                <Button appearance='ghost' onClick={() => cancelSubmit(setMainData)}>{t("Бекор килиш")}</Button>
             </div> 
         </div>   
     )

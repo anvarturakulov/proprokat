@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 
 import { useState } from 'react'
 import styles from './pricingPolicy.module.css'
@@ -31,7 +32,7 @@ function IncludesInCostBadge({ includesInCost }: { includesInCost: boolean }) {
                 includesInCost ? styles.badgeIncluded : styles.badgeInformative
             }
         >
-            {includesInCost ? 'В себестоимость' : 'Информативная'}
+            {includesInCost ? t("В себестоимость") : t("Информативная")}
         </span>
     )
 }
@@ -70,8 +71,8 @@ function MatrixGroup({
             <table className={styles.table}>
                 <thead>
                     <tr>
-                        <th>Наценка</th>
-                        {showCostFlagColumn && <th className={styles.flagCol}>Тип</th>}
+                        <th>{t("Наценка")}</th>
+                        {showCostFlagColumn && <th className={styles.flagCol}>{t("Тип")}</th>}
                         {PRICING_CLASS_COLUMNS.map((col) => (
                             <th key={col.field} className={styles.classCol}>
                                 {col.title}
@@ -108,8 +109,8 @@ function MatrixGroup({
                                                 />
                                                 <span>
                                                     {includesInCost
-                                                        ? 'В себестоимость'
-                                                        : 'Информативная'}
+                                                        ? t("В себестоимость")
+                                                        : t("Информативная")}
                                                 </span>
                                             </label>
                                         ) : (
@@ -155,7 +156,7 @@ function MatrixGroup({
                                                 type="button"
                                                 className={styles.iconBtn}
                                                 onClick={() => onDeleteDefinition(def.id)}
-                                                title="Удалить"
+                                                title={t("Удалить")}
                                             >
                                                 ✕
                                             </button>
@@ -181,7 +182,7 @@ function MatrixGroup({
                         />
                         <input
                             className={styles.nameField}
-                            placeholder="Название наценки"
+                            placeholder={t("Название наценки")}
                             value={newName}
                             onChange={(e) => setNewName(e.target.value)}
                         />
@@ -191,7 +192,7 @@ function MatrixGroup({
                                 checked={newIncludesInCost}
                                 onChange={(e) => setNewIncludesInCost(e.target.checked)}
                             />
-                            <span>Включается в себестоимость</span>
+                            <span>{t("Включается в себестоимость")}</span>
                         </label>
                         <button
                             type="button"
@@ -209,7 +210,7 @@ function MatrixGroup({
                                 }
                             }}
                         >
-                            + Қўшиш
+                            {t("+ Қўшиш")}
                         </button>
                     </div>
                 )}

@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { numberValue } from '@/app/service/common/converters'
 import styles from './footer.module.css'
 import { FooterProps } from './footer.props'
@@ -9,30 +10,30 @@ export default function Footer({ windowFor ,className, count, total, docCount, l
         <div className={styles.box}>
             {
                 count!=undefined && count>0 && 
-                <div>Сон: <span>{numberValue(count)}</span></div>
+                <div>{t("Сон:")} <span>{numberValue(count)}</span></div>
 
             }
 
             {
                 total!=undefined && total>0 &&
-                <div>Сумма: <span>{numberValue(total)}</span></div>
+                <div>{t("Сумма:")} <span>{numberValue(total)}</span></div>
 
             }
 
             {
                 docCount!=undefined && docCount>0 &&
-                <div>Хужжат сони: <span>{numberValue(docCount)}</span></div>
+                <div>{t("Хужжат сони:")} <span>{numberValue(docCount)}</span></div>
 
             }
 
             {
                 totalSecond!=undefined && totalSecond>0 &&
-                <div>Сумма: <span>{numberValue(totalSecond)}</span></div>
+                <div>{t("Сумма:")} <span>{numberValue(totalSecond)}</span></div>
             }
 
             {
                 totalCost!=undefined && totalCost>0 &&
-                <div>Себестоимость: <span>{numberValue(totalCost)}</span></div>
+                <div>{t("Себестоимость:")} <span>{numberValue(totalCost)}</span></div>
             }
 
             {/* {

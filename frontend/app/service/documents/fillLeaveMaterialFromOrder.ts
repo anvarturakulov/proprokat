@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { DocSTATUS, DocTableItem, DocumentModel, getLeaveMaterialCatalogItems } from '@/app/interfaces/document.interface';
 import { foApi } from '@/app/service/furnitureOrders/furnitureOrders.service';
 import { getMaterialCostPriceClient } from '@/app/service/productCalculations/calculateMaterialsClient';
@@ -14,11 +15,11 @@ export const fillLeaveMaterialFromOrder = async (
   enterpriseId: number | null | undefined,
 ) => {
   if (!token) {
-    showMessage('Нет авторизации', 'error', setMainData);
+    showMessage(t("Нет авторизации"), 'error', setMainData);
     return;
   }
   if (currentDocument?.docStatus !== DocSTATUS.OPEN) {
-    showMessage('Заполнение доступно только для открытого документа', 'error', setMainData);
+    showMessage(t("Заполнение доступно только для открытого документа"), 'error', setMainData);
     return;
   }
 
@@ -27,22 +28,22 @@ export const fillLeaveMaterialFromOrder = async (
   const docDate = Number(currentDocument?.date || 0);
 
   if (!orderId) {
-    showMessage('Выберите заказ', 'error', setMainData);
+    showMessage(t("Выберите заказ"), 'error', setMainData);
     return;
   }
   if (!senderId) {
-    showMessage('Выберите склад отправителя', 'error', setMainData);
+    showMessage(t("Выберите склад отправителя"), 'error', setMainData);
     return;
   }
   if (!docDate) {
-    showMessage('Укажите дату документа', 'error', setMainData);
+    showMessage(t("Укажите дату документа"), 'error', setMainData);
     return;
   }
 
   const existingCatalog = getLeaveMaterialCatalogItems(currentDocument.docTableItems || []);
   if (existingCatalog.length > 0) {
     const ok = window.confirm(
-      'Таблица уже содержит строки. Заменить их материалами выбранного заказа?',
+      t("Таблица уже содержит строки. Заменить их материалами выбранного заказа?"),
     );
     if (!ok) return;
   }
@@ -50,7 +51,7 @@ export const fillLeaveMaterialFromOrder = async (
   try {
     const orderMaterials = await foApi.getMaterialsByOrder(token, orderId);
     if (!orderMaterials?.length) {
-      showMessage('У заказа нет материалов', 'error', setMainData);
+      showMessage(t("У заказа нет материалов"), 'error', setMainData);
       return;
     }
 
@@ -108,7 +109,7 @@ export const fillLeaveMaterialFromOrder = async (
     showMessage(parts.join('; '), 'success', setMainData);
   } catch (error: any) {
     showMessage(
-      error?.message || 'Ошибка заполнения из заказа',
+      error?.message || t("Ошибка заполнения из заказа"),
       'error',
       setMainData,
     );

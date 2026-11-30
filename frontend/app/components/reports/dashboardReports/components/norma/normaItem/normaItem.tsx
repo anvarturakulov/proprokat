@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { NormaItemProps } from './normaItem.props';
 import styles from './normaItem.module.css';
 import { Htag } from '@/app/components';
@@ -23,13 +24,13 @@ export const NormaItem = ({className, item,  ...props }: NormaItemProps) :JSX.El
                 <div>{item?.section}</div>
                 <div className={cn(styles.topTitleCount, styles.blue, {
                     [styles.red]: !item?.countHamirs,
-                })}>{item?.countHamirs ? `${item?.countHamirs} та хамир` : '**?**' }</div>
+                })}>{item?.countHamirs ? t("{{v0}} та хамир", { v0: item?.countHamirs }) : '**?**' }</div>
             </Htag>
             <div className={styles.row}>
-                <div className={cn(styles.title, styles.topRow)}>Ном</div>
-                <div className={cn(styles.title, styles.topRow, styles.value)}>Хакикат</div>
-                <div className={cn(styles.title, styles.topRow, styles.value)}>Норма</div>
-                <div className={cn(styles.title, styles.topRow, styles.value)}>Фарк</div>
+                <div className={cn(styles.title, styles.topRow)}>{t("Ном")}</div>
+                <div className={cn(styles.title, styles.topRow, styles.value)}>{t("Хакикат")}</div>
+                <div className={cn(styles.title, styles.topRow, styles.value)}>{t("Норма")}</div>
+                <div className={cn(styles.title, styles.topRow, styles.value)}>{t("Фарк")}</div>
             </div>
             {/* <Htag tag='h2' className={styles.h2}>Сон буйича</Htag> */}
             {

@@ -1,4 +1,6 @@
 'use client'
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo, useRef, useEffect, useState } from 'react';
 import cn from 'classnames';
 import { DocumentModel, DocSTATUS } from '@/app/interfaces/document.interface';
@@ -78,7 +80,7 @@ export const TableRow = memo<TableRowProps>(({
     contentName,
     isLastActed,
     ordersById,
-}) => {
+}) => { useLang();
     const showOrderColumn = showsOrderInJournal(contentName || '');
     const showToolsRentalColumns = showsToolsRentalInJournal(contentName || '');
     const toolsRentalAmountsLines = showToolsRentalColumns
@@ -113,14 +115,14 @@ export const TableRow = memo<TableRowProps>(({
         // Ctrl+клик: полное удаление только для внутренних DELETED
         if (e.ctrlKey) {
             if (item.isInterEnterprise) {
-                alert('Фақат ички ҳужжатни тўлиқ ўчириш мумкин');
+                alert(t("Фақат ички ҳужжатни тўлиқ ўчириш мумкин"));
                 return;
             }
             if (item.docStatus !== DocSTATUS.DELETED) {
-                alert('Тўлиқ ўчиришдан олдин ҳужжатни ўчиришга белгиланг');
+                alert(t("Тўлиқ ўчиришдан олдин ҳужжатни ўчиришга белгиланг"));
                 return;
             }
-            if (confirm('Ҳужжатни базадан тўлиқ ўчиришни хохлайсизми?')) {
+            if (confirm(t("Ҳужжатни базадан тўлиқ ўчиришни хохлайсизми?"))) {
                 void deleteDocumentPermanent(item.id, token, setMainData);
             }
             return;
@@ -137,13 +139,13 @@ export const TableRow = memo<TableRowProps>(({
                 
                 // Если PENDING и это отправитель или HEADGLOBAL - отменить отправку
                 if (isSender || isHeadGlobal) {
-                    if (confirm('Жўнатишни бекор килишни хохлайсизми?')) {
+                    if (confirm(t("Жўнатишни бекор килишни хохлайсизми?"))) {
                         cancelSendingInterEnterpriseDocument(item.id, setMainData, mainData);
                     }
                 } 
                 // Если PENDING и это получатель (но не HEADGLOBAL) - отклонить
                 else if (isReceiver) {
-                    const reason = prompt('Рад этиш сабабини киритинг:');
+                    const reason = prompt(t("Рад этиш сабабини киритинг:"));
                     if (reason) {
                         rejectInterEnterpriseDocument(item.id, reason, setMainData, mainData);
                     }
@@ -151,17 +153,17 @@ export const TableRow = memo<TableRowProps>(({
             } else if (item.docStatus === DocSTATUS.REJECTED) {
                 // Если REJECTED и это отправитель - вернуть в работу
                 if (item.sourceEnterpriseId === userEnterpriseId) {
-                    if (confirm('Хужжатни ишга кайтаришни хохлайсизми?')) {
+                    if (confirm(t("Хужжатни ишга кайтаришни хохлайсизми?"))) {
                         returnInterEnterpriseDocumentToWork(item.id, setMainData, mainData);
                     }
                 }
             } else if (item.docStatus === DocSTATUS.PROVEDEN) {
                 if (user?.role === UserRoles.ADMINGLOBAL) {
-                    if (confirm('Проводкани бекор килишни хохлайсизми? Барча проводкалар, stocks ва oborots бекор килинади.')) {
+                    if (confirm(t("Проводкани бекор килишни хохлайсизми? Барча проводкалар, stocks ва oborots бекор килинади."))) {
                         cancelInterEnterpriseProvodka(item.id, setMainData, mainData);
                     }
                 } else {
-                    alert('Проведенные межпредприятийные документы удалить нельзя');
+                    alert(t("Проведенные межпредприятийные документы удалить нельзя"));
                 }
             } else {
                 // Для других статусов используем стандартную логику
@@ -182,28 +184,28 @@ export const TableRow = memo<TableRowProps>(({
             if (item.docStatus === DocSTATUS.PENDING) {
                 // Если PENDING и это получатель - принять документ
                 if (item.targetEnterpriseId === userEnterpriseId) {
-                    if (confirm('Хужжатни кабул килишни хохлайсизми? Проводка автомат равишда берилади.')) {
+                    if (confirm(t("Хужжатни кабул килишни хохлайсизми? Проводка автомат равишда берилади."))) {
                         acceptInterEnterpriseDocument(item.id, setMainData, mainData);
                     }
                 } else if (user?.role === UserRoles.HEADGLOBAL) {
                     // HEADGLOBAL может принимать документы от имени других организаций
-                    if (confirm('Хужжатни кабул килишни хохлайсизми? Проводка автомат равишда берилади.')) {
+                    if (confirm(t("Хужжатни кабул килишни хохлайсизми? Проводка автомат равишда берилади."))) {
                         acceptInterEnterpriseDocument(item.id, setMainData, mainData, item.targetEnterpriseId);
                     }
                 } else {
-                    alert('Сиз бу хужжатни кабул кила олмайсиз');
+                    alert(t("Сиз бу хужжатни кабул кила олмайсиз"));
                 }
             } else if (item.docStatus === DocSTATUS.OPEN) {
                 // Если OPEN и это отправитель - отправить документ
                 if (item.sourceEnterpriseId === userEnterpriseId) {
-                    if (confirm('Хужжатни жўнатишни хохлайсизми?')) {
+                    if (confirm(t("Хужжатни жўнатишни хохлайсизми?"))) {
                         sendInterEnterpriseDocument(item.id, setMainData, mainData);
                     }
                 } else {
-                    alert('Сиз бу хужжатни жўната олмайсиз');
+                    alert(t("Сиз бу хужжатни жўната олмайсиз"));
                 }
             } else {
-                alert('Хужжат холати макул эмас');
+                alert(t("Хужжат холати макул эмас"));
             }
         } else {
             // Для обычных (внутренних) документов:
@@ -251,7 +253,7 @@ export const TableRow = memo<TableRowProps>(({
                       setIsDisabled
                     );
                 } else {
-                    if (confirm('Хужжатни тасдиқлаш учун жўнатишни хохлайсизми?')) {
+                    if (confirm(t("Хужжатни тасдиқлаш учун жўнатишни хохлайсизми?"))) {
                         sendInternalDocumentToPending(item.id, setMainData, mainData);
                     }
                 }
@@ -290,11 +292,11 @@ export const TableRow = memo<TableRowProps>(({
               !(isMoveCash && receiverHasBuxgalter)
             ) {
               // HEADGLOBAL может утверждать только если это не MoveCash с hasBuxgalter === true
-              if (confirm('Хужжатни тасдиклаб проводка беришни хохлайсизми?')) {
+              if (confirm(t("Хужжатни тасдиклаб проводка беришни хохлайсизми?"))) {
                 approveInternalDocument(item.id, setMainData, mainData);
               }
             } else {
-                alert('Хужжат холати макул эмас');
+                alert(t("Хужжат холати макул эмас"));
             }
         }
     };
@@ -481,7 +483,7 @@ export const TableRow = memo<TableRowProps>(({
                 <td>{
                     item.documentType === DocumentType.OrderToolsToClient &&
                     Number(item.docValues?.fulfilledByTransferDocId) > 0
-                        ? `ёпилган (Топшириш №${item.docValues?.fulfilledByTransferDocId})`
+                        ? t("ёпилган (Топшириш №{{v0}})", { v0: item.docValues?.fulfilledByTransferDocId })
                         : `${item.documentType === DocumentType.Advance ? `${advancePhaseLabel(item.docValues?.advancePhase, item.docStatus)} ` : ''}${item.docValues?.comment ? `${item.docValues?.comment} - `: ''} ${item.docValues?.count ? `${item.docValues?.count}`: ''} ${item.docValues?.finPerson ? `${item.docValues?.finPerson} `: ''}`
                 }</td>
                 <td>{getUserName(item.userId, mainData)}</td>
@@ -512,7 +514,7 @@ export const TableRow = memo<TableRowProps>(({
                                 [styles.disabled]: isDisabled
                             })}
                             onClick={() => setShowCheck(true)}
-                            title="Чек"
+                            title={t("Чек")}
                         />
                     )}
                 </td>
@@ -523,7 +525,7 @@ export const TableRow = memo<TableRowProps>(({
                                 [styles.disabled]: isDisabled
                             })}
                             onClick={handleDuplicateClick}
-                            title="Дубликат (янги хужжат)"
+                            title={t("Дубликат (янги хужжат)")}
                         />
                     )}
                 </td>

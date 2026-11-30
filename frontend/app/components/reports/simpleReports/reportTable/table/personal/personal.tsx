@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 
 import styles from './personal.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -29,14 +30,14 @@ export const Personal = ({className, ...props }: PersonalProps) :JSX.Element => 
                 <thead>
                     <tr>
                         <td >№</td>
-                        <td className={styles.titleName}>ФИШ</td>
-                        <td className={styles.titleValue}>сана</td>
-                        <td className={styles.titleValue}>цех</td>
-                        <td className={styles.titleValue}>изох</td>
-                        <td className={styles.titleValue}>Колдик сумма</td>
-                        <td className={styles.titleValue}>Хисобланди</td>
-                        <td className={styles.titleValue}>Туланди</td>
-                        <td className={styles.titleValue}>Колдик сумма</td>
+                        <td className={styles.titleName}>{t("ФИШ")}</td>
+                        <td className={styles.titleValue}>{t("сана")}</td>
+                        <td className={styles.titleValue}>{t("цех")}</td>
+                        <td className={styles.titleValue}>{t("изох")}</td>
+                        <td className={styles.titleValue}>{t("Колдик сумма")}</td>
+                        <td className={styles.titleValue}>{t("Хисобланди")}</td>
+                        <td className={styles.titleValue}>{t("Туланди")}</td>
+                        <td className={styles.titleValue}>{t("Колдик сумма")}</td>
                     </tr>
                 </thead>
                 {
@@ -53,7 +54,7 @@ export const Personal = ({className, ...props }: PersonalProps) :JSX.Element => 
                 <thead>
                     <tr>
                         <td ></td>
-                        <td className={styles.titleName}>Жами</td>
+                        <td className={styles.titleName}>{t("Жами")}</td>
                         <td className={styles.titleValue}></td>
                         <td className={styles.titleValue}></td>
                         <td className={styles.titleValue}></td>

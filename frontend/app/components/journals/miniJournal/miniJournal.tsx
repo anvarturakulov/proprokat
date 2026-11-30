@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import styles from './miniJournal.module.css'
 import {MiniJournalProps} from './miniJournal.props'
 import { useEffect, useRef } from 'react';
@@ -57,7 +58,7 @@ export default function MiniJournal({ className, ...props}:MiniJournalProps):JSX
 
     return (
         <>
-            <div className={styles.title}>Хужжатлар руйхати</div>
+            <div className={styles.title}>{t("Хужжатлар руйхати")}</div>
             {
                 <div className={styles.container} >
                     <table className={styles.table}>
@@ -105,7 +106,7 @@ export default function MiniJournal({ className, ...props}:MiniJournalProps):JSX
                                         <td><button 
                                             className={cn(styles.receiveBtn)}
                                             onClick={()=>setProvodkaByReciever(item.id, item.docStatus == DocSTATUS.PROVEDEN , setMainData, mainData, item.date)}
-                                            >Кабул килиш</button></td>
+                                            >{t("Кабул килиш")}</button></td>
                                     }
                                 </tr>
                             ))}

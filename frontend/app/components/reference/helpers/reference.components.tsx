@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { ReferenceModel } from '@/app/interfaces/reference.interface';
 import { DataForSelect } from './reference.constants'
 import styles from '../reference.module.css';
@@ -31,7 +32,7 @@ export const  Select = (list: Array<DataForSelect>, body: ReferenceModel,label: 
 
   return (
     <div>
-      <div className={styles.label}>{label}</div>
+      <div className={styles.label}>{t(label)}</div>
       <select
           className={styles.select}
           onChange={(e) => changeElement(e)}
@@ -47,7 +48,7 @@ export const  Select = (list: Array<DataForSelect>, body: ReferenceModel,label: 
                   // selected = { elem.name == currentValue ? true : false}
                   key = {i}
                 >
-                  {elem.title}
+                  {t(elem.title)}
                 </option>
             );
           })}

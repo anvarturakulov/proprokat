@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { FoydaProps } from './foyda.props';
 import { FoydaItem } from './foydaItem/foydaItem';
 import styles from './foyda.module.css';
@@ -32,32 +33,32 @@ export const Foyda = ({className, data, ...props }: FoydaProps) :JSX.Element => 
     return (
        <>
       <div className={styles.title}>
-        ФOЙДА ХИСОБИ
+        {t("ФOЙДА ХИСОБИ")}
         {enterpriseName && <span> - {enterpriseName}</span>}
       </div>
       <div className={styles.tableContainer}> {/* Новый контейнер */}
         <table className={styles.table}>
           <thead>
             <tr>
-              <td className={styles.section}>Цех</td>
-              <td>Ишлаб чикар. нон сони</td>
-              <td>Хамир сони</td>
-              <td>Цехдага сав. нон сони</td>
-              <td>Юк етк. нон сони</td>
-              <td>Умум савдо пули</td>
-              <td>Ун харажати</td>
-              <td>Хом ашёлар хараж.</td>
-              <td>Иш хаки хараж.</td>
-              <td>Коммун ва бошка хараж.</td>
-              <td>Пуллик хараж.</td>
-              <td>Умум - ун харажати</td>
-              <td>Умум - хом ашё харажати</td>
-              <td>Умум - иш хаки</td>
-              <td>Умум - комм. ва бошка хараж</td>
-              <td>Умум - пуллик харажатлар</td>
-              <td>Соф фойда</td>
-              <td>Хом аше нормаси</td>
-              <td>1 та нонга нис. фойда</td>
+              <td className={styles.section}>{t("Цех")}</td>
+              <td>{t("Ишлаб чикар. нон сони")}</td>
+              <td>{t("Хамир сони")}</td>
+              <td>{t("Цехдага сав. нон сони")}</td>
+              <td>{t("Юк етк. нон сони")}</td>
+              <td>{t("Умум савдо пули")}</td>
+              <td>{t("Ун харажати")}</td>
+              <td>{t("Хом ашёлар хараж.")}</td>
+              <td>{t("Иш хаки хараж.")}</td>
+              <td>{t("Коммун ва бошка хараж.")}</td>
+              <td>{t("Пуллик хараж.")}</td>
+              <td>{t("Умум - ун харажати")}</td>
+              <td>{t("Умум - хом ашё харажати")}</td>
+              <td>{t("Умум - иш хаки")}</td>
+              <td>{t("Умум - комм. ва бошка хараж")}</td>
+              <td>{t("Умум - пуллик харажатлар")}</td>
+              <td>{t("Соф фойда")}</td>
+              <td>{t("Хом аше нормаси")}</td>
+              <td>{t("1 та нонга нис. фойда")}</td>
             </tr>
           </thead>
           {/* <tbody> */}
@@ -69,7 +70,7 @@ export const Foyda = ({className, data, ...props }: FoydaProps) :JSX.Element => 
           {/* </tbody> */}
           <thead className={styles.thead}>
             <tr className={styles.tr}>
-              <td className={styles.section}>Жами</td>
+              <td className={styles.section}>{t("Жами")}</td>
               <td className={styles.column}>{numberValue(totalByKey('productionCount', datas))}</td>
               <td className={styles.column}>{numberValue(totalByKey('comeProductDocsByProduct', datas))}</td>
               <td className={styles.column}>{numberValue(totalByKey('saleCountWithOutMove', datas))}</td>

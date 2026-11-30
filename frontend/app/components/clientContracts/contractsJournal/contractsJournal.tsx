@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useMemo, useState } from 'react';
 import useSWR from 'swr';
@@ -113,62 +114,62 @@ export default function ContractsJournal() {
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h2>Мижозлар билан шартномалар</h2>
+                <h2>{t("Мижозлар билан шартномалар")}</h2>
                 <button type="button" className={styles.addButton} onClick={openNew}>
-                    + Янги шартнома
+                    {t("+ Янги шартнома")}
                 </button>
             </div>
 
             <div className={styles.intervalBar}>
                 <div className={styles.intervalText}>
-                    {getDateRangeText(dateStartForUrl, dateEndForUrl) || 'Оралиқ сана танланмаган'}
+                    {getDateRangeText(dateStartForUrl, dateEndForUrl) || t("Оралиқ сана танланмаган")}
                 </div>
                 <div className={styles.intervalActions}>
                     <button
                         type="button"
                         className={styles.intervalBtn}
                         onClick={handleIntervalClick}
-                        title="Оралиқ санани ўзгартириш"
+                        title={t("Оралиқ санани ўзгартириш")}
                     >
                         <DateIco className={styles.intervalIco} />
-                        <span>Интервал</span>
+                        <span>{t("Интервал")}</span>
                     </button>
                 </div>
             </div>
 
             {enterpriseId == null && token && (
                 <div className={styles.error}>
-                    Шартномалар учун профилда корхона танланган бўлиши керак.
+                    {t("Шартномалар учун профилда корхона танланган бўлиши керак.")}
                 </div>
             )}
             {error && (
-                <div className={styles.error}>Юклашда хатолик: {error.message}</div>
+                <div className={styles.error}>{t("Юклашда хатолик:")} {error.message}</div>
             )}
             {!data && !error && enterpriseId != null && (
-                <div className={styles.loading}>Юкланмоқда…</div>
+                <div className={styles.loading}>{t("Юкланмоқда…")}</div>
             )}
             {data && (data as ClientContract[]).length === 0 && (
-                <div className={styles.empty}>Шартномалар топилмади</div>
+                <div className={styles.empty}>{t("Шартномалар топилмади")}</div>
             )}
 
             {data && (data as ClientContract[]).length > 0 && (
                 <table className={styles.table}>
                     <thead className={styles.thead}>
                         <tr>
-                            <th>Шартнома №</th>
-                            <th>Мижоз</th>
-                            <th>Сана</th>
-                            <th>Статус</th>
-                            <th>Буюртмалар</th>
-                            <th>Буюртма суммаси</th>
-                            <th>ТМЦ / хизмат</th>
-                            <th>Ижро</th>
-                            <th>Жами</th>
+                            <th>{t("Шартнома №")}</th>
+                            <th>{t("Мижоз")}</th>
+                            <th>{t("Сана")}</th>
+                            <th>{t("Статус")}</th>
+                            <th>{t("Буюртмалар")}</th>
+                            <th>{t("Буюртма суммаси")}</th>
+                            <th>{t("ТМЦ / хизмат")}</th>
+                            <th>{t("Ижро")}</th>
+                            <th>{t("Жами")}</th>
                         </tr>
                     </thead>
                     <tbody className={styles.tbody}>
                         {(data as ClientContract[]).map((c) => {
-                            const t = totals(c);
+                            const row = totals(c);
                             const st = contractStatus(c);
                             return (
                                 <tr
@@ -186,13 +187,13 @@ export default function ContractsJournal() {
                                             {statusLabel(st)}
                                         </span>
                                     </td>
-                                    <td>{t.n}</td>
-                                    <td>{t.sumPrice.toLocaleString('ru-RU')} сўм</td>
-                                    <td>{t.sumItems.toLocaleString('ru-RU')} сўм</td>
+                                    <td>{row.n}</td>
+                                    <td>{row.sumPrice.toLocaleString('ru-RU')} {t("сўм")}</td>
+                                    <td>{row.sumItems.toLocaleString('ru-RU')} {t("сўм")}</td>
                                     <td>
-                                        {t.done}/{t.totalLines}
+                                        {row.done}/{row.totalLines}
                                     </td>
-                                    <td>{t.grand.toLocaleString('ru-RU')} сўм</td>
+                                    <td>{row.grand.toLocaleString('ru-RU')} {t("сўм")}</td>
                                 </tr>
                             );
                         })}

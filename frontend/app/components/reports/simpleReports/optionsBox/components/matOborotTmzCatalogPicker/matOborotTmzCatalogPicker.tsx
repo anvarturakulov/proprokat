@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useMemo } from 'react';
 import useSWR from 'swr';
@@ -87,7 +88,7 @@ export function MatOborotTmzCatalogPicker(): JSX.Element {
 
     return (
         <div className={styles.box}>
-            <div className={styles.label}>ТМЗ</div>
+            <div className={styles.label}>{t("ТМЗ")}</div>
             <div className={pickerStyles.row}>
                 <div
                     role="button"
@@ -100,27 +101,27 @@ export function MatOborotTmzCatalogPicker(): JSX.Element {
                             openCatalog();
                         }
                     }}
-                    title="Каталогдан танлаш"
+                    title={t("Каталогдан танлаш")}
                 >
-                    {hasSelection ? displayName || '…' : '— каталогдан танланг —'}
+                    {hasSelection ? displayName || '…' : t("— каталогдан танланг —")}
                 </div>
                 {hasSelection ? (
                     <button
                         type="button"
                         className={pickerStyles.clearBtn}
                         onClick={handleClear}
-                        title="Танловни тозалаш"
+                        title={t("Танловни тозалаш")}
                     >
                         <XMarkIcon className={pickerStyles.clearBtnIcon} aria-hidden />
-                        <span>Очистить</span>
+                        <span>{t("Очистить")}</span>
                     </button>
                 ) : null}
                 <button
                     type="button"
                     className={pickerStyles.catalogBtn}
                     onClick={openCatalog}
-                    title="Каталогни очиш"
-                    aria-label="Каталогни очиш"
+                    title={t("Каталогни очиш")}
+                    aria-label={t("Каталогни очиш")}
                 >
                     <Squares2X2Icon className={pickerStyles.catalogBtnIcon} aria-hidden />
                 </button>

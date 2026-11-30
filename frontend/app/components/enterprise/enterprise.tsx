@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useEffect, useState } from 'react';
 import styles from './enterprise.module.css';
 import cn from 'classnames';
@@ -72,12 +73,12 @@ export const EnterpriseForm = ({ className }: EnterpriseProps): JSX.Element => {
 
     const onSubmit = async () => {
         if (!body.name.trim()) {
-            showMessage('Название предприятия обязательно', 'error', setMainData);
+            showMessage(t("Название предприятия обязательно"), 'error', setMainData);
             return;
         }
 
         if (!body.code.trim()) {
-            showMessage('Код предприятия обязателен', 'error', setMainData);
+            showMessage(t("Код предприятия обязателен"), 'error', setMainData);
             return;
         }
 
@@ -105,7 +106,7 @@ export const EnterpriseForm = ({ className }: EnterpriseProps): JSX.Element => {
         )}>
             <div className={styles.box}>
                 <div className={styles.nameBox}>
-                    <div>Название</div>
+                    <div>{t("Название")}</div>
                     <input
                         value={body.name}
                         type="text"
@@ -116,7 +117,7 @@ export const EnterpriseForm = ({ className }: EnterpriseProps): JSX.Element => {
                 </div>
 
                 <div className={styles.nameBox}>
-                    <div>Код</div>
+                    <div>{t("Код")}</div>
                     <input
                         value={body.code}
                         type="text"
@@ -127,7 +128,7 @@ export const EnterpriseForm = ({ className }: EnterpriseProps): JSX.Element => {
                 </div>
 
                 <div className={styles.nameBox}>
-                    <div>Активно</div>
+                    <div>{t("Активно")}</div>
                     <input
                         type="checkbox"
                         id="isActive"
@@ -150,10 +151,10 @@ export const EnterpriseForm = ({ className }: EnterpriseProps): JSX.Element => {
 
             <div className={styles.boxBtn}>
                 <Button appearance="primary" onClick={onSubmit}>
-                    Саклаш
+                    {t("Саклаш")}
                 </Button>
                 <Button appearance="ghost" onClick={cancelSubmit}>
-                    Бекор килиш
+                    {t("Бекор килиш")}
                 </Button>
             </div>
         </div>

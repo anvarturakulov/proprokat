@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { MatOborotItemProps } from './matOborotItem.props';
 import styles from './matOborotItem.module.css';
 import { numberValue } from '@/app/service/common/converters';
@@ -388,7 +389,7 @@ export const MatOborotItem = ({ item, section }: MatOborotItemProps): JSX.Elemen
       <tbody>
         <tr className={styles.total}>
           <td></td>
-          <td>Жами</td>
+          <td>{t("Жами")}</td>
           <td></td>
           <td></td>
           <td className={styles.totalTd}>{numberValue(POKOL)}</td>

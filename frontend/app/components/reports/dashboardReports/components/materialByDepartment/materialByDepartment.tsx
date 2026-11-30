@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { MaterialByDepartmentProps } from './materialByDepartment.props';
 import styles from './materialByDepartment.module.css';
 import { useMemo, useState, useEffect } from 'react';
@@ -65,11 +66,11 @@ export const MaterialByDepartment = ({ className, data, ...props }: MaterialByDe
         return (
             <div className={styles.container}>
                 <div className={styles.title}>
-                    ХОМ АШЁ ЧИКИМИ - ЦЕХЛАР БУЙИЧА
+                    {t("ХОМ АШЁ ЧИКИМИ - ЦЕХЛАР БУЙИЧА")}
                     {enterpriseName && <span> - {enterpriseName}</span>}
                 </div>
                 <div className={styles.emptyMessage}>
-                    Маълумотлар топилмади
+                    {t("Маълумотлар топилмади")}
                 </div>
             </div>
         );
@@ -78,7 +79,7 @@ export const MaterialByDepartment = ({ className, data, ...props }: MaterialByDe
     return (
         <div className={styles.container} {...props}>
             <div className={styles.title}>
-                ХОМ АШЁ ЧИКИМИ - ЦЕХЛАР БУЙИЧА
+                {t("ХОМ АШЁ ЧИКИМИ - ЦЕХЛАР БУЙИЧА")}
                 {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
 
@@ -89,16 +90,16 @@ export const MaterialByDepartment = ({ className, data, ...props }: MaterialByDe
                         onClick={() => toggleDept(dept.departmentId)}
                     >
                         <span className={styles.departmentName}>{dept.departmentName}</span>
-                        <span className={styles.departmentTotal}>Жами: {numberValue(dept.totalSumma)}</span>
+                        <span className={styles.departmentTotal}>{t("Жами:")} {numberValue(dept.totalSumma)}</span>
                     </div>
                     
                     {expandedDepts.has(dept.departmentId) && (
                         <table className={styles.table}>
                             <thead>
                                 <tr>
-                                    <th>Материал</th>
-                                    <th>Сон</th>
-                                    <th>Сумма</th>
+                                    <th>{t("Материал")}</th>
+                                    <th>{t("Сон")}</th>
+                                    <th>{t("Сумма")}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -110,7 +111,7 @@ export const MaterialByDepartment = ({ className, data, ...props }: MaterialByDe
                                     </tr>
                                 ))}
                                 <tr className={styles.totalRow}>
-                                    <td>Жами</td>
+                                    <td>{t("Жами")}</td>
                                     <td className={styles.totalTd}>{numberValue(dept.totalCount)}</td>
                                     <td className={styles.totalTd}>{numberValue(dept.totalSumma)}</td>
                                 </tr>
@@ -121,7 +122,7 @@ export const MaterialByDepartment = ({ className, data, ...props }: MaterialByDe
             ))}
 
             <div className={styles.grandTotal}>
-                <span className={styles.grandTotalLabel}>УМУМИЙ ЖАМИ:</span>
+                <span className={styles.grandTotalLabel}>{t("УМУМИЙ ЖАМИ:")}</span>
                 <span className={styles.grandTotalValue}>{numberValue(grandTotals.summa)}</span>
             </div>
         </div>

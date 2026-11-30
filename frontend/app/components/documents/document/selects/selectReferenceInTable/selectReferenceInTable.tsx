@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { SelectReferenceInTableProps } from './selectReferenceInTable.props';
 import styles from './selectReferenceInTable.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -77,7 +78,7 @@ export const SelectReferenceInTable = ({
   if (isLoading) {
     return (
       <div className={styles.box}>
-        <div className={styles.select}>Загрузка...</div>
+        <div className={styles.select}>{t("Загрузка...")}</div>
       </div>
     );
   }
@@ -85,7 +86,7 @@ export const SelectReferenceInTable = ({
   if (error) {
     return (
       <div className={styles.box}>
-        <div className={styles.select}>Ошибка загрузки данных</div>
+        <div className={styles.select}>{t("Ошибка загрузки данных")}</div>
       </div>
     );
   }

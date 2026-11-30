@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useMemo, useState } from 'react';
 import { ContractFulfillmentProps } from './contractFulfillment.props';
@@ -127,40 +128,40 @@ export const ContractFulfillment = ({
   return (
     <div className={className} {...props}>
       <div className={styles.title}>
-        Шартномалар ижроси
+        {t("Шартномалар ижроси")}
         {enterpriseName ? ` — ${enterpriseName}` : ''}
       </div>
 
       <div className={styles.summary}>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Жами шартнома</div>
+          <div className={styles.summaryLabel}>{t("Жами шартнома")}</div>
           <div className={styles.summaryValue}>{values.summary.contractsTotal}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Бажарилган</div>
+          <div className={styles.summaryLabel}>{t("Бажарилган")}</div>
           <div className={styles.summaryValue}>{values.summary.fullyFulfilled}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Жараёнда</div>
+          <div className={styles.summaryLabel}>{t("Жараёнда")}</div>
           <div className={styles.summaryValue}>{values.summary.inProgress}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Бошланмаган</div>
+          <div className={styles.summaryLabel}>{t("Бошланмаган")}</div>
           <div className={styles.summaryValue}>{values.summary.notStarted}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Қаторлар</div>
+          <div className={styles.summaryLabel}>{t("Қаторлар")}</div>
           <div className={styles.summaryValue}>
             {values.summary.linesDone}/{values.summary.linesTotal}
           </div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Сумма / ижро</div>
+          <div className={styles.summaryLabel}>{t("Сумма / ижро")}</div>
           <div className={styles.summaryValue}>
             {numberValue(values.summary.amountFulfilled)}
           </div>
           <div className={styles.summaryHint}>
-            жами {numberValue(values.summary.amountTotal)}
+            {t("жами")} {numberValue(values.summary.amountTotal)}
           </div>
         </div>
       </div>
@@ -170,13 +171,13 @@ export const ContractFulfillment = ({
           className={styles.search}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Рақам ёки мижоз бўйича қидириш"
+          placeholder={t("Рақам ёки мижоз бўйича қидириш")}
         />
         <button type="button" className={styles.filterBtn} onClick={expandAll}>
-          Очиш ҳаммаси
+          {t("Очиш ҳаммаси")}
         </button>
         <button type="button" className={styles.filterBtn} onClick={collapseAll}>
-          Ёпиш ҳаммаси
+          {t("Ёпиш ҳаммаси")}
         </button>
       </div>
 
@@ -186,7 +187,7 @@ export const ContractFulfillment = ({
           className={`${styles.filterBtn} ${statusFilter == null ? styles.filterBtnActive : ''}`}
           onClick={() => setStatusFilter(null)}
         >
-          Барча статус
+          {t("Барча статус")}
         </button>
         {CONTRACT_STATUS_OPTIONS.map((status) => (
           <button
@@ -208,7 +209,7 @@ export const ContractFulfillment = ({
           className={`${styles.filterBtn} ${stateFilter == null ? styles.filterBtnActive : ''}`}
           onClick={() => setStateFilter(null)}
         >
-          Барча ижро
+          {t("Барча ижро")}
         </button>
         {FULFILLMENT_OPTIONS.map((state) => (
           <button
@@ -227,8 +228,8 @@ export const ContractFulfillment = ({
       {filteredContracts.length === 0 ? (
         <div className={styles.empty}>
           {values.contracts.length === 0
-            ? 'Давр бўйича шартномалар йўқ'
-            : 'Танланган фильтр бўйича шартномалар йўқ'}
+            ? t("Давр бўйича шартномалар йўқ")
+            : t("Танланган фильтр бўйича шартномалар йўқ")}
         </div>
       ) : (
         <div className={styles.list} data-report-scroll>

@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 import { InformationProps } from './inform.props';
 import styles from './inform.module.css';
 import { RefreshPanel } from './refreshPanel/refreshPanel';
@@ -65,9 +66,9 @@ export const Inform = ({ className, ...props }: InformationProps): JSX.Element =
   return (
     <div ref={reportRef} className={styles.container} {...props}>
       <div className={styles.headerTitleBox}>
-        <div className={styles.headerTitle}>Асосий натижалар</div>
+        <div className={styles.headerTitle}>{t("Асосий натижалар")}</div>
         <div className={styles.headerTitleText}>
-            Жамланма маълумотлар
+            {t("Жамланма маълумотлар")}
         </div>
       </div>
 
@@ -96,7 +97,7 @@ export const Inform = ({ className, ...props }: InformationProps): JSX.Element =
           onClick={handleSendToTelegram} 
           className={styles.pdfBtn}
         >
-          Архивга олиш
+          {t("Архивга олиш")}
         </Button>
       )}
       {!showDocumentWindow && (

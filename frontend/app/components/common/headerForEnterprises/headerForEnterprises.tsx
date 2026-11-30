@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import styles from './headerForEnterprises.module.css';
 import { HeaderForEnterprisesProps } from './headerForEnterprises.props';
 import AddIco from './add.svg';
@@ -26,7 +27,7 @@ export default function HeaderForEnterprises({ className, ...props }: HeaderForE
                 <div className={cn(styles.title,
                     { [styles.newWindow]: isNewEnterprise })}
                 >
-                    {strFirst}
+                    {t(strFirst)}
                 </div>
 
                 <div>
@@ -35,7 +36,7 @@ export default function HeaderForEnterprises({ className, ...props }: HeaderForE
                             <button
                                 type="button"
                                 className={styles.minimizeBtn}
-                                title="Свернуть"
+                                title={t("Свернуть")}
                                 onClick={() => setMainData && minimizeEnterprise(mainData, setMainData)}
                             >
                                 &#8212;

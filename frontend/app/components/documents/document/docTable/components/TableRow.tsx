@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import TrashIco from '../ico/trash.svg';
@@ -42,7 +44,7 @@ const TableRow = memo<TableRowProps>(({
   editableExpense = false,
   editableExpensePrice,
   onOpenCatalogForRow,
-}) => {
+}) => { useLang();
   const { showBalance, hasWorkers, documentIsSaleType, hasCommentInTable } = tableState;
   const { mainData } = useAppContext();
   const { currentDocument } = mainData.document;
@@ -89,7 +91,7 @@ const TableRow = memo<TableRowProps>(({
           <div
             className={catalogStyles.icoCatalog}
             onClick={() => onOpenCatalogForRow!(effectiveIndex)}
-            title="Номенклатурани алмаштириш"
+            title={t("Номенклатурани алмаштириш")}
             role="button"
           >
             <CartIco />
@@ -124,7 +126,7 @@ const TableRow = memo<TableRowProps>(({
       <div
         className={styles.ico}
         style={canEdit ? undefined : { opacity: 0.3, pointerEvents: 'none' }}
-        title={canEdit ? 'Удалить' : 'Нельзя удалить элементы из нижней таблицы'}
+        title={canEdit ? t("Удалить") : t("Нельзя удалить элементы из нижней таблицы")}
         onClick={canEdit ? () => onDelete(effectiveIndex) : undefined}
         role={canEdit ? 'button' : undefined}
       >

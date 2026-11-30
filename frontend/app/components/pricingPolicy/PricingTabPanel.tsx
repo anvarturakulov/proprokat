@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 
 import { useEffect, useMemo, useState } from 'react'
 import { PriceClass } from '@/app/interfaces/reference.interface'
@@ -62,17 +63,17 @@ function PricingColumn({
         <div className={`${styles.pricingPanel} ${styles.pricingCol}`}>
             <div className={styles.pricingColTitle}>{title}</div>
             <div className={styles.pricingSummaryRow}>
-                Ишлар суммаси: <b>{formatSum(breakdown.worksSum)}</b>
+                {t("Ишлар суммаси:")} <b>{formatSum(breakdown.worksSum)}</b>
                 {usesComponents ? <span> (BOM)</span> : null}
             </div>
             <div className={styles.pricingSummaryRow}>
-                Материаллар суммаси: <b>{formatSum(breakdown.materialsSum)}</b>
+                {t("Материаллар суммаси:")} <b>{formatSum(breakdown.materialsSum)}</b>
             </div>
             <div className={`${styles.pricingSummaryRow} ${styles.pricingHammasi}`}>
-                Жами: <b>{formatSum(breakdown.jami)}</b>
+                {t("Жами:")} <b>{formatSum(breakdown.jami)}</b>
             </div>
             <div className={styles.pricingSummaryRow}>
-                Сумма наценок ({classLabel}):{' '}
+                {t("Сумма наценок (")}{classLabel}):{' '}
                 <b>
                     {formatPercent(breakdown.beforeCostMarkupSumPercent)}% —{' '}
                     {formatSum(breakdown.beforeCostMarkupSumAmount)}
@@ -100,7 +101,7 @@ function PricingColumn({
                                 />
                                 <span>
                                     {line.name}
-                                    {!line.includesInCost ? ' (информативная)' : ''}:{' '}
+                                    {!line.includesInCost ? t(" (информативная)") : ''}:{' '}
                                     <b>
                                         {formatPercent(line.percent)}% —{' '}
                                         {formatSum(line.amount)}
@@ -112,29 +113,29 @@ function PricingColumn({
                 </div>
             )}
             <div className={`${styles.pricingSummaryRow} ${styles.pricingCostPrice}`}>
-                Режадаги таннарх: <b>{formatSum(breakdown.costPrice)}</b>
+                {t("Режадаги таннарх:")} <b>{formatSum(breakdown.costPrice)}</b>
             </div>
             <div className={styles.pricingAfterCostBlock}>
                 <div className={styles.pricingSummaryRow}>
-                    Дилерская наценка: <b>{formatPercent(breakdown.dealerPercent)}%</b>
+                    {t("Дилерская наценка:")} <b>{formatPercent(breakdown.dealerPercent)}%</b>
                 </div>
                 <div className={styles.pricingSummaryRow}>
-                    Розничная наценка: <b>{formatPercent(breakdown.retailPercent)}%</b>
+                    {t("Розничная наценка:")} <b>{formatPercent(breakdown.retailPercent)}%</b>
                 </div>
                 <div className={styles.pricingSummaryRow}>
-                    Наценка перечисления:{' '}
+                    {t("Наценка перечисления:")}{' '}
                     <b>{formatPercent(breakdown.transferPercent)}%</b>
                 </div>
             </div>
             <div className={styles.pricingPricesInCol}>
                 <div className={styles.pricingPriceCell}>
-                    Диллер: <b>{formatSum(breakdown.dealerPrice)}</b>
+                    {t("Диллер:")} <b>{formatSum(breakdown.dealerPrice)}</b>
                 </div>
                 <div className={styles.pricingPriceCell}>
-                    Чакана: <b>{formatSum(breakdown.retailPrice)}</b>
+                    {t("Чакана:")} <b>{formatSum(breakdown.retailPrice)}</b>
                 </div>
                 <div className={styles.pricingPriceCell}>
-                    Перечисление: <b>{formatSum(breakdown.transferPrice)}</b>
+                    {t("Перечисление:")} <b>{formatSum(breakdown.transferPrice)}</b>
                 </div>
             </div>
         </div>
@@ -241,7 +242,7 @@ export function PricingTabPanel({
     }
 
     if (isLoading) {
-        return <div className={styles.pricingHint}>Юкланмоқда…</div>
+        return <div className={styles.pricingHint}>{t("Юкланмоқда…")}</div>
     }
 
     if (displayError) {
@@ -271,7 +272,7 @@ export function PricingTabPanel({
 
             <div className={styles.pricingLayout}>
                 <PricingColumn
-                    title="Вариант Олдинги"
+                    title={t("Вариант Олдинги")}
                     breakdown={worksBreakdown}
                     classLabel={classLabel}
                     usesComponents={usesComponents}
@@ -286,7 +287,7 @@ export function PricingTabPanel({
                     }
                 />
                 <PricingColumn
-                    title="Вариант Янги"
+                    title={t("Вариант Янги")}
                     breakdown={commonWorksBreakdown}
                     classLabel={classLabel}
                     usesComponents={usesComponents}

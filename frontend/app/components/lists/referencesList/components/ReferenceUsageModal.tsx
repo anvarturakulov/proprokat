@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useEffect } from 'react';
 import type { ReferenceUsageResponse } from '@/app/service/references/references.service';
@@ -50,15 +51,15 @@ export const ReferenceUsageModal = ({
                 <div className={styles.header}>
                     <div>
                         <h2 id="reference-usage-modal-title" className={styles.title}>
-                            Боғланишлар
+                            {t("Боғланишлар")}
                         </h2>
-                        <p className={styles.subtitle}>Справочник: {itemName}</p>
+                        <p className={styles.subtitle}>{t("Справочник:")} {itemName}</p>
                     </div>
                     <button
                         type="button"
                         className={styles.closeButton}
                         onClick={onClose}
-                        aria-label="Ёпиш"
+                        aria-label={t("Ёпиш")}
                     >
                         ✕
                     </button>
@@ -67,29 +68,29 @@ export const ReferenceUsageModal = ({
                 <div className={styles.body}>
                     <div className={styles.summary}>
                         <span>
-                            Жами: <strong>{usage.counts.total}</strong>
+                            {t("Жами:")} <strong>{usage.counts.total}</strong>
                         </span>
                         <span>
-                            Бошқа справочникларда: <strong>{usage.counts.inReferences}</strong>
+                            {t("Бошқа справочникларда:")} <strong>{usage.counts.inReferences}</strong>
                         </span>
                         <span>
-                            Ҳужжатларда: <strong>{usage.counts.inDocuments}</strong>
+                            {t("Ҳужжатларда:")} <strong>{usage.counts.inDocuments}</strong>
                         </span>
                         <span>
-                            Шартномалар ва бошқа жадвалларда: <strong>{usage.counts.inRelated ?? related.length}</strong>
+                            {t("Шартномалар ва бошқа жадвалларда:")} <strong>{usage.counts.inRelated ?? related.length}</strong>
                         </span>
                     </div>
 
                     {usage.inReferences.length > 0 && (
                         <section className={styles.section}>
-                            <h3 className={styles.sectionTitle}>Бошқа справочниклар</h3>
+                            <h3 className={styles.sectionTitle}>{t("Бошқа справочниклар")}</h3>
                             <table className={styles.table}>
                                 <thead>
                                     <tr>
-                                        <th>Номи</th>
-                                        <th>Артикул</th>
-                                        <th>Тури</th>
-                                        <th>Майдон</th>
+                                        <th>{t("Номи")}</th>
+                                        <th>{t("Артикул")}</th>
+                                        <th>{t("Тури")}</th>
+                                        <th>{t("Майдон")}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -105,7 +106,7 @@ export const ReferenceUsageModal = ({
                             </table>
                             {usage.inReferences.length > DISPLAY_LIMIT && (
                                 <p className={styles.moreHint}>
-                                    … ва яна {usage.inReferences.length - DISPLAY_LIMIT} та
+                                    {t("… ва яна")} {usage.inReferences.length - DISPLAY_LIMIT} {t("та")}
                                 </p>
                             )}
                         </section>
@@ -113,13 +114,13 @@ export const ReferenceUsageModal = ({
 
                     {usage.inDocuments.length > 0 && (
                         <section className={styles.section}>
-                            <h3 className={styles.sectionTitle}>Ҳужжатлар</h3>
+                            <h3 className={styles.sectionTitle}>{t("Ҳужжатлар")}</h3>
                             <table className={styles.table}>
                                 <thead>
                                     <tr>
-                                        <th>Ҳужжат ID</th>
-                                        <th>Тури</th>
-                                        <th>Майдон</th>
+                                        <th>{t("Ҳужжат ID")}</th>
+                                        <th>{t("Тури")}</th>
+                                        <th>{t("Майдон")}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -134,7 +135,7 @@ export const ReferenceUsageModal = ({
                             </table>
                             {usage.inDocuments.length > DISPLAY_LIMIT && (
                                 <p className={styles.moreHint}>
-                                    … ва яна {usage.inDocuments.length - DISPLAY_LIMIT} та
+                                    {t("… ва яна")} {usage.inDocuments.length - DISPLAY_LIMIT} {t("та")}
                                 </p>
                             )}
                         </section>
@@ -142,14 +143,14 @@ export const ReferenceUsageModal = ({
 
                     {related.length > 0 && (
                         <section className={styles.section}>
-                            <h3 className={styles.sectionTitle}>Шартномалар ва бошқа жадваллар</h3>
+                            <h3 className={styles.sectionTitle}>{t("Шартномалар ва бошқа жадваллар")}</h3>
                             <table className={styles.table}>
                                 <thead>
                                     <tr>
-                                        <th>Манба</th>
+                                        <th>{t("Манба")}</th>
                                         <th>ID</th>
-                                        <th>Номи</th>
-                                        <th>Майдон</th>
+                                        <th>{t("Номи")}</th>
+                                        <th>{t("Майдон")}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -165,7 +166,7 @@ export const ReferenceUsageModal = ({
                             </table>
                             {related.length > DISPLAY_LIMIT && (
                                 <p className={styles.moreHint}>
-                                    … ва яна {related.length - DISPLAY_LIMIT} та
+                                    {t("… ва яна")} {related.length - DISPLAY_LIMIT} {t("та")}
                                 </p>
                             )}
                         </section>
@@ -174,7 +175,7 @@ export const ReferenceUsageModal = ({
 
                 <div className={styles.footer}>
                     <button type="button" className={styles.okButton} onClick={onClose}>
-                        Ёпиш
+                        {t("Ёпиш")}
                     </button>
                 </div>
             </div>

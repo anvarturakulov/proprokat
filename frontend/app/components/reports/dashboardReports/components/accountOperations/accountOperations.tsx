@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import styles from './accountOperations.module.css';
 import { useAppContext } from '@/app/context/app.context';
@@ -178,12 +179,12 @@ export const AccountOperations = (): JSX.Element => {
   return (
     <div className={styles.container}>
       <div className={styles.title}>
-        Хисоб карточкаси
+        {t("Хисоб карточкаси")}
         {enterpriseName && <span> - {enterpriseName}</span>}
       </div>
       <div className={styles.filters}>
         <div className={styles.filterItem}>
-          <span>Счет:</span>
+          <span>{t("Счет:")}</span>
           <select
             className={styles.select}
             value={selectedSchet}
@@ -202,12 +203,12 @@ export const AccountOperations = (): JSX.Element => {
           onClick={loadData}
           disabled={loading}
         >
-          {loading ? 'Юкланмокда...' : 'Янгилаш'}
+          {loading ? t("Юкланмокда...") : t("Янгилаш")}
         </button>
       </div>
 
       {error && <div className={styles.error}>{error}</div>}
-      {loading && <div className={styles.loading}>Маълумот юкланмокда...</div>}
+      {loading && <div className={styles.loading}>{t("Маълумот юкланмокда...")}</div>}
 
       {!loading && !error && (
         <div className={styles.tableWrapper} data-report-scroll>
@@ -225,13 +226,13 @@ export const AccountOperations = (): JSX.Element => {
             <thead>
               <tr>
                 <th>№</th>
-                <th>Сана</th>
-                <th>Дт</th>
-                <th>Кт</th>
-                <th>Объект</th>
-                <th className={styles.izohCell}>Изох</th>
-                <th className={styles.numberCell}>Дебет</th>
-                <th className={styles.numberCell}>Кредит</th>
+                <th>{t("Сана")}</th>
+                <th>{t("Дт")}</th>
+                <th>{t("Кт")}</th>
+                <th>{t("Объект")}</th>
+                <th className={styles.izohCell}>{t("Изох")}</th>
+                <th className={styles.numberCell}>{t("Дебет")}</th>
+                <th className={styles.numberCell}>{t("Кредит")}</th>
               </tr>
             </thead>
             <tbody>
@@ -271,7 +272,7 @@ export const AccountOperations = (): JSX.Element => {
             <tfoot>
               <tr>
                 <td colSpan={6} className={styles.totalLabel}>
-                  Жами
+                  {t("Жами")}
                 </td>
                 <td className={styles.numberCell}>{numberValue(totals.kirim)}</td>
                 <td className={styles.numberCell}>{numberValue(totals.chikim)}</td>

@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import IcoTrash from './ico/trash.svg';
@@ -19,7 +21,7 @@ const PereodicTableRow = memo<PereodicTableRowProps>(({
   className,
   onDoubleClick,
   onDeleteClick
-}) => {
+}) => { useLang();
   return (
     <tr 
       onDoubleClick={() => onDoubleClick(item.id)} 
@@ -45,7 +47,7 @@ const PereodicTableRow = memo<PereodicTableRowProps>(({
               onDeleteClick(item?.id);
             }
           }}
-          aria-label="Ўчириш"
+          aria-label={t("Ўчириш")}
         />
       </td>
     </tr>

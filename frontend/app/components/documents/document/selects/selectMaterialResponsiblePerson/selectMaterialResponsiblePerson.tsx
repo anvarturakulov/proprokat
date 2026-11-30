@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { useAppContext } from '@/app/context/app.context';
 import { useCallback } from 'react';
 import styles from './selectMaterialResponsiblePerson.module.css';
@@ -51,9 +52,9 @@ export const SelectMaterialResponsiblePerson = ({
   if (isLoading) {
     return (
       <div className={cn(styles.box, className)}>
-        {label && <div className={styles.label}>{label}</div>}
+        {label && <div className={styles.label}>{t(label)}</div>}
         <select className={styles.select} disabled>
-          <option>Загрузка...</option>
+          <option>{t("Загрузка...")}</option>
         </select>
       </div>
     );
@@ -62,9 +63,9 @@ export const SelectMaterialResponsiblePerson = ({
   if (error) {
     return (
       <div className={cn(styles.box, className)}>
-        {label && <div className={styles.label}>{label}</div>}
+        {label && <div className={styles.label}>{t(label)}</div>}
         <select className={styles.select} disabled>
-          <option>Ошибка загрузки</option>
+          <option>{t("Ошибка загрузки")}</option>
         </select>
       </div>
     );
@@ -72,13 +73,13 @@ export const SelectMaterialResponsiblePerson = ({
 
   return (
     <div className={cn(styles.box, className)}>
-      {label && <div className={styles.label}>{label}</div>}
+      {label && <div className={styles.label}>{t(label)}</div>}
       <select
         className={styles.select}
         value={currentDocument?.docValues?.materialResponsiblePersonId || ''}
         onChange={handleChange}
       >
-        <option value="">Танланмаган</option>
+        <option value="">{t("Танланмаган")}</option>
         {data.map((item: ReferenceModel) => (
           <option key={item.id} value={item.id}>
             {item.name}

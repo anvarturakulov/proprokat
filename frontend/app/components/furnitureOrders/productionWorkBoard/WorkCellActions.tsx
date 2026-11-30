@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { OrderWork } from '@/app/interfaces/furnitureOrder.interface';
 import { WORK_STATUS_LABELS } from '@/app/interfaces/furnitureOrder.interface';
@@ -62,7 +63,7 @@ export default function WorkCellActions({
                 </span>
                 {otherWorkersCount > 0 && (
                     <span className={styles.activeWorkersBadge}>
-                        {otherWorkersCount} чел.
+                        {otherWorkersCount} {t("чел.")}
                     </span>
                 )}
             </div>
@@ -75,7 +76,7 @@ export default function WorkCellActions({
                 <div className={styles.workCardQty}>
                     {work.countInOrder != null && (
                         <span>
-                            <strong>Миқдор:</strong> {work.countInOrder}
+                            <strong>{t("Миқдор:")}</strong> {work.countInOrder}
                             {work.unit ? ` ${work.unit}` : ''}
                         </span>
                     )}
@@ -85,7 +86,7 @@ export default function WorkCellActions({
                 </div>
             )}
 
-            {waitingQueue && <div className={styles.queueHint}>Навбат (техкарта)</div>}
+            {waitingQueue && <div className={styles.queueHint}>{t("Навбат (техкарта)")}</div>}
 
             <div className={styles.workCardActions}>
                 {!isDone && !waitingQueue && canExecuteActions && myWorkerId != null && (
@@ -97,7 +98,7 @@ export default function WorkCellActions({
                                 disabled={busy}
                                 onClick={() => onStart(work)}
                             >
-                                Бошлаш
+                                {t("Бошлаш")}
                             </button>
                         )}
                         {myLog?.status === 'STARTED' && (
@@ -108,7 +109,7 @@ export default function WorkCellActions({
                                     disabled={busy}
                                     onClick={() => onPause(myLog)}
                                 >
-                                    Пауза
+                                    {t("Пауза")}
                                 </button>
                                 <button
                                     type="button"
@@ -116,7 +117,7 @@ export default function WorkCellActions({
                                     disabled={busy}
                                     onClick={() => onFinish(work, myLog)}
                                 >
-                                    Якунлаш
+                                    {t("Якунлаш")}
                                 </button>
                             </div>
                         )}
@@ -127,14 +128,14 @@ export default function WorkCellActions({
                                 disabled={busy}
                                 onClick={() => onStart(work)}
                             >
-                                Давом
+                                {t("Давом")}
                             </button>
                         )}
                     </>
                 )}
 
                 {!canExecuteActions && !isDone && (
-                    <span className={styles.readOnlyHint}>Фақат кўриш</span>
+                    <span className={styles.readOnlyHint}>{t("Фақат кўриш")}</span>
                 )}
             </div>
         </div>

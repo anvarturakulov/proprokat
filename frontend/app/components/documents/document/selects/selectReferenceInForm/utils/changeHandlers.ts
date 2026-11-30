@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { ReferenceModel } from '@/app/interfaces/reference.interface';
 import { DocumentType } from '@/app/interfaces/document.interface';
 import { Maindata } from '@/app/context/app.context.interfaces';
@@ -117,7 +118,7 @@ const handleProductForChargeChange = async (currentItem: any, id: number, mainDa
     currentItem.docValues.remainCount = 0;
     currentItem.docValues.price = 0;
     currentItem.docValues.total = 0;
-    showMessage('Не удалось получить остаток/себестоимость по выбранному материалу', 'error', setMainData);
+    showMessage(t("Не удалось получить остаток/себестоимость по выбранному материалу"), 'error', setMainData);
   }
 };
 

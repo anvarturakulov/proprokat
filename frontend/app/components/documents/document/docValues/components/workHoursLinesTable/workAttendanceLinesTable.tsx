@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { useEffect, useRef } from 'react';
 import useSWR from 'swr';
 import { useAppContext } from '@/app/context/app.context';
@@ -143,23 +144,23 @@ export const WorkAttendanceLinesTable = (): JSX.Element => {
   return (
     <div className={styles.wrap}>
       <div className={styles.head}>
-        <div className={styles.title}>Кунлик давомат</div>
+        <div className={styles.title}>{t("Кунлик давомат")}</div>
         <div className={styles.actions}>
-          <span className={styles.chip}>Жами {hoursSum.toLocaleString('ru-RU')} соат</span>
-          <span className={styles.chip}>{formatGroupedAmount(totalSum, true)} сум</span>
+          <span className={styles.chip}>{t("Жами")} {hoursSum.toLocaleString('ru-RU')} {t("соат")}</span>
+          <span className={styles.chip}>{formatGroupedAmount(totalSum, true)} {t("сум")}</span>
         </div>
       </div>
       <div className={styles.tableWrap}>
         <table className={styles.table}>
           <thead>
             <tr>
-              <th>Ходим</th>
-              <th className={styles.colTime}>Келди</th>
-              <th className={styles.colTime}>Кетди</th>
-              <th className={styles.colSum}>Соат</th>
-              <th className={styles.colMoney}>Оклад</th>
-              <th className={styles.colMoney}>Норма соат</th>
-              <th className={styles.colMoney}>Сумма</th>
+              <th>{t("Ходим")}</th>
+              <th className={styles.colTime}>{t("Келди")}</th>
+              <th className={styles.colTime}>{t("Кетди")}</th>
+              <th className={styles.colSum}>{t("Соат")}</th>
+              <th className={styles.colMoney}>{t("Оклад")}</th>
+              <th className={styles.colMoney}>{t("Норма соат")}</th>
+              <th className={styles.colMoney}>{t("Сумма")}</th>
               <th className={styles.colDel}></th>
             </tr>
           </thead>
@@ -167,7 +168,7 @@ export const WorkAttendanceLinesTable = (): JSX.Element => {
             {lines.length === 0 && (
               <tr>
                 <td className={styles.empty} colSpan={8}>
-                  Қаторлар йўқ
+                  {t("Қаторлар йўқ")}
                 </td>
               </tr>
             )}
@@ -180,7 +181,7 @@ export const WorkAttendanceLinesTable = (): JSX.Element => {
                     disabled={locked}
                     onChange={(event) => void onWorkerChange(index, Number(event.target.value) || 0)}
                   >
-                    <option value={0}>Ходимни танланг</option>
+                    <option value={0}>{t("Ходимни танланг")}</option>
                     {workerOptions.map((item) => (
                       <option key={item.id} value={item.id}>
                         {item.name}
@@ -246,7 +247,7 @@ export const WorkAttendanceLinesTable = (): JSX.Element => {
                     type="button"
                     className={styles.remove}
                     disabled={locked}
-                    title="Ўчириш"
+                    title={t("Ўчириш")}
                     onClick={() => updateDocument(lines.filter((_, lineIndex) => lineIndex !== index))}
                   >
                     ×
@@ -278,11 +279,11 @@ export const WorkAttendanceLinesTable = (): JSX.Element => {
           }
         >
           <span className={styles.addPlus}>+</span>
-          Қатор қўшиш
+          {t("Қатор қўшиш")}
         </button>
       )}
       <div className={styles.note}>
-        Сумма = оклад / норма соат × соат. 12:00–13:00 овқат вақти, ҳисобга олинмайди.
+        {t("Сумма = оклад / норма соат × соат. 12:00–13:00 овқат вақти, ҳисобга олинмайди.")}
       </div>
     </div>
   );

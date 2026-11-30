@@ -1,3 +1,4 @@
+import { t, getLang } from '@/app/i18n/t';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDocTableData } from './hooks/useDocTableData';
 import TableHeader from './components/TableHeader';
@@ -236,7 +237,7 @@ export const DocTableCatalog = ({
 
     if (!incomeItems || incomeItems.length === 0) {
       console.warn('⚠️ [NEW ARCH] Нет готовой продукции для расчета материалов');
-      alert('Сначала добавьте готовую продукцию в документ, затем нажмите "Заполнить материалы"');
+      alert(t("Сначала добавьте готовую продукцию в документ, затем нажмите \"Заполнить материалы\""));
       return;
     }
 
@@ -245,8 +246,8 @@ export const DocTableCatalog = ({
     
     if (existingMaterials.length > 0) {
       const confirmRecalculate = confirm(
-        `В документе уже есть ${existingMaterials.length} материалов. ` +
-        'Пересчитать материалы заново? Старые материалы будут удалены.'
+        t("В документе уже есть {{v0}} материалов. ", { v0: existingMaterials.length }) +
+        t("Пересчитать материалы заново? Старые материалы будут удалены.")
       );
       
       if (!confirmRecalculate) {
@@ -264,7 +265,7 @@ export const DocTableCatalog = ({
       console.log('🔍 [NEW ARCH] Извлеченные продукты для расчета:', products);
       
       if (products.length === 0 || products.every(p => p.quantity === 0)) {
-        alert('Укажите количество готовой продукции перед расчетом материалов');
+        alert(t("Укажите количество готовой продукции перед расчетом материалов"));
         return;
       }
       
@@ -288,11 +289,11 @@ export const DocTableCatalog = ({
       if (calculatedMaterials.length === 0) {
         console.warn('⚠️ [NEW ARCH] Не найдено калькуляций для выбранных продуктов');
         alert(
-          'Для выбранных продуктов не найдено калькуляций материалов.\n\n' +
-          'Убедитесь, что:\n' +
-          '1. Калькуляции настроены в справочнике продукции\n' +
-          '2. Указаны материалы и их количество на единицу продукции\n' +
-          '3. Продукция имеет тип "PRODUCT" в справочнике'
+          t("Для выбранных продуктов не найдено калькуляций материалов.\n\n") +
+          t("Убедитесь, что:\n") +
+          t("1. Калькуляции настроены в справочнике продукции\n") +
+          t("2. Указаны материалы и их количество на единицу продукции\n") +
+          t("3. Продукция имеет тип \"PRODUCT\" в справочнике")
         );
         return;
       }
@@ -419,7 +420,7 @@ export const DocTableCatalog = ({
           
           if (response.ok) {
             console.log('✅ [NEW ARCH] Документ сохранен в бэкенд');
-            alert('Материалы успешно рассчитаны и добавлены в документ!');
+            alert(t("Материалы успешно рассчитаны и добавлены в документ!"));
           } else {
             // Получаем детали ошибки из ответа для диагностики
             let errorMessage = `HTTP ${response.status}`;
@@ -444,12 +445,12 @@ export const DocTableCatalog = ({
               error: errorDetails || errorMessage
             });
             
-            alert(`Материалы рассчитаны, но возникла ошибка при сохранении в базу данных.\n\nОшибка: ${errorMessage}`);
+            alert(t("Материалы рассчитаны, но возникла ошибка при сохранении в базу данных.\n\nОшибка: {{v0}}", { v0: errorMessage }));
           }
         } catch (saveError) {
           console.error('❌ [NEW ARCH] Исключение при сохранении документа:', saveError);
           const errorMessage = saveError instanceof Error ? saveError.message : 'Неизвестная ошибка';
-          alert(`Материалы рассчитаны, но возникла ошибка при сохранении в базу данных.\n\nОшибка: ${errorMessage}`);
+          alert(t("Материалы рассчитаны, но возникла ошибка при сохранении в базу данных.\n\nОшибка: {{v0}}", { v0: errorMessage }));
         }
       }
       
@@ -462,23 +463,23 @@ export const DocTableCatalog = ({
       }
       
       alert(
-        `Ошибка расчета материалов: ${errorMessage}\n\n` +
-        'Возможные причины:\n' +
-        '1. Нет подключения к серверу\n' +
-        '2. Не настроены калькуляции для продукции\n' +
-        '3. Ошибка в данных калькуляций'
+        t("Ошибка расчета материалов: {{v0}}\n\n", { v0: errorMessage }) +
+        t("Возможные причины:\n") +
+        t("1. Нет подключения к серверу\n") +
+        t("2. Не настроены калькуляции для продукции\n") +
+        t("3. Ошибка в данных калькуляций")
       );
     } finally {
       setIsCalculating(false);
     }
-  }, [user?.token, currentDocument, setMainData, incomeItems]);
+  }, [user?.token, currentDocument, setMainData, incomeItems, getLang()]);
 
   // Проверяем, что currentDocument инициализирован ПОСЛЕ всех хуков
   if (!currentDocument) {
     console.error('❌ DocTableCatalog: currentDocument не определен');
     return (
       <div style={{ padding: '20px', textAlign: 'center', color: 'red' }}>
-        Ошибка: документ не инициализирован. Пожалуйста, обновите страницу.
+        {t("Ошибка: документ не инициализирован. Пожалуйста, обновите страницу.")}
       </div>
     );
   }

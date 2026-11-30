@@ -1,4 +1,6 @@
 'use client'
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { useEffect, useMemo, useState, useCallback, memo, useRef } from 'react';
 import { useAppContext } from '@/app/context/app.context';
 import useSWR from 'swr';
@@ -51,7 +53,7 @@ import { getOptionOfDocumentElements } from '@/app/service/documents/getOptionOf
 import { applyJournalAdvancedFilter } from './helpers/applyJournalAdvancedFilter';
 import { JournalFilterModal } from './components/JournalFilterModal';
 
-const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => {
+const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { useLang();
     
     const {mainData, setMainData} = useAppContext();
     const {dateStart, dateEnd} = mainData.journal.interval;
@@ -380,7 +382,7 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => {
                                         })}
                                         onClick={() => setActiveTab('CASH')}
                                     >
-                                        Накд
+                                        {t("Накд")}
                                     </button>
                                     <button
                                         className={cn(styles.tab, {
@@ -396,7 +398,7 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => {
                                         })}
                                         onClick={() => setActiveTab('BANK')}
                                     >
-                                        Банк
+                                        {t("Банк")}
                                     </button>
                                     <button
                                         className={cn(styles.tab, {
@@ -404,7 +406,7 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => {
                                         })}
                                         onClick={() => setActiveTab('PLASTIK')}
                                     >
-                                        Пластик
+                                        {t("Пластик")}
                                     </button>
                                 </div>
                             )}
@@ -412,26 +414,26 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => {
                             <thead className={styles.thead}>
                                 {contentName === DocumentType.GateIncome ? (
                                     <tr key='-1'>
-                                        <th key='1' className={styles.rowId}>Раками</th>
-                                        <th key='2' className={styles.rowDate}>Сана</th>
-                                        <th key='3' className={styles.longRow}>Номер машины</th>
-                                        <th key='4' className={styles.longRow}>Модель авто</th>
-                                        <th key='5' className={styles.longRow}>Изох</th>
-                                        <th key='6' className={styles.rowDate}>Холат</th>
-                                        <th key='7' className={styles.longRow}>Фойдаланувчи</th>
-                                        <th key='8' className={styles.rowAction}>Амал</th>
+                                        <th key='1' className={styles.rowId}>{t("Раками")}</th>
+                                        <th key='2' className={styles.rowDate}>{t("Сана")}</th>
+                                        <th key='3' className={styles.longRow}>{t("Номер машины")}</th>
+                                        <th key='4' className={styles.longRow}>{t("Модель авто")}</th>
+                                        <th key='5' className={styles.longRow}>{t("Изох")}</th>
+                                        <th key='6' className={styles.rowDate}>{t("Холат")}</th>
+                                        <th key='7' className={styles.longRow}>{t("Фойдаланувчи")}</th>
+                                        <th key='8' className={styles.rowAction}>{t("Амал")}</th>
                                     </tr>
                                 ) : (
                                     <tr key='-1' className={styles.headerRow}>
-                                        <th key='1' className={styles.rowId}>Раками</th>
-                                        <th key='2' className={styles.rowDate}>Сана</th>
-                                        <th key='3' className={styles.longRow}>Корхона</th>
+                                        <th key='1' className={styles.rowId}>{t("Раками")}</th>
+                                        <th key='2' className={styles.rowDate}>{t("Сана")}</th>
+                                        <th key='3' className={styles.longRow}>{t("Корхона")}</th>
                                         {contentName === 'ALL_DOCUMENTS' && (
-                                            <th key='4' className={styles.longRow}>Хужжат тури</th>
+                                            <th key='4' className={styles.longRow}>{t("Хужжат тури")}</th>
                                         )}
-                                        <th key='5' className={styles.rowSumma}>Сумма</th>
+                                        <th key='5' className={styles.rowSumma}>{t("Сумма")}</th>
                                         {showToolsRentalColumns && (
-                                            <th key='5.1' className={styles.toolsRentalCompact}>Ижара</th>
+                                            <th key='5.1' className={styles.toolsRentalCompact}>{t("Ижара")}</th>
                                         )}
                                         {(contentName === 'ALL_DOCUMENTS' ||
                                             contentName === DocumentType.LeaveCash ||
@@ -439,21 +441,21 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => {
                                             contentName === DocumentType.Advance) && (
                                             <th key='5.5' className={styles.rowSumma}>USD</th>
                                         )}
-                                        <th key='6' className={styles.longRow}>Олувчи</th>
-                                        <th key='7' className={styles.longRow}>Берувчи</th>
+                                        <th key='6' className={styles.longRow}>{t("Олувчи")}</th>
+                                        <th key='7' className={styles.longRow}>{t("Берувчи")}</th>
                                         {(contentName === 'ALL_DOCUMENTS' ||
                                             isDocumentWithAnalitic(contentName)) && (
-                                            <th key='8' className={styles.longRow}>Аналитика</th>
+                                            <th key='8' className={styles.longRow}>{t("Аналитика")}</th>
                                         )}
                                         {showOrderColumn && (
-                                            <th key='8.5' className={styles.longRow}>Заказ</th>
+                                            <th key='8.5' className={styles.longRow}>{t("Заказ")}</th>
                                         )}
-                                        <th key='9' className={styles.longRow}>Изох</th>
-                                        <th key='10' className={styles.longRow}>Фойдаланувчи</th>
-                                        <th key='11' className={styles.rowAction}>Учир.</th>
-                                        <th key='12' className={styles.rowAction}>Чоп.</th>
-                                        <th key='13' className={styles.rowAction}>Тасдик.</th>
-                                        <th key='14' className={styles.rowAction}>Куч.</th>
+                                        <th key='9' className={styles.longRow}>{t("Изох")}</th>
+                                        <th key='10' className={styles.longRow}>{t("Фойдаланувчи")}</th>
+                                        <th key='11' className={styles.rowAction}>{t("Учир.")}</th>
+                                        <th key='12' className={styles.rowAction}>{t("Чоп.")}</th>
+                                        <th key='13' className={styles.rowAction}>{t("Тасдик.")}</th>
+                                        <th key='14' className={styles.rowAction}>{t("Куч.")}</th>
                                     </tr>
                                 )}
                             </thead>

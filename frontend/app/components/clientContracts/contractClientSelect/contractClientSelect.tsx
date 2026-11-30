@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import {
     useCallback,
@@ -244,7 +245,7 @@ export default function ContractClientSelect({
 
     return (
         <div className={cn(styles.box, className)} ref={containerRef}>
-            {label && <div className={docSelectStyles.label}>{label}</div>}
+            {label && <div className={docSelectStyles.label}>{t(label)}</div>}
             <div className={docSelectStyles.selectRow}>
                 <div className={docSelectStyles.customSelectContainer} ref={dropdownRef}>
                     <div
@@ -257,7 +258,7 @@ export default function ContractClientSelect({
                             ref={setInputMergedRef}
                             type="text"
                             className={cn(docSelectStyles.searchInput, searchClassName)}
-                            placeholder="Қидиринг ёки танланг…"
+                            placeholder={t("Қидиринг ёки танланг…")}
                             value={isOpen ? searchTerm : displayName}
                             onChange={(e) => {
                                 setSearchTerm(e.target.value);
@@ -279,7 +280,7 @@ export default function ContractClientSelect({
                                     })}
                                     onClick={clearSelection}
                                 >
-                                    — танланмаган —
+                                    {t("— танланмаган —")}
                                 </div>
                                 {filtered.map((c, index) => (
                                     <div
@@ -306,7 +307,7 @@ export default function ContractClientSelect({
                     onClick={handlePlus}
                     onMouseDown={(e) => e.preventDefault()}
                     disabled={disabled}
-                    title="Янги мижоз (ҳамкор)"
+                    title={t("Янги мижоз (ҳамкор)")}
                     tabIndex={-1}
                 >
                     +

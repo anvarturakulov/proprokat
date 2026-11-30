@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import styles from './osOborot.module.css';
 
 export const OsOborotTableHeader = (): JSX.Element => (
@@ -7,35 +8,35 @@ export const OsOborotTableHeader = (): JSX.Element => (
         №
       </td>
       <td className={styles.stickyCol} rowSpan={2}>
-        Наименование
+        {t("Наименование")}
       </td>
       <td className={styles.stickyCol} rowSpan={2}>
-        Артикул
+        {t("Артикул")}
       </td>
       <td className={styles.groupHead} colSpan={3}>
-        Бошлангич колдик
+        {t("Бошлангич колдик")}
       </td>
       <td className={styles.groupHead} colSpan={2}>
-        Кирим
+        {t("Кирим")}
       </td>
       <td className={styles.groupHead} colSpan={2}>
-        Чиким
+        {t("Чиким")}
       </td>
       <td className={styles.groupHead} colSpan={3}>
-        Охирги колдик
+        {t("Охирги колдик")}
       </td>
     </tr>
     <tr>
-      <td className={styles.subHead}>Баланс киймат</td>
-      <td className={styles.subHead}>Амортизация</td>
-      <td className={styles.subHead}>Колдик киймат</td>
-      <td className={styles.subHead}>Асосий восита</td>
-      <td className={styles.subHead}>Амортизация</td>
-      <td className={styles.subHead}>Асосий восита</td>
-      <td className={styles.subHead}>Амортизация</td>
-      <td className={styles.subHead}>Баланс киймат</td>
-      <td className={styles.subHead}>Амортизация</td>
-      <td className={styles.subHead}>Колдик киймат</td>
+      <td className={styles.subHead}>{t("Баланс киймат")}</td>
+      <td className={styles.subHead}>{t("Амортизация")}</td>
+      <td className={styles.subHead}>{t("Колдик киймат")}</td>
+      <td className={styles.subHead}>{t("Асосий восита")}</td>
+      <td className={styles.subHead}>{t("Амортизация")}</td>
+      <td className={styles.subHead}>{t("Асосий восита")}</td>
+      <td className={styles.subHead}>{t("Амортизация")}</td>
+      <td className={styles.subHead}>{t("Баланс киймат")}</td>
+      <td className={styles.subHead}>{t("Амортизация")}</td>
+      <td className={styles.subHead}>{t("Колдик киймат")}</td>
     </tr>
   </thead>
 );

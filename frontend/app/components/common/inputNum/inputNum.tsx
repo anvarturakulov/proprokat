@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { InputNumProps } from './inputNum.props';
 import styles from './inputNum.module.css';
 import cn from 'classnames';
@@ -132,7 +133,7 @@ export const InputNum = forwardRef<HTMLInputElement, InputNumProps>(({
 
     return (
         <div className={styles.box}>
-            {label != '' && <div className={styles.label}>{label}</div>}
+            {label != '' && <div className={styles.label}>{t(label)}</div>}
             <input
                 ref={ref}
                 className={cn(className, styles.input)}

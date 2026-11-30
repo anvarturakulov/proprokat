@@ -1,3 +1,5 @@
+import { useLang } from '@/app/i18n/LanguageProvider';
+import { t } from '@/app/i18n/t';
 import React, { memo } from 'react';
 import cn from 'classnames';
 import styles from '../docTableCatalog.module.css';
@@ -20,7 +22,7 @@ const TOOLS_DOC_TYPES: DocumentType[] = [
   DocumentType.ReceiveSubleaseToolsFromClient,
 ];
 
-const TableEmptyBox = memo<TableEmptyBoxProps>(({ docType, ...props }) => {
+const TableEmptyBox = memo<TableEmptyBoxProps>(({ docType, ...props }) => { useLang();
   const emptyText = docType && TOOLS_DOC_TYPES.includes(docType)
     ? 'Каталогдан ускуналарни танлаб, руйхатга кушинг'
     : 'Каталогдан товарларни танлаб, буюртмага кушинг';
@@ -28,8 +30,8 @@ const TableEmptyBox = memo<TableEmptyBoxProps>(({ docType, ...props }) => {
   return (
     <div className={cn(styles.emptyBox, {})}>
       <BoxIco className={styles.icoBox}/>
-      <div className={styles.emptyTitle}>Саватча буш</div>
-      <div className={styles.emptyText}>{emptyText}</div>
+      <div className={styles.emptyTitle}>{t("Саватча буш")}</div>
+      <div className={styles.emptyText}>{t(emptyText)}</div>
       {/* <button className={styles.openCatalogBtn}>Каталогни очиш</button> */}
     </div>
   );

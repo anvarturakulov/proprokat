@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { UserModel } from '@/app/interfaces/user.interface';
 import { showMessage } from '@/app/service/common/showMessage';
 import { updateCreateUser } from '@/app/service/users/updateCreateUser';
@@ -17,13 +18,13 @@ export const onSubmitUser = (
     token: string | undefined) => {
     
     if (body.role == undefined) {
-        showMessage('Фойдаланувчи турини танланг', 'error', setMainData);
+        showMessage(t("Фойдаланувчи турини танланг"), 'error', setMainData);
         return
     }
 
     if (body.name.trim().length != 0) {
         updateCreateUser(body, isNewReference, setMainData, token);
     } else {
-        showMessage('Номини тулдиринг', 'error', setMainData);
+        showMessage(t("Номини тулдиринг"), 'error', setMainData);
     }
 }

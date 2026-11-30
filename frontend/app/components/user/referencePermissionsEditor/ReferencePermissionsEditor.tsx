@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useState } from 'react';
 import { TypeReference } from '@/app/interfaces/reference.interface';
@@ -67,7 +68,7 @@ export function ReferencePermissionsEditor({
     return (
         <div className={styles.wrapper}>
             <div className={styles.header}>
-                <div className={styles.title}>Справочниклар буйича хукуклар</div>
+                <div className={styles.title}>{t("Справочниклар буйича хукуклар")}</div>
                 <div className={styles.headerActions}>
                     <label className={styles.customToggle}>
                         <input
@@ -81,7 +82,7 @@ export function ReferencePermissionsEditor({
                                 }
                             }}
                         />
-                        <span>Индивидуал созламалар</span>
+                        <span>{t("Индивидуал созламалар")}</span>
                     </label>
                     {useCustom && (
                         <>
@@ -90,14 +91,14 @@ export function ReferencePermissionsEditor({
                                 className={styles.actionBtn}
                                 onClick={() => onChange(createFullReferencePermissions())}
                             >
-                                Барча рухсатлар
+                                {t("Барча рухсатлар")}
                             </button>
                             <button
                                 type="button"
                                 className={styles.actionBtn}
                                 onClick={() => onChange(createDeniedReferencePermissions())}
                             >
-                                Хеч нарса йук
+                                {t("Хеч нарса йук")}
                             </button>
                         </>
                     )}
@@ -106,7 +107,7 @@ export function ReferencePermissionsEditor({
 
             {!useCustom && (
                 <div className={styles.hint}>
-                    Барча рухсатлар берилган (созлама йўқ). Индивидуал созламаларни ёқинг.
+                    {t("Барча рухсатлар берилган (созлама йўқ). Индивидуал созламаларни ёқинг.")}
                 </div>
             )}
 
@@ -115,12 +116,12 @@ export function ReferencePermissionsEditor({
                     <table className={styles.table}>
                         <thead>
                             <tr>
-                                <th>Справочник</th>
-                                <th>Куриш</th>
-                                <th>Яратиш</th>
-                                <th>Тахрирлаш</th>
-                                <th>Учириш</th>
-                                <th>Файл юклаш</th>
+                                <th>{t("Справочник")}</th>
+                                <th>{t("Куриш")}</th>
+                                <th>{t("Яратиш")}</th>
+                                <th>{t("Тахрирлаш")}</th>
+                                <th>{t("Учириш")}</th>
+                                <th>{t("Файл юклаш")}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -136,7 +137,7 @@ export function ReferencePermissionsEditor({
                                                     className={styles.expandBtn}
                                                     onClick={() => setTmzExpanded((v) => !v)}
                                                 >
-                                                    {tmzExpanded ? '▼' : '▶'} Вкладкалар
+                                                    {tmzExpanded ? '▼' : '▶'} {t("Вкладкалар")}
                                                 </button>
                                             )}
                                         </td>
@@ -167,7 +168,7 @@ export function ReferencePermissionsEditor({
 
                     {tmzExpanded && (
                         <div className={styles.tmzTabsBox}>
-                            <div className={styles.tmzTabsTitle}>ТМЗ — вкладкаларни кўриш</div>
+                            <div className={styles.tmzTabsTitle}>{t("ТМЗ — вкладкаларни кўриш")}</div>
                             <div className={styles.tmzTabsGrid}>
                                 {(
                                     Object.keys(TMZ_TAB_LABELS) as TmzProductTabKey[]

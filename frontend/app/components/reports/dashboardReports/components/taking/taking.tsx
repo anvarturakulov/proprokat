@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import styles from './taking.module.css';
 import { TakingItem } from './takingItem/takingItem';
 import { TakingProps } from './taking.props';
@@ -18,14 +19,14 @@ export const Taking = ({className, data, currentSection, ...props }: TakingProps
     return (
        <>
             <div className={styles.title}>
-                {'ЦЕХ ВА ЮК ЕТКАЗИБ БЕРУВЧИЛАР ТОПШИРГАН ПУЛЛАРИ'}
+                {t("ЦЕХ ВА ЮК ЕТКАЗИБ БЕРУВЧИЛАР ТОПШИРГАН ПУЛЛАРИ")}
                 {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
             <table className={styles.table}>
                 <thead>
                     <tr>
-                        <td>Булим</td>
-                        <td>Топширган пули</td>
+                        <td>{t("Булим")}</td>
+                        <td>{t("Топширган пули")}</td>
                     </tr>
                 </thead>
                 
@@ -42,7 +43,7 @@ export const Taking = ({className, data, currentSection, ...props }: TakingProps
             
                 <thead>
                     <tr>
-                        <td >Жами</td>
+                        <td >{t("Жами")}</td>
                         <td className={styles.totalTd}>{numberValue(totalByKey('taking', datas))}</td>
                     </tr>
                 </thead>

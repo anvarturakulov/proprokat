@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useEffect, useMemo, useState } from 'react';
 import useSWR from 'swr';
 import styles from './workerWorksJournal.module.css';
@@ -165,7 +166,7 @@ export default function WorkerWorksJournal() {
                 <div className={styles.workHeader}>
                     <div className={styles.workHeaderMain}>
                         <div className={`${styles.workTitle} ${styles.workTitleBlue}`}>{work.workName}</div>
-                        <div className={styles.workOrder}>Иш #{work.lineIndex}</div>
+                        <div className={styles.workOrder}>{t("Иш #")}{work.lineIndex}</div>
                     </div>
                     <div className={styles.statusColumn}>
                         <span
@@ -175,34 +176,34 @@ export default function WorkerWorksJournal() {
                             {WORK_STATUS_LABELS[work.workStatus]}
                         </span>
                         {otherWorkersCount > 0 && (
-                            <span className={styles.activeWorkersBadge}>{otherWorkersCount} чел.</span>
+                            <span className={styles.activeWorkersBadge}>{otherWorkersCount} {t("чел.")}</span>
                         )}
                     </div>
                 </div>
 
                 <div className={styles.workMeta}>
-                    {work.countInOrder != null && <span>Режа: {work.countInOrder}{work.unit ? ` ${work.unit}` : ''}</span>}
+                    {work.countInOrder != null && <span>{t("Режа:")} {work.countInOrder}{work.unit ? ` ${work.unit}` : ''}</span>}
                 </div>
                 {waitingQueue && !activeLog && !isDone && (
-                    <div className={styles.queueHint}>Ожидает очередь по технологик харита</div>
+                    <div className={styles.queueHint}>{t("Ожидает очередь по технологик харита")}</div>
                 )}
 
                 {!isDone && !waitingQueue && myWorkerId != null && (
                     <div className={styles.actions}>
                         {!activeLog && (
                             <button className={styles.btnStart} onClick={() => handleStart(work)} disabled={busy}>
-                                ▶ Бошлаш
+                                {t("▶ Бошлаш")}
                             </button>
                         )}
                         {activeLog?.status === 'STARTED' && (
                             <div className={styles.actionsTwoCols}>
-                                <button className={styles.btnPause} onClick={() => handlePause(activeLog)} disabled={busy}>⏸ Пауза</button>
-                                <button className={styles.btnFinish} onClick={() => handleFinish(work, activeLog)} disabled={busy}>✓ Якунлаш</button>
+                                <button className={styles.btnPause} onClick={() => handlePause(activeLog)} disabled={busy}>{t("⏸ Пауза")}</button>
+                                <button className={styles.btnFinish} onClick={() => handleFinish(work, activeLog)} disabled={busy}>{t("✓ Якунлаш")}</button>
                             </div>
                         )}
                         {activeLog?.status === 'PAUSED' && (
                             <div className={styles.actionsTwoCols}>
-                                <button className={styles.btnStart} onClick={() => handleStart(work)} disabled={busy}>▶ Давом эттириш</button>
+                                <button className={styles.btnStart} onClick={() => handleStart(work)} disabled={busy}>{t("▶ Давом эттириш")}</button>
                             </div>
                         )}
                     </div>
@@ -213,24 +214,24 @@ export default function WorkerWorksJournal() {
 
     if (deptIdsFromProfile.length === 0 && (!visibleWorkshops || visibleWorkshops.length === 0)) return (
         <div className={styles.container}>
-            <div className={styles.header}><h2>Менинг ишларим</h2></div>
-            <div className={styles.empty}>Сизнинг профилингизда цехлар кўрсатилмаган. Администраторга мурожаат қилинг.</div>
+            <div className={styles.header}><h2>{t("Менинг ишларим")}</h2></div>
+            <div className={styles.empty}>{t("Сизнинг профилингизда цехлар кўрсатилмаган. Администраторга мурожаат қилинг.")}</div>
         </div>
     );
 
     if (deptIdsFromProfile.length > 0 && (!visibleWorkshops || visibleWorkshops.length === 0)) return (
         <div className={styles.container}>
-            <div className={styles.header}><h2>Менинг ишларим</h2></div>
+            <div className={styles.header}><h2>{t("Менинг ишларим")}</h2></div>
             <div className={styles.empty}>
-                Сизга рухсат берилган цехлар топилмади. Рухсат берилган омборхоналар рўйхатини текширинг (фақат PRODUCTION туридаги цехлар чиқади).
+                {t("Сизга рухсат берилган цехлар топилмади. Рухсат берилган омборхоналар рўйхатини текширинг (фақат PRODUCTION туридаги цехлар чиқади).")}
             </div>
             <div className={`${styles.empty} ${styles.debugBox}`}>
-                <div>Диагностика:</div>
+                <div>{t("Диагностика:")}</div>
                 <div>enterpriseId: {user?.enterpriseId ?? 'null'}</div>
                 <div>apiDomain: {getApiDomain() || '—'}</div>
                 <div>allowedStorageIds: {deptIdsFromProfile.length ? deptIdsFromProfile.join(', ') : '—'}</div>
                 <div>PRODUCTION_DEPTS ids: {availableWorkshopIds.length ? availableWorkshopIds.join(', ') : '—'}</div>
-                <div>Пересечение: {matchedAllowedIds.length ? matchedAllowedIds.join(', ') : 'пусто'}</div>
+                <div>{t("Пересечение:")} {matchedAllowedIds.length ? matchedAllowedIds.join(', ') : t("пусто")}</div>
                 <div>workshopsError: {workshopsError?.message || '—'}</div>
             </div>
         </div>
@@ -241,23 +242,23 @@ export default function WorkerWorksJournal() {
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h2>Менинг ишларим</h2>
+                <h2>{t("Менинг ишларим")}</h2>
                 <p>
-                    {view === 'depts' && 'Цехни танланг'}
-                    {view === 'orders' && `Цех: ${selectedWorkshopName}`}
+                    {view === 'depts' && t("Цехни танланг")}
+                    {view === 'orders' && t("Цех: {{v0}}", { v0: selectedWorkshopName })}
                     {view === 'works' && selectedOrder && (
-                        <>Заказ #{selectedOrder.orderNumber} · {(selectedOrder.client?.name || '—').toUpperCase()}</>
+                        <>{t("Заказ #")}{selectedOrder.orderNumber} · {(selectedOrder.client?.name || '—').toUpperCase()}</>
                     )}
                 </p>
                 {view !== 'depts' && (deptIdsFromProfile.length !== 1 || view === 'works') && (
                     <div className={styles.headerActions}>
                         {view === 'orders' && selectedDeptId && (
                             <div className={styles.currentWorkshopBadge}>
-                                Жорий цех: {selectedWorkshopName}
+                                {t("Жорий цех:")} {selectedWorkshopName}
                             </div>
                         )}
                         <button className={styles.backToWorkshopsBtn} onClick={goBack}>
-                            ← Ортга
+                            {t("← Ортга")}
                         </button>
                     </div>
                 )}
@@ -270,12 +271,12 @@ export default function WorkerWorksJournal() {
                             <div className={styles.workHeader}>
                                 <div>
                                     <div className={styles.workTitle}>{shop.name}</div>
-                                    <div className={styles.workOrder}>Цех #{shop.id}</div>
+                                    <div className={styles.workOrder}>{t("Цех #")}{shop.id}</div>
                                 </div>
                             </div>
                             <div className={styles.actions}>
                                 <button className={styles.btnStart} onClick={() => openDept(Number(shop.id))}>
-                                    Ишларни очиш
+                                    {t("Ишларни очиш")}
                                 </button>
                             </div>
                         </div>
@@ -285,9 +286,9 @@ export default function WorkerWorksJournal() {
 
             {view === 'orders' && selectedDeptId && (
                 <>
-                    {error && <div style={{ color: 'red', padding: 20 }}>Хатолик: {error.message}</div>}
-                    {!works && !error && <div className={styles.loading}>Юкланмоқда...</div>}
-                    {works && worksByOrder.length === 0 && <div className={styles.empty}>Ҳозирча ишлар йўқ</div>}
+                    {error && <div style={{ color: 'red', padding: 20 }}>{t("Хатолик:")} {error.message}</div>}
+                    {!works && !error && <div className={styles.loading}>{t("Юкланмоқда...")}</div>}
+                    {works && worksByOrder.length === 0 && <div className={styles.empty}>{t("Ҳозирча ишлар йўқ")}</div>}
                     {worksByOrder.length > 0 && (
                         <div className={styles.orderList}>
                             {worksByOrder.map(({ orderId, works: orderWorks }) => {
@@ -301,17 +302,17 @@ export default function WorkerWorksJournal() {
                                         onClick={() => openOrder(orderId)}
                                     >
                                         <div className={styles.orderRowTop}>
-                                            <span className={styles.orderNumber}>Заказ #{ordersDetails?.[orderId]?.orderNumber ?? orderId}</span>
-                                            <span className={styles.orderWorksBadge}>{activeCount} иш</span>
+                                            <span className={styles.orderNumber}>{t("Заказ #")}{ordersDetails?.[orderId]?.orderNumber ?? orderId}</span>
+                                            <span className={styles.orderWorksBadge}>{activeCount} {t("иш")}</span>
                                         </div>
                                         <div className={styles.orderProductName}>
                                             {(ordersDetails?.[orderId]?.analitic?.name || 'НАИМЕНОВАНИЕ НЕ УКАЗАНО').toUpperCase()}
                                         </div>
                                         <div className={styles.orderClientName}>
-                                            Мижоз: {(ordersDetails?.[orderId]?.client?.name || 'КЛИЕНТ НЕ УКАЗАН').toUpperCase()}
+                                            {t("Мижоз:")} {(ordersDetails?.[orderId]?.client?.name || 'КЛИЕНТ НЕ УКАЗАН').toUpperCase()}
                                         </div>
                                         <div className={styles.orderDates}>
-                                            <span>Топшириш: {formatDate(ordersDetails?.[orderId]?.deadlineDate)}</span>
+                                            <span>{t("Топшириш:")} {formatDate(ordersDetails?.[orderId]?.deadlineDate)}</span>
                                         </div>
                                     </button>
                                 );
@@ -324,21 +325,21 @@ export default function WorkerWorksJournal() {
             {view === 'works' && selectedOrderId != null && (
                 <div className={styles.worksLevel}>
                     <div className={styles.orderHeader}>
-                        <div className={styles.orderNumber}>Заказ #{selectedOrder?.orderNumber ?? selectedOrderId}</div>
+                        <div className={styles.orderNumber}>{t("Заказ #")}{selectedOrder?.orderNumber ?? selectedOrderId}</div>
                         <div className={styles.orderProductName}>
                             {(selectedOrder?.analitic?.name || '—').toUpperCase()}
                         </div>
                         <div className={styles.orderClientName}>
-                            Мижоз: {(selectedOrder?.client?.name || '—').toUpperCase()}
+                            {t("Мижоз:")} {(selectedOrder?.client?.name || '—').toUpperCase()}
                         </div>
                         <div className={styles.orderDates}>
-                            <span>Сана: {formatDate(selectedOrder?.orderDate ?? selectedOrder?.createdDate)}</span>
-                            <span>Топшириш муддати: {formatDate(selectedOrder?.deadlineDate)}</span>
+                            <span>{t("Сана:")} {formatDate(selectedOrder?.orderDate ?? selectedOrder?.createdDate)}</span>
+                            <span>{t("Топшириш муддати:")} {formatDate(selectedOrder?.deadlineDate)}</span>
                         </div>
                     </div>
                     <div className={styles.orderWorksList}>
                         {selectedOrderWorks.length === 0 ? (
-                            <div className={styles.empty}>Ишлар топилмади</div>
+                            <div className={styles.empty}>{t("Ишлар топилмади")}</div>
                         ) : (
                             selectedOrderWorks.map(renderWorkRow)
                         )}

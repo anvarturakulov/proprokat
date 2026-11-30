@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { SupplierGoodsProps } from './supplierGoods.props';
 import styles from './supplierGoods.module.css';
@@ -112,7 +113,7 @@ export const SupplierGoods = ({
   return (
     <div className={styles.container} {...props}>
       <div className={styles.title}>
-        Таъминотчи — товар ва материаллар
+        {t("Таъминотчи — товар ва материаллар")}
         {enterpriseName && <span> — {enterpriseName}</span>}
       </div>
 
@@ -129,28 +130,28 @@ export const SupplierGoods = ({
           onClick={loadData}
           disabled={loading}
         >
-          {loading ? 'Юкланмокда...' : 'Янгилаш'}
+          {loading ? t("Юкланмокда...") : t("Янгилаш")}
         </button>
       </div>
 
       {error && <div className={styles.error}>{error}</div>}
-      {loading && <div className={styles.loading}>Маълумот юкланмокда...</div>}
+      {loading && <div className={styles.loading}>{t("Маълумот юкланмокда...")}</div>}
 
       {!loading && !error && reportData && items.length === 0 && (
         <div className={styles.emptyMessage}>
           {values?.supplierName
-            ? `${values.supplierName} таъминотчиси бўйича маълумот топилмади`
-            : 'Маълумот мавжуд эмас'}
+            ? t("{{v0}} таъминотчиси бўйича маълумот топилмади", { v0: values.supplierName })
+            : t("Маълумот мавжуд эмас")}
         </div>
       )}
 
       {!loading && items.length > 0 && values && (
         <>
           <div className={styles.subtitle}>
-            Таъминотчи: {values.supplierName || '-'} · Давр:{' '}
+            {t("Таъминотчи:")} {values.supplierName || '-'} {t("· Давр:")}{' '}
             {formatPeriodDate(values.periodStart)} —{' '}
-            {formatPeriodDate(values.periodEnd)} · Ҳужжатлар:{' '}
-            {totals?.documentsCount ?? 0} · Операциялар:{' '}
+            {formatPeriodDate(values.periodEnd)} {t("· Ҳужжатлар:")}{' '}
+            {totals?.documentsCount ?? 0} {t("· Операциялар:")}{' '}
             {totals?.operationsCount ?? 0}
           </div>
 
@@ -158,14 +159,14 @@ export const SupplierGoods = ({
             <thead>
               <tr>
                 <th className={`${styles.center} ${styles.indexCol}`}>№</th>
-                <th className={styles.dateCol}>Сана</th>
-                <th className={styles.articleCol}>Артикул</th>
-                <th>Номи</th>
-                <th className={styles.typeCol}>Тури</th>
-                <th className={styles.unitCol}>Улч. бир.</th>
-                <th className={styles.numeric}>Сони</th>
-                <th className={styles.numeric}>Нарх</th>
-                <th className={styles.numeric}>Сумма</th>
+                <th className={styles.dateCol}>{t("Сана")}</th>
+                <th className={styles.articleCol}>{t("Артикул")}</th>
+                <th>{t("Номи")}</th>
+                <th className={styles.typeCol}>{t("Тури")}</th>
+                <th className={styles.unitCol}>{t("Улч. бир.")}</th>
+                <th className={styles.numeric}>{t("Сони")}</th>
+                <th className={styles.numeric}>{t("Нарх")}</th>
+                <th className={styles.numeric}>{t("Сумма")}</th>
               </tr>
             </thead>
             <tbody>
@@ -196,7 +197,7 @@ export const SupplierGoods = ({
               ))}
               <tr className={styles.summaryRow}>
                 <td colSpan={6} className={styles.center}>
-                  Жами
+                  {t("Жами")}
                 </td>
                 <td className={styles.numeric}>
                   {numberValue(Number(totals?.totalCount) || 0)}

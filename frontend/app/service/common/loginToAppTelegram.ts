@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import axios from 'axios';
 import { showMessage } from './showMessage';
 import { loadEnterpriseMenuConfig } from '../enterprises/loadEnterpriseMenuConfig';
@@ -53,7 +54,7 @@ export const loginToAppTelegram = (body: any, setMainData: Function | undefined)
     .catch(function (error) {
       if (setMainData) {
         if (error.response?.status == 401) {
-          showMessage('Фойдаланувчи маълумотлари хато киритилди', 'error', setMainData)
+          showMessage(t("Фойдаланувчи маълумотлари хато киритилди"), 'error', setMainData)
         } else {
           showMessage(error.message+'dddd', 'error', setMainData)
         }

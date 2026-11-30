@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import styles from './clientItem.module.css';
 import { numberValue } from '@/app/service/common/converters';
 import { totalByKey } from '@/app/components/reports/dashboardReports/inform';
@@ -59,7 +60,7 @@ export const ClientItem = ({className, item, section, ...props }: ClientItemProp
         <thead>
           <tr className={styles.total}>
               <td></td>
-              <td>Жами</td>
+              <td>{t("Жами")}</td>
               <td></td>
               <td></td>
               <td className={styles.totalTd}>{numberValue(POKOL)}</td>

@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useState } from 'react';
@@ -94,11 +95,11 @@ export function TmzReportImageModal({ isOpen, onClose, title, imageSlots }: Prop
             <h2 id="tmz-report-img-title" className={styles.title}>
               {title}
             </h2>
-            <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Ёпиш">
+            <button type="button" className={styles.closeBtn} onClick={onClose} aria-label={t("Ёпиш")}>
               ×
             </button>
           </div>
-          <p className={styles.subtitle}>ТМЗ расмлари</p>
+          <p className={styles.subtitle}>{t("ТМЗ расмлари")}</p>
           <div className={styles.grid}>
             {imageSlots.map((filename, i) => (
               <figure key={i} className={styles.slot}>
@@ -108,7 +109,7 @@ export function TmzReportImageModal({ isOpen, onClose, title, imageSlots }: Prop
                       type="button"
                       className={styles.slotOpenBtn}
                       onClick={() => setZoomedFilename(filename)}
-                      aria-label={`Катта кўриш: расм ${SLOT_LABELS[i]}`}
+                      aria-label={t("Катта кўриш: расм {{v0}}", { v0: SLOT_LABELS[i] })}
                     >
                       <SlotImage filename={filename} baseUrl={base} />
                     </button>
@@ -135,10 +136,10 @@ export function TmzReportImageModal({ isOpen, onClose, title, imageSlots }: Prop
             className={styles.lightboxInner}
             role="dialog"
             aria-modal="true"
-            aria-label="Катта расм"
+            aria-label={t("Катта расм")}
             onClick={(e) => e.stopPropagation()}
           >
-            <button type="button" className={styles.lightboxClose} onClick={closeZoom} aria-label="Ёпиш">
+            <button type="button" className={styles.lightboxClose} onClick={closeZoom} aria-label={t("Ёпиш")}>
               ×
             </button>
             {/* eslint-disable-next-line @next/next/no-img-element */}

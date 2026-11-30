@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 import type { CSSProperties } from 'react';
 
 export interface WorkBlock {
@@ -73,11 +74,11 @@ export default function DeptGanttModal({ data, onClose }: Props) {
             <div style={overlayStyle}>
                 <div style={modalStyle}>
                     <div style={headerStyle}>
-                        <span style={{ fontWeight: 700, fontSize: 18 }}>Цехлар юкланиши таҳлили</span>
+                        <span style={{ fontWeight: 700, fontSize: 18 }}>{t("Цехлар юкланиши таҳлили")}</span>
                         <button style={closeBtnStyle} onClick={onClose}>✕</button>
                     </div>
                     <div style={{ padding: 32, color: '#64748b', textAlign: 'center' }}>
-                        Ишлаб чиқаришдаги буюртмалар ёки тайинланган ишлар топилмади
+                        {t("Ишлаб чиқаришдаги буюртмалар ёки тайинланган ишлар топилмади")}
                     </div>
                 </div>
             </div>
@@ -114,10 +115,10 @@ export default function DeptGanttModal({ data, onClose }: Props) {
                 {/* Header */}
                 <div style={headerStyle}>
                     <div>
-                        <span style={{ fontWeight: 700, fontSize: 18 }}>Цехлар юкланиши таҳлили</span>
+                        <span style={{ fontWeight: 700, fontSize: 18 }}>{t("Цехлар юкланиши таҳлили")}</span>
                         {globalCurrentEnd && (
                             <span style={{ marginLeft: 16, fontSize: 14, color: '#1d4ed8', fontWeight: 600 }}>
-                                Жорий буюртма тугалланади: {formatDisplayDate(globalCurrentEnd)}
+                                {t("Жорий буюртма тугалланади:")} {formatDisplayDate(globalCurrentEnd)}
                             </span>
                         )}
                     </div>
@@ -127,11 +128,11 @@ export default function DeptGanttModal({ data, onClose }: Props) {
                 <div style={{ display: 'flex', gap: 16, padding: '6px 16px', borderBottom: '1px solid #e2e8f0', flexWrap: 'wrap', fontSize: 13 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <div style={{ width: 24, height: 12, borderRadius: 3, background: '#2563eb' }} />
-                        <span>Жорий буюртма ишлари</span>
+                        <span>{t("Жорий буюртма ишлари")}</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <div style={{ width: 24, height: 12, borderRadius: 3, background: '#dbeafe', border: '1px solid #93c5fd' }} />
-                        <span>Бошқа буюртмалар (ҳар буюртма учун алоҳида ранг)</span>
+                        <span>{t("Бошқа буюртмалар (ҳар буюртма учун алоҳида ранг)")}</span>
                     </div>
                 </div>
 
@@ -139,13 +140,13 @@ export default function DeptGanttModal({ data, onClose }: Props) {
                     <table style={tableStyle}>
                         <thead>
                             <tr>
-                                <th style={{ ...headCellStyle, ...stickyHeadCellStyle, minWidth: 120 }}>Сана</th>
+                                <th style={{ ...headCellStyle, ...stickyHeadCellStyle, minWidth: 120 }}>{t("Сана")}</th>
                                 {sortedDepts.map(dept => (
                                     <th key={dept.deptId} style={{ ...headCellStyle, minWidth: 240 }}>
                                         <div style={{ fontWeight: 700 }}>{dept.deptName}</div>
                                         {dept.currentOrderStartDate && dept.currentOrderEndDate && (
                                             <div style={{ marginTop: 2, fontWeight: 500, color: '#2563eb' }}>
-                                                Жорий: {formatDisplayDate(dept.currentOrderStartDate)} → {formatDisplayDate(dept.currentOrderEndDate)}
+                                                {t("Жорий:")} {formatDisplayDate(dept.currentOrderStartDate)} → {formatDisplayDate(dept.currentOrderEndDate)}
                                             </div>
                                         )}
                                     </th>
@@ -176,7 +177,7 @@ export default function DeptGanttModal({ data, onClose }: Props) {
                                                                 return (
                                                             <div
                                                                 key={`${day}-${work.workId}`}
-                                                                title={`${work.workName} | #${work.orderNumber}${work.clientName ? ` — ${work.clientName}` : ''} | ${work.timeInOrder} соат | ${work.startDate} → ${work.endDate}`}
+                                                                title={t("{{v0}} | #{{v1}}{{v2}} | {{v3}} соат | {{v4}} → {{v5}}", { v0: work.workName, v1: work.orderNumber, v2: work.clientName ? ` — ${work.clientName}` : '', v3: work.timeInOrder, v4: work.startDate, v5: work.endDate })}
                                                                 style={{
                                                                     borderRadius: 6,
                                                                     padding: '4px 7px',
@@ -189,7 +190,7 @@ export default function DeptGanttModal({ data, onClose }: Props) {
                                                             >
                                                                 <div style={{ fontWeight: 700 }}>{work.workName}</div>
                                                                 <div style={{ opacity: 0.95 }}>
-                                                                    #{work.orderNumber} · {work.timeInOrder} соат
+                                                                    #{work.orderNumber} · {work.timeInOrder} {t("соат")}
                                                                     {work.productName ? ` · ${work.productName}` : ''}
                                                                 </div>
                                                                 {work.clientName && <div style={{ opacity: 0.95 }}>{work.clientName}</div>}

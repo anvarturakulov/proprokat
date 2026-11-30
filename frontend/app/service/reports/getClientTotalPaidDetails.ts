@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { showMessage } from '../common/showMessage';
 import axios from 'axios';
 import { Maindata } from '@/app/context/app.context.interfaces';
@@ -30,7 +31,7 @@ export const getClientTotalPaidDetails = async (
     }
   }
 
-  showMessage('Маълумот юкланмокда. Кутуб туринг', 'warm', setMainData);
+  showMessage(t("Маълумот юкланмокда. Кутуб туринг"), 'warm', setMainData);
   
   try {
     const response = await axios.get(url, config);
@@ -56,11 +57,11 @@ export const getClientTotalPaidDetails = async (
       
       showMessage(entryItems, 'warm', setMainData);
     } else {
-      showMessage('Оплаты за указанный период не найдены', 'warm', setMainData);
+      showMessage(t("Оплаты за указанный период не найдены"), 'warm', setMainData);
     }
   } catch (error: any) {
     if (setMainData) {
-      showMessage(error.message || 'Ошибка при загрузке детализации', 'error', setMainData);
+      showMessage(error.message || t("Ошибка при загрузке детализации"), 'error', setMainData);
     }
   }
 

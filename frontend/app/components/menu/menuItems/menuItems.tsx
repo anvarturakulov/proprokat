@@ -17,6 +17,7 @@ import { autoMinimizeOpenEditors, resetReferenceEditorState } from '@/app/servic
 import { useGlobalReservationCleanup } from '@/app/context/websocket.context';
 import MenuSubGroup from './menuSubGroup/menuSubGroup';   
 import { Maindata } from '@/app/context/app.context.interfaces';
+import { t } from '@/app/i18n/t';
 
 export default function MenuItems({menuData, className, isCollapsed = false, isExpanded = false, onMenuItemClick, onSubItemClick, ...props}:MenuItemsProps):JSX.Element {
     
@@ -133,9 +134,9 @@ export default function MenuItems({menuData, className, isCollapsed = false, isE
                             </div>
                             {(!isCollapsed || isExpanded) && (
                                 <div className={styles.titleBox}>
-                                    {item.title}
+                                    {t(item.title)}
                                     <div className={styles.titleText}>
-                                        {item.titleText}
+                                        {item.titleText ? t(item.titleText) : null}
                                     </div>
                                 </div>
                             )}
@@ -157,7 +158,7 @@ export default function MenuItems({menuData, className, isCollapsed = false, isE
                                             onClick={() => onClickSubItem(elem.title, elem.description, elem.type)}
                                             key={k}
                                         >
-                                            {elem.description? elem.description : elem.title}
+                                            {t(elem.description || elem.title)}
                                         </li>
                                     )
                                 })

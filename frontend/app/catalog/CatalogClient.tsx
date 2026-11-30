@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -51,16 +52,16 @@ function TilePrices({ item, priceMode }: { item: PublicCatalogItemDto; priceMode
     return (
       <>
         {item.hourlyPrice != null ? (
-          <p className={styles.tileMeta}>{formatPrice(item.hourlyPrice)} сўм/соат</p>
+          <p className={styles.tileMeta}>{formatPrice(item.hourlyPrice)} {t("сўм/соат")}</p>
         ) : null}
         {item.dailyPrice != null ? (
-          <p className={styles.tileMeta}>{formatPrice(item.dailyPrice)} сўм/кун</p>
+          <p className={styles.tileMeta}>{formatPrice(item.dailyPrice)} {t("сўм/кун")}</p>
         ) : null}
       </>
     );
   }
   if (item.displayPrice != null) {
-    return <p className={styles.tileMeta}>{formatPrice(item.displayPrice)} сўм</p>;
+    return <p className={styles.tileMeta}>{formatPrice(item.displayPrice)} {t("сўм")}</p>;
   }
   return null;
 }
@@ -70,16 +71,16 @@ function ModalPrices({ item, priceMode }: { item: PublicCatalogItemDto; priceMod
     return (
       <>
         {item.hourlyPrice != null ? (
-          <p className={styles.price}>{formatPrice(item.hourlyPrice)} сўм/соат</p>
+          <p className={styles.price}>{formatPrice(item.hourlyPrice)} {t("сўм/соат")}</p>
         ) : null}
         {item.dailyPrice != null ? (
-          <p className={styles.price}>{formatPrice(item.dailyPrice)} сўм/кун</p>
+          <p className={styles.price}>{formatPrice(item.dailyPrice)} {t("сўм/кун")}</p>
         ) : null}
       </>
     );
   }
   if (item.displayPrice != null) {
-    return <p className={styles.price}>{formatPrice(item.displayPrice)} сўм</p>;
+    return <p className={styles.price}>{formatPrice(item.displayPrice)} {t("сўм")}</p>;
   }
   return null;
 }
@@ -185,14 +186,14 @@ export function CatalogClient({ initialItems, apiBaseUrl, config }: Props) {
             <p className={styles.muted}>{config.emptyMessage}</p>
           ) : (
             <>
-              <p className={styles.sectionTitle}>Гуруҳлар</p>
+              <p className={styles.sectionTitle}>{t("Гуруҳлар")}</p>
               <div className={styles.chips}>
                 <button
                   type="button"
                   className={cn(styles.chip, categoryId === null && styles.chipActive)}
                   onClick={() => setCategoryId(null)}
                 >
-                  Барчаси
+                  {t("Барчаси")}
                 </button>
                 {folders.map((f) => (
                   <button
@@ -237,7 +238,7 @@ export function CatalogClient({ initialItems, apiBaseUrl, config }: Props) {
                       <div className={styles.tileBody}>
                         <h3 className={styles.tileTitle}>{p.name}</h3>
                         {p.article ? (
-                          <p className={styles.tileMeta}>Артикул: {p.article}</p>
+                          <p className={styles.tileMeta}>{t("Артикул:")} {p.article}</p>
                         ) : null}
                         <TilePrices item={p} priceMode={config.priceMode} />
                       </div>
@@ -263,7 +264,7 @@ export function CatalogClient({ initialItems, apiBaseUrl, config }: Props) {
               <h2 id="catalog-modal-title" className={styles.modalTitle}>
                 {selected.name}
               </h2>
-              <button type="button" className={styles.closeBtn} onClick={closeModal} aria-label="Ёпиш">
+              <button type="button" className={styles.closeBtn} onClick={closeModal} aria-label={t("Ёпиш")}>
                 ×
               </button>
             </div>
@@ -283,7 +284,7 @@ export function CatalogClient({ initialItems, apiBaseUrl, config }: Props) {
                     fontSize: '1rem',
                   }}
                 >
-                  Расм йўқ
+                  {t("Расм йўқ")}
                 </div>
               )}
               {images.length > 1 && (
@@ -293,7 +294,7 @@ export function CatalogClient({ initialItems, apiBaseUrl, config }: Props) {
                     className={cn(styles.galleryNav, styles.galleryPrev)}
                     disabled={imgIndex <= 0}
                     onClick={() => setImgIndex((i) => Math.max(0, i - 1))}
-                    aria-label="Олдинги расм"
+                    aria-label={t("Олдинги расм")}
                   >
                     ‹
                   </button>
@@ -302,7 +303,7 @@ export function CatalogClient({ initialItems, apiBaseUrl, config }: Props) {
                     className={cn(styles.galleryNav, styles.galleryNext)}
                     disabled={imgIndex >= images.length - 1}
                     onClick={() => setImgIndex((i) => Math.min(images.length - 1, i + 1))}
-                    aria-label="Кейинги расм"
+                    aria-label={t("Кейинги расм")}
                   >
                     ›
                   </button>
@@ -327,15 +328,15 @@ export function CatalogClient({ initialItems, apiBaseUrl, config }: Props) {
 
             <div className={styles.modalBody}>
               {selected.article ? (
-                <p className={styles.tileMeta}>Артикул: {selected.article}</p>
+                <p className={styles.tileMeta}>{t("Артикул:")} {selected.article}</p>
               ) : null}
-              {selected.unit ? <p className={styles.tileMeta}>Ўлчов бирлиги: {selected.unit}</p> : null}
+              {selected.unit ? <p className={styles.tileMeta}>{t("Ўлчов бирлиги:")} {selected.unit}</p> : null}
               <ModalPrices item={selected} priceMode={config.priceMode} />
               {selected.websiteDescription ? (
                 <p className={styles.desc}>{selected.websiteDescription}</p>
               ) : (
                 <p className={styles.muted} style={{ padding: 0, textAlign: 'left' }}>
-                  Тавсиф қўшилмаган.
+                  {t("Тавсиф қўшилмаган.")}
                 </p>
               )}
             </div>

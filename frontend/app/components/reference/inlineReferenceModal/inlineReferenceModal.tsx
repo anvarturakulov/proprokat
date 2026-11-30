@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useEffect, useMemo } from 'react';
 import cn from 'classnames';
 import { useAppContext } from '@/app/context/app.context';
@@ -100,7 +101,7 @@ const InlineReferenceModalLayer = ({ entry, slotKey, isTop, nested }: InlineRefe
                     type="button"
                     className={styles.closeButton}
                     onClick={closeModal}
-                    aria-label="Ёпиш"
+                    aria-label={t("Ёпиш")}
                 >
                     ✕
                 </button>
@@ -113,7 +114,7 @@ const InlineReferenceModalLayer = ({ entry, slotKey, isTop, nested }: InlineRefe
                     </div>
                 )}
                 {isEditMode && !isReferenceLoaded ? (
-                    <div className={styles.loading}>Юкланмоқда...</div>
+                    <div className={styles.loading}>{t("Юкланмоқда...")}</div>
                 ) : (
                     <Reference
                         key={referenceKey}

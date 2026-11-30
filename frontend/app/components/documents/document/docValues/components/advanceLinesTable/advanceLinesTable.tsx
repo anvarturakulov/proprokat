@@ -1,3 +1,4 @@
+import { t } from '@/app/i18n/t';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 import { useAppContext } from '@/app/context/app.context';
@@ -179,17 +180,17 @@ export const AdvanceLinesTable = (): JSX.Element => {
   return (
     <div className={styles.wrap}>
       <div className={styles.head}>
-        <div className={styles.title}>Ёпиш қаторлари</div>
+        <div className={styles.title}>{t("Ёпиш қаторлари")}</div>
         <div className={styles.chips}>
           <span className={styles.chip}>
-            Берилган {headerTotal.toLocaleString('ru-RU')}
+            {t("Берилган")} {headerTotal.toLocaleString('ru-RU')}
           </span>
           <span className={issued && !matched ? styles.chipBad : styles.chip}>
-            Жами {linesTotal.toLocaleString('ru-RU')}
+            {t("Жами")} {linesTotal.toLocaleString('ru-RU')}
           </span>
           {issued && !matched && (
             <span className={styles.chipBad}>
-              Фарқ {remainder.toLocaleString('ru-RU')}
+              {t("Фарқ")} {remainder.toLocaleString('ru-RU')}
             </span>
           )}
         </div>
@@ -198,11 +199,11 @@ export const AdvanceLinesTable = (): JSX.Element => {
       <table className={styles.table}>
         <thead>
           <tr>
-            <th className={styles.colDate}>Сана</th>
-            <th className={styles.colKind}>Тури</th>
-            <th>Бўлим</th>
-            <th>Аналитика</th>
-            <th className={styles.colSum}>Сумма</th>
+            <th className={styles.colDate}>{t("Сана")}</th>
+            <th className={styles.colKind}>{t("Тури")}</th>
+            <th>{t("Бўлим")}</th>
+            <th>{t("Аналитика")}</th>
+            <th className={styles.colSum}>{t("Сумма")}</th>
             <th className={styles.colDel}></th>
           </tr>
         </thead>
@@ -210,7 +211,7 @@ export const AdvanceLinesTable = (): JSX.Element => {
           {lines.length === 0 && (
             <tr>
               <td className={styles.empty} colSpan={6}>
-                Қаторлар йўқ
+                {t("Қаторлар йўқ")}
               </td>
             </tr>
           )}
@@ -303,7 +304,7 @@ export const AdvanceLinesTable = (): JSX.Element => {
                     type="button"
                     className={styles.remove}
                     disabled={locked}
-                    title="Ўчириш"
+                    title={t("Ўчириш")}
                     onClick={() => updateLines(lines.filter((_, lineIndex) => lineIndex !== index))}
                   >
                     ×
@@ -334,7 +335,7 @@ export const AdvanceLinesTable = (): JSX.Element => {
           }
         >
           <span className={styles.addPlus}>+</span>
-          Қатор қўшиш
+          {t("Қатор қўшиш")}
         </button>
       )}
     </div>

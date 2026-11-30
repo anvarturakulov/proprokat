@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { ProductionProps } from './production.props';
 import styles from './production.module.css';
 import { ProductionItem } from './productionItem/productionItem';
@@ -16,17 +17,17 @@ export const Production = ({className, data, currentSection, ...props }: Product
     return (
        <>
             <div className={styles.title}>
-                {'ЦЕХЛАР'}
+                {t("ЦЕХЛАР")}
                 
             </div>
             
             <table className={styles.table}>
                 <thead>
                     <tr>
-                        <td>Цех</td>
-                        <td>Килинган хамир сони</td>
-                        <td>Ишлатилган загатовка</td>
-                        <td>Бир дона хамирга нис зувала</td>
+                        <td>{t("Цех")}</td>
+                        <td>{t("Килинган хамир сони")}</td>
+                        <td>{t("Ишлатилган загатовка")}</td>
+                        <td>{t("Бир дона хамирга нис зувала")}</td>
                     </tr>
                 </thead>
                 
@@ -43,7 +44,7 @@ export const Production = ({className, data, currentSection, ...props }: Product
             
                 <thead>
                     <tr>
-                        <td>Жами</td>
+                        <td>{t("Жами")}</td>
                         <td className={styles.totalTd}>{numberValue(totalByKey('countHamirs', datas))}</td>
                         <td className={styles.totalTd}>{numberValue(totalByKey('countZagatovka', datas))}</td>
                         <td className={styles.totalTd}>-</td>

@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 import styles from './clients.module.css';
 import { useEffect } from 'react';
 import { useAppContext } from '@/app/context/app.context';
@@ -34,18 +35,18 @@ export const Clients = ({ className, ...props }: ClientProps): JSX.Element => {
 
   // Проверяем, есть ли данные
   if (!clients) {
-    return <div className={styles.loading}>Загрузка...</div>;
+    return <div className={styles.loading}>{t("Загрузка...")}</div>;
   }
 
   const reportData: ReportData | undefined = clients;
   if (!reportData) {
-    return <div className={styles.noData}>Нет данных с сервера</div>;
+    return <div className={styles.noData}>{t("Нет данных с сервера")}</div>;
   }
 
   const { values = [], dimensions = { height: 0, width: 0 }, days = [] } = reportData;
 
   if (!values || !values[0]) {
-    return <div className={styles.noData}>Нет клиентов в данных</div>;
+    return <div className={styles.noData}>{t("Нет клиентов в данных")}</div>;
   }
 
   // Форматирование дат для заголовков
@@ -91,7 +92,7 @@ export const Clients = ({ className, ...props }: ClientProps): JSX.Element => {
   return (
     <div className={className}>
       {clientData.length === 0 ? (
-        <div className={styles.noData}>Бу цех буйича малумотлар йук</div>
+        <div className={styles.noData}>{t("Бу цех буйича малумотлар йук")}</div>
       ) : (
         <div className={styles.sectionContainer}>
           <div className={styles.tableWrap}>
@@ -99,11 +100,11 @@ export const Clients = ({ className, ...props }: ClientProps): JSX.Element => {
             <thead>
               <tr>
                 <th>№</th>
-                <th>Мижоз</th>
+                <th>{t("Мижоз")}</th>
                 {days.map((day, index) =>
                   index === days.length - 1 ? (
                     <th key={index} className={styles.totalTh}>
-                      Жами
+                      {t("Жами")}
                     </th>
                   ) : (
                     <th key={index} className={styles.th}>
@@ -152,7 +153,7 @@ export const Clients = ({ className, ...props }: ClientProps): JSX.Element => {
               {/* Строка с итогами по дням */}
               <tr className={styles.totalRow}>
                 <td></td>
-                <td>Жами</td>
+                <td>{t("Жами")}</td>
                 {dayTotals.map((total, dayIndex) => {
                   if (dayIndex !== days.length - 1) {
                     return (
@@ -192,7 +193,7 @@ export const Clients = ({ className, ...props }: ClientProps): JSX.Element => {
           </table>
 
           <div className={styles.dimensions}>
-            Жадвал: {clientData.length} мижозлар сони × {days.length - 1} кунга
+            {t("Жадвал:")} {clientData.length} {t("мижозлар сони ×")} {days.length - 1} {t("кунга")}
           </div>
           </div>
         </div>

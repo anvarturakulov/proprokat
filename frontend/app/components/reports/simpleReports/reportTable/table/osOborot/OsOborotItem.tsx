@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useCallback, useMemo, useRef, useState, Fragment, type ReactNode } from 'react';
 import useSWR from 'swr';
@@ -280,7 +281,7 @@ export const OsOborotItem = ({ items }: OsOborotItemProps): JSX.Element => {
       <tfoot>
         <tr className={styles.footerRow}>
           <td colSpan={3} className={styles.footerLabel}>
-            Жами
+            {t("Жами")}
           </td>
           <MetricCells m={footerTotals} cellClass={styles.footerAmount} />
         </tr>

@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { CashProps } from './cash.props';
 import { CashItem } from './cashItem/cashItem';
 import styles from './cash.module.css';
@@ -35,25 +36,25 @@ export const Cash = ({className, data, ...props }: CashProps) :JSX.Element => {
             
             
             <div className={styles.title}>
-                 КАССА ЖАДВАЛ (СУМ)
+                 {t("КАССА ЖАДВАЛ (СУМ)")}
                  {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
             <table className={styles.table}>
                 <thead>
                     <tr>
-                        <td className={styles.titleTd}>Цех</td>
-                        <td>Бошлангич колдик</td>
-                        <td>Мижозлар. кирим</td>
-                        <td>Ички корхона. кирим</td>
-                        <td>Силжишдан кирим</td>
-                        <td>Жами кирим</td>
-                        <td>Харажат килинди</td>
-                        <td>Таъминот. берилди</td>
-                        <td>Ички корхонагаберилди</td>
-                        <td>Силжишга чиким</td>
-                        <td>Таъсисчига берилди</td>
-                        <td>Жами чиким</td>
-                        <td>Охирги колдик</td>
+                        <td className={styles.titleTd}>{t("Цех")}</td>
+                        <td>{t("Бошлангич колдик")}</td>
+                        <td>{t("Мижозлар. кирим")}</td>
+                        <td>{t("Ички корхона. кирим")}</td>
+                        <td>{t("Силжишдан кирим")}</td>
+                        <td>{t("Жами кирим")}</td>
+                        <td>{t("Харажат килинди")}</td>
+                        <td>{t("Таъминот. берилди")}</td>
+                        <td>{t("Ички корхонагаберилди")}</td>
+                        <td>{t("Силжишга чиким")}</td>
+                        <td>{t("Таъсисчига берилди")}</td>
+                        <td>{t("Жами чиким")}</td>
+                        <td>{t("Охирги колдик")}</td>
                     </tr>
                 </thead>
                 {   
@@ -65,7 +66,7 @@ export const Cash = ({className, data, ...props }: CashProps) :JSX.Element => {
                 }
                 <thead>
                     <tr>
-                        <td>Жами (СУМ)</td>
+                        <td>{t("Жами (СУМ)")}</td>
                         <td className={styles.totalTd}>{numberValue(totalByKey('startBalans', nonUsdData))}</td>
                         <td className={styles.totalTd}>{numberValue(totalByKey('incomeFromClients', nonUsdData))}</td>
                         <td className={styles.totalTd}>{numberValue(totalByKey('incomeFromDepartments', nonUsdData))}</td>
@@ -83,25 +84,25 @@ export const Cash = ({className, data, ...props }: CashProps) :JSX.Element => {
             </table>
 
             <div className={styles.title}>
-                 КАССА ЖАДВАЛ (Валютный)
+                 {t("КАССА ЖАДВАЛ (Валютный)")}
                  {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
             <table className={styles.table}>
                 <thead>
                     <tr>
-                        <td className={styles.titleTd}>Цех</td>
-                        <td>Бошлангич колдик</td>
-                        <td>Мижозлар. кирим</td>
-                        <td>Ички корх. кирим</td>
-                        <td>Силжишдан кирим</td>
-                        <td>Жами кирим</td>
-                        <td>Харажат килинди</td>
-                        <td>Таъминот. берилди</td>
-                        <td>Ички корхонага берилди</td>
-                        <td>Майдалашга чиким</td>
-                        <td>Таъсисчига берилди</td>
-                        <td>Жами чиким</td>
-                        <td>Охирги колдик</td>
+                        <td className={styles.titleTd}>{t("Цех")}</td>
+                        <td>{t("Бошлангич колдик")}</td>
+                        <td>{t("Мижозлар. кирим")}</td>
+                        <td>{t("Ички корх. кирим")}</td>
+                        <td>{t("Силжишдан кирим")}</td>
+                        <td>{t("Жами кирим")}</td>
+                        <td>{t("Харажат килинди")}</td>
+                        <td>{t("Таъминот. берилди")}</td>
+                        <td>{t("Ички корхонага берилди")}</td>
+                        <td>{t("Майдалашга чиким")}</td>
+                        <td>{t("Таъсисчига берилди")}</td>
+                        <td>{t("Жами чиким")}</td>
+                        <td>{t("Охирги колдик")}</td>
                     </tr>
                 </thead>
                 {   
@@ -113,7 +114,7 @@ export const Cash = ({className, data, ...props }: CashProps) :JSX.Element => {
                 }
                 <thead>
                     <tr>
-                        <td>Жами (USD)</td>
+                        <td>{t("Жами (USD)")}</td>
                         <td className={styles.totalTd}>{numberValue(totalByKey('startBalans', usdData))}</td>
                         <td className={styles.totalTd}>{numberValue(totalByKey('incomeFromClients', usdData))}</td>
                         <td className={styles.totalTd}>{numberValue(totalByKey('incomeFromDepartments', usdData))}</td>

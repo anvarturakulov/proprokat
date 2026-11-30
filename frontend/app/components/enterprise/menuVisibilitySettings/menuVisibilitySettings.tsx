@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import styles from './menuVisibilitySettings.module.css';
 import { MenuData } from '@/app/data/menu';
@@ -156,11 +157,11 @@ export const MenuVisibilitySettingsComponent = ({ menuVisibility, onChange }: Me
 
     return (
         <div className={styles.container}>
-            <h3 className={styles.title}>Настройки видимости меню</h3>
+            <h3 className={styles.title}>{t("Настройки видимости меню")}</h3>
             <p className={styles.description}>
-                Выберите элементы, которые должны быть видны для каждой роли. По умолчанию ничего не видно (whitelist подход).
+                {t("Выберите элементы, которые должны быть видны для каждой роли. По умолчанию ничего не видно (whitelist подход).")}
                 <br />
-                <strong>Примечание:</strong> Для ролей с суффиксом GLOBAL (например, HEADGLOBAL, KASSIRGLOBAL) настройки настраиваются глобально, а не на уровне предприятия.
+                <strong>{t("Примечание:")}</strong> {t("Для ролей с суффиксом GLOBAL (например, HEADGLOBAL, KASSIRGLOBAL) настройки настраиваются глобально, а не на уровне предприятия.")}
             </p>
 
             {allRoles.map(role => (
@@ -170,7 +171,7 @@ export const MenuVisibilitySettingsComponent = ({ menuVisibility, onChange }: Me
                     {/* Документы */}
                     {itemsByType.documents.length > 0 && (
                         <div className={styles.typeSection}>
-                            <h5 className={styles.typeTitle}>Документы</h5>
+                            <h5 className={styles.typeTitle}>{t("Документы")}</h5>
                             <div className={styles.itemsGrid}>
                                 {itemsByType.documents.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -189,7 +190,7 @@ export const MenuVisibilitySettingsComponent = ({ menuVisibility, onChange }: Me
                     {/* Отчеты */}
                     {itemsByType.reports.length > 0 && (
                         <div className={styles.typeSection}>
-                            <h5 className={styles.typeTitle}>Отчеты</h5>
+                            <h5 className={styles.typeTitle}>{t("Отчеты")}</h5>
                             <div className={styles.itemsGrid}>
                                 {itemsByType.reports.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -208,7 +209,7 @@ export const MenuVisibilitySettingsComponent = ({ menuVisibility, onChange }: Me
                     {/* Inform отчеты */}
                     {itemsByType.informReports.length > 0 && (
                         <div className={styles.typeSection}>
-                            <h5 className={styles.typeTitle}>Inform отчеты</h5>
+                            <h5 className={styles.typeTitle}>{t("Inform отчеты")}</h5>
                             <div className={styles.itemsGrid}>
                                 {itemsByType.informReports.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -227,7 +228,7 @@ export const MenuVisibilitySettingsComponent = ({ menuVisibility, onChange }: Me
                     {/* Справочники */}
                     {itemsByType.references.length > 0 && (
                         <div className={styles.typeSection}>
-                            <h5 className={styles.typeTitle}>Справочники</h5>
+                            <h5 className={styles.typeTitle}>{t("Справочники")}</h5>
                             <div className={styles.itemsGrid}>
                                 {itemsByType.references.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -246,7 +247,7 @@ export const MenuVisibilitySettingsComponent = ({ menuVisibility, onChange }: Me
                     {/* Сервисы */}
                     {itemsByType.services.length > 0 && (
                         <div className={styles.typeSection}>
-                            <h5 className={styles.typeTitle}>Сервисы</h5>
+                            <h5 className={styles.typeTitle}>{t("Сервисы")}</h5>
                             <div className={styles.itemsGrid}>
                                 {itemsByType.services.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -265,7 +266,7 @@ export const MenuVisibilitySettingsComponent = ({ menuVisibility, onChange }: Me
                     {/* КПП (Gates) */}
                     {itemsByType.gates.length > 0 && (
                         <div className={styles.typeSection}>
-                            <h5 className={styles.typeTitle}>КПП</h5>
+                            <h5 className={styles.typeTitle}>{t("КПП")}</h5>
                             <div className={styles.itemsGrid}>
                                 {itemsByType.gates.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>
@@ -284,7 +285,7 @@ export const MenuVisibilitySettingsComponent = ({ menuVisibility, onChange }: Me
                     {/* Мебель ишлаб чиқариш */}
                     {itemsByType.furniture.length > 0 && (
                         <div className={styles.typeSection}>
-                            <h5 className={styles.typeTitle}>Мебель ишлаб чиқариш</h5>
+                            <h5 className={styles.typeTitle}>{t("Мебель ишлаб чиқариш")}</h5>
                             <div className={styles.itemsGrid}>
                                 {itemsByType.furniture.map(item => (
                                     <label key={item.value} className={styles.checkboxLabel}>

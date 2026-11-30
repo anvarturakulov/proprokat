@@ -1,3 +1,4 @@
+import { t, getLang } from '@/app/i18n/t';
 import { useMemo, useCallback } from 'react';
 import { useAppContext } from '@/app/context/app.context';
 import { NameControl, DocValues, DocumentType } from '@/app/interfaces/document.interface';
@@ -91,7 +92,7 @@ export const useInputFormData = ({ nameControl }: UseInputFormDataProps) => {
           currentDocument.documentType === DocumentType.LeaveOnlyOneMaterial &&
           countValue > remainCount
         ) {
-          showMessage(`Количество не может быть больше остатка (${remainCount})`, 'error', setMainData);
+          showMessage(t("Количество не может быть больше остатка ({{v0}})", { v0: remainCount }), 'error', setMainData);
           return;
         }
         newValues = {
@@ -269,7 +270,7 @@ export const useInputFormData = ({ nameControl }: UseInputFormDataProps) => {
     if (setMainData) {
       setMainData('currentDocument', { ...newValues });
     }
-  }, [currentDocument, nameControl, setMainData]);
+  }, [currentDocument, nameControl, setMainData, getLang()]);
 
   return {
     currentValue,

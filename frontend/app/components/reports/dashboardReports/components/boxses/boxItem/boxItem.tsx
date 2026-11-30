@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { BoxItemProps } from './boxItem.props';
 import styles from './boxItem.module.css';
 import { numberValue } from '@/app/service/common/converters';
@@ -36,12 +37,12 @@ export const BoxItem = ({className, item, ...props }: BoxItemProps) :JSX.Element
     return (
       <div className={styles.boxItem}>
         <div className={styles.titleBox}> 
-          <div className={styles.title}>{item?.title}</div>
+          <div className={styles.title}>{t(item?.title ?? '')}</div>
           <div
             className={styles.icon}
             style={item?.icon ? { backgroundImage: `url(${item.icon})` } : undefined}
             role="img"
-            aria-label={item?.title ?? ''}
+            aria-label={t(item?.title ?? '')}
           />
         </div>
         <div className={styles.value} ref={valueRef}>0</div>
@@ -54,7 +55,7 @@ export const BoxItem = ({className, item, ...props }: BoxItemProps) :JSX.Element
             {Math.abs(item?.percent)}%
           </div>
           <div className={styles.commentText}>
-            утган ойга нисбатан
+            {t("утган ойга нисбатан")}
           </div>
         </div>
       </div>

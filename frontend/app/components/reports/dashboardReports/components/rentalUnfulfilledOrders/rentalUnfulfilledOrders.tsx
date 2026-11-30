@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import { useMemo, useState } from 'react';
 import { RentalUnfulfilledOrdersProps } from './rentalUnfulfilledOrders.props';
@@ -212,28 +213,27 @@ export const RentalUnfulfilledOrders = ({
   return (
     <div className={`${styles.container} ${className || ''}`} {...props}>
       <div className={styles.title}>
-        Ижара — бажарилмаган буюртмалар
+        {t("Ижара — бажарилмаган буюртмалар")}
         {enterpriseName ? ` — ${enterpriseName}` : ''}
       </div>
 
       {values.asOf ? (
         <div className={styles.subtitle}>
-          Қолдиқ вақти: {formatDisplayDateTime(values.asOf)} · ўтказилган
-          буюртмалар, Топшириш ҳали йўқ
+          {t("Қолдиқ вақти:")} {formatDisplayDateTime(values.asOf)} {t("· ўтказилган\r\n          буюртмалар, Топшириш ҳали йўқ")}
         </div>
       ) : (
         <div className={styles.subtitle}>
-          Ўтказилган буюртмалар, Топшириш ҳали яратилмаган
+          {t("Ўтказилган буюртмалар, Топшириш ҳали яратилмаган")}
         </div>
       )}
 
       <div className={styles.summary}>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Мижозлар</div>
+          <div className={styles.summaryLabel}>{t("Мижозлар")}</div>
           <div className={styles.summaryValue}>{values.summary.clientsTotal}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Буюртмалар</div>
+          <div className={styles.summaryLabel}>{t("Буюртмалар")}</div>
           <div className={styles.summaryValue}>{values.summary.ordersTotal}</div>
         </div>
         <div
@@ -243,11 +243,11 @@ export const RentalUnfulfilledOrders = ({
               : ''
           }`}
         >
-          <div className={styles.summaryLabel}>Тайёр</div>
+          <div className={styles.summaryLabel}>{t("Тайёр")}</div>
           <div className={styles.summaryValue}>{values.summary.readyCount}</div>
           {!values.summary.enoughForAll && values.summary.readyCount > 0 ? (
             <div className={styles.summaryHint}>
-              Биргаликда қолдиқ етмайди
+              {t("Биргаликда қолдиқ етмайди")}
             </div>
           ) : null}
         </div>
@@ -256,27 +256,27 @@ export const RentalUnfulfilledOrders = ({
             values.summary.waitingCount > 0 ? styles.summaryWarn : ''
           }`}
         >
-          <div className={styles.summaryLabel}>Қолдиқ етмайди</div>
+          <div className={styles.summaryLabel}>{t("Қолдиқ етмайди")}</div>
           <div className={styles.summaryValue}>{values.summary.waitingCount}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Топшириш яратилган</div>
+          <div className={styles.summaryLabel}>{t("Топшириш яратилган")}</div>
           <div className={styles.summaryValue}>
             {values.summary.transferDraftCount}
           </div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Жами ускуна</div>
+          <div className={styles.summaryLabel}>{t("Жами ускуна")}</div>
           <div className={styles.summaryValue}>
             {numberValue(values.summary.qtyTotal)}
           </div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>Энг эски кутиш</div>
+          <div className={styles.summaryLabel}>{t("Энг эски кутиш")}</div>
           <div className={styles.summaryValue}>
             {values.summary.oldestWaitDays}
           </div>
-          <div className={styles.summaryHint}>кун</div>
+          <div className={styles.summaryHint}>{t("кун")}</div>
         </div>
       </div>
 
@@ -285,13 +285,13 @@ export const RentalUnfulfilledOrders = ({
           className={styles.search}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Мижоз, буюртма ёки ускуна бўйича қидириш"
+          placeholder={t("Мижоз, буюртма ёки ускуна бўйича қидириш")}
         />
         <button type="button" className={styles.filterBtn} onClick={expandAll}>
-          Очиш ҳаммаси
+          {t("Очиш ҳаммаси")}
         </button>
         <button type="button" className={styles.filterBtn} onClick={collapseAll}>
-          Ёпиш ҳаммаси
+          {t("Ёпиш ҳаммаси")}
         </button>
       </div>
 
@@ -305,8 +305,8 @@ export const RentalUnfulfilledOrders = ({
       {!hasLoaded ? null : filteredClients.length === 0 ? (
         <div className={styles.empty}>
           {values.clients.length === 0
-            ? 'Бажарилмаган буюртмалар йўқ'
-            : 'Танланган фильтр бўйича буюртмалар йўқ'}
+            ? t("Бажарилмаган буюртмалар йўқ")
+            : t("Танланган фильтр бўйича буюртмалар йўқ")}
         </div>
       ) : (
         <div className={styles.list} data-report-scroll>
@@ -325,19 +325,19 @@ export const RentalUnfulfilledOrders = ({
                     {client.clientName || `#${client.clientId}`}
                   </span>
                   <span className={styles.stat}>
-                    <span className={styles.statLabel}>Буюртма</span>
+                    <span className={styles.statLabel}>{t("Буюртма")}</span>
                     {client.ordersCount}
                   </span>
                   <span className={styles.stat}>
-                    <span className={styles.statLabel}>Тайёр</span>
+                    <span className={styles.statLabel}>{t("Тайёр")}</span>
                     {client.readyCount}
                   </span>
                   <span className={styles.stat}>
-                    <span className={styles.statLabel}>Кутилмоқда</span>
+                    <span className={styles.statLabel}>{t("Кутилмоқда")}</span>
                     {client.waitingCount}
                   </span>
                   <span className={styles.stat}>
-                    <span className={styles.statLabel}>Ускуна</span>
+                    <span className={styles.statLabel}>{t("Ускуна")}</span>
                     {numberValue(client.qtyTotal)}
                   </span>
                 </button>
@@ -359,7 +359,7 @@ export const RentalUnfulfilledOrders = ({
                           {formatDisplayDateOrDash(order.date)}
                         </span>
                         <span className={styles.meta}>
-                          {order.daysWaiting} кун
+                          {order.daysWaiting} {t("кун")}
                         </span>
                         <span className={styles.meta}>
                           {order.warehouseName || '—'}
@@ -380,7 +380,7 @@ export const RentalUnfulfilledOrders = ({
                               openDocument(Number(order.transferDraftDocId))
                             }
                           >
-                            Топшириш № {order.transferDraftDocId}
+                            {t("Топшириш №")} {order.transferDraftDocId}
                           </button>
                         ) : null}
                         {order.comment ? (
@@ -390,10 +390,10 @@ export const RentalUnfulfilledOrders = ({
                       <table className={styles.table}>
                         <thead>
                           <tr>
-                            <th>Ускуна</th>
-                            <th>Заказ</th>
-                            <th>S11 қолдиқ</th>
-                            <th>Дефицит</th>
+                            <th>{t("Ускуна")}</th>
+                            <th>{t("Заказ")}</th>
+                            <th>{t("S11 қолдиқ")}</th>
+                            <th>{t("Дефицит")}</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -432,15 +432,15 @@ export const RentalUnfulfilledOrders = ({
 
       {hasLoaded && values.shortages.length > 0 ? (
         <>
-          <div className={styles.sectionTitle}>Дефицит — омбор ва ускуна</div>
+          <div className={styles.sectionTitle}>{t("Дефицит — омбор ва ускуна")}</div>
           <table className={styles.table}>
             <thead>
               <tr>
-                <th>Омбор</th>
-                <th>Ускуна</th>
-                <th>Сўров</th>
-                <th>Қолдиқ</th>
-                <th>Дефицит</th>
+                <th>{t("Омбор")}</th>
+                <th>{t("Ускуна")}</th>
+                <th>{t("Сўров")}</th>
+                <th>{t("Қолдиқ")}</th>
+                <th>{t("Дефицит")}</th>
               </tr>
             </thead>
             <tbody>

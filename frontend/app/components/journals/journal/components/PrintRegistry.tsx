@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React, { forwardRef } from 'react';
 import cn from 'classnames';
@@ -116,34 +117,34 @@ export const PrintRegistry = forwardRef<HTMLDivElement, PrintRegistryProps>(
           <thead>
             {isGateIncome ? (
               <tr>
-                <th>Раками</th>
-                <th>Сана</th>
-                <th>Номер машины</th>
-                <th>Модель авто</th>
-                <th>Изох</th>
-                <th>Холат</th>
-                <th>Фойдаланувчи</th>
+                <th>{t("Раками")}</th>
+                <th>{t("Сана")}</th>
+                <th>{t("Номер машины")}</th>
+                <th>{t("Модель авто")}</th>
+                <th>{t("Изох")}</th>
+                <th>{t("Холат")}</th>
+                <th>{t("Фойдаланувчи")}</th>
               </tr>
             ) : (
               <tr>
-                <th>Раками</th>
-                <th>Сана</th>
-                <th>Корхона</th>
-                {contentName === 'ALL_DOCUMENTS' && <th>Хужжат тури</th>}
-                <th>Сумма</th>
-                {showToolsRentalColumns && <th>Ижара</th>}
+                <th>{t("Раками")}</th>
+                <th>{t("Сана")}</th>
+                <th>{t("Корхона")}</th>
+                {contentName === 'ALL_DOCUMENTS' && <th>{t("Хужжат тури")}</th>}
+                <th>{t("Сумма")}</th>
+                {showToolsRentalColumns && <th>{t("Ижара")}</th>}
                 {(contentName === 'ALL_DOCUMENTS' ||
                   contentName === DocumentType.LeaveCash ||
                   contentName === DocumentType.MoveCash) && <th>USD</th>}
-                <th>Олувчи</th>
-                <th>Берувчи</th>
+                <th>{t("Олувчи")}</th>
+                <th>{t("Берувчи")}</th>
                 {(contentName === 'ALL_DOCUMENTS' ||
                   isDocumentWithAnalitic(contentName as DocumentType)) && (
-                  <th>Аналитика</th>
+                  <th>{t("Аналитика")}</th>
                 )}
-                {showOrderColumn && <th>Заказ</th>}
-                <th>Изох</th>
-                <th>Фойдаланувчи</th>
+                {showOrderColumn && <th>{t("Заказ")}</th>}
+                <th>{t("Изох")}</th>
+                <th>{t("Фойдаланувчи")}</th>
               </tr>
             )}
           </thead>
@@ -293,7 +294,7 @@ export const PrintRegistry = forwardRef<HTMLDivElement, PrintRegistryProps>(
           <tfoot>
             <tr className={styles.footerRow}>
               <td colSpan={4}>
-                Жами хужжатлар сони: {count || safeDocuments.length}
+                {t("Жами хужжатлар сони:")} {count || safeDocuments.length}
               </td>
               {!isGateIncome && (
                 <td
@@ -310,7 +311,7 @@ export const PrintRegistry = forwardRef<HTMLDivElement, PrintRegistryProps>(
                         : 2
                   }
                 >
-                  Жами сумма: {numberValue(total)}
+                  {t("Жами сумма:")} {numberValue(total)}
                 </td>
               )}
               {isGateIncome && (

@@ -1,4 +1,5 @@
 'use client'
+import { t } from '@/app/i18n/t';
 import { DebitorKreditorProps } from './debitorKreditor.props';
 import styles from './debitorKreditor.module.css';
 import { numberValue } from '@/app/service/common/converters';
@@ -96,7 +97,7 @@ const oborotRow = ({
             onClick={() =>
                 onOborotClick(reportID, DEBETKREDIT.DEBET, title, 'Дебет оборот')
             }
-            title="Дебет оборот — расшифровка"
+            title={t("Дебет оборот — расшифровка")}
         >
             {numberValue(debitOborot)}
         </th>
@@ -105,7 +106,7 @@ const oborotRow = ({
             onClick={() =>
                 onOborotClick(reportID, DEBETKREDIT.KREDIT, title, 'Кредит оборот')
             }
-            title="Кредит оборот — расшифровка"
+            title={t("Кредит оборот — расшифровка")}
         >
             {numberValue(kreditOborot)}
         </th>
@@ -169,8 +170,8 @@ const InnerPanel = ({
             <table className={styles.table}>
                 <thead>
                     <tr>
-                        <td className={styles.innerName}>Номи</td>
-                        <td className={styles.innerValue}>Сумма</td>
+                        <td className={styles.innerName}>{t("Номи")}</td>
+                        <td className={styles.innerValue}>{t("Сумма")}</td>
                     </tr>
                     {datas &&
                         datas.length > 0 &&
@@ -204,7 +205,7 @@ const InnerPanel = ({
                                                     : undefined
                                             }
                                             title={
-                                                canOpen ? 'Акт сверка' : undefined
+                                                canOpen ? t("Акт сверка") : undefined
                                             }
                                         >
                                             {element?.name}
@@ -226,7 +227,7 @@ const InnerPanel = ({
                                             }
                                             title={
                                                 canOpen
-                                                    ? 'Акт сверка'
+                                                    ? t("Акт сверка")
                                                     : undefined
                                             }
                                         >
@@ -403,7 +404,7 @@ export const DebitorKreditor = ({ className, data, ...props }: DebitorKreditorPr
     return (
         <>
             <div className={styles.title}>
-                Дебитор кредитор
+                {t("Дебитор кредитор")}
                 {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
 
@@ -413,11 +414,11 @@ export const DebitorKreditor = ({ className, data, ...props }: DebitorKreditorPr
                         <thead>
                             <tr>
                                 <td></td>
-                                <td className={styles.totalTd}>Давр бошига колдик</td>
-                                <td className={styles.totalTd}>Давр охирига колдик</td>
+                                <td className={styles.totalTd}>{t("Давр бошига колдик")}</td>
+                                <td className={styles.totalTd}>{t("Давр охирига колдик")}</td>
                             </tr>
                             <tr>
-                                <td>АКТИВ (бизда бор)</td>
+                                <td>{t("АКТИВ (бизда бор)")}</td>
                                 <td className={styles.totalTd} colSpan={2}></td>
                             </tr>
                             {indicators.map((row) => (
@@ -434,14 +435,14 @@ export const DebitorKreditor = ({ className, data, ...props }: DebitorKreditorPr
                                 </Fragment>
                             ))}
                             <tr>
-                                <td>Жами</td>
+                                <td>{t("Жами")}</td>
                                 <td className={styles.totalTd}>{numberValue(allDebitStart)}</td>
                                 <td className={styles.totalTd}>{numberValue(allDebitEnd)}</td>
                             </tr>
                         </thead>
                         <thead>
                             <tr>
-                                <td>ПАССИВ (Карзимиз)</td>
+                                <td>{t("ПАССИВ (Карзимиз)")}</td>
                                 <td className={styles.totalTd} colSpan={2}></td>
                             </tr>
                             {indicators.map((row) => (
@@ -458,12 +459,12 @@ export const DebitorKreditor = ({ className, data, ...props }: DebitorKreditorPr
                                 </Fragment>
                             ))}
                             <tr>
-                                <td>Жами</td>
+                                <td>{t("Жами")}</td>
                                 <td className={styles.totalTd}>{numberValue(allKreditStart)}</td>
                                 <td className={styles.totalTd}>{numberValue(allKreditEnd)}</td>
                             </tr>
                             <tr>
-                                <td>ФАРК</td>
+                                <td>{t("ФАРК")}</td>
                                 <td className={styles.totalTdSame}>
                                     {numberValue(allDebitStart - allKreditStart)}
                                 </td>
@@ -484,7 +485,7 @@ export const DebitorKreditor = ({ className, data, ...props }: DebitorKreditorPr
 
             <div className={styles.oborotSection}>
                 <div className={styles.oborotSectionHead}>
-                    <div className={styles.sectionTitle}>Обороты по показателям</div>
+                    <div className={styles.sectionTitle}>{t("Обороты по показателям")}</div>
                     <button
                         type="button"
                         className={styles.showOborotBtn}
@@ -492,14 +493,14 @@ export const DebitorKreditor = ({ className, data, ...props }: DebitorKreditorPr
                         disabled={oborotLoading}
                     >
                         {oborotLoading
-                            ? 'Маълумот юкланмокда...'
+                            ? t("Маълумот юкланмокда...")
                             : oborotVisible
-                              ? 'Обновить оборот'
-                              : 'Показать оборот'}
+                              ? t("Обновить оборот")
+                              : t("Показать оборот")}
                     </button>
                 </div>
                 {oborotLoading && !oborotVisible ? (
-                    <p className={styles.oborotLoading}>Маълумот юкланмокда...</p>
+                    <p className={styles.oborotLoading}>{t("Маълумот юкланмокда...")}</p>
                 ) : null}
                 {oborotVisible ? (
                     <div className={styles.box}>
@@ -508,11 +509,11 @@ export const DebitorKreditor = ({ className, data, ...props }: DebitorKreditorPr
                                 <thead>
                                     <tr>
                                         <td></td>
-                                        <td className={styles.totalTd}>Дебет оборот</td>
-                                        <td className={styles.totalTd}>Кредит оборот</td>
+                                        <td className={styles.totalTd}>{t("Дебет оборот")}</td>
+                                        <td className={styles.totalTd}>{t("Кредит оборот")}</td>
                                     </tr>
                                     <tr>
-                                        <td>Курсаткичлар</td>
+                                        <td>{t("Курсаткичлар")}</td>
                                         <td className={styles.totalTd} colSpan={2}></td>
                                     </tr>
                                     {indicators.map((row) => (
@@ -527,7 +528,7 @@ export const DebitorKreditor = ({ className, data, ...props }: DebitorKreditorPr
                                         </Fragment>
                                     ))}
                                     <tr>
-                                        <td>Жами</td>
+                                        <td>{t("Жами")}</td>
                                         <td className={styles.totalTd}>
                                             {numberValue(allDebitOborot)}
                                         </td>

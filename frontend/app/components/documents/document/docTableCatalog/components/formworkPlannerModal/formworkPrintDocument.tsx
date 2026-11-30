@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/app/i18n/t';
 
 import React, { forwardRef } from 'react';
 import { FormworkKind, FORMWORK_KIND_LABELS } from '@/app/interfaces/reference.interface';
@@ -34,23 +35,23 @@ const FormworkPrintDocument = forwardRef<HTMLDivElement, FormworkPrintDocumentPr
     return (
       <div ref={ref} style={{ padding: 20, fontFamily: 'Arial, sans-serif', fontSize: 12, color: '#000' }}>
         <h2 style={{ textAlign: 'center', margin: '0 0 6px', fontSize: 16 }}>
-          Опалубка жойлашуви схемаси
+          {t("Опалубка жойлашуви схемаси")}
         </h2>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
           <div>
             {clientName ? (
               <div>
-                Буюртмачи: <b>{clientName}</b>
+                {t("Буюртмачи:")} <b>{clientName}</b>
               </div>
             ) : null}
-            {documentId ? <div>Ҳужжат № {documentId}</div> : null}
+            {documentId ? <div>{t("Ҳужжат №")} {documentId}</div> : null}
           </div>
           <div style={{ textAlign: 'right' }}>
             {documentDate ? <div>{formatDisplayDateTime(documentDate)}</div> : null}
             <div>
-              Лента: {layout.stripWidth} мм · Баландлик: {layout.foundationHeight} мм
+              {t("Лента:")} {layout.stripWidth} {t("мм · Баландлик:")} {layout.foundationHeight} {t("мм")}
             </div>
-            <div>Яруслар: {result.tiers.join(' + ')} мм</div>
+            <div>{t("Яруслар:")} {result.tiers.join(' + ')} {t("мм")}</div>
           </div>
         </div>
 
@@ -58,7 +59,7 @@ const FormworkPrintDocument = forwardRef<HTMLDivElement, FormworkPrintDocumentPr
           <div key={tier} style={{ pageBreakInside: 'avoid', marginBottom: 10 }}>
             {result.tiers.length > 1 && (
               <div style={{ fontWeight: 600, margin: '6px 0 2px' }}>
-                Ярус {tier + 1} — {h} мм
+                {t("Ярус")} {tier + 1} — {h} {t("мм")}
               </div>
             )}
             <FormworkLayoutScheme
@@ -78,12 +79,12 @@ const FormworkPrintDocument = forwardRef<HTMLDivElement, FormworkPrintDocumentPr
           <thead>
             <tr>
               <th style={cell}>№</th>
-              <th style={cell}>Тури</th>
-              <th style={cell}>Номи</th>
-              <th style={cell}>Ўлчам</th>
-              <th style={cellRight}>Керак</th>
-              {result.stockKnown && <th style={cellRight}>Берилади</th>}
-              {result.stockKnown && <th style={cellRight}>Етишмайди</th>}
+              <th style={cell}>{t("Тури")}</th>
+              <th style={cell}>{t("Номи")}</th>
+              <th style={cell}>{t("Ўлчам")}</th>
+              <th style={cellRight}>{t("Керак")}</th>
+              {result.stockKnown && <th style={cellRight}>{t("Берилади")}</th>}
+              {result.stockKnown && <th style={cellRight}>{t("Етишмайди")}</th>}
             </tr>
           </thead>
           <tbody>
@@ -107,7 +108,7 @@ const FormworkPrintDocument = forwardRef<HTMLDivElement, FormworkPrintDocumentPr
 
         {shortage.length > 0 && (
           <div style={{ marginTop: 10, border: '1px solid #b91c1c', padding: 8 }}>
-            <b style={{ color: '#b91c1c' }}>Складда етишмайди:</b>{' '}
+            <b style={{ color: '#b91c1c' }}>{t("Складда етишмайди:")}</b>{' '}
             {shortage.map((r) => `${r.name}${r.size ? ` (${r.size})` : ''} — ${fmt(r.shortage)} дона`).join('; ')}
           </div>
         )}
@@ -121,11 +122,11 @@ const FormworkPrintDocument = forwardRef<HTMLDivElement, FormworkPrintDocumentPr
         )}
 
         <div style={{ display: 'flex', gap: 24, marginTop: 8, fontSize: 11 }}>
-          <span>Ташқи контур: {(result.totals.outerLength / 1000).toFixed(2)} м</span>
-          <span>Ички контур: {(result.totals.holeLength / 1000).toFixed(2)} м</span>
-          <span>Щитлар: {result.totals.panels}</span>
+          <span>{t("Ташқи контур:")} {(result.totals.outerLength / 1000).toFixed(2)} {t("м")}</span>
+          <span>{t("Ички контур:")} {(result.totals.holeLength / 1000).toFixed(2)} {t("м")}</span>
+          <span>{t("Щитлар:")} {result.totals.panels}</span>
           <span>
-            Бурчаклар: {result.totals.cornersOuter} ташқи / {result.totals.cornersInner} ички
+            {t("Бурчаклар:")} {result.totals.cornersOuter} {t("ташқи /")} {result.totals.cornersInner} {t("ички")}
           </span>
         </div>
       </div>
