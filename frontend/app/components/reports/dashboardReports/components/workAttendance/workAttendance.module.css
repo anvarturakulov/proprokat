@@ -1,0 +1,151 @@
+.container {
+  margin-top: 12px;
+}
+
+.title {
+  margin: 20px 0 8px;
+  font-weight: 600;
+  background: #2563eb;
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  font-size: 16px;
+  box-shadow: 8px 8px 8px 0 rgba(34, 60, 80, 0.13);
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.search {
+  min-width: 220px;
+  flex: 1 1 220px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.table th,
+.table td {
+  border: 0.5px solid #e2e8f0;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.table thead th {
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  background: #f8fafc;
+}
+
+.nameCol {
+  text-align: left;
+}
+
+.numCol {
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.hoursBtn {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #1d4ed8;
+  cursor: pointer;
+  text-decoration: underline;
+  font-variant-numeric: tabular-nums;
+}
+
+.hoursBtn:hover {
+  color: #1e40af;
+}
+
+.detailsCell {
+  background: #f8fafc;
+  padding: 8px 12px 12px;
+}
+
+.innerTable {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.innerTable th,
+.innerTable td {
+  border: 1px solid #e2e8f0;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.innerTable thead th {
+  background: #eef2ff;
+  font-weight: 600;
+  text-align: center;
+}
+
+.docLink {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #1d4ed8;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.docLink:hover {
+  color: #1e40af;
+}
+
+.footer td {
+  font-weight: 700;
+  background: #f8fafc;
+}
+
+.empty {
+  padding: 16px;
+  color: #64748b;
+}
+
+@media print {
+  .toolbar {
+    display: none !important;
+  }
+
+  .hoursBtn,
+  .docLink {
+    color: inherit;
+    text-decoration: none;
+  }
+}
