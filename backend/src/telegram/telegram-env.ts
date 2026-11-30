@@ -51,10 +51,17 @@ export function isGlobalPollingEnabled(): boolean {
   return process.env.TELEGRAM_POLLING !== "false";
 }
 
-/** Боты с входящими сообщениями (handlers + polling). */
+/**
+ * Боты с входящими сообщениями (handlers + polling).
+ * dashboard_auth общий с другими проектами: слушает его один процесс,
+ * этот бэкенд по умолчанию только отправляет код.
+ */
 export function isBotPollingEnabled(botId: TelegramBotId): boolean {
   if (!isGlobalPollingEnabled()) return false;
   if (botId === TelegramBotId.BACKUP) return false;
+  if (botId === TelegramBotId.DASHBOARD_AUTH) {
+    return process.env.TELEGRAM_DASHBOARD_AUTH_POLLING === "true";
+  }
   return Boolean(getBotToken(botId));
 }
 

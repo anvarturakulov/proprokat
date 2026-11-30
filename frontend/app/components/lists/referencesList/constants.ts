@@ -10,6 +10,9 @@ export const TMZ_LIST_SHOW_MANUFACTURE = false;
 /** Код организации (для ADMINGLOBAL) */
 export const TMZ_LIST_SHOW_ENTERPRISE_CODE = true;
 export const TMZ_LIST_SHOW_COMMENT = true;
+export const TMZ_LIST_SHOW_DEALER = false;
+export const TMZ_LIST_SHOW_RETAIL = false;
+export const TMZ_LIST_SHOW_TRANSFER = false;
 
 const TMZ_LIST_COLUMNS_ALL = [
   { column: 'Қисқа ном', field: 'shortName', show: TMZ_LIST_SHOW_SHORT_NAME },
@@ -18,9 +21,9 @@ const TMZ_LIST_COLUMNS_ALL = [
   { column: 'Ишлаб чиқарувчи', field: 'manufacture', show: TMZ_LIST_SHOW_MANUFACTURE },
   { column: 'ТМБ тури', field: 'typeTMZ', show: true },
   { column: 'Ул. бир.', field: 'unit', show: true },
-  { column: 'Диллер', field: 'firstPrice', show: true },
-  { column: 'Чакана', field: 'secondPrice', show: true },
-  { column: 'Перечисление', field: 'thirdPrice', show: true },
+  { column: 'Диллер', field: 'firstPrice', show: TMZ_LIST_SHOW_DEALER },
+  { column: 'Чакана', field: 'secondPrice', show: TMZ_LIST_SHOW_RETAIL },
+  { column: 'Перечисление', field: 'thirdPrice', show: TMZ_LIST_SHOW_TRANSFER },
 ] as const;
 
 export const REFERENCE_TYPE_CONFIG = {
