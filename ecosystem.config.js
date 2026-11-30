@@ -2,7 +2,8 @@ module.exports = {
   apps: [
     {
       name: "proprokat-b",
-      script: "dist/src/main.js",
+      script: "dist/main.js",
+      node_args: "-r ./register-paths.js",
       cwd: "/home/nozima/od/proprokat/backend",
       interpreter: "/home/nozima/.nvm/versions/node/v20.19.6/bin/node",
       watch: false,
@@ -10,6 +11,7 @@ module.exports = {
         NODE_ENV: "production",
         // Bind backend only to localhost (nginx proxies to it)
         HOST: "127.0.0.1",
+        PORT: 7001,
       },
       // Добавляем настройки для лучшей стабильности
       max_memory_restart: "1G",
@@ -31,7 +33,7 @@ module.exports = {
       name: "proprokat-f",
       script: "node_modules/.bin/next", // Прямой запуск Next.js
       // Bind Next.js only to localhost (nginx proxies to it)
-      args: "start -H 127.0.0.1 -p 3004",
+      args: "start -H 127.0.0.1 -p 3001",
       interpreter: "/home/nozima/.nvm/versions/node/v20.19.6/bin/node",
       cwd: "/home/nozima/od/proprokat/frontend",
       watch: false,
