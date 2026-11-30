@@ -25,7 +25,7 @@
 .title {
     font-size: 15px;
     text-align: left;
-    color: #1e293b;
+    color: var(--text);
     font-weight: 500;
 }
 
@@ -41,16 +41,16 @@
 }
 
 .tableHeader {
-    background-color: #f0f4f8;
+    background-color: var(--surface-muted);
     border: 0.5px solid var(--border-color-light);
     padding: 8px 10px;
     text-align: center;
     font-weight: 600;
-    color: #334155;
+    color: var(--text-muted);
 }
 
 .tableHeader:hover {
-    background-color: #e2eaf2 !important;
+    background-color: var(--surface-hover) !important;
 }
 
 .tableRow {
@@ -58,11 +58,11 @@
 }
 
 .tableRow:nth-child(even) {
-    background-color: #fafafa;
+    background-color: var(--surface);
 }
 
 .tableRow:hover {
-    background-color: #f1f5f9;
+    background-color: var(--surface-muted);
 }
 
 .clickableRow {
@@ -70,7 +70,7 @@
 }
 
 .clickableRow:hover {
-    background-color: #f1f5f9;
+    background-color: var(--surface-muted);
 }
 
 .tableCell {
@@ -89,7 +89,7 @@ tr th.total {
 .sumBox .row {
     font-size: 16px;
     font-weight: 500;
-    color: #334155;
+    color: var(--text-muted);
 }
 
 .description {
@@ -121,7 +121,7 @@ tr th.total {
 }
 
 .totalRow {
-    background-color: #e8f4f8 !important;
+    background-color: var(--surface-muted) !important;
     font-weight: 700;
     border-top: 2px solid var(--border-color-light);
 }

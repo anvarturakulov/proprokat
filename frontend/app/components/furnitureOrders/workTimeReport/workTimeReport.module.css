@@ -63,7 +63,7 @@
 }
 
 .summaryCard {
-    background: var(--surface-elevated, #f8fafc);
+    background: var(--surface-elevated, var(--surface));
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 12px 16px;
@@ -114,14 +114,14 @@
 }
 
 .table th {
-    background: var(--surface-elevated, #f8fafc);
+    background: var(--surface-elevated, var(--surface));
     font-weight: 600;
     position: sticky;
     top: 0;
 }
 
 .orderRow {
-    background: #f0f9ff;
+    background: var(--surface-muted);
     cursor: pointer;
 }
 

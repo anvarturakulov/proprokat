@@ -52,8 +52,8 @@
     justify-content: space-between;
     margin-bottom: 20px;
     align-items: center;
-    border-bottom: 1px dotted #000;
-    border-top: 1px dotted #000;
+    border-bottom: 1px dotted var(--border-color-light);
+    border-top: 1px dotted var(--border-color-light);
     padding: 10px 0px;
     user-select: none;
 }
@@ -70,7 +70,7 @@
 
 .menu:hover{
     padding: 20px 10px;
-    background: #F5F5F5;
+    background: var(--surface-muted);
     width: 15%;
     height: 100%;
     overflow-y: auto;

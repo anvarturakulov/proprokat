@@ -10,7 +10,7 @@
 }
 
 .modal {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface) 100%);
   border-radius: 12px;
   width: min(980px, calc(100vw - 1.5rem));
   max-height: min(88vh, 720px);
@@ -36,13 +36,13 @@
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .subtitle {
   margin: 0.25rem 0 0;
   font-size: 0.85rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .closeBtn {
@@ -51,12 +51,12 @@
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
-  color: #64748b;
+  color: var(--text-muted);
   padding: 0 0.25rem;
 }
 
 .closeBtn:hover {
-  color: #0f172a;
+  color: var(--text);
 }
 
 .body {
@@ -68,7 +68,7 @@
 .empty {
   padding: 1.5rem;
   text-align: center;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .error {
@@ -79,10 +79,10 @@
 .progressTable {
   display: flex;
   flex-direction: column;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   overflow: hidden;
-  background: #fff;
+  background: var(--surface);
 }
 
 .progressHead,
@@ -97,16 +97,16 @@
 
 .progressHead {
   font-weight: 600;
-  color: #334155;
-  border-bottom: 1px solid #cbd5e1;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
-  background: #f1f5f9;
+  background: var(--surface-muted);
   z-index: 1;
 }
 
 .progressRow {
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .progressRow:last-child {
@@ -117,7 +117,7 @@
   font-weight: 700;
   border-top: 1px solid #94a3b8;
   border-bottom: none;
-  background: #f8fafc;
+  background: var(--surface);
 }
 
 .materialName {

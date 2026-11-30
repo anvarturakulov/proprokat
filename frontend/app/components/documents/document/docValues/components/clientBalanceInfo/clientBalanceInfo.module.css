@@ -15,7 +15,7 @@
   cursor: pointer;
   border: 1px solid var(--border-color-light);
   border-radius: 4px;
-  background: #fff;
+  background: var(--surface);
 }
 
 .refreshBtn:disabled {
@@ -43,7 +43,7 @@
 
 .table th {
   font-weight: 600;
-  color: #475569;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -54,6 +54,6 @@
 .rowLabel {
   text-align: left !important;
   font-weight: 500;
-  color: #334155;
+  color: var(--text-muted);
   white-space: normal;
 }

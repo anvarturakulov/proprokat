@@ -16,7 +16,7 @@
 
 .subtitle {
   font-size: 14px;
-  color: #64748b;
+  color: var(--text-muted);
   margin-bottom: 12px;
 }
 
@@ -31,7 +31,7 @@
 .search {
   min-width: 220px;
   flex: 1 1 220px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 7px 10px;
   font-size: 13px;
@@ -45,12 +45,12 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  background: #fff;
+  background: var(--surface);
 }
 
 .table th,
 .table td {
-  border: 0.5px solid #e2e8f0;
+  border: 0.5px solid var(--border-subtle);
   padding: 8px 10px;
   font-size: 14px;
   font-weight: 400;
@@ -60,7 +60,7 @@
   text-align: center;
   font-weight: 600;
   font-size: 13px;
-  background: #f8fafc;
+  background: var(--surface);
 }
 
 .nameCol {
@@ -90,19 +90,19 @@
 }
 
 .detailsCell {
-  background: #f8fafc;
+  background: var(--surface);
   padding: 8px 12px 12px;
 }
 
 .innerTable {
   width: 100%;
   border-collapse: collapse;
-  background: #fff;
+  background: var(--surface);
 }
 
 .innerTable th,
 .innerTable td {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-subtle);
   padding: 6px 8px;
   font-size: 13px;
 }
@@ -130,12 +130,12 @@
 
 .footer td {
   font-weight: 700;
-  background: #f8fafc;
+  background: var(--surface);
 }
 
 .empty {
   padding: 16px;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 @media print {

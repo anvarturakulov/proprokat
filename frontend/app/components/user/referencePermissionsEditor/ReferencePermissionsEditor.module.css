@@ -3,7 +3,7 @@
     padding: 12px;
     border: 1px solid var(--black-300, var(--border-color-light));
     border-radius: 6px;
-    background: #fafafa;
+    background: var(--surface);
 }
 
 .header {
@@ -38,19 +38,19 @@
 .actionBtn {
     padding: 6px 12px;
     font-size: 13px;
-    border: 1px solid #999;
+    border: 1px solid var(--border-color-light);
     border-radius: 4px;
-    background: #fff;
+    background: var(--surface);
     cursor: pointer;
 }
 
 .actionBtn:hover {
-    background: #eee;
+    background: var(--surface-muted);
 }
 
 .hint {
     font-size: 13px;
-    color: #666;
+    color: var(--text-muted);
     font-style: italic;
 }
 
@@ -62,7 +62,7 @@
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
-    background: #fff;
+    background: var(--surface);
 }
 
 .table th,
@@ -102,9 +102,9 @@
 .tmzTabsBox {
     margin-top: 12px;
     padding: 10px;
-    border: 1px dashed #bbb;
+    border: 1px dashed var(--border-color);
     border-radius: 4px;
-    background: #fff;
+    background: var(--surface);
 }
 
 .tmzTabsTitle {

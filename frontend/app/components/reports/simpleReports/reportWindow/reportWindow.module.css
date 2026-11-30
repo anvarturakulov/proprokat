@@ -30,17 +30,17 @@
 
 .table th {
     text-align: center;
-    background-color: #f0f4f8;
-    color: #334155;
+    background-color: var(--surface-muted);
+    color: var(--text-muted);
     font-weight: 600;
 }
 
 .table tr:nth-child(even) {
-    background-color: #fafafa;
+    background-color: var(--surface);
 }
 
 .table tbody tr:hover {
-    background-color: #f1f5f9;
+    background-color: var(--surface-muted);
 }
 
 .table thead,

@@ -33,6 +33,6 @@
   display: inline-block;
   margin: 22px;
   font-weight: 600;
-  border-bottom: 1px solid #000;
+  border-bottom: 1px solid var(--border-color-light);
   padding: 10px;
 }

@@ -1,15 +1,15 @@
 .container {
-    --bg-page: #f8fafc;
-    --bg-card: #ffffff;
-    --bg-order: #f1f5f9;
+    --bg-page: var(--surface);
+    --bg-card: var(--surface);
+    --bg-order: var(--surface-muted);
     --bg-active-dept: #ecfdf5;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
-    --line: #e2e8f0;
+    --text-primary: var(--text);
+    --text-secondary: var(--text-muted);
+    --text-muted: var(--text-muted);
+    --line: var(--border-subtle);
     --line-soft: #dbe7ff;
     --brand: #2563eb;
-    --brand-soft: #eff6ff;
+    --brand-soft: var(--surface-muted);
     --radius: 12px;
     --radius-sm: 8px;
     --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
@@ -113,7 +113,7 @@
 }
 
 .table th {
-    background: #f8fafc;
+    background: var(--surface);
     font-weight: 600;
     font-size: 13px;
     color: var(--text-secondary);
@@ -141,7 +141,7 @@
     position: sticky;
     left: 0;
     z-index: 4;
-    background: #f8fafc;
+    background: var(--surface);
 }
 
 .deptCol {
@@ -149,7 +149,7 @@
     width: 196px;
     text-align: center;
     padding: 8px !important;
-    background: #fafbfc;
+    background: var(--surface);
 }
 
 .deptColActive {
@@ -169,7 +169,7 @@
 }
 
 .orderRow .deptCol {
-    background: #eef2f6;
+    background: var(--surface-muted);
     vertical-align: middle;
     padding: 10px 8px !important;
 }
@@ -323,7 +323,7 @@
 }
 
 .cellWaiting.workCard {
-    background: #f8fafc;
+    background: var(--surface);
     border-color: var(--line);
     opacity: 1;
 }
@@ -419,7 +419,7 @@
     z-index: 20;
     font-size: 11px;
     padding: 6px 8px;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid #bbf7d0;
     border-radius: 6px;
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
@@ -536,8 +536,8 @@
 }
 
 .btnMaterial:hover:not(:disabled) {
-    background: #f8fafc;
-    border-color: #cbd5e1 !important;
+    background: var(--surface);
+    border-color: var(--border-subtle) !important;
 }
 
 .btnAction:disabled {
@@ -656,7 +656,7 @@
     height: 32px;
     border: none;
     border-radius: var(--radius-sm);
-    background: #f1f5f9;
+    background: var(--surface-muted);
     color: var(--text-secondary);
     font-size: 22px;
     line-height: 1;
@@ -668,7 +668,7 @@
 }
 
 .modalCloseBtn:hover {
-    background: #e2e8f0;
+    background: var(--surface-hover);
     color: var(--text-primary);
 }
 
@@ -707,7 +707,7 @@
 }
 
 .btnCancel {
-    background: #f1f5f9;
+    background: var(--surface-muted);
     border: 1px solid var(--line);
     padding: 10px 18px;
     border-radius: var(--radius-sm);
@@ -802,7 +802,7 @@
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     padding: 8px 10px;
-    background: #f8fafc;
+    background: var(--surface);
 }
 
 .workerRemoveBtn {
@@ -833,7 +833,7 @@
 
 .docItem {
     padding: 10px 0;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .docItem:last-child {
@@ -860,7 +860,7 @@
     font-weight: 600;
     padding: 2px 6px;
     border-radius: 4px;
-    background: #f1f5f9;
+    background: var(--surface-muted);
     color: var(--text-secondary);
 }
 
@@ -899,7 +899,7 @@
     gap: 10px;
     margin-bottom: 12px;
     padding: 10px 12px;
-    background: #f8fafc;
+    background: var(--surface);
     border-radius: var(--radius-sm);
     border: 1px solid var(--line);
 }
@@ -1017,8 +1017,8 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 1px dashed #cbd5e1;
-    background: #f8fafc;
+    border: 1px dashed var(--border-subtle);
+    background: var(--surface);
     cursor: pointer;
     font-size: 18px;
     color: var(--text-muted);
@@ -1039,7 +1039,7 @@
     padding: 10px 14px;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
-    background: #f1f5f9;
+    background: var(--surface-muted);
     color: var(--text-secondary);
     font-size: 18px;
     font-weight: 600;

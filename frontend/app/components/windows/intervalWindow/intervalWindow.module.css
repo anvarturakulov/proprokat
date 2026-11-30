@@ -16,9 +16,9 @@
   width: 350px;
   max-width: 100%;
   position: relative;
-  background: #fff;
+  background: var(--surface);
   padding: 20px;
-  border: 1px solid #000;
+  border: 1px solid var(--border-color-light);
   text-align: center;
 }
 

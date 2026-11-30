@@ -11,7 +11,7 @@
     width: 100%;
     border: var(--border-width) solid var(--border-color-light);
     border-radius: var(--border-radius-field);
-    background-color: #fff;
+    background-color: var(--surface);
     /* color: red; */
 }
 
@@ -24,7 +24,7 @@
     width: 100%;
     border: var(--border-width) solid var(--border-color-light);
     border-radius: var(--border-radius-field);
-    background-color: #fff;
+    background-color: var(--surface);
     /* color: red; */
 }
 

@@ -173,7 +173,7 @@ const InfoSection = memo<InfoSectionProps>(({
   return (
     <div className={styles.infoBox}>
       {1 && (
-        <div style={{ marginBottom: '10px', padding: '8px', background: '#f0f0f0', borderRadius: '4px', fontSize: '14px' }}>
+        <div style={{ marginBottom: '10px', padding: '8px', background: 'var(--surface-muted)', borderRadius: '4px', fontSize: '14px' }}>
           <strong>{t("Корхона:")}</strong> {userEnterpriseName || documentEnterpriseName}
         </div>
       )}

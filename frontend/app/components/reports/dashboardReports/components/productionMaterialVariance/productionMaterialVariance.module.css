@@ -31,7 +31,7 @@
 .table {
     width: 100%;
     border-collapse: collapse;
-    background: #fff;
+    background: var(--surface);
 }
 
 .table thead {
@@ -61,7 +61,7 @@
 }
 
 .table tbody tr:hover {
-    background-color: #f5f5f5;
+    background-color: var(--surface-muted);
 }
 
 .table td {
@@ -90,10 +90,10 @@
 .emptyMessage {
     padding: 40px 20px;
     text-align: center;
-    color: #999;
+    color: var(--text-muted);
     font-size: 16px;
     font-style: italic;
-    background: #f9f9f9;
+    background: var(--surface);
     border-radius: 5px;
     margin: 20px 0;
 }

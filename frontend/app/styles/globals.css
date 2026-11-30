@@ -10,12 +10,17 @@ body {
     overflow-x: hidden;
 }
 
+html {
+    background: var(--surface);
+    color-scheme: light;
+}
+
 body {
     padding: 0;
     margin: 0;
-    color: var(--black);
+    color: var(--text);
     font-family: var(--font-family);
-    background: #fff;
+    background: var(--surface);
     font-size: 16px;
     line-height: 20px;
 }
@@ -29,6 +34,17 @@ li{
     list-style-type: none;
 }
 
+input,
+textarea,
+select {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+::placeholder {
+    color: var(--text-muted);
+}
+
 :root {
     --black-300: #D4D4D4;
     --black-600: #525252;
@@ -38,18 +54,71 @@ li{
     --primary: #2563EB;
     --primary-hover: #3c239e;
 
+    --bg: #E5E7EB;
+    --surface: #ffffff;
+    --surface-muted: #f3f4f6;
+    --surface-hover: #e5e7eb;
+    --text: #171717;
+    --text-muted: #64748b;
+    --text-inverse: #ffffff;
+
     --border-width: 1.5px;
     --border-width-divider: 1px;
     --border-color: #b0b0b0;
     /* --border-color-light: #d1d5db; */
     --border-color-light: #433636;
     --border-color-table: #c4c4c4;
+    --border-subtle: #e2e8f0;
     --border-color-focus: var(--primary);
     --border-radius-field: 6px;
 }
 
-/* Глобальные стили для печати */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    background: #0a0a0a;
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface-muted: #1f1f1f;
+    --surface-hover: #2a2a2a;
+    --text: #f5f5f5;
+    --text-muted: #a3a3a3;
+    --text-inverse: #ffffff;
+    --border-color: #3f3f3f;
+    --border-color-light: #3f3f3f;
+    --border-color-table: #3f3f3f;
+    --border-subtle: #3f3f3f;
+    --black-300: #404040;
+    --black-600: #a3a3a3;
+    --black-800: #f5f5f5;
+}
+
+html[data-theme="dark"] body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Глобальные стили для печати. Бумага остаётся светлой в любой теме. */
 @media print {
+    html,
+    html[data-theme="dark"] {
+        color-scheme: light !important;
+        background: #fff !important;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-muted: #f5f5f5;
+        --surface-hover: #eeeeee;
+        --text: #171717;
+        --text-muted: #525252;
+        --text-inverse: #ffffff;
+        --border-color: #b0b0b0;
+        --border-color-light: #433636;
+        --border-color-table: #c4c4c4;
+        --border-subtle: #cccccc;
+        --black-300: #D4D4D4;
+        --black-600: #525252;
+        --black-800: #262626;
+    }
+
     * {
         font-size: 12px !important;
         line-height: 1.2 !important;
@@ -60,6 +129,8 @@ li{
         line-height: 1.2 !important;
         margin: 0;
         padding: 10px;
+        background: #fff !important;
+        color: #171717 !important;
     }
     
     /* Уменьшаем отступы для всех элементов */

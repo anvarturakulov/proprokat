@@ -12,7 +12,7 @@
 
 .dialog {
     width: min(440px, 100%);
-    background: #fff;
+    background: var(--surface);
     border-radius: 18px;
     box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
     border: 1px solid #fecaca;
@@ -25,7 +25,7 @@
     justify-content: space-between;
     gap: 12px;
     padding: 18px 18px 14px;
-    background: linear-gradient(180deg, #fef2f2 0%, #fff 100%);
+    background: linear-gradient(180deg, #fef2f2 0%, var(--surface) 100%);
     border-bottom: 1px solid #fecaca;
 }
 
@@ -63,8 +63,8 @@
     height: 36px;
     border: none;
     border-radius: 10px;
-    background: #fff;
-    color: #64748b;
+    background: var(--surface);
+    color: var(--text-muted);
     font-size: 22px;
     line-height: 1;
     cursor: pointer;
@@ -72,8 +72,8 @@
 }
 
 .closeBtn:hover {
-    background: #f8fafc;
-    color: #0f172a;
+    background: var(--surface);
+    color: var(--text);
 }
 
 .body {
@@ -87,7 +87,7 @@
     margin: 0;
     font-size: 14px;
     line-height: 1.45;
-    color: #475569;
+    color: var(--text-muted);
 }
 
 .optionsList {

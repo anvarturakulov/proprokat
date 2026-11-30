@@ -9,8 +9,8 @@ export default function NotFound() {
       flexDirection: 'column',
       fontFamily: 'Arial, sans-serif'
     }}>
-      <h1 style={{ fontSize: '72px', margin: '0', color: '#333' }}>404</h1>
-      <p style={{ fontSize: '18px', color: '#666', marginTop: '10px' }}>{t("Страница не найдена")}</p>
+      <h1 style={{ fontSize: '72px', margin: '0', color: 'var(--text)' }}>404</h1>
+      <p style={{ fontSize: '18px', color: 'var(--text-muted)', marginTop: '10px' }}>{t("Страница не найдена")}</p>
     </div>
   );
 }

@@ -9,8 +9,10 @@ import { PereodicsListWindow } from './components/windows/pereodicsListWindow/pe
 import { APP_LOCALE } from './config/locale'
 import { LANG_STORAGE_KEY } from './i18n/language'
 import { theme } from './theme/theme'
+import { THEME_STORAGE_KEY } from './theme/colorScheme'
+import { ThemeProvider } from './theme/ThemeProvider'
 
-const langBootScript = `try{var l=localStorage.getItem(${JSON.stringify(LANG_STORAGE_KEY)});if(l==="ru"||l==="uz"){window.__KORD_LANG=l;}}catch(e){}`
+const bootScript = `try{var l=localStorage.getItem(${JSON.stringify(LANG_STORAGE_KEY)});if(l==="ru"||l==="uz"){window.__KORD_LANG=l;}}catch(e){}try{var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}}catch(e){}`
 
 const roboto = Roboto({ subsets: ['cyrillic', 'latin'], weight: ['300', '400', '500', '700'] })
 
@@ -30,18 +32,22 @@ export default function RootLayout({
     ['--header-text' as any]: theme.headerText,
   } as React.CSSProperties
   return (
-    <html lang={APP_LOCALE}>
+    <html lang={APP_LOCALE} suppressHydrationWarning>
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        </head>
         <body className={roboto.className} style={cssVars}>
-          <script dangerouslySetInnerHTML={{ __html: langBootScript }} />
-          <LanguageProvider>
-            <AppProvider>
-              <WebSocketProvider>
-                {children}
-                <InlineReferenceModal />
-                <PereodicsListWindow />
-              </WebSocketProvider>
-            </AppProvider>
-          </LanguageProvider>
+          <ThemeProvider>
+            <LanguageProvider>
+              <AppProvider>
+                <WebSocketProvider>
+                  {children}
+                  <InlineReferenceModal />
+                  <PereodicsListWindow />
+                </WebSocketProvider>
+              </AppProvider>
+            </LanguageProvider>
+          </ThemeProvider>
         </body>
     </html>
   )

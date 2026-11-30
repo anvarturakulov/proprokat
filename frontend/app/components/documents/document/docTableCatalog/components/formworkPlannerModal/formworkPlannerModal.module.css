@@ -10,7 +10,7 @@
 }
 
 .dialog {
-    background: #fff;
+    background: var(--surface);
     border-radius: 10px;
     width: min(1480px, 100%);
     height: min(92vh, 980px);
@@ -37,7 +37,7 @@
 .subtitle {
     margin: 2px 0 0;
     font-size: 12px;
-    color: #666;
+    color: var(--text-muted);
 }
 
 .body {
@@ -77,7 +77,7 @@
     flex-direction: column;
     gap: 4px;
     font-size: 12px;
-    color: #475569;
+    color: var(--text-muted);
 }
 
 .paramField input {
@@ -109,7 +109,7 @@
     flex-wrap: wrap;
     gap: 6px 14px;
     padding: 6px 8px;
-    background: #f8fafc;
+    background: var(--surface);
     border-bottom: 1px solid var(--border-color-light);
     align-items: center;
 }
@@ -123,14 +123,14 @@
 
 .toolLabel {
     font-size: 12px;
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 .toolBtn {
     padding: 5px 10px;
     border-radius: 5px;
     border: 1px solid var(--border-color-light);
-    background: #fff;
+    background: var(--surface);
     cursor: pointer;
     font-size: 12px;
     white-space: nowrap;
@@ -165,7 +165,7 @@
     flex: 1;
     width: 100%;
     min-height: 320px;
-    background: #fff;
+    background: var(--surface);
     cursor: grab;
     user-select: none;
     touch-action: none;
@@ -181,11 +181,11 @@
 
 .concrete {
     fill: rgba(148, 163, 184, 0.28);
-    stroke: #64748b;
+    stroke: var(--text-muted);
 }
 
 .axis {
-    stroke: #0f172a;
+    stroke: var(--text);
     stroke-linecap: round;
 }
 
@@ -200,13 +200,13 @@
 
 .vertex {
     fill: #fff;
-    stroke: #0f172a;
+    stroke: var(--text);
     stroke-width: 1px;
     vector-effect: non-scaling-stroke;
 }
 
 .dimLabel {
-    fill: #334155;
+    fill: var(--text-muted);
     cursor: pointer;
     font-weight: 600;
     paint-order: stroke;
@@ -248,13 +248,13 @@
     gap: 6px 16px;
     align-items: center;
     padding: 6px 10px;
-    background: #f8fafc;
+    background: var(--surface);
     border-top: 1px solid var(--border-color-light);
     font-size: 12px;
 }
 
 .hint {
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 .lengthEditor {
@@ -275,7 +275,7 @@
     margin: 0 0 8px;
     font-size: 13px;
     font-weight: 600;
-    color: #334155;
+    color: var(--text-muted);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -287,11 +287,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px 12px;
     font-size: 12px;
-    color: #475569;
+    color: var(--text-muted);
 }
 
 .totals b {
-    color: #0f172a;
+    color: var(--text);
 }
 
 .table {
@@ -303,8 +303,8 @@
 .table th {
     text-align: left;
     padding: 6px 6px;
-    background: #f1f5f9;
-    color: #475569;
+    background: var(--surface-muted);
+    color: var(--text-muted);
     font-weight: 600;
     border-bottom: 1px solid var(--border-color-light);
     white-space: nowrap;
@@ -323,9 +323,9 @@
 }
 
 .groupRow td {
-    background: #f8fafc;
+    background: var(--surface);
     font-weight: 600;
-    color: #334155;
+    color: var(--text-muted);
 }
 
 .shortCell {
@@ -354,7 +354,7 @@
 }
 
 .empty {
-    color: #888;
+    color: var(--text-muted);
     font-size: 13px;
     padding: 16px;
     text-align: center;
@@ -369,7 +369,7 @@
     padding: 3px 9px;
     border-radius: 4px;
     border: 1px solid var(--border-color-light);
-    background: #fff;
+    background: var(--surface);
     font-size: 12px;
     cursor: pointer;
 }
@@ -400,7 +400,7 @@
     padding: 8px 16px;
     border-radius: 6px;
     border: 1px solid var(--border-color-light);
-    background: #fff;
+    background: var(--surface);
     cursor: pointer;
     font-size: 14px;
 }

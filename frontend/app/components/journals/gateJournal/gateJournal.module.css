@@ -21,7 +21,7 @@
 }
 
 .table tr:nth-child(even) {
-    background-color: #f5f5f5;
+    background-color: var(--surface-muted);
     
 }
 
@@ -46,7 +46,7 @@
     position: sticky;
     top: 0;
     z-index: 2;
-    background: #f0f0f0;
+    background: var(--surface-muted);
     box-shadow: 0 1px 0 #e6e6e6;
 }
 
@@ -137,7 +137,7 @@
 .open {
     border-bottom: 6px solid yellow;
     /* background-color: yellow; */
-    color: #000;
+    color: var(--text);
     font-weight: 300;
     text-decoration: wavy;
 }
@@ -317,7 +317,7 @@
 }
 
 .sortable:hover {
-    background-color: #f0f0f0;
+    background-color: var(--surface-muted);
 }
 
 .sortIndicator {

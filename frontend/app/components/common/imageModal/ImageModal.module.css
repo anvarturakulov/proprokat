@@ -22,7 +22,7 @@
 }
 
 .modal {
-  background: white;
+  background: var(--surface);
   border-radius: 12px;
   max-width: 90vw;
   max-height: 90vh;
@@ -59,14 +59,14 @@
 
 .counter {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
 .title {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--text);
   margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -78,7 +78,7 @@
   border: none;
   font-size: 1.5rem;
   cursor: pointer;
-  color: #6b7280;
+  color: var(--text-muted);
   padding: 4px;
   border-radius: 4px;
   transition: all 0.2s;
@@ -90,8 +90,8 @@
 }
 
 .closeButton:hover {
-  background: #f3f4f6;
-  color: #374151;
+  background: var(--surface-muted);
+  color: var(--text-muted);
 }
 
 .imageContainer {

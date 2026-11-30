@@ -12,7 +12,7 @@
 }
 
 .modal {
-  background: white;
+  background: var(--surface);
   border-radius: 8px;
   width: 90%;
   max-width: 1200px;
@@ -33,7 +33,7 @@
 .header h2 {
   margin: 0;
   font-size: 1.5rem;
-  color: #333;
+  color: var(--text);
 }
 
 .closeButton {
@@ -41,7 +41,7 @@
   border: none;
   font-size: 24px;
   cursor: pointer;
-  color: #666;
+  color: var(--text-muted);
   padding: 0;
   width: 30px;
   height: 30px;
@@ -52,8 +52,8 @@
 }
 
 .closeButton:hover {
-  background-color: #f0f0f0;
-  color: #333;
+  background-color: var(--surface-muted);
+  color: var(--text);
 }
 
 .content {
@@ -66,7 +66,7 @@
 .error {
   text-align: center;
   padding: 40px 20px;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .error {
@@ -90,7 +90,7 @@
 .summary {
   margin-bottom: 20px;
   padding: 15px;
-  background-color: #f8f9fa;
+  background-color: var(--surface);
   border-radius: 6px;
   border: 1px solid var(--border-color-light);
 }
@@ -103,7 +103,7 @@
 
 .summaryLabel {
   font-weight: 600;
-  color: #333;
+  color: var(--text);
   font-size: 16px;
 }
 
@@ -138,13 +138,13 @@
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
-  color: #666;
+  color: var(--text-muted);
   transition: all 0.2s;
 }
 
 .tab:hover {
   color: #007bff;
-  background-color: #f8f9fa;
+  background-color: var(--surface);
 }
 
 .activeTab {
@@ -165,7 +165,7 @@
 }
 
 .table thead {
-  background-color: #f8f9fa;
+  background-color: var(--surface);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -175,19 +175,19 @@
   padding: 12px;
   text-align: left;
   font-weight: 600;
-  color: #333;
-  border-bottom: 2px solid #dee2e6;
+  color: var(--text);
+  border-bottom: 2px solid var(--border-subtle);
   white-space: nowrap;
 }
 
 .table td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--border-color-light);
-  color: #555;
+  color: var(--text-muted);
 }
 
 .table tbody tr:hover {
-  background-color: #f8f9fa;
+  background-color: var(--surface);
 }
 
 .table tbody tr:last-child td {
@@ -201,29 +201,29 @@
 
 .priceSourceCell {
   font-size: 12px;
-  color: #666;
+  color: var(--text-muted);
   font-style: italic;
 }
 
 .emptyCell {
   text-align: center;
   padding: 40px;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .table tfoot {
-  background-color: #f8f9fa;
+  background-color: var(--surface);
   font-weight: 600;
 }
 
 .table tfoot td {
   padding: 12px;
-  border-top: 2px solid #dee2e6;
+  border-top: 2px solid var(--border-subtle);
 }
 
 .footerLabel {
   text-align: right;
-  color: #333;
+  color: var(--text);
 }
 
 .footerTotal {
@@ -277,7 +277,7 @@
   justify-content: flex-end;
   padding: 20px;
   border-top: 1px solid var(--border-color-light);
-  background-color: #f8f9fa;
+  background-color: var(--surface);
 }
 
 .closeBtn {
@@ -321,7 +321,7 @@
   
   .activeTab {
     border-left-color: #007bff;
-    border-bottom-color: #e0e0e0;
+    border-bottom-color: var(--border-subtle);
   }
 }
 

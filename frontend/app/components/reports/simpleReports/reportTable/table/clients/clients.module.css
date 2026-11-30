@@ -28,22 +28,22 @@
 
 .table thead th,
 .table thead td {
-    background: #f0f4f8;
-    color: #334155;
+    background: var(--surface-muted);
+    color: var(--text-muted);
     font-weight: 600;
     text-align: center;
 }
 
 .table tbody tr:nth-child(even) {
-    background: #fafafa;
+    background: var(--surface);
 }
 
 .table tbody tr:hover {
-    background: #f1f5f9;
+    background: var(--surface-muted);
 }
 
 .table td span {
-    color: #475569;
+    color: var(--text-muted);
     border-bottom: none;
     font-size: 12px;
 }
@@ -55,7 +55,7 @@
 .table .totalTd,
 .table .totalTh {
     font-weight: 600;
-    background: #e8f4f8;
+    background: var(--surface-muted);
     text-align: center;
     font-variant-numeric: tabular-nums;
 }
@@ -65,7 +65,7 @@
 }
 
 .noData {
-    color: #64748b;
+    color: var(--text-muted);
     padding: 24px 20px;
     text-align: center;
     font-size: 14px;
@@ -74,17 +74,17 @@
 .loading {
     padding: 24px 20px;
     text-align: center;
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 .dimensions {
     margin-top: 10px;
     font-style: italic;
-    color: #64748b;
+    color: var(--text-muted);
     font-size: 13px;
 }
 
 .totalRow {
     font-weight: 600;
-    background-color: #e8f4f8 !important;
+    background-color: var(--surface-muted) !important;
 }

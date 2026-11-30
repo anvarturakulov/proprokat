@@ -5,7 +5,7 @@
     line-height: 16px;
     width: 100%;
     border: 0.6px dotted blue;
-    background-color: #fff;
+    background-color: var(--surface);
     padding: 10px 20px;
     margin-bottom: 20px;
 }

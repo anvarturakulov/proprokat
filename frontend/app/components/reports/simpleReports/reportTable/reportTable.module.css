@@ -10,14 +10,14 @@
     margin-bottom: 6px;
     font-size: 14px;
     line-height: 1.5;
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 .titleBox {
     position: relative;
     margin-bottom: 24px;
     padding: 20px 48px 20px 24px;
-    background: #fafbfc;
+    background: var(--surface);
     border: 1px solid var(--border-color-light);
     border-radius: 10px;
 }
@@ -37,13 +37,13 @@
 
 .titleBox span {
     font-weight: 500;
-    color: #475569;
+    color: var(--text-muted);
 }
 
 .title {
     font-size: 20px;
     font-weight: 600;
-    color: #1e293b;
+    color: var(--text);
     margin-bottom: 4px !important;
 }
 
@@ -51,12 +51,12 @@
     font-size: 15px;
     text-align: center;
     font-weight: 500;
-    color: #334155;
+    color: var(--text-muted);
 }
 
 .metaLine {
     font-size: 13px;
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 .button {
@@ -85,7 +85,7 @@
 
 .ico:hover {
     fill: #1d4ed8;
-    background-color: #eff6ff;
+    background-color: var(--surface-muted);
 }
 
 /* Стили для печати */

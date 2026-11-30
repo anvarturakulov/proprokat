@@ -1,10 +1,16 @@
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
 .container{
   width: min(100%, 420px);
   margin: 44px auto 20px;
   padding: 16px 12px;
   border-radius: 20px;
-  border: 1px solid #dbe7ff;
-  background: #fff;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
   box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
 }
 
@@ -41,8 +47,8 @@
 }
 
 .button:disabled{
-  background-color: #e2e8f0;
-  color: #64748b;
+  background-color: var(--surface-hover);
+  color: var(--text-muted);
 }
 
 .authBlock {
@@ -56,7 +62,7 @@
 
 .otpHint {
   margin: 0 0 8px;
-  color: #334155;
+  color: var(--text-muted);
   font-size: 14px;
   line-height: 1.4;
 }
@@ -69,13 +75,13 @@
   min-height: 46px;
   width: 100%;
   text-align: center;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
   font-size: 15px;
   cursor: pointer;
-  color: #1e293b;
+  color: var(--text);
   font-weight: 600;
-  background-color: #f8fafc;
+  background-color: var(--surface);
   margin-top: 10px;
 }
 

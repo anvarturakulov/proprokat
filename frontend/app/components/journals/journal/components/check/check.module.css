@@ -4,7 +4,7 @@
   align-items: center;
   gap: 20px;
   padding: 20px;
-  background: #f8f9fa;
+  background: var(--surface);
   border-radius: 8px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
@@ -48,8 +48,8 @@
 .invoice {
   width: 100%;
   max-width: 800px;
-  background: white;
-  border: 2px solid #333;
+  background: var(--surface);
+  border: 2px solid var(--border-color-light);
   padding: 30px;
   font-family: 'Arial', sans-serif;
   font-size: 14px;
@@ -65,7 +65,7 @@
   align-items: flex-start;
   margin-bottom: 30px;
   padding-bottom: 20px;
-  border-bottom: 3px solid #333;
+  border-bottom: 3px solid var(--border-color-light);
 }
 
 .logoSection {
@@ -78,14 +78,14 @@
 .logo {
   width: 100px;
   height: 100px;
-  background-color: #f0f0f0;
-  border: 2px solid #333;
+  background-color: var(--surface-muted);
+  border: 2px solid var(--border-color-light);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
   font-size: 14px;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .logoImage {
@@ -104,14 +104,14 @@
 .documentTitle .companyName {
   font-size: 24px;
   font-weight: bold;
-  color: #333;
+  color: var(--text);
   margin-bottom: 10px;
 }
 
 .documentTitle h1 {
   font-size: 20px;
   font-weight: bold;
-  color: #333;
+  color: var(--text);
   margin: 0 0 10px 0;
   text-transform: uppercase;
 }
@@ -131,7 +131,7 @@
 
 .documentDate {
   font-size: 18px;
-  color: #666;
+  color: var(--text-muted);
 }
 
 /* Информация об отправителе и получателе */
@@ -147,13 +147,13 @@
   min-width: 300px;
   border: 1px solid var(--border-color-light);
   padding: 15px;
-  background: #f9f9f9;
+  background: var(--surface);
 }
 
 .senderInfo h3, .receiverInfo h3 {
   font-size: 16px;
   font-weight: bold;
-  color: #333;
+  color: var(--text);
   margin: 0 0 15px 0;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border-color-light);
@@ -169,7 +169,7 @@
 }
 
 .partyDetails strong {
-  color: #333;
+  color: var(--text);
 }
 
 /* Таблица товаров */
@@ -180,27 +180,27 @@
 .productsTable {
   width: 100%;
   border-collapse: collapse;
-  border: 2px solid #333;
+  border: 2px solid var(--border-color-light);
   font-size: 16px;
   table-layout: fixed;
 }
 
 .productsTable thead {
-  background: #f0f0f0;
+  background: var(--surface-muted);
 }
 
 .productsTable th {
   padding: 12px 8px;
   text-align: center;
   font-weight: bold;
-  border: 1px solid #333;
-  background: #e9ecef;
+  border: 1px solid var(--border-color-light);
+  background: var(--surface-hover);
   font-size: 16px;
 }
 
 .productsTable td {
   padding: 10px 8px;
-  border: 1px solid #333;
+  border: 1px solid var(--border-color-light);
   vertical-align: top;
 }
 
@@ -239,7 +239,7 @@
 }
 
 .productsTable tbody tr:nth-child(even) {
-  background: #f8f9fa;
+  background: var(--surface);
 }
 
 .productsTable tbody tr:hover {
@@ -265,7 +265,7 @@
 .carInfo {
   border: 1px solid var(--border-color-light);
   padding: 15px;
-  background: #f9f9f9;
+  background: var(--surface);
 }
 
 .carDetails {
@@ -281,13 +281,13 @@
 }
 
 .carDetails strong {
-  color: #333;
+  color: var(--text);
 }
 
 .totalsTable {
   /* border: 2px solid #333; */
   padding: 15px;
-  background: #f9f9f9;
+  background: var(--surface);
 }
 
 .totalRow {
@@ -297,7 +297,7 @@
   font-weight: bold;
   margin-bottom: 8px;
   padding: 5px 0;
-  border-bottom: 1px solid #000;
+  border-bottom: 1px solid var(--border-color-light);
 }
 
 .totalRow:last-child {
@@ -319,13 +319,13 @@
   min-width: 300px;
   border: 1px solid var(--border-color-light);
   padding: 15px;
-  background: #f9f9f9;
+  background: var(--surface);
 }
 
 .signatureTitle {
   font-size: 14px;
   font-weight: bold;
-  color: #333;
+  color: var(--text);
   margin-bottom: 15px;
   text-align: center;
 }
@@ -345,14 +345,14 @@
 .additionalInfo {
   border: 1px solid var(--border-color-light);
   padding: 15px;
-  background: #f9f9f9;
+  background: var(--surface);
   margin-top: 20px;
 }
 
 .additionalInfo h4 {
   font-size: 14px;
   font-weight: bold;
-  color: #333;
+  color: var(--text);
   margin: 0 0 10px 0;
 }
 

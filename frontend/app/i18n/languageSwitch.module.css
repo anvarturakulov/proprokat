@@ -3,14 +3,14 @@
   gap: 4px;
   padding: 4px;
   border-radius: 8px;
-  background: #f3f4f6;
+  background: var(--surface-muted);
 }
 
 .switch button {
   flex: 1;
   border: none;
   background: transparent;
-  color: #4b5563;
+  color: var(--text-muted);
   border-radius: 6px;
   padding: 6px 8px;
   font-size: 13px;
@@ -20,7 +20,7 @@
 }
 
 .switch button:hover {
-  background: #e5e7eb;
+  background: var(--surface-hover);
 }
 
 .active {

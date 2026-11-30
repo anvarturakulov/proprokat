@@ -9,6 +9,7 @@ import WorkerWorksJournal from '@/app/components/furnitureOrders/workerWorksJour
 import WorkerStageJournal from '@/app/components/furnitureOrders/workerStageJournal/workerStageJournal';
 import { getStoredUser } from '@/app/service/common/authStorage';
 import { LanguageSwitch } from '@/app/i18n/LanguageSwitch';
+import { ThemeSwitch } from '@/app/theme/ThemeSwitch';
 
 export default function Users() {
   
@@ -23,7 +24,10 @@ export default function Users() {
 
   return (
     <div className={styles.container}>
-      <LanguageSwitch />
+      <div className={styles.toolbar}>
+        <LanguageSwitch />
+        <ThemeSwitch />
+      </div>
       {user?.role === UserRoles.PRODUCTION && <WorkerWorksJournal />}
       {(user?.role === UserRoles.SCALING || user?.role === UserRoles.ZAVSKLAD || user?.role === UserRoles.DELIVERY) && (
         <WorkerStageJournal />

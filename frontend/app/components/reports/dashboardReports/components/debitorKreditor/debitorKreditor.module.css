@@ -58,7 +58,7 @@
 }
 
 .clickable:hover {
-  background-color: #f1f5f9;
+  background-color: var(--surface-muted);
 }
 
 .oborotSection {
@@ -83,7 +83,7 @@
   margin: 0;
   font-weight: 600;
   font-size: 15px;
-  color: #1e293b;
+  color: var(--text);
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
@@ -112,7 +112,7 @@
 .oborotLoading {
   margin: 0 0 12px;
   font-size: 14px;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .button{
@@ -125,7 +125,7 @@
 
 .inner{
   background-color:aliceblue;
-  border: 0.5px solid #c5c2c2;
+  border: 0.5px solid var(--border-subtle);
   padding: 5px;
 }
 

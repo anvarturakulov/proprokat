@@ -55,7 +55,7 @@
     border: var(--border-width) solid var(--border-color-light);
     /* /* background-color: #eff5e3; */
     /* background-color: #F5F5F5;  */
-    background-color: #fff;
+    background-color: var(--surface);
     padding: 15px 20px;
     /* box-shadow: 5px 3px 11px -3px rgba(0, 0, 0, 0.36); */
     border-radius: 10px;
@@ -159,7 +159,7 @@
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid #e53935;
     color: #e53935;
     pointer-events: auto;

@@ -1,10 +1,10 @@
 .container {
   --bg-page: #eef4ff;
-  --bg-card: #ffffff;
+  --bg-card: var(--surface);
   --line-soft: #dbe7ff;
-  --text-primary: #1e293b;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
+  --text-primary: var(--text);
+  --text-secondary: var(--text-muted);
+  --text-muted: var(--text-muted);
   --brand: #2563eb;
   padding: 16px;
   background: var(--bg-page);
@@ -94,7 +94,7 @@
 .storeWorkBlock {
   margin: 12px 0;
   padding: 12px;
-  background: #f8fafc;
+  background: var(--surface);
   border: 1px solid var(--line-soft);
   border-radius: 12px;
 }
@@ -103,7 +103,7 @@
   border: 1px solid #dbe4f2;
   border-radius: 14px;
   padding: 10px;
-  background: #f8fbff;
+  background: var(--surface);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -145,7 +145,7 @@
   color: #1d4ed8;
   font-weight: 700;
   cursor: pointer;
-  background: #eff6ff;
+  background: var(--surface-muted);
   font-size: 15px;
 }
 
@@ -167,10 +167,10 @@
 
 .revertBtn {
   min-height: 46px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
-  background: #fff;
-  color: #374151;
+  background: var(--surface);
+  color: var(--text-muted);
   font-weight: 600;
   cursor: pointer;
   font-size: 15px;

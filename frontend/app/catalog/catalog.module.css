@@ -1,7 +1,7 @@
 .page {
   min-height: 100vh;
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--surface-muted);
+  color: var(--text);
 }
 
 /* Верх: бренд + баннер */
@@ -58,12 +58,12 @@
   font-size: clamp(1.35rem, 3.5vw, 1.85rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .hero p {
   margin: 0;
-  color: #475569;
+  color: var(--text-muted);
   font-size: 0.95rem;
   max-width: 36rem;
   line-height: 1.5;
@@ -78,7 +78,7 @@
 }
 
 .card {
-  background: #fff;
+  background: var(--surface);
   border-radius: 16px;
   box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
   padding: 1.25rem 1.25rem 1.5rem;
@@ -88,7 +88,7 @@
   margin: 0 0 0.75rem;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .chips {
@@ -104,8 +104,8 @@
 .chip {
   flex: 0 0 auto;
   border: 1px solid var(--border-color-light);
-  background: #f8fafc;
-  color: #334155;
+  background: var(--surface);
+  color: var(--text-muted);
   padding: 0.5rem 0.9rem;
   border-radius: 999px;
   font-size: 0.875rem;
@@ -115,7 +115,7 @@
 
 .chip:hover {
   border-color: var(--border-color-light);
-  background: #f1f5f9;
+  background: var(--surface-muted);
 }
 
 .chipActive {
@@ -141,7 +141,7 @@
   border: 1px solid var(--border-color-light);
   border-radius: 12px;
   overflow: hidden;
-  background: #fff;
+  background: var(--surface);
   cursor: pointer;
   text-align: left;
   padding: 0;
@@ -155,7 +155,7 @@
 
 .thumbWrap {
   aspect-ratio: 1;
-  background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+  background: linear-gradient(135deg, var(--surface-muted), var(--surface-hover));
   position: relative;
 }
 
@@ -172,7 +172,7 @@
   justify-content: center;
   height: 100%;
   font-size: 2rem;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .tileBody {
@@ -183,7 +183,7 @@
   margin: 0;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -194,11 +194,11 @@
 .tileMeta {
   margin: 0.35rem 0 0;
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .muted {
-  color: #64748b;
+  color: var(--text-muted);
   text-align: center;
   padding: 2rem 1rem;
 }
@@ -243,7 +243,7 @@
   max-height: min(calc(100dvh - max(24px, env(safe-area-inset-top)) - max(24px, env(safe-area-inset-bottom))), 900px);
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--surface);
   border-radius: 16px;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
   overflow: hidden;
@@ -264,7 +264,7 @@
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
   padding-right: 0.5rem;
   line-height: 1.3;
 }
@@ -272,18 +272,18 @@
 .closeBtn {
   flex: 0 0 auto;
   border: none;
-  background: #f1f5f9;
+  background: var(--surface-muted);
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 999px;
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .closeBtn:hover {
-  background: #e2e8f0;
+  background: var(--surface-hover);
 }
 
 .modalGallery {
@@ -319,7 +319,7 @@
   border-radius: 999px;
   cursor: pointer;
   font-size: 1.1rem;
-  color: #0f172a;
+  color: var(--text);
   z-index: 2;
 }
 
@@ -386,5 +386,5 @@
   white-space: pre-wrap;
   font-size: 0.9rem;
   line-height: 1.55;
-  color: #334155;
+  color: var(--text-muted);
 }

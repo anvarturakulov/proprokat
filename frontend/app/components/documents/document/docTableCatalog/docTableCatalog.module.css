@@ -9,7 +9,7 @@
     border: var(--border-width) solid var(--border-color-light);
     border-radius: 6px;
     margin-bottom: 8px;
-    background: white;
+    background: var(--surface);
 }
 
 .boxReceiveTools {
@@ -31,15 +31,15 @@
 .priceFieldLabel {
     font-size: 12px;
     font-weight: 600;
-    color: #374151;
+    color: var(--text-muted);
 }
 
 .receiveToolsColumnHeader {
     padding: 8px 12px;
     font-weight: 600;
     font-size: 13px;
-    color: #374151;
-    background: #f9fafb;
+    color: var(--text-muted);
+    background: var(--surface);
     border-color: var(--border-color-light);
 }
 
@@ -139,7 +139,7 @@
     gap: 10px;
     font-size: 20px;
     font-weight: 500;
-    color: #000;
+    color: var(--text);
     margin-bottom: 20px;
 }
 
@@ -152,7 +152,7 @@
 .titleText {
     font-size: 20px;
     font-weight: 500;
-    color: #000;
+    color: var(--text);
 }
 
 .mainBox {
@@ -162,7 +162,7 @@
 }
 
 .mainBoxTools {
-    background-color: #f4f7fb;
+    background-color: var(--surface-muted);
     border: var(--border-width) solid var(--border-color-light);
     border-radius: 8px;
 }
@@ -179,7 +179,7 @@
 .emptyTitle {
     font-size: 20px;
     font-weight: 600;
-    color: #000;
+    color: var(--text);
 }
 
 .emptyText {
@@ -203,7 +203,7 @@
 .icoBox {
     width: 100px;
     height: 100px;
-    color: #837f7f;
+    color: var(--text-muted);
     fill: #afa5a5;
     opacity: 0.5;
 }
@@ -218,7 +218,7 @@
 
 .rowNumber {
     font-weight: 600;
-    color: #6b7280;
+    color: var(--text-muted);
     font-size: 14px;
     min-width: 30px;
 }
@@ -241,10 +241,10 @@
     justify-content: center;
     width: 50px;
     height: 50px;
-    background-color: #f3f4f6;
+    background-color: var(--surface-muted);
     border-radius: 6px;
     font-size: 20px;
-    color: #9ca3af;
+    color: var(--text-muted);
 }
 
 /* .productDetails {
@@ -300,7 +300,7 @@
 
 .productName {
     font-weight: 400;
-    color: #111827;
+    color: var(--text);
     font-size: 16px;
     line-height: 1.3;
     margin: 0 10px 0 0;
@@ -333,7 +333,7 @@
 
 .productArticle {
     font-size: 12px;
-    color: #6b7280;
+    color: var(--text-muted);
     font-weight: 500;
     flex-shrink: 0;
 }
@@ -358,7 +358,7 @@
 
 /* Стили для footer таблицы */
 .footerBox {
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-muted) 100%);
     border: var(--border-width) solid var(--border-color-light);
     border-radius: 8px;
     margin-top: 16px;
@@ -388,7 +388,7 @@
 .footerStatLabel {
     font-size: 12px;
     font-weight: 500;
-    color: #64748b;
+    color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -396,7 +396,7 @@
 .footerStatValue {
     font-size: 16px;
     font-weight: 600;
-    color: #334155;
+    color: var(--text-muted);
 }
 
 .footerStatValueMain {
@@ -419,7 +419,7 @@
         justify-content: space-between;
         width: 100%;
         padding: 8px 12px;
-        background: white;
+        background: var(--surface);
         border-radius: 6px;
         border: var(--border-width) solid var(--border-color-light);
     }
@@ -632,7 +632,7 @@
 .materialsHeader h3 {
   font-size: 18px;
   font-weight: 600;
-  color: #374151;
+  color: var(--text-muted);
   margin: 0;
   padding-bottom: 8px;
   border-bottom: var(--border-width) solid var(--border-color-light);
@@ -673,7 +673,7 @@
 
 .sectionToggleIcon {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--text-muted);
   width: 14px;
   flex-shrink: 0;
 }
@@ -686,8 +686,8 @@
   height: 22px;
   padding: 0 6px;
   border-radius: 11px;
-  background: #e5e7eb;
-  color: #374151;
+  background: var(--surface-hover);
+  color: var(--text-muted);
   font-size: 12px;
   font-weight: 500;
 }
@@ -706,14 +706,14 @@
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--black-600);
   color: inherit;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .actionBtn:hover:not(:disabled) {
-  background: #f9fafb;
+  background: var(--surface);
   border-color: #374151;
 }
 
@@ -732,7 +732,7 @@
   font-weight: 500;
   line-height: 1.2;
   cursor: pointer;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--black-600);
   color: inherit;
   white-space: nowrap;
@@ -740,7 +740,7 @@
 }
 
 .copyActionBtn:hover {
-  background: #f9fafb;
+  background: var(--surface);
   border-color: #374151;
 }
 
@@ -758,11 +758,11 @@
 
 .materialsEmpty {
   padding: 16px;
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 14px;
   border: var(--border-width) dashed var(--border-color-light);
   border-radius: 8px;
-  background: #f9fafb;
+  background: var(--surface);
 }
 
 .calculateFromMaterialsWrap {

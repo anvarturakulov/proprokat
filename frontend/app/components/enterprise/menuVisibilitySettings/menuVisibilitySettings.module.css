@@ -12,7 +12,7 @@
 
 .description {
     font-size: 14px;
-    color: #666;
+    color: var(--text-muted);
     margin-bottom: 20px;
 }
 
@@ -21,14 +21,14 @@
     padding: 15px;
     border: 1px solid var(--border-color-light);
     border-radius: 5px;
-    background-color: #f9f9f9;
+    background-color: var(--surface);
 }
 
 .roleTitle {
     font-size: 16px;
     font-weight: bold;
     margin-bottom: 15px;
-    color: #333;
+    color: var(--text);
 }
 
 .typeSection {
@@ -39,7 +39,7 @@
     font-size: 14px;
     font-weight: 600;
     margin-bottom: 10px;
-    color: #555;
+    color: var(--text-muted);
 }
 
 .itemsGrid {

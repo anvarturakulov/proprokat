@@ -26,14 +26,14 @@ export default function Error({
       
     }}>
       <h1 style={{ color: '#d32f2f' }}>{t("Ошибка приложения")}</h1>
-      <p style={{ color: '#666', margin: '20px 0', fontSize: '18px' }}>
+      <p style={{ color: 'var(--text-muted)', margin: '20px 0', fontSize: '18px' }}>
         {error.message || t("Произошла неизвестная ошибка")}
       </p>
       
       <details style={{ 
         margin: '20px 0', 
         textAlign: 'left',
-        background: '#f5f5f5',
+        background: 'var(--surface-muted)',
         padding: '15px',
         borderRadius: '5px'
       }}>
@@ -41,12 +41,12 @@ export default function Error({
           {t("Детали ошибки (для разработчика)")}
         </summary>
         <pre style={{ 
-          background: '#fff', 
+          background: 'var(--surface)', 
           padding: '10px', 
           overflow: 'auto',
           fontSize: '12px',
           marginTop: '10px',
-          border: '1px solid #ddd'
+          border: '1px solid var(--border-subtle)'
         }}>
           {error.stack || JSON.stringify(error, null, 2)}
         </pre>

@@ -5,7 +5,7 @@
     font-size: 18px;
     border: var(--border-width) solid var(--border-color-light);
     border-radius: var(--border-radius-field);
-    background-color: #fff;
+    background-color: var(--surface);
     padding: 10px 20px;
 }
 /* .option {
@@ -53,7 +53,7 @@
     padding: 0 12px;
     border: var(--border-width) solid var(--border-color-light);
     border-radius: var(--border-radius-field);
-    background-color: #fff;
+    background-color: var(--surface);
     color: #1976d2;
     font-size: 22px;
     font-weight: 700;
@@ -87,7 +87,7 @@
     padding: 0 10px;
     border: var(--border-width) solid var(--border-color-light);
     border-radius: var(--border-radius-field);
-    background-color: #fff;
+    background-color: var(--surface);
     color: #1976d2;
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -123,7 +123,7 @@
     padding: 0 12px;
     border: var(--border-width) solid var(--border-color-light);
     border-radius: var(--border-radius-field);
-    background-color: #fff;
+    background-color: var(--surface);
     color: #2e7d32;
     font-size: 18px;
     font-weight: 700;
@@ -160,7 +160,7 @@
     font-size: 18px;
     border: var(--border-width) solid #1976d2;
     border-radius: var(--border-radius-field);
-    background-color: #fff;
+    background-color: var(--surface);
     outline: none;
 }
 
@@ -175,7 +175,7 @@
     padding: 0 12px;
     border: var(--border-width) solid var(--border-color-light);
     border-radius: var(--border-radius-field);
-    background-color: #fff;
+    background-color: var(--surface);
     font-size: 18px;
     font-weight: 700;
     line-height: 1;
@@ -219,17 +219,17 @@
     font-size: 18px;
     border: var(--border-width) solid var(--border-color-light);
     border-radius: var(--border-radius-field);
-    background-color: #fff;
+    background-color: var(--surface);
     cursor: pointer;
     transition: border-color 0.2s ease;
 }
 
 .customSelect:hover {
-    border-color: #999;
+    border-color: var(--border-color-light);
 }
 
 .customSelect.disabled {
-    background-color: #f5f5f5;
+    background-color: var(--surface-muted);
     cursor: not-allowed;
     opacity: 0.6;
 }
@@ -262,7 +262,7 @@
     top: 100%;
     left: 0;
     right: 0;
-    background: white;
+    background: var(--surface);
     border: var(--border-width) solid var(--border-color-light);
     border-top: none;
     border-radius: 0 0 var(--border-radius-field) var(--border-radius-field);
@@ -286,7 +286,7 @@
 }
 
 .option:hover {
-    background-color: #f5f5f5;
+    background-color: var(--surface-muted);
 }
 
 .option.selected {
@@ -297,7 +297,7 @@
 .option.highlighted {
     outline: 2px solid #1976d2;
     outline-offset: -2px;
-    background-color: #f0f7ff;
+    background-color: var(--surface-muted);
 }
 
 .defaultOption {
@@ -314,7 +314,7 @@
 .noResults {
     padding: 10px 20px;
     font-size: 18px;
-    color: #666;
+    color: var(--text-muted);
     text-align: center;
     font-style: italic;
 }
@@ -325,7 +325,7 @@
 }
 
 .optionsList::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: var(--surface-muted);
 }
 
 .optionsList::-webkit-scrollbar-thumb {

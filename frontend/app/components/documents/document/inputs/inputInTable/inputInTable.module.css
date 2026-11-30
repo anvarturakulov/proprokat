@@ -8,8 +8,8 @@
     border: var(--border-width) solid var(--border-color-light);
     border-radius: var(--border-radius-field);
     text-align: right;
-    color: #000;
-    background-color: #fff;
+    color: var(--text);
+    background-color: var(--surface);
 }
 
 .input::placeholder {

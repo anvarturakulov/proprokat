@@ -1,12 +1,12 @@
 .container {
-    --bg-page: #f8fafc;
-    --bg-card: #ffffff;
-    --bg-order: #f1f5f9;
-    --bg-stage-active: #eff6ff;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
-    --line: #e2e8f0;
+    --bg-page: var(--surface);
+    --bg-card: var(--surface);
+    --bg-order: var(--surface-muted);
+    --bg-stage-active: var(--surface-muted);
+    --text-primary: var(--text);
+    --text-secondary: var(--text-muted);
+    --text-muted: var(--text-muted);
+    --line: var(--border-subtle);
     --line-soft: #dbe7ff;
     --brand: #2563eb;
     --radius: 12px;
@@ -125,7 +125,7 @@
 }
 
 .table th {
-    background: #f8fafc;
+    background: var(--surface);
     font-weight: 600;
     font-size: 12px;
     color: var(--text-secondary);
@@ -153,7 +153,7 @@
     position: sticky;
     left: 0;
     z-index: 4;
-    background: #f8fafc;
+    background: var(--surface);
     text-align: left !important;
 }
 
@@ -162,7 +162,7 @@
     width: 160px;
     text-align: center;
     padding: 6px !important;
-    background: #fafbfc;
+    background: var(--surface);
 }
 
 .stageColActive {

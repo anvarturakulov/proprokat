@@ -19,8 +19,8 @@
 }
 
 .input:disabled {
-    background-color: #f3f4f6;
-    color: #6b7280;
+    background-color: var(--surface-muted);
+    color: var(--text-muted);
     cursor: not-allowed;
     opacity: 0.6;
 }

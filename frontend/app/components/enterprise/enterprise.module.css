@@ -27,7 +27,7 @@
 
 .nameBox div {
     font-weight: 500;
-    color: #333;
+    color: var(--text);
 }
 
 .input {
@@ -60,6 +60,6 @@
     padding: 15px;
     border: 1px solid var(--border-color-light);
     border-radius: 5px;
-    background-color: #f9f9f9;
+    background-color: var(--surface);
 }
 

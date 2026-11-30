@@ -8,20 +8,20 @@
     border: 1px solid var(--border-color-light);
     border-radius: 8px;
     padding: 16px;
-    background: #fafafa;
+    background: var(--surface);
 }
 
 .sectionTitle {
     margin: 0 0 12px;
     font-size: 15px;
     font-weight: 600;
-    color: #333;
+    color: var(--text);
 }
 
 .hint {
     margin: 0 0 12px;
     font-size: 13px;
-    color: #666;
+    color: var(--text-muted);
 }
 
 .statusProved {
@@ -42,7 +42,7 @@
 }
 
 .costItem {
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--border-color-light);
     border-radius: 6px;
     padding: 10px;
@@ -50,7 +50,7 @@
 
 .costLabel {
     font-size: 12px;
-    color: #777;
+    color: var(--text-muted);
 }
 
 .costValue {
@@ -88,14 +88,14 @@
 }
 
 .btnSecondary {
-    background: #fff;
+    background: var(--surface);
     color: #1976d2;
 }
 
 .docInfo {
     margin: 10px 0;
     padding: 10px;
-    background: #fff;
+    background: var(--surface);
     border-radius: 6px;
     border: 1px solid var(--border-color-light);
     font-size: 13px;
@@ -128,7 +128,7 @@
 .loading {
     padding: 24px;
     text-align: center;
-    color: #666;
+    color: var(--text-muted);
 }
 
 .error {
@@ -167,7 +167,7 @@
 
 .materialFormHead {
     font-weight: 600;
-    color: #555;
+    color: var(--text-muted);
     padding-bottom: 4px;
     border-bottom: 1px solid var(--border-color-light);
 }
@@ -201,7 +201,7 @@
 .docJournal {
     margin: 12px 0;
     padding: 10px 12px;
-    background: #fafafa;
+    background: var(--surface);
     border: 1px solid var(--border-color-light);
     border-radius: 8px;
 }
@@ -210,7 +210,7 @@
     margin: 0 0 8px;
     font-size: 13px;
     font-weight: 600;
-    color: #555;
+    color: var(--text-muted);
 }
 
 .docJournalList {
@@ -227,7 +227,7 @@
     flex-wrap: wrap;
     gap: 10px;
     font-size: 13px;
-    color: #333;
+    color: var(--text);
 }
 
 .planFactBlock {
@@ -242,8 +242,8 @@
     padding: 8px 10px;
     border: 1px solid var(--border-color-light);
     border-radius: 6px;
-    background: #fff;
-    color: #333;
+    background: var(--surface);
+    color: var(--text);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -251,13 +251,13 @@
 }
 
 .collapseBtn:hover {
-    background: #f5f5f5;
+    background: var(--surface-muted);
 }
 
 .collapseMeta {
     margin-left: auto;
     font-weight: 500;
-    color: #777;
+    color: var(--text-muted);
     font-size: 12px;
 }
 
@@ -279,7 +279,7 @@
 
 .progressHead {
     font-weight: 600;
-    color: #555;
+    color: var(--text-muted);
     padding-bottom: 4px;
     border-bottom: 1px solid var(--border-color-light);
 }
@@ -294,7 +294,7 @@
     padding: 0;
     border: 1px solid var(--border-color-light);
     border-radius: 4px;
-    background: #fff;
+    background: var(--surface);
     color: #c62828;
     font-size: 18px;
     line-height: 1;
@@ -324,16 +324,16 @@
 }
 
 .linePrice {
-    color: #333;
+    color: var(--text);
     font-size: 13px;
 }
 
 .lineBalance {
-    color: #555;
+    color: var(--text-muted);
 }
 
 .lineArticle {
-    color: #444;
+    color: var(--text-muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 12px;
 }
@@ -367,7 +367,7 @@
     align-items: center;
     gap: 8px;
     font-size: 13px;
-    color: #555;
+    color: var(--text-muted);
 }
 
 .dateInput {
@@ -378,8 +378,8 @@
 }
 
 .dateInputDisabled {
-    background: #f0f0f0;
-    color: #666;
+    background: var(--surface-muted);
+    color: var(--text-muted);
     cursor: not-allowed;
 }
 
@@ -403,7 +403,7 @@
         border: 1px solid var(--border-color-light);
         border-radius: 8px;
         padding: 10px;
-        background: #fff;
+        background: var(--surface);
         gap: 6px;
     }
 
@@ -411,7 +411,7 @@
     .progressRow > [data-label]::before {
         content: attr(data-label) ': ';
         font-weight: 600;
-        color: #666;
+        color: var(--text-muted);
         font-size: 12px;
         display: block;
         margin-bottom: 2px;
@@ -421,7 +421,7 @@
     .progressRow .materialName::before {
         content: 'ТМЗ: ';
         font-weight: 600;
-        color: #666;
+        color: var(--text-muted);
         font-size: 12px;
         display: block;
         margin-bottom: 2px;

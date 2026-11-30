@@ -6,7 +6,7 @@
     width: 100%;
     border: 1px solid var(--black-300);
     border-radius: 8px;
-    background: var(--white);
+    background: var(--surface);
 }
 
 .input::placeholder {

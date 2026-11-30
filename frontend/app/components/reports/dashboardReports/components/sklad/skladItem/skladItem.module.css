@@ -1,9 +1,9 @@
 .item{
-    border: 0.5px dotted #000;
+    border: 0.5px dotted var(--border-color-light);
     padding: 15px;
     border-radius: 8px;
     box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.13);
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface) 100%);
     margin-bottom: 15px;
 }
 
@@ -12,7 +12,7 @@
     grid-template-columns: 3fr 2fr 1fr 2fr 3fr ;
     gap: 10px;
     padding: 5px;
-    border-bottom: 0.5px dotted #000;
+    border-bottom: 0.5px dotted var(--border-color-light);
 }
 
 .title{
@@ -23,7 +23,7 @@
     margin: 15px 0px 10px 0px;
     font-weight: 600;
     font-size: 16px;
-    color: #2c3e50;
+    color: var(--text-muted);
     border-bottom: 2px solid #3498db;
     padding-bottom: 5px;
     position: relative;
@@ -69,7 +69,7 @@
     padding: 15px;
     border-radius: 8px;
     border-left: 4px solid #3498db;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e8f4f8 100%);
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-muted) 100%);
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
@@ -115,12 +115,12 @@
     grid-template-columns: 3fr 2fr 1fr 2fr 3fr;
     gap: 10px;
     padding: 8px 12px;
-    border-bottom: 1px solid #ecf0f1;
+    border-bottom: 1px solid var(--border-subtle);
     transition: background-color 0.2s ease;
 }
 
 .row:hover {
-    background-color: #f8f9fa;
+    background-color: var(--surface);
 }
 
 .row:nth-child(even) {
@@ -131,9 +131,9 @@
 .emptyState {
     text-align: center;
     padding: 20px;
-    color: #7f8c8d;
+    color: var(--text-muted);
     font-style: italic;
-    background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+    background: linear-gradient(135deg, var(--surface-muted) 0%, #bdc3c7 100%);
     border-radius: 6px;
     border: 2px dashed #95a5a6;
 }

@@ -6,14 +6,14 @@
     display: block;
     margin-bottom: 5px;
     font-weight: 500;
-    color: #333;
+    color: var(--text);
 }
 
 .dropdown {
     position: relative;
     border: 1px solid var(--border-color-light);
     border-radius: 4px;
-    background: white;
+    background: var(--surface);
     cursor: pointer;
     min-height: 40px;
     display: flex;
@@ -23,7 +23,7 @@
 }
 
 .dropdown:hover {
-    border-color: #999;
+    border-color: var(--border-color-light);
 }
 
 .dropdown.open {
@@ -33,11 +33,11 @@
 
 .selected {
     flex: 1;
-    color: #333;
+    color: var(--text);
 }
 
 .arrow {
-    color: #666;
+    color: var(--text-muted);
     font-size: 12px;
     transition: transform 0.2s;
 }
@@ -51,7 +51,7 @@
     top: 100%;
     left: 0;
     right: 0;
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border-color-light);
     border-top: none;
     border-radius: 0 0 4px 4px;
@@ -70,7 +70,7 @@
 }
 
 .option:hover {
-    background-color: #f5f5f5;
+    background-color: var(--surface-muted);
 }
 
 .option.selected {

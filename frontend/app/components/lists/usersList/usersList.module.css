@@ -19,12 +19,12 @@
 }
 
 .table tr:nth-child(even) {
-    background-color: #f8f8f8;
+    background-color: var(--surface-muted);
 }
 
 .table tr {
     margin: 5px 0;
-    border: 0.5px solid #e5e5e5;
+    border: 0.5px solid var(--border-subtle);
 }
 
 .table tr:hover {

@@ -10,7 +10,7 @@
     text-align: center;
     font-size: 14px;
     color: var(--black-600);
-    background: #f9fafb;
+    background: var(--surface);
     border-radius: 10px;
     border: 1px dashed var(--black-300);
 }
@@ -26,7 +26,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: var(--white);
+    background: var(--surface);
 }
 
 .table td,
@@ -48,7 +48,7 @@
 }
 
 .table tr:nth-child(even) {
-    background-color: #fafafa;
+    background-color: var(--surface);
 }
 
 .table tr {
@@ -62,7 +62,7 @@
 .table th {
     font-weight: 600;
     color: var(--black-800);
-    background: #f4f4f5;
+    background: var(--surface-muted);
 }
 
 .table thead {
@@ -139,7 +139,7 @@
 }
 
 .saved{
-    color: #000;
+    color: var(--text);
     background-color: rgba(236, 236, 11, 0.3)!important;
 }
 

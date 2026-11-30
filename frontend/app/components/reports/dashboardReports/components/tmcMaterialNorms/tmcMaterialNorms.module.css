@@ -22,7 +22,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  background: #fff;
+  background: var(--surface);
   min-width: 600px;
 }
 
@@ -74,7 +74,7 @@
 }
 
 .table tbody tr:hover {
-  background-color: #f5f5f5;
+  background-color: var(--surface-muted);
 }
 
 .table td {
@@ -87,14 +87,14 @@
 .productCell {
   position: sticky;
   left: 0;
-  background: #fff;
+  background: var(--surface);
   z-index: 15;
   text-align: left !important;
   font-weight: 500;
 }
 
 .table tbody tr:hover .productCell {
-  background: #f5f5f5;
+  background: var(--surface-muted);
 }
 
 .table thead tr:hover .productColumn {
@@ -107,7 +107,7 @@
 
 .productUnit {
   font-size: 12px;
-  color: #666;
+  color: var(--text-muted);
   margin-top: 4px;
 }
 
@@ -128,17 +128,17 @@
 }
 
 .emptyCell {
-  color: #999;
+  color: var(--text-muted);
   font-style: italic;
 }
 
 .emptyMessage {
   padding: 40px 20px;
   text-align: center;
-  color: #999;
+  color: var(--text-muted);
   font-size: 16px;
   font-style: italic;
-  background: #f9f9f9;
+  background: var(--surface);
   border-radius: 5px;
   margin: 20px 0;
 }

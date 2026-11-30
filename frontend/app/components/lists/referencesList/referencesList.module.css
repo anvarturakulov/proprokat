@@ -23,66 +23,66 @@
 }
 
 .table tr:nth-child(even) {
-    background-color: #f8f8f8;
+    background-color: var(--surface-muted);
 }
 
 /* Стили для обычных строк (не папок) */
 .table tr:not(.folderRow):nth-child(even) {
-    background-color: #fafafa;
+    background-color: var(--surface);
 }
 
 .table tr:not(.folderRow):nth-child(odd) {
-    background-color: #ffffff;
+    background-color: var(--surface);
 }
 
 /* Переопределяем для вложенных строк */
 .nestedRow {
-    background-color: #f8f9fa !important;
+    background-color: var(--surface) !important;
 }
 
 .nestedRow:nth-child(even) {
-    background-color: #f5f5f5 !important;
+    background-color: var(--surface-muted) !important;
 }
 
 /* Стили для вложенных папок - используем более специфичный селектор */
 tr.nestedRow.folderRow {
-    background-color: #f0f4f8 !important;
+    background-color: var(--surface-muted) !important;
     border-left: 4px solid #6b7280 !important;
 }
 
 tr.nestedRow.folderRow:hover {
-    background-color: #f8fafc !important;
+    background-color: var(--surface) !important;
     border-left: 4px solid #4b5563 !important;
 }
 
 tr.nestedRow.folderRow:nth-child(even) {
-    background-color: #f1f5f9 !important;
+    background-color: var(--surface-muted) !important;
     border-left: 4px solid #6b7280 !important;
 }
 
 tr.nestedRow.folderRow:nth-child(even):hover {
-    background-color: #f9fafb !important;
+    background-color: var(--surface) !important;
     border-left: 4px solid #4b5563 !important;
 }
 
 .folderRow {
     font-weight: 600;
-    background-color: #f9fafb !important;
+    background-color: var(--surface) !important;
     border-left: 4px solid #9ca3af !important;
 }
 
 .folderRow:nth-child(even) {
-    background-color: #f3f4f6 !important;
+    background-color: var(--surface-muted) !important;
     border-left: 4px solid #9ca3af !important;
 }
 
 .folderRow:hover {
-    background-color: #f8fafc !important;
+    background-color: var(--surface) !important;
     border-left: 4px solid #6b7280 !important;
 }
 
 .folderRow:nth-child(even):hover {
-    background-color: #f1f5f9 !important;
+    background-color: var(--surface-muted) !important;
     border-left: 4px solid #6b7280 !important;
 }
 
@@ -91,7 +91,7 @@ tr.rootFolderRow,
 tr.rootFolderRow.folderRow {
     background-color: #ffe699 !important;
     border-left: 4px solid #c9a227 !important;
-    color: #262626 !important;
+    color: var(--text) !important;
     text-transform: uppercase;
 }
 
@@ -116,26 +116,26 @@ tr.rootFolderRow.folderRow:nth-child(even):hover {
 /* Папки второго уровня — молочный */
 tr.nestedRow.secondLevelFolderRow,
 tr.secondLevelFolderRow.folderRow {
-    background-color: #faf6f0 !important;
+    background-color: var(--surface-muted) !important;
     border-left: 4px solid #d8cfc0 !important;
-    color: #262626 !important;
+    color: var(--text) !important;
 }
 
 tr.nestedRow.secondLevelFolderRow:nth-child(even),
 tr.secondLevelFolderRow.folderRow:nth-child(even) {
-    background-color: #f5f0e8 !important;
+    background-color: var(--surface-muted) !important;
     border-left: 4px solid #d8cfc0 !important;
 }
 
 tr.nestedRow.secondLevelFolderRow:hover,
 tr.secondLevelFolderRow.folderRow:hover {
-    background-color: #f5f0e8 !important;
+    background-color: var(--surface-muted) !important;
     border-left: 4px solid #c9beb0 !important;
 }
 
 tr.nestedRow.secondLevelFolderRow:nth-child(even):hover,
 tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
-    background-color: #efe9df !important;
+    background-color: var(--surface-hover) !important;
     border-left: 4px solid #c9beb0 !important;
 }
 
@@ -145,7 +145,7 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
 }
 
 .table tr:hover {
-    background-color: #e9ecef !important;
+    background-color: var(--surface-hover) !important;
     border: 1px solid green;
     border-top: 2px solid #3b82f6 !important;
     border-bottom: 2px solid #3b82f6 !important;
@@ -197,7 +197,7 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
 .itemIcon {
     width: 20px;
     height: 20px;
-    fill: #6b7280;
+    fill: var(--text-muted);
 }
 
 .rowId{
@@ -404,7 +404,7 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
 .locationRaw {
     display: block;
     font-size: 10px;
-    color: #666;
+    color: var(--text-muted);
     word-break: break-all;
     max-height: 36px;
     overflow: hidden;
@@ -417,11 +417,11 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
     cursor: pointer;
     border: var(--border-width) solid var(--border-color-light);
     border-radius: 4px;
-    background: #f8f9fa;
+    background: var(--surface);
 }
 
 .locationCopyBtn:hover {
-    background: #e9ecef;
+    background: var(--surface-hover);
 }
 
 .name{
@@ -475,7 +475,7 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
 
 /* Hover эффекты для обычных элементов (не папок) */
 .table tr:not(.folderRow):hover {
-    background-color: #f5f5f5 !important;
+    background-color: var(--surface-muted) !important;
 }
 
 .btns{
@@ -491,7 +491,7 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
 }
 
 .saved{
-    color: #000;
+    color: var(--text);
     background-color: rgba(236, 236, 11, 0.3)!important;
 }
 
@@ -640,10 +640,10 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
     justify-content: center;
     width: 40px;
     height: 40px;
-    background-color: #f3f4f6;
+    background-color: var(--surface-muted);
     border-radius: 4px;
     font-size: 16px;
-    color: #9ca3af;
+    color: var(--text-muted);
     margin: 0 auto;
 }
 
@@ -665,7 +665,7 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
     gap: 8px;
     margin: 0 0 12px;
     padding: 10px 12px;
-    background: #f8fafc;
+    background: var(--surface);
     border: var(--border-width) solid var(--border-color-light);
     border-radius: 6px;
 }
@@ -708,7 +708,7 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
 
 .searchMeta {
     font-size: 13px;
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 .dictionaryFilterRow {
@@ -748,7 +748,7 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
 }
 
 .dictionaryFilterItem :global(.defaultSelected) {
-    color: #6b7280;
+    color: var(--text-muted);
     font-style: normal;
 }
 
@@ -767,7 +767,7 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
 .searchEmpty {
     padding: 24px;
     text-align: center;
-    color: #64748b;
+    color: var(--text-muted);
     font-size: 15px;
 }
 
@@ -777,7 +777,7 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
     gap: 10px;
     margin: 0 0 12px;
     padding: 10px 12px;
-    background: #f8fafc;
+    background: var(--surface);
     border: var(--border-width) solid var(--border-color-light);
     border-radius: 6px;
 }
@@ -786,14 +786,14 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
     padding: 8px 14px;
     border: var(--border-width) solid var(--border-color);
     border-radius: 4px;
-    background: #fff;
-    color: #334155;
+    background: var(--surface);
+    color: var(--text-muted);
     font-size: 14px;
     cursor: pointer;
 }
 
 .exportBtn:hover {
-    background: #f1f5f9;
+    background: var(--surface-muted);
     border-color: #64748b;
 }
 

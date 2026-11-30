@@ -1,3 +1,10 @@
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 12px 0;
+}
+
 .container{
     max-width: 1400px;
     width: 100%;
@@ -9,9 +16,9 @@
     margin: 16px;
     padding: 18px;
     border-radius: 16px;
-    background: #fff;
-    border: 1px solid #d8e1ee;
-    color: #334155;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
     font-size: 14px;
     line-height: 1.5;
 }

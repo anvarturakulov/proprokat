@@ -8,7 +8,7 @@
     width: 100%;
     border: var(--border-width) solid var(--border-color-light);
     border-radius: var(--border-radius-field);
-    background-color: #fff;
+    background-color: var(--surface);
     margin: 10px 0;
 }
 .option {

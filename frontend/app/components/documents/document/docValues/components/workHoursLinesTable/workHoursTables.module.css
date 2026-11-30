@@ -2,7 +2,7 @@
   margin-top: 16px;
   width: 100%;
   padding: 16px 18px 18px;
-  background: color-mix(in srgb, var(--primary) 4%, var(--white));
+  background: color-mix(in srgb, var(--primary) 4%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--primary) 14%, var(--black-300));
   border-radius: 10px;
 }
@@ -39,7 +39,7 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--black-800);
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--black-300));
 }
 
@@ -47,7 +47,7 @@
   overflow-x: auto;
   border: 1px solid color-mix(in srgb, var(--primary) 12%, var(--black-300));
   border-radius: 8px;
-  background: var(--white);
+  background: var(--surface);
 }
 
 .table {
@@ -57,7 +57,7 @@
 }
 
 .table th {
-  background: color-mix(in srgb, var(--primary) 10%, var(--white));
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
   padding: 10px 8px;
   text-align: left;
   font-weight: 600;
@@ -78,7 +78,7 @@
   padding: 6px 8px;
   border: 1px solid var(--black-300);
   border-radius: 6px;
-  background: var(--white);
+  background: var(--surface);
   color: var(--black-800);
   font: inherit;
 }
@@ -90,7 +90,7 @@
 }
 
 .hours {
-  background: color-mix(in srgb, var(--black-300) 25%, var(--white));
+  background: color-mix(in srgb, var(--black-300) 25%, var(--surface));
 }
 
 .colTime {
@@ -156,7 +156,7 @@
 }
 
 .fill {
-  background: var(--white);
+  background: var(--surface);
   color: var(--black-800);
   border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--black-300));
 }

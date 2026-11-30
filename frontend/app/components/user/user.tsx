@@ -195,10 +195,10 @@ export const User = ({ className, ...props }: UserProps) :JSX.Element => {
                     <div style={{ 
                         maxHeight: '200px', 
                         overflowY: 'auto', 
-                        border: '1px solid #ccc', 
+                        border: '1px solid var(--border-subtle)', 
                         padding: '10px',
                         borderRadius: '4px',
-                        backgroundColor: '#fff'
+                        backgroundColor: 'var(--surface)'
                     }}>
                         {storages?.filter((item: ReferenceModel) => !item.refValues?.markToDeleted)
                             .sort((a: ReferenceModel, b: ReferenceModel) => a.name.localeCompare(b.name))

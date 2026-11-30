@@ -14,7 +14,7 @@
 }
 
 .modal {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface) 100%);
   border-radius: 12px;
   width: min(960px, calc(100vw - 1.5rem));
   max-height: min(88vh, 720px);
@@ -41,7 +41,7 @@
   font-size: 0.98rem;
   font-weight: 600;
   line-height: 1.3;
-  color: #0f172a;
+  color: var(--text);
   overflow: hidden;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -52,19 +52,19 @@
 .closeBtn {
   flex-shrink: 0;
   border: none;
-  background: #f1f5f9;
+  background: var(--surface-muted);
   border-radius: 8px;
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
-  color: #64748b;
+  color: var(--text-muted);
   padding: 0.25rem 0.5rem;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .closeBtn:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: var(--surface-hover);
+  color: var(--text);
 }
 
 .subtitle {
@@ -74,7 +74,7 @@
   font-weight: 500;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: var(--text-muted);
   flex-shrink: 0;
 }
 
@@ -88,7 +88,7 @@
 .empty {
   padding: 2rem 1rem;
   text-align: center;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
@@ -111,8 +111,8 @@
 }
 
 .table th {
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--surface-muted);
+  color: var(--text-muted);
   font-weight: 600;
   text-align: left;
   padding: 0.45rem 0.5rem;
@@ -124,13 +124,13 @@
   padding: 0.4rem 0.5rem;
   border-bottom: 1px solid var(--border-color-light);
   vertical-align: top;
-  color: #334155;
+  color: var(--text-muted);
 }
 
 .numCol {
   width: 2rem;
   text-align: center !important;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .dateCol {
@@ -144,7 +144,7 @@
 .subcontoCol {
   max-width: 120px;
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .amountCol {
@@ -156,7 +156,7 @@
 .commentCol {
   max-width: 160px;
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .row {
@@ -165,7 +165,7 @@
 }
 
 .row:hover {
-  background: #eff6ff;
+  background: var(--surface-muted);
 }
 
 .row:focus-visible {
@@ -177,7 +177,7 @@
   flex-shrink: 0;
   padding: 0.5rem 0.9rem 0.75rem;
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   border-top: 1px solid var(--border-color-light);
 }
 

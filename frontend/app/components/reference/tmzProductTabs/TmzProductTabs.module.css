@@ -3,7 +3,7 @@
   border-radius: 8px;
   padding: 10px;
   margin-top: 20px;
-  background: #fff;
+  background: var(--surface);
   overflow: hidden;
   box-shadow: 0 3px 12px rgba(15, 23, 42, 0.14);
 }
@@ -16,7 +16,7 @@
   margin: -10px -10px 12px -10px;
   padding: 10px;
   border-bottom: 2px solid #94a3b8;
-  background: linear-gradient(to bottom, #f1f5f9 0%, #f8fafc 100%);
+  background: linear-gradient(to bottom, var(--surface-muted) 0%, var(--surface) 100%);
 }
 
 .tabsNormsTrail {
@@ -32,7 +32,7 @@
 .tabsNormsTrail button {
   border: var(--border-width) solid var(--border-color-light);
   border-radius: 6px;
-  background: #f3f4f6;
+  background: var(--surface-muted);
   padding: 6px 10px;
   cursor: pointer;
   font-size: 13px;
@@ -67,13 +67,13 @@
   border: 2px solid var(--border-color-light);
   border-radius: 6px;
   padding: 10px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .tabBtn {
   border: var(--border-width) solid var(--border-color-light);
-  background: #f9fafb;
+  background: var(--surface);
   border-radius: 6px;
   padding: 6px 10px;
   cursor: pointer;
@@ -97,7 +97,7 @@
 .actions button {
   border: var(--border-width) solid var(--border-color-light);
   border-radius: 6px;
-  background: #f3f4f6;
+  background: var(--surface-muted);
   padding: 6px 10px;
   cursor: pointer;
 }
@@ -107,7 +107,7 @@
   align-items: center;
   border: 1px solid #93c5fd;
   border-radius: 6px;
-  background: #eff6ff;
+  background: var(--surface-muted);
   color: #1e40af;
   padding: 6px 10px;
   cursor: pointer;
@@ -174,7 +174,7 @@
 .pricingHint {
   padding: 16px;
   font-size: 15px;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .pricingDateRow {
@@ -190,7 +190,7 @@
   gap: 10px;
   margin: 0;
   font-size: 15px;
-  color: #374151;
+  color: var(--text-muted);
 }
 
 .pricingDateLabel input {
@@ -198,7 +198,7 @@
   border-radius: 6px;
   padding: 8px 10px;
   font-size: 15px;
-  background: #fff;
+  background: var(--surface);
 }
 
 .pricingLayout {
@@ -209,7 +209,7 @@
 }
 
 .pricingPanel {
-  background: #f9fafb;
+  background: var(--surface);
   border: var(--border-width) solid var(--border-color-light);
   border-radius: 8px;
   padding: 14px 16px;
@@ -225,7 +225,7 @@
 .pricingColTitle {
   font-size: 16px;
   font-weight: 600;
-  color: #111827;
+  color: var(--text);
   padding-bottom: 10px;
   margin-bottom: 2px;
   border-bottom: var(--border-width) solid var(--border-color-light);
@@ -252,7 +252,7 @@
   margin: 0;
   font-size: 15px;
   line-height: 1.4;
-  color: #374151;
+  color: var(--text-muted);
 }
 
 .pricingCol input {
@@ -263,7 +263,7 @@
   width: 100%;
   box-sizing: border-box;
   font-size: 15px;
-  background: #fff;
+  background: var(--surface);
 }
 
 .pricingSummaryRow {
@@ -284,7 +284,7 @@
   border-top: var(--border-width) solid var(--border-color-light);
   font-size: 16px;
   font-weight: 600;
-  color: #111827;
+  color: var(--text);
 }
 
 .pricingMarkupBreakdown {
@@ -325,12 +325,12 @@
 .pricingMarkupLine {
   font-size: 13px;
   line-height: 1.4;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .pricingMarkupLineInformative {
   font-style: italic;
-  color: #9ca3af;
+  color: var(--text-muted);
 }
 
 .pricingCostPrice {
@@ -339,7 +339,7 @@
   border-top: var(--border-width) solid var(--border-color-light);
   font-size: 16px;
   font-weight: 600;
-  color: #111827;
+  color: var(--text);
 }
 
 .pricingAfterCostBlock {
@@ -347,7 +347,7 @@
   padding-top: 4px;
   font-size: 15px;
   line-height: 1.4;
-  color: #374151;
+  color: var(--text-muted);
 }
 
 .pricingAdditionalTriad {
@@ -355,7 +355,7 @@
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: #1f2937;
+  color: var(--text);
 }
 
 .pricingPricesInCol {
@@ -415,7 +415,7 @@
 .filesSaveHint {
   margin: 0;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--text-muted);
   max-width: 40em;
 }
 
@@ -436,7 +436,7 @@
   justify-content: center;
   border: 1px solid #93c5fd;
   border-radius: 8px;
-  background: #eff6ff;
+  background: var(--surface-muted);
   color: #1e40af;
   padding: 10px 14px;
   cursor: pointer;
@@ -479,7 +479,7 @@
 .filesHint {
   margin: 0;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--text-muted);
   line-height: 1.4;
   max-width: 42em;
 }
@@ -496,7 +496,7 @@
   padding: 10px;
   border: var(--border-width) solid var(--border-color-light);
   border-radius: 8px;
-  background: #fafafa;
+  background: var(--surface);
 }
 
 .fileThumbBtn {
@@ -505,7 +505,7 @@
   height: 88px;
   border: var(--border-width) solid var(--border-color-light);
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
   cursor: pointer;
   padding: 0;
   overflow: hidden;
@@ -533,7 +533,7 @@
 .fileThumbBadge {
   font-size: 13px;
   font-weight: 700;
-  color: #374151;
+  color: var(--text-muted);
   letter-spacing: 0.02em;
   user-select: none;
   line-height: 1.2;
@@ -564,14 +564,14 @@
 .fileActionBtn {
   border: var(--border-width) solid var(--border-color-light);
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
   padding: 5px 10px;
   font-size: 12px;
   cursor: pointer;
 }
 
 .fileActionBtn:hover:not(:disabled) {
-  background: #f3f4f6;
+  background: var(--surface-muted);
 }
 
 .fileActionBtn:disabled {
@@ -606,8 +606,8 @@
   right: 20px;
   z-index: 10051;
   border: none;
-  background: #fff;
-  color: #111;
+  background: var(--surface);
+  color: var(--text);
   width: 40px;
   height: 40px;
   border-radius: 8px;

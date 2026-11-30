@@ -15,7 +15,7 @@
 }
 
 .user:hover{
-  border-color: #000;
+  border-color: var(--border-color-light);
 }
 
 .title{

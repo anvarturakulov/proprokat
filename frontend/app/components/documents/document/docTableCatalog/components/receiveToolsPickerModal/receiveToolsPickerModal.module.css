@@ -10,7 +10,7 @@
 }
 
 .dialog {
-    background: #fff;
+    background: var(--surface);
     border-radius: 10px;
     width: min(980px, 100%);
     max-height: 85vh;
@@ -31,7 +31,7 @@
     margin: 0;
     padding: 8px 18px 0;
     font-size: 13px;
-    color: #666;
+    color: var(--text-muted);
 }
 
 .body {
@@ -51,16 +51,16 @@
     position: sticky;
     top: 0;
     z-index: 1;
-    background: #f1f5f9;
+    background: var(--surface-muted);
     padding: 10px 12px;
     font-weight: 600;
-    color: #475569;
+    color: var(--text-muted);
     border-bottom: 2px solid var(--border-color-light);
     white-space: nowrap;
 }
 
 .table tbody tr:nth-child(even) {
-    background: #f8fafc;
+    background: var(--surface);
 }
 
 .table tbody tr:hover {
@@ -110,7 +110,7 @@
 .empty {
     padding: 24px;
     text-align: center;
-    color: #888;
+    color: var(--text-muted);
 }
 
 .error {
@@ -139,7 +139,7 @@
     padding: 8px 18px;
     border-radius: 6px;
     border: 1px solid var(--border-color-light);
-    background: #fff;
+    background: var(--surface);
     cursor: pointer;
     font-size: 14px;
 }
@@ -176,7 +176,7 @@
 }
 
 .docRef {
-    color: #888;
+    color: var(--text-muted);
     font-size: 12px;
     margin-left: 4px;
 }

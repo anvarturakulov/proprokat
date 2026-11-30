@@ -4,7 +4,7 @@
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
-    background: #fff;
+    background: var(--surface);
 }
 
 .title {
@@ -12,7 +12,7 @@
     font-weight: 600;
     margin-bottom: 16px;
     text-align: center;
-    color: #1e293b;
+    color: var(--text);
 }
 
 .schetSelector {
@@ -25,14 +25,14 @@
 
 .schetSelector label {
     font-weight: 600;
-    color: #334155;
+    color: var(--text-muted);
 }
 
 .select {
     padding: 8px 12px;
     border: 1px solid var(--border-color-light);
     border-radius: 6px;
-    background-color: white;
+    background-color: var(--surface);
     font-size: 14px;
     min-width: 200px;
 }
@@ -51,7 +51,7 @@
 }
 
 .table thead tr {
-    background-color: #f0f4f8;
+    background-color: var(--surface-muted);
     border-bottom: 1px solid var(--border-color-light);
 }
 
@@ -64,7 +64,7 @@
 
 .table th {
     font-weight: 600;
-    color: #334155;
+    color: var(--text-muted);
 }
 
 .titleName {
@@ -80,17 +80,17 @@
 }
 
 .table tbody tr:hover {
-    background-color: #f1f5f9;
+    background-color: var(--surface-muted);
 }
 
 .table tbody tr:nth-child(even) {
-    background-color: #fafafa;
+    background-color: var(--surface);
 }
 
 .noData {
     text-align: center;
     padding: 40px 20px;
-    color: #64748b;
+    color: var(--text-muted);
     font-size: 15px;
 }
 

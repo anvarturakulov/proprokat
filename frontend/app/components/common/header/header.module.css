@@ -2,7 +2,7 @@
     font-size: 16px;
     line-height: 20px;
     font-weight: 400;
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 .newWindow{
@@ -26,8 +26,8 @@
     justify-content: space-between;
     margin-bottom: 20px;
     align-items: center;
-    border-bottom: 1px dotted #000;
-    border-top: 1px dotted #000;
+    border-bottom: 1px dotted var(--border-color-light);
+    border-top: 1px dotted var(--border-color-light);
     padding: 10px 0px;
     user-select: none;
 }
@@ -44,7 +44,7 @@
 
 .menu:hover{
     padding: 20px 10px;
-    background: #F5F5F5;
+    background: var(--surface-muted);
     width: 15%;
     height: 100%;
     overflow-y: auto;
@@ -108,7 +108,7 @@
     padding: 6px 10px 6px 6px;
     border: 1px solid #bfdbfe;
     border-radius: 999px;
-    background: #eff6ff;
+    background: var(--surface-muted);
     color: #1e3a8a;
     font-size: 13px;
     font-weight: 700;
@@ -175,17 +175,17 @@
 
 .printBtn{
     padding: 4px 12px;
-    background-color: #f0f0f0;
+    background-color: var(--surface-muted);
     border: 1px solid var(--border-color-light);
     border-radius: 4px;
     cursor: pointer;
     font-size: 13px;
-    color: #333;
+    color: var(--text);
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .printBtn:hover{
-    background-color: #e0e0e0;
+    background-color: var(--surface-hover);
     border-color: var(--border-color-light);
 }
 
@@ -195,7 +195,7 @@
 }
 
 .printBtn:disabled:hover{
-    background-color: #f0f0f0;
+    background-color: var(--surface-muted);
     border-color: var(--border-color-light);
 }
 
@@ -226,7 +226,7 @@
     width: 280px;
     max-width: calc(100vw - 20px);
     padding: 12px 14px;
-    background: #fff;
+    background: var(--surface);
     border-top: 1px solid var(--border-color-light);
     border-right: 1px solid var(--border-color-light);
     box-shadow: 0 -4px 12px rgba(34, 60, 80, 0.15);
@@ -245,14 +245,14 @@
 .floatingTitle {
     font-size: 14px;
     font-weight: 700;
-    color: #0F172A;
+    color: var(--text);
     line-height: 1.3;
 }
 
 .floatingSubtitle {
     font-size: 12px;
     line-height: 1.35;
-    color: #374151;
+    color: var(--text-muted);
     word-break: break-word;
 }
 
@@ -287,7 +287,7 @@
 .journalMetaLine {
     font-size: 14px;
     line-height: 1.45;
-    color: #475569;
+    color: var(--text-muted);
 }
 
 .journalMetaButton {
@@ -315,7 +315,7 @@
 
 .floatingJournalMeta {
     font-size: 12px;
-    color: #64748b;
+    color: var(--text-muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -330,7 +330,7 @@
     gap: 16px;
     margin-bottom: 16px;
     padding: 14px 16px;
-    background: #fafbfc;
+    background: var(--surface);
     border: 1px solid var(--border-color-light);
     border-radius: 10px;
 }
@@ -346,11 +346,11 @@
 .reportMetaLine {
     font-size: 14px;
     line-height: 1.45;
-    color: #475569;
+    color: var(--text-muted);
 }
 
 .reportMetaLine:first-child {
     font-weight: 500;
-    color: #334155;
+    color: var(--text-muted);
 }
 

@@ -1,6 +1,6 @@
 .menu {
   cursor: pointer;
-  background-color: #fff;
+  background-color: var(--surface);
   margin: 5px 15px 5px 0px;
   border-radius: 10%;
   padding: 0px;
@@ -11,14 +11,14 @@
 }
 
 .menu:hover{
-    background: #F5F5F5;
+    background: var(--surface-muted);
 }
 
 .menu:hover .menuItems {
   display: block;
   position: fixed;
   z-index: 100;
-  background-color: #F5F5F5;
+  background-color: var(--surface-muted);
   top: 80px;
   /* left: 0px; */
   width: 300px;

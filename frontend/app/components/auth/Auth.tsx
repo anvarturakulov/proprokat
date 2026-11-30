@@ -13,6 +13,7 @@ import Script from 'next/script'
 import { detectPlatform } from '@/app/service/common/platform/platformDetector'
 import { onSubmit, onVerifyOtp } from './helpers'
 import { disableTelegramLogs } from '@/app/utils/telegramLogger'
+import { ThemeSwitch } from '@/app/theme/ThemeSwitch'
 const defaultBody: BodyForLogin = {
   email: '',
   password: ''
@@ -166,6 +167,9 @@ export default function Auth() {
     <>
         <div className={styles.container}>
             <div className={styles.content}>
+              <div className={styles.toolbar}>
+                <ThemeSwitch />
+              </div>
               <Htag tag='h1'>{`KORD ERP`}</Htag>
               <Htag tag='h3'>{t("Ижара сохасини автоматизация килувчи система")}</Htag>
               {!shouldShowTelegramOnlyLogin && (

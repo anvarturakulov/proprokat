@@ -20,7 +20,7 @@
   line-height: 1.2;
   width: 100%;
   border: 0.6px dotted blue;
-  background-color: #fff;
+  background-color: var(--surface);
   color: var(--text-color);
   cursor: pointer;
   transition: border-color 0.2s, box-shadow 0.2s;

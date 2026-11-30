@@ -16,7 +16,7 @@
 
 .subtitle {
   font-size: 14px;
-  color: #64748b;
+  color: var(--text-muted);
   margin-bottom: 12px;
 }
 
@@ -28,27 +28,27 @@
 }
 
 .summaryCard {
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 10px 12px;
 }
 
 .summaryLabel {
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-muted);
   margin-bottom: 4px;
 }
 
 .summaryValue {
   font-size: 18px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .summaryHint {
   font-size: 11px;
-  color: #64748b;
+  color: var(--text-muted);
   margin-top: 2px;
 }
 
@@ -68,7 +68,7 @@
 .search {
   min-width: 220px;
   flex: 1 1 220px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 7px 10px;
   font-size: 13px;
@@ -82,9 +82,9 @@
 }
 
 .filterBtn {
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  color: #334155;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  color: var(--text-muted);
   border-radius: 6px;
   padding: 6px 12px;
   font-size: 13px;
@@ -92,7 +92,7 @@
 }
 
 .filterBtn:hover {
-  background: #f8fafc;
+  background: var(--surface);
 }
 
 .filterBtnActive {
@@ -109,8 +109,8 @@
 }
 
 .card {
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -122,7 +122,7 @@
   gap: 8px;
   align-items: center;
   padding: 10px 12px;
-  background: #f8fafc;
+  background: var(--surface);
   border: none;
   text-align: left;
   cursor: pointer;
@@ -130,18 +130,18 @@
 }
 
 .clientHeader:hover {
-  background: #f1f5f9;
+  background: var(--surface-muted);
 }
 
 .toggle {
-  color: #475569;
+  color: var(--text-muted);
   font-size: 14px;
   width: 18px;
 }
 
 .clientName {
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -150,7 +150,7 @@
 .stat {
   white-space: nowrap;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
   text-align: right;
   font-size: 13px;
 }
@@ -159,12 +159,12 @@
   display: block;
   font-size: 11px;
   font-weight: 500;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .details {
   padding: 8px 12px 14px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .detailsHidden {
@@ -185,7 +185,7 @@
   gap: 8px 12px;
   align-items: center;
   padding: 8px 4px 6px;
-  border-bottom: 1px solid #eef2f7;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .docLink {
@@ -204,14 +204,14 @@
 }
 
 .meta {
-  color: #475569;
+  color: var(--text-muted);
   font-size: 13px;
   white-space: nowrap;
 }
 
 .comment {
   width: 100%;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -249,12 +249,12 @@
 
 .table th,
 .table td {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-subtle);
   padding: 6px 8px;
 }
 
 .table thead th {
-  background: #f8fafc;
+  background: var(--surface);
   font-weight: 600;
   text-align: center;
 }
@@ -273,12 +273,12 @@
   margin: 8px 0 10px;
   font-size: 15px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .empty {
   margin: 12px 0 24px;
-  color: #666;
+  color: var(--text-muted);
   font-size: 14px;
 }
 

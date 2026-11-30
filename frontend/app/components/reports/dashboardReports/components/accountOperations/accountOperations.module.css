@@ -53,7 +53,7 @@
 }
 
 .loading {
-  color: #374151;
+  color: var(--text-muted);
 }
 
 .tableWrapper {
@@ -63,7 +63,7 @@
   margin-bottom: 16px;
   border: 1px solid var(--border-color-light);
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
 }
 
 .table {
@@ -120,10 +120,10 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  background: #f5f5f5;
+  background: var(--surface-muted);
   font-weight: 600;
   font-size: 13px;
-  color: #1f2937;
+  color: var(--text);
   box-shadow: 0 1px 0 #ddd;
 }
 
@@ -148,11 +148,11 @@
 }
 
 .table tbody tr:nth-child(even) {
-  background: #fafafa;
+  background: var(--surface);
 }
 
 .table tbody tr:hover {
-  background-color: #f0f7ff;
+  background-color: var(--surface-muted);
 }
 
 .table .numberCell {
@@ -162,7 +162,7 @@
 }
 
 .table tfoot td {
-  background: #e8e8e8;
+  background: var(--surface-hover);
   border-top: 2px solid var(--border-color-light);
   font-weight: 700;
   font-size: 14px;

@@ -3,17 +3,17 @@
     font-size: 16px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    background: white; border-radius: 12px; width: min(1272px, 96vw); height: 94.5vh;
+    background: var(--surface); border-radius: 12px; width: min(1272px, 96vw); height: 94.5vh;
     overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.2); display: flex; flex-direction: column;
     transition: background 0.25s;
 }
 
 .modalReadyPrice {
-    background: linear-gradient(180deg, #ecfdf5 0%, #f8fffb 12%, #fff 28%);
+    background: linear-gradient(180deg, #ecfdf5 0%, var(--surface) 12%, var(--surface) 28%);
 }
 
 .modalIndividualPrice {
-    background: linear-gradient(180deg, #eff6ff 0%, #f8fbff 12%, #fff 28%);
+    background: linear-gradient(180deg, var(--surface-muted) 0%, var(--surface) 12%, var(--surface) 28%);
 }
 
 .modal :where(button, input, select, textarea) {
@@ -27,7 +27,7 @@
     align-items: center;
     position: sticky;
     top: 0;
-    background: white;
+    background: var(--surface);
     z-index: 10;
     transition: background 0.25s;
 }
@@ -64,12 +64,12 @@
     margin: 0;
     font-size: 20px;
     font-weight: 700;
-    color: #333;
+    color: var(--text);
 }
 
 .orderMeta {
     font-size: 14px;
-    color: #888;
+    color: var(--text-muted);
     margin-top: 2px;
 }
 
@@ -112,7 +112,7 @@
     border: none;
     font-size: 24px;
     cursor: pointer;
-    color: #999;
+    color: var(--text-muted);
 }
 .topBarActions {
     display: flex;
@@ -121,7 +121,7 @@
 }
 .deleteOrderBtn {
     padding: 8px 14px;
-    background: #fff;
+    background: var(--surface);
     color: #c62828;
     border: 1px solid #ef9a9a;
     border-radius: 6px;
@@ -151,7 +151,7 @@
     border-radius: 12px;
 }
 .deleteConfirmBox {
-    background: #fff;
+    background: var(--surface);
     border-radius: 10px;
     padding: 24px;
     width: min(420px, 92%);
@@ -161,13 +161,13 @@
     margin: 0 0 10px;
     font-size: 18px;
     font-weight: 700;
-    color: #333;
+    color: var(--text);
 }
 .deleteConfirmText {
     margin: 0 0 14px;
     font-size: 14px;
     line-height: 1.5;
-    color: #555;
+    color: var(--text-muted);
 }
 .deleteConfirmInput {
     width: 100%;
@@ -196,14 +196,14 @@
 }
 .deleteConfirmCancelBtn {
     padding: 8px 16px;
-    background: #f5f5f5;
+    background: var(--surface-muted);
     border: 1px solid var(--border-color-light);
     border-radius: 6px;
     cursor: pointer;
     font-size: 14px;
 }
 .deleteConfirmCancelBtn:hover:not(:disabled) {
-    background: #eee;
+    background: var(--surface-muted);
 }
 .deleteConfirmSubmitBtn {
     padding: 8px 16px;
@@ -241,26 +241,26 @@
     cursor: not-allowed;
 }
 
-.pipeline { display: flex; align-items: center; padding: 16px 24px; background: #fafafa; border-bottom: 1px solid var(--border-color-light); overflow-x: auto; gap: 0; }
+.pipeline { display: flex; align-items: center; padding: 16px 24px; background: var(--surface); border-bottom: 1px solid var(--border-color-light); overflow-x: auto; gap: 0; }
 .pipeStep { display: flex; align-items: center; gap: 0; }
 .pipeStepBox {
     display: flex; flex-direction: column; align-items: center; gap: 5px;
     padding: 8px 14px; border-radius: 8px; cursor: default; min-width: 90px; text-align: center;
-    border: 1px solid var(--border-color-light); background: white;
+    border: 1px solid var(--border-color-light); background: var(--surface);
     box-shadow: 0 1px 4px rgba(0,0,0,0.07);
 }
-.pipeStepLabel { font-size: 12px; font-weight: 600; color: #888; }
+.pipeStepLabel { font-size: 12px; font-weight: 600; color: var(--text-muted); }
 .pipeStepDot { width: 10px; height: 10px; border-radius: 50%; }
 .pipeArrow { color: #ccc; font-size: 20px; margin: 0 2px; }
 .pipeActive .pipeStepLabel { color: #1976d2; }
 .pipeActive { border-color: #90caf9; box-shadow: 0 2px 8px rgba(25,118,210,0.15); }
 .pipeDone .pipeStepLabel { color: #4caf50; }
-.pipeDone { border-color: #c8e6c9; background: #f9fff9; }
+.pipeDone { border-color: #c8e6c9; background: var(--surface); }
 
 .tabs { display: flex; border-bottom: 2px solid var(--border-color-light); padding: 0 24px; }
 .tab {
     padding: 12px 18px; cursor: pointer; font-size: 14px; font-weight: 500;
-    color: #888; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s;
+    color: var(--text-muted); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s;
 }
 .tabActive { color: #1976d2; border-bottom-color: #1976d2; }
 
@@ -282,19 +282,19 @@
     margin: 0;
     font-size: 14px;
     font-weight: 700;
-    color: #37474f;
+    color: var(--text-muted);
     letter-spacing: 0.02em;
 }
 .infoSectionHint {
     margin: -4px 0 0;
     font-size: 13px;
     line-height: 1.45;
-    color: #78909c;
+    color: var(--text-muted);
 }
 .infoSummaryPanel {
     border: 1px solid var(--border-color-light);
     border-radius: 10px;
-    background: linear-gradient(180deg, #fbfdff 0%, #f5f8fc 100%);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-muted) 100%);
     padding: 16px 18px;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
@@ -323,7 +323,7 @@
 .infoSummaryAnalyticsTitle {
     font-size: 12px;
     font-weight: 600;
-    color: #78909c;
+    color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     text-align: right;
@@ -331,7 +331,7 @@
 .infoProductLabel {
     font-size: 12px;
     font-weight: 600;
-    color: #78909c;
+    color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-bottom: 6px;
@@ -339,7 +339,7 @@
 .infoProductName {
     font-size: 16px;
     font-weight: 600;
-    color: #1e293b;
+    color: var(--text);
     line-height: 1.4;
     word-break: break-word;
 }
@@ -365,7 +365,7 @@
 .infoDiscountNote {
     font-size: 13px;
     font-weight: 600;
-    color: #546e7a;
+    color: var(--text-muted);
     padding: 0 4px;
 }
 .editPriceRow {
@@ -387,13 +387,13 @@
 .infoMetricTile {
     padding: 10px 12px;
     border-radius: 8px;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--border-color-light);
 }
 .infoMetricLabel {
     font-size: 12px;
     font-weight: 600;
-    color: #90a4ae;
+    color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     margin-bottom: 4px;
@@ -402,7 +402,7 @@
     font-size: 16px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    color: #263238;
+    color: var(--text);
     line-height: 1.3;
 }
 .infoAnalyticsRow {
@@ -462,13 +462,13 @@
     gap: 8px;
     padding: 10px 12px;
     border-radius: 8px;
-    background: #f8fafc;
+    background: var(--surface);
     border: 1px solid var(--border-color-light);
 }
 .infoFormCard {
     border: 1px solid var(--border-color-light);
     border-radius: 10px;
-    background: #fff;
+    background: var(--surface);
     padding: 16px 18px 14px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
@@ -479,7 +479,7 @@
 }
 .infoFormDivider {
     height: 1px;
-    background: #eceff1;
+    background: var(--surface-muted);
     margin: 2px 0;
 }
 .infoFormFooter {
@@ -504,7 +504,7 @@
     margin: 0 0 2px;
     font-size: 14px;
     font-weight: 700;
-    color: #37474f;
+    color: var(--text-muted);
 }
 .infoAnalyticsBtn {
     display: inline-flex;
@@ -528,8 +528,8 @@
     background: #1e40af;
 }
 .infoAnalyticsBtn:disabled {
-    background: #e2e8f0;
-    color: #94a3b8;
+    background: var(--surface-hover);
+    color: var(--text-muted);
     cursor: not-allowed;
 }
 @media (max-width: 640px) {
@@ -570,8 +570,8 @@
     justify-content: center;
     padding: 9px 16px;
     border-radius: 6px;
-    background: #fff;
-    color: #374151;
+    background: var(--surface);
+    color: var(--text-muted);
     border: 1px solid var(--border-color-light);
     cursor: pointer;
     font-size: 14px;
@@ -579,15 +579,15 @@
     white-space: nowrap;
     transition: background 0.2s;
 }
-.revertBtn:hover { background: #f3f4f6; }
+.revertBtn:hover { background: var(--surface-muted); }
 .revertBtn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-.sectionTitle { font-size: 16px; font-weight: 600; margin: 18px 0 10px; color: #333; }
+.sectionTitle { font-size: 16px; font-weight: 600; margin: 18px 0 10px; color: var(--text); }
 
 .worksTable { width: 100%; border-collapse: collapse; font-size: 14px; }
-.worksTable th { background: var(--border-color-light); padding: 9px 10px; text-align: left; font-weight: 600; color: #555; border-bottom: 2px solid var(--border-color-light); }
+.worksTable th { background: var(--border-color-light); padding: 9px 10px; text-align: left; font-weight: 600; color: var(--text-muted); border-bottom: 2px solid var(--border-color-light); }
 .worksTable td { padding: 9px 10px; border-bottom: 1px solid var(--border-color-light); }
-.worksTable tr:hover td { background: #fafafa; }
+.worksTable tr:hover td { background: var(--surface); }
 
 .worksSelectCheckbox {
     width: 18px;
@@ -605,7 +605,7 @@
     border-radius: 8px;
     max-width: 100%;
     max-height: min(50vh, 440px);
-    background: #fff;
+    background: var(--surface);
 }
 .worksTableWide {
     min-width: 820px;
@@ -616,20 +616,20 @@
 .worksTableWide td {
     padding: 6px 8px;
     vertical-align: middle;
-    border: 1px solid #b0bec5;
+    border: 1px solid var(--border-subtle);
     box-sizing: border-box;
 }
 .worksTableWide thead th {
-    background: #eceff1;
+    background: var(--surface-muted);
     border-bottom: 2px solid #78909c;
-    color: #37474f;
+    color: var(--text-muted);
     text-align: center;
     position: sticky;
     top: 0;
     z-index: 2;
 }
 .worksTableWide tbody tr:hover td {
-    background: #f5f7fa;
+    background: var(--surface-muted);
 }
 
 .worksLaborColHead {
@@ -648,7 +648,7 @@
 .worksLaborStackHeadRow {
     padding: 5px 6px;
     text-align: center;
-    border-bottom: 1px solid #b0bec5;
+    border-bottom: 1px solid var(--border-subtle);
     box-sizing: border-box;
 }
 .worksLaborStackHeadRow:last-child {
@@ -665,7 +665,7 @@
 }
 .worksLaborStackRow {
     padding: 5px 6px;
-    border-bottom: 1px solid #b0bec5;
+    border-bottom: 1px solid var(--border-subtle);
     box-sizing: border-box;
 }
 .worksLaborStackRow:last-child {
@@ -682,27 +682,27 @@
 .worksTableBordered td {
     padding: 7px 9px;
     vertical-align: middle;
-    border: 1px solid #b0bec5;
+    border: 1px solid var(--border-subtle);
     box-sizing: border-box;
 }
 .worksTableBordered thead th {
-    background: #eceff1;
+    background: var(--surface-muted);
     border-bottom: 2px solid #78909c;
-    color: #37474f;
+    color: var(--text-muted);
     text-align: center;
     position: sticky;
     top: 0;
     z-index: 2;
 }
 .worksTableBordered tbody tr:hover td {
-    background: #f5f7fa;
+    background: var(--surface-muted);
 }
 
 .cellDerivedNum {
     text-align: right;
     font-variant-numeric: tabular-nums;
     font-size: 13px;
-    color: #333;
+    color: var(--text);
     padding: 4px 4px;
     min-height: 1.35em;
     max-width: 80px;
@@ -719,12 +719,12 @@
     border-radius: 4px;
     font-size: 13px;
     box-sizing: border-box;
-    background: #fafafa;
+    background: var(--surface);
 }
 .cellInput:focus,
 .cellSelect:focus {
     border-color: #1976d2;
-    background: #fff;
+    background: var(--surface);
     outline: none;
 }
 .cellSelect {
@@ -737,13 +737,13 @@
     min-width: 40px;
     max-width: 44px;
     text-align: center;
-    color: #888;
+    color: var(--text-muted);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
 .cellNum {
     vertical-align: middle;
-    background: #fafafa;
+    background: var(--surface);
 }
 
 .cellEditable {
@@ -755,12 +755,12 @@
     font-size: 13px;
     word-break: break-word;
     cursor: text;
-    color: #222;
+    color: var(--text);
     border: 1px solid transparent;
     box-sizing: border-box;
 }
 .cellEditable:focus {
-    background: #f8fbff;
+    background: var(--surface);
     border-color: #bbdefb;
 }
 
@@ -828,13 +828,13 @@ input.cellEditable {
     border-radius: 4px;
     font-size: 13px;
     background: transparent;
-    color: #222;
+    color: var(--text);
     cursor: pointer;
     box-sizing: border-box;
 }
 .cellSelectTable:focus {
     border-color: #bbdefb;
-    background: #f8fbff;
+    background: var(--surface);
     outline: none;
 }
 
@@ -861,23 +861,23 @@ input.cellEditable {
     gap: 4px;
     padding: 4px 0 4px 16px;
     font-size: 17px;
-    color: #111;
+    color: var(--text);
     flex-shrink: 0;
 }
 .worksToolbarTotalLine {
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     font-weight: 600;
-    color: #111;
+    color: var(--text);
 }
 .worksToolbarTotalLabel {
     font-weight: 600;
-    color: #111;
+    color: var(--text);
     margin-right: 6px;
 }
 .worksToolbarTotalValue {
     font-weight: 600;
-    color: #111;
+    color: var(--text);
 }
 .worksDirtyHint {
     font-size: 13px;
@@ -896,7 +896,7 @@ input.cellEditable {
     justify-content: center;
     gap: 6px;
     padding: 8px 14px;
-    background: #f0f7ff;
+    background: var(--surface-muted);
     border: 1px dashed #90caf9;
     border-radius: 6px;
     cursor: pointer;
@@ -942,12 +942,12 @@ input.cellEditable {
 }
 .editField { display: flex; flex-direction: column; gap: 4px; }
 .editField.full { grid-column: 1 / -1; }
-.editLabel { font-size: 12px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.4px; }
+.editLabel { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
 .editInput, .editSelect, .editTextarea {
     padding: 8px 10px; border: 1px solid var(--border-color-light); border-radius: 6px;
-    font-size: 14px; outline: none; transition: border 0.2s; background: #fafafa;
+    font-size: 14px; outline: none; transition: border 0.2s; background: var(--surface);
 }
-.editInput:focus, .editSelect:focus, .editTextarea:focus { border-color: #1976d2; background: white; }
+.editInput:focus, .editSelect:focus, .editTextarea:focus { border-color: #1976d2; background: var(--surface); }
 .editTextarea { resize: vertical; min-height: 56px; }
 .saveInfoBtn {
     padding: 9px 22px; background: #1976d2; color: white;
@@ -962,7 +962,7 @@ input.cellEditable {
 .filesHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .uploadLabel {
     display: inline-flex; align-items: center; gap: 6px;
-    padding: 7px 14px; background: #f0f7ff; border: 1px dashed #90caf9;
+    padding: 7px 14px; background: var(--surface-muted); border: 1px dashed #90caf9;
     border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; color: #1976d2;
     transition: background 0.2s;
 }
@@ -986,7 +986,7 @@ input.cellEditable {
 .advanceSection {
     padding: 14px 24px 16px;
     border-top: 1px solid var(--border-color-light);
-    background: #f8fbff;
+    background: var(--surface);
 }
 .advanceCommentLabel {
     font-size: 12px; font-weight: 600; color: #1976d2; text-transform: uppercase;
@@ -996,22 +996,22 @@ input.cellEditable {
     width: 100%; padding: 8px 10px;
     border: 1px solid #bbdefb; border-radius: 6px; font-size: 14px;
     resize: none; outline: none; transition: border 0.2s; box-sizing: border-box;
-    background: #f0f7ff;
+    background: var(--surface-muted);
 }
 .advanceCommentArea:focus { border-color: #1976d2; }
 
 /* Queue status */
-.queueStatusPending { color: #757575; font-size: 13px; font-weight: 600; }
+.queueStatusPending { color: var(--text-muted); font-size: 13px; font-weight: 600; }
 .queueStatusActive { color: #1976d2; font-size: 13px; font-weight: 600; }
 .queueStatusDone { color: #4caf50; font-size: 13px; font-weight: 600; }
 
 /* Hint text */
-.hint { font-size: 12px; color: #aaa; margin-top: 6px; font-style: italic; }
+.hint { font-size: 12px; color: var(--text-muted); margin-top: 6px; font-style: italic; }
 
 .techMapTableCard {
     border: 1px solid var(--border-color-light);
     border-radius: 8px;
-    background: #fff;
+    background: var(--surface);
     padding: 10px;
 }
 .techMapTableHeader {
@@ -1023,7 +1023,7 @@ input.cellEditable {
 .techMapTableTitle {
     font-size: 14px;
     font-weight: 700;
-    color: #1f2937;
+    color: var(--text);
 }
 .techMapSequenceInput {
     width: 54px;
@@ -1039,8 +1039,8 @@ input.cellEditable {
     border: 1px solid var(--border-color-light); border-radius: 10px; overflow: hidden;
 }
 .filesStageTitle {
-    padding: 10px 16px; background: #f5f5f5;
-    font-size: 14px; font-weight: 700; color: #555; letter-spacing: 0.3px;
+    padding: 10px 16px; background: var(--surface-muted);
+    font-size: 14px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.3px;
     border-bottom: 1px solid var(--border-color-light);
 }
 .filesStageEmpty {
@@ -1053,10 +1053,10 @@ input.cellEditable {
     transition: background 0.15s;
 }
 .filesStageItem:last-child { border-bottom: none; }
-.filesStageItem:hover { background: #fafafa; }
+.filesStageItem:hover { background: var(--surface); }
 .filesStageIcon { font-size: 20px; flex-shrink: 0; }
 .filesStageItemName {
-    flex: 1; font-size: 14px; color: #333;
+    flex: 1; font-size: 14px; color: var(--text);
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .filesStageItemBtn {
@@ -1110,7 +1110,7 @@ input.cellEditable {
 .cuttingIntro {
     margin: 0;
     font-size: 13px;
-    color: #666;
+    color: var(--text-muted);
     line-height: 1.45;
     padding: 10px 12px;
     background: #fff8e1;
@@ -1118,13 +1118,13 @@ input.cellEditable {
     border: 1px solid #ffe082;
 }
 .cuttingSection { display: flex; flex-direction: column; gap: 8px; }
-.cuttingSectionTitle { margin: 0; font-size: 16px; font-weight: 600; color: #333; }
-.cuttingSectionHint { margin: 0 0 4px; font-size: 12px; color: #888; }
+.cuttingSectionTitle { margin: 0; font-size: 16px; font-weight: 600; color: var(--text); }
+.cuttingSectionHint { margin: 0 0 4px; font-size: 12px; color: var(--text-muted); }
 
 .cuttingBalancesPanel {
     border: 1px solid #c5cae9;
     border-radius: 8px;
-    background: #f8f9ff;
+    background: var(--surface);
     padding: 12px 14px;
     display: flex;
     flex-direction: column;
@@ -1158,7 +1158,7 @@ input.cellEditable {
     align-items: center;
     gap: 6px;
     font-size: 13px;
-    color: #555;
+    color: var(--text-muted);
 }
 
 .cuttingBalancesFilter select {
@@ -1172,7 +1172,7 @@ input.cellEditable {
 .cuttingBalancesRefreshBtn {
     padding: 6px 12px;
     border: 1px solid #5c6bc0;
-    background: white;
+    background: var(--surface);
     color: #3949ab;
     border-radius: 6px;
     cursor: pointer;
@@ -1180,7 +1180,7 @@ input.cellEditable {
 }
 
 .cuttingBalancesRefreshBtn:hover {
-    background: #e8eaf6;
+    background: var(--surface-hover);
 }
 
 .cuttingBalancesTableScroll {
@@ -1188,7 +1188,7 @@ input.cellEditable {
     overflow: auto;
     border: 1px solid var(--border-color-light);
     border-radius: 6px;
-    background: white;
+    background: var(--surface);
 }
 
 .cuttingBalancesTable {
@@ -1211,13 +1211,13 @@ input.cellEditable {
 
 .cuttingBalancesEmpty {
     text-align: center;
-    color: #999;
+    color: var(--text-muted);
     padding: 16px !important;
 }
 
 .cuttingBalancesStatus {
     font-size: 13px;
-    color: #666;
+    color: var(--text-muted);
 }
 
 .cuttingRowBalanceHint {
@@ -1232,7 +1232,7 @@ input.cellEditable {
 }
 
 .cuttingRowBalanceHintMuted {
-    color: #999;
+    color: var(--text-muted);
     font-size: 12px;
 }
 
@@ -1253,7 +1253,7 @@ input.cellEditable {
 .cuttingBalancesTransferBtn {
     padding: 4px 10px;
     border: 1px solid #5c6bc0;
-    background: #e8eaf6;
+    background: var(--surface-hover);
     color: #283593;
     border-radius: 6px;
     cursor: pointer;
@@ -1267,7 +1267,7 @@ input.cellEditable {
 }
 
 .cuttingBalancesTransferBtn:disabled {
-    background: #e8eaf6;
+    background: var(--surface-hover);
     color: #9fa8da;
     border-color: #c5cae9;
     cursor: not-allowed;
@@ -1310,7 +1310,7 @@ input.cellEditable {
     overflow-x: hidden;
     border: 1px solid var(--border-color-light);
     border-radius: 6px;
-    background: #fff;
+    background: var(--surface);
     padding: 8px;
 }
 
@@ -1371,9 +1371,9 @@ input.cellEditable {
 
 .cuttingCatalogEmpty {
     text-align: center;
-    color: #999;
+    color: var(--text-muted);
     padding: 16px;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--border-color-light);
     border-radius: 6px;
 }
@@ -1381,14 +1381,14 @@ input.cellEditable {
 .cuttingCatalogGroup {
     border: 1px solid var(--border-color-light);
     border-radius: 8px;
-    background: #fff;
+    background: var(--surface);
     overflow: hidden;
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .cuttingCatalogGroupActive {
-    border-color: #c4c0b8;
-    background: linear-gradient(180deg, #ece9e3 0%, #f6f4f0 100%);
+    border-color: var(--border-subtle);
+    background: linear-gradient(180deg, var(--surface-hover) 0%, var(--surface-muted) 100%);
     box-shadow: 0 0 0 2px #c4c0b8, 0 4px 14px rgba(120, 115, 105, 0.2);
 }
 
@@ -1413,7 +1413,7 @@ input.cellEditable {
 }
 
 .cuttingCatalogGroupHeader:hover {
-    background: #f5f6ff;
+    background: var(--surface-muted);
 }
 
 .cuttingCatalogChevron {
@@ -1430,7 +1430,7 @@ input.cellEditable {
     object-fit: cover;
     border-radius: 6px;
     border: 1px solid var(--border-color-light);
-    background: #fafafa;
+    background: var(--surface);
 }
 
 .cuttingCatalogThumbClickable {
@@ -1450,7 +1450,7 @@ input.cellEditable {
     justify-content: center;
     border-radius: 6px;
     border: 1px solid var(--border-color-light);
-    background: #f5f5f5;
+    background: var(--surface-muted);
     font-size: 20px;
 }
 
@@ -1473,7 +1473,7 @@ input.cellEditable {
 
 .cuttingCatalogGroupArticle {
     font-size: 12px;
-    color: #777;
+    color: var(--text-muted);
 }
 
 .cuttingCatalogGroupSummary {
@@ -1482,7 +1482,7 @@ input.cellEditable {
     gap: 14px;
     flex: 0 0 auto;
     font-size: 12px;
-    color: #555;
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
@@ -1519,7 +1519,7 @@ input.cellEditable {
     flex-direction: column;
     width: min(1400px, 98vw);
     max-height: 95vh;
-    background: #fff;
+    background: var(--surface);
     border-radius: 12px;
     box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
     overflow: hidden;
@@ -1533,7 +1533,7 @@ input.cellEditable {
     gap: 10px;
     padding: 14px 18px;
     border-bottom: 1px solid var(--border-color-light);
-    background: #f8f9ff;
+    background: var(--surface);
 }
 
 .cuttingCatalogModalBody {
@@ -1609,7 +1609,7 @@ input.cellEditable {
     align-items: center;
     justify-content: center;
     border: 1px solid #c5cae9;
-    background: #fff;
+    background: var(--surface);
     color: #3949ab;
     border-radius: 6px;
     cursor: pointer;
@@ -1618,7 +1618,7 @@ input.cellEditable {
 }
 
 .cuttingCatalogCloseBtn:hover {
-    background: #e8eaf6;
+    background: var(--surface-hover);
 }
 
 /* ===== Мини-окно ввода количества ===== */
@@ -1627,7 +1627,7 @@ input.cellEditable {
     display: flex;
     flex-direction: column;
     width: min(440px, 96vw);
-    background: #fff;
+    background: var(--surface);
     border-radius: 12px;
     box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
     overflow: hidden;
@@ -1663,7 +1663,7 @@ input.cellEditable {
 
 .cuttingQtyModalSize {
     font-size: 13px;
-    color: #333;
+    color: var(--text);
 }
 
 .cuttingQtyModalAvailable {
@@ -1677,7 +1677,7 @@ input.cellEditable {
     flex-direction: column;
     gap: 6px;
     font-size: 13px;
-    color: #555;
+    color: var(--text-muted);
 }
 
 .cuttingQtyModalInput {
@@ -1699,5 +1699,5 @@ input.cellEditable {
     gap: 10px;
     padding: 14px 18px;
     border-top: 1px solid var(--border-color-light);
-    background: #fafafa;
+    background: var(--surface);
 }

@@ -17,13 +17,13 @@
     font-size: 14px;
     line-height: 1.35;
     word-break: break-word;
-    background: #f8fafc;
-    color: #94a3b8;
+    background: var(--surface);
+    color: var(--text-muted);
 }
 
 .readoutSelected {
-    background: #fff;
-    color: #1e293b;
+    background: var(--surface);
+    color: var(--text);
 }
 
 .readoutClickable {
@@ -32,7 +32,7 @@
 
 .readoutClickable:hover:not(:disabled) {
     border-color: #90caf9;
-    background: #f0f7ff;
+    background: var(--surface-muted);
 }
 
 .readoutDisabled {
@@ -85,8 +85,8 @@
     border-radius: 6px;
     font-size: 13px;
     font-weight: 600;
-    color: #546e7a;
-    background: #fff;
+    color: var(--text-muted);
+    background: var(--surface);
     cursor: pointer;
     white-space: nowrap;
     transition: background 0.2s, border-color 0.2s, color 0.2s;

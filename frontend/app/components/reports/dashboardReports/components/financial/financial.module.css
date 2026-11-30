@@ -56,7 +56,7 @@
 
 .inner{
   background-color:aliceblue;
-  border: 0.5px solid #c5c2c2;
+  border: 0.5px solid var(--border-subtle);
   padding: 5px;
 }
 

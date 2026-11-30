@@ -1,5 +1,5 @@
 .item{
-    border: 0.5px dotted #000;
+    border: 0.5px dotted var(--border-color-light);
     padding: 10px;
     border-radius: 5px;
     box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.13);
@@ -11,7 +11,7 @@
     grid-template-columns: 3fr 2fr;
     gap: 10px;
     padding: 5px;
-    border-bottom: 0.5px dotted #000;
+    border-bottom: 0.5px dotted var(--border-color-light);
 }
 
 .rowCount{

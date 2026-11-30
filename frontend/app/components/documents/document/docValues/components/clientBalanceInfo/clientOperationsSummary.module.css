@@ -15,7 +15,7 @@
   cursor: pointer;
   border: 1px solid var(--border-color-light);
   border-radius: 4px;
-  background: #fff;
+  background: var(--surface);
 }
 
 .refreshBtn:disabled {
@@ -43,7 +43,7 @@
 }
 
 .label {
-  color: #334155;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .sign {
-  color: #64748b;
+  color: var(--text-muted);
   margin-right: 4px;
 }
 
@@ -68,5 +68,5 @@
 .totalRow .label,
 .totalRow .value {
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
 }

@@ -1,6 +1,6 @@
 .container {
     padding: 20px;
-    background: #f5f5f5;
+    background: var(--surface-muted);
     min-height: 100vh;
     width: 100%;
     max-width: 100%;
@@ -13,7 +13,7 @@
     flex-direction: column;
     gap: 12px;
     margin-bottom: 16px;
-    background: white;
+    background: var(--surface);
     padding: 14px 16px;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.08);
@@ -33,7 +33,7 @@
     margin: 0;
     font-size: 24px;
     font-weight: 600;
-    color: #333;
+    color: var(--text);
     min-width: 0;
 }
 
@@ -49,10 +49,10 @@
     padding: 8px 16px;
     border-radius: 20px;
     border: 1px solid var(--border-color-light);
-    background: white;
+    background: var(--surface);
     cursor: pointer;
     font-size: 15px;
-    color: #555;
+    color: var(--text-muted);
     transition: all 0.2s;
 }
 
@@ -80,7 +80,7 @@
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 16px;
-    background: white;
+    background: var(--surface);
     padding: 10px 16px;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.08);
@@ -92,7 +92,7 @@
 
 .intervalText {
     font-size: 15px;
-    color: #555;
+    color: var(--text-muted);
 }
 
 .intervalBtn {
@@ -102,10 +102,10 @@
     padding: 6px 12px;
     border: 1px solid var(--border-color-light);
     border-radius: 6px;
-    background: white;
+    background: var(--surface);
     cursor: pointer;
     font-size: 14px;
-    color: #555;
+    color: var(--text-muted);
     transition: all 0.2s;
 }
 
@@ -129,18 +129,18 @@
 
 .printBtn {
     padding: 6px 12px;
-    background-color: #f0f0f0;
+    background-color: var(--surface-muted);
     border: 1px solid var(--border-color-light);
     border-radius: 6px;
     cursor: pointer;
     font-size: 14px;
-    color: #333;
+    color: var(--text);
     transition: background-color 0.2s ease, border-color 0.2s ease;
     white-space: nowrap;
 }
 
 .printBtn:hover:not(:disabled) {
-    background-color: #e0e0e0;
+    background-color: var(--surface-hover);
     border-color: var(--border-color-light);
 }
 
@@ -155,23 +155,23 @@
     overflow-x: auto;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-    background: white;
+    background: var(--surface);
 }
 
 .table {
     width: 100%;
     min-width: 900px;
-    background: white;
+    background: var(--surface);
     border-collapse: collapse;
     table-layout: fixed;
     font-size: 15px;
 }
-.thead { background: #f5f5f5; }
+.thead { background: var(--surface-muted); }
 .thead th {
     padding: 13px 15px;
     text-align: left;
     font-weight: 600;
-    color: #555;
+    color: var(--text-muted);
     font-size: 15px;
     border-bottom: 2px solid var(--border-color-light);
     overflow: hidden;
@@ -190,7 +190,7 @@
 .filterRow th {
     padding: 8px 10px;
     font-weight: 400;
-    background: #fafafa;
+    background: var(--surface);
     border-bottom: 2px solid var(--border-color-light);
     vertical-align: middle;
 }
@@ -202,12 +202,12 @@
     font-size: 14px;
     border: 1px solid var(--border-color-light);
     border-radius: 4px;
-    background: white;
-    color: #333;
+    background: var(--surface);
+    color: var(--text);
 }
 
 .filterInput::placeholder {
-    color: #aaa;
+    color: var(--text-muted);
     font-size: 13px;
 }
 
@@ -218,7 +218,7 @@
 
 .filterInputActive {
     border-color: #d32f2f;
-    background: #fff8f8;
+    background: var(--surface);
 }
 
 .filterCellWithClear {
@@ -239,8 +239,8 @@
     padding: 0;
     border: 1px solid var(--border-color-light);
     border-radius: 4px;
-    background: white;
-    color: #666;
+    background: var(--surface);
+    color: var(--text-muted);
     font-size: 16px;
     line-height: 1;
     cursor: pointer;
@@ -256,12 +256,12 @@
 .emptyRow {
     padding: 32px 15px !important;
     text-align: center;
-    color: #999;
+    color: var(--text-muted);
     font-size: 15px;
     border-bottom: none !important;
 }
 .trRow { cursor: pointer; transition: background 0.15s; }
-.trRow:hover { background: #f0f7ff; }
+.trRow:hover { background: var(--surface-muted); }
 .tbody td {
     padding: 13px 15px;
     border-bottom: 1px solid var(--border-color-light);
@@ -281,7 +281,7 @@
     color: white;
 }
 
-.empty { padding: 40px; text-align: center; color: #999; font-size: 16px; }
+.empty { padding: 40px; text-align: center; color: var(--text-muted); font-size: 16px; }
 .loading { padding: 40px; text-align: center; color: #1976d2; font-size: 16px; }
 .error { padding: 20px; text-align: center; color: #d32f2f; font-size: 16px; }
 
@@ -289,10 +289,10 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: #555;
+    color: var(--text-muted);
 }
 
-.trOverdue td { background: #fff8f8 !important; }
+.trOverdue td { background: var(--surface) !important; }
 .trOverdue:hover td { background: #ffebee !important; }
 .overdueDate { color: #d32f2f; font-weight: 600; }
 

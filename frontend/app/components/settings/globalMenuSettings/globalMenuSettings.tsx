@@ -281,14 +281,14 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
             </p>
             
             {globalRoles.length === 0 && (
-                <div style={{ padding: '20px', textAlign: 'center', color: '#666' }}>
+                <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-muted)' }}>
                     {t("Нет ролей для настройки. Все GLOBAL роли имеют полный доступ по умолчанию.")}
                 </div>
             )}
             
             {/* Отладочная информация */}
             {process.env.NODE_ENV === 'development' && (
-                <div style={{ padding: '10px', background: '#f0f0f0', marginBottom: '20px', fontSize: '12px' }}>
+                <div style={{ padding: '10px', background: 'var(--surface-muted)', marginBottom: '20px', fontSize: '12px' }}>
                     <strong>{t("Отладка:")}</strong><br />
                     {t("Всего элементов меню:")} {allMenuItems.length}<br />
                     {t("Документы:")} {itemsByType.documents.length}{t(", \n                    Отчеты:")} {itemsByType.reports.length}{t(", \n                    Inform отчеты:")} {itemsByType.informReports.length}{t(", \n                    Справочники:")} {itemsByType.references.length}{t(", \n                    Сервисы:")} {itemsByType.services.length}{t(", \n                    КПП:")} {itemsByType.gates.length}{t(",\n                    Мебель:")} {itemsByType.furniture.length}<br />
@@ -305,7 +305,7 @@ export const GlobalMenuSettingsComponent = ({ onClose }: GlobalMenuSettingsCompo
                     <div key={role} className={styles.roleSection}>
                         <h4 className={styles.roleTitle}>
                             {role}
-                            {isReadOnly && <span style={{ marginLeft: '10px', color: '#666', fontSize: '0.9em' }}>{t("(только просмотр)")}</span>}
+                            {isReadOnly && <span style={{ marginLeft: '10px', color: 'var(--text-muted)', fontSize: '0.9em' }}>{t("(только просмотр)")}</span>}
                         </h4>
 
                         {/* Документы */}

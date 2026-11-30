@@ -15,7 +15,7 @@
     max-height: calc(100vh - 32px);
     display: flex;
     flex-direction: column;
-    background: #fff;
+    background: var(--surface);
     border-radius: 18px;
     box-shadow: 0 24px 48px rgba(15, 23, 42, 0.2);
     border: 1px solid #bfdbfe;
@@ -24,7 +24,7 @@
 
 .header {
     padding: 18px 20px 14px;
-    background: linear-gradient(180deg, #eff6ff 0%, #fff 100%);
+    background: linear-gradient(180deg, var(--surface-muted) 0%, var(--surface) 100%);
     border-bottom: 1px solid #dbeafe;
 }
 
@@ -46,14 +46,14 @@
     font-size: 20px;
     font-weight: 800;
     line-height: 1.25;
-    color: #0f172a;
+    color: var(--text);
 }
 
 .note {
     margin: 8px 0 0;
     font-size: 15px;
     line-height: 1.45;
-    color: #334155;
+    color: var(--text-muted);
 }
 
 .warn {
@@ -76,7 +76,7 @@
 .tableWrap {
     max-height: min(52vh, 420px);
     overflow: auto;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-subtle);
     border-radius: 12px;
 }
 
@@ -90,15 +90,15 @@
 .table td {
     padding: 10px 12px;
     text-align: left;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border-subtle);
     vertical-align: top;
 }
 
 .table thead th {
     position: sticky;
     top: 0;
-    background: #f8fafc;
-    color: #475569;
+    background: var(--surface);
+    color: var(--text-muted);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.03em;
@@ -113,14 +113,14 @@
 .orderCell {
     font-weight: 800;
     color: #1d4ed8;
-    background: #f8fafc;
+    background: var(--surface);
     white-space: nowrap;
 }
 
 .clientCell {
     font-weight: 600;
-    color: #0f172a;
-    background: #f8fafc;
+    color: var(--text);
+    background: var(--surface);
 }
 
 .qtyCol {

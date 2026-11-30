@@ -34,7 +34,7 @@
 }
 
 .infoItem{
-    background: var(--white);
+    background: var(--surface);
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
@@ -51,7 +51,7 @@
 .infoValue{
     font-size: 24px;
     font-weight: bold;
-    color: var(--black-900);
+    color: var(--text);
 }
 
 .infoChange{
@@ -80,7 +80,7 @@
 }
 
 .chartContainer > div {
-    background: var(--white);
+    background: var(--surface);
     border-radius: 8px;
     padding: 15px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
