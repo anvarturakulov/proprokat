@@ -118,9 +118,9 @@ export function filterDocuments(
 
   return filteredDocs
     .sort((a, b) => {
-      const dateComparison = a.date - b.date;
+      const dateComparison = b.date - a.date;
       if (dateComparison === 0 && a.id && b.id && a.documentType !== DocumentType.ZpCalculate) {
-        return a.id - b.id;
+        return b.id - a.id;
       }
 
       if (dateComparison === 0 && a.docValues.analiticId && b.docValues.analiticId) {

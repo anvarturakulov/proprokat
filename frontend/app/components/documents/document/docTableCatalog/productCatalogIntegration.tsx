@@ -232,8 +232,12 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
       return;
     }
     
-    // Проверяем, есть ли уже такой товар в документе
-    const existingItemIndex = actualDocTableItems.findIndex(item => item.analiticId === product.id);
+    // Передача инструментов: каждая добавка — отдельная строка.
+    // Остальные документы по-прежнему суммируют количество в найденной строке.
+    const existingItemIndex =
+      documentType === DocumentType.TransferToolsToClient
+        ? -1
+        : actualDocTableItems.findIndex(item => item.analiticId === product.id);
     
     let updatedDocTableItems: DocTableItem[];
     

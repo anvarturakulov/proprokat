@@ -49,6 +49,30 @@ const clampQty = (value: number, remain: number) => {
   return Math.min(value, cap);
 };
 
+const referenceName = (
+  analiticId: number,
+  referenceMap: Map<number, { name: string; article: string }>,
+) => referenceMap.get(analiticId)?.name || `ID ${analiticId}`;
+
+const compareByReferenceName = (
+  a: TransferPickerSelectionRow,
+  b: TransferPickerSelectionRow,
+  referenceMap: Map<number, { name: string; article: string }>,
+) =>
+  referenceName(a.analiticId, referenceMap).localeCompare(
+    referenceName(b.analiticId, referenceMap),
+    'uz',
+  );
+
+const initialCartOrder = (
+  source: TransferPickerSelectionRow[],
+  referenceMap: Map<number, { name: string; article: string }>,
+) =>
+  [...source]
+    .filter((row) => (Number(row.transferQty) || 0) > 0)
+    .sort((a, b) => compareByReferenceName(a, b, referenceMap))
+    .map((row) => row.analiticId);
+
 export default function TransferToolsPickerModal({
   open,
   currentDocument,
@@ -67,7 +91,12 @@ export default function TransferToolsPickerModal({
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('ALL');
   const [qtyDrafts, setQtyDrafts] = useState<Record<number, string>>({});
+  const [cartOrder, setCartOrder] = useState<number[]>([]);
+  const cartDirtyRef = useRef(false);
+  const rowsRef = useRef<TransferPickerSelectionRow[]>([]);
+  const referenceMapRef = useRef<Map<number, { name: string; article: string }>>(new Map());
   const searchRef = useRef<HTMLInputElement>(null);
+  rowsRef.current = rows;
 
   const referenceMap = useMemo(() => {
     const map = new Map<number, { name: string; article: string }>();
@@ -81,19 +110,28 @@ export default function TransferToolsPickerModal({
     }
     return map;
   }, [references]);
+  referenceMapRef.current = referenceMap;
 
   const loadPreview = useCallback(async () => {
     setLoading(true);
+    cartDirtyRef.current = false;
     setLoadError(null);
     setApplyError(null);
     try {
       const preview = await fetchTransferToolsPreview(currentDocument, token, enterpriseId);
-      setRows(buildTransferPickerRowsFromPreview(preview, allDocItems));
+      const built = buildTransferPickerRowsFromPreview(preview, allDocItems);
+      rowsRef.current = built;
+      setRows(built);
+      if (!cartDirtyRef.current) {
+        setCartOrder(initialCartOrder(built, referenceMapRef.current));
+      }
     } catch (error: any) {
       const message =
         error?.response?.data?.message || error?.message || 'Yuklashda xatolik';
       setLoadError(message);
+      rowsRef.current = [];
       setRows([]);
+      setCartOrder([]);
     } finally {
       setLoading(false);
     }
@@ -109,6 +147,8 @@ export default function TransferToolsPickerModal({
       setSearch('');
       setCategory('ALL');
       setQtyDrafts({});
+      setCartOrder([]);
+      cartDirtyRef.current = false;
     }
   }, [open, loadPreview]);
 
@@ -119,12 +159,22 @@ export default function TransferToolsPickerModal({
   }, [open, loading]);
 
   const sortedRows = useMemo(() => {
-    return [...rows].sort((a, b) => {
-      const nameA = referenceMap.get(a.analiticId)?.name || `ID ${a.analiticId}`;
-      const nameB = referenceMap.get(b.analiticId)?.name || `ID ${b.analiticId}`;
-      return nameA.localeCompare(nameB, 'uz');
-    });
+    return [...rows].sort((a, b) => compareByReferenceName(a, b, referenceMap));
   }, [rows, referenceMap]);
+
+  useEffect(() => {
+    if (!open || loading || cartDirtyRef.current) return;
+    const selected = initialCartOrder(rowsRef.current, referenceMap);
+    setCartOrder((current) => {
+      if (
+        current.length === selected.length &&
+        current.every((id, index) => id === selected[index])
+      ) {
+        return current;
+      }
+      return selected;
+    });
+  }, [open, loading, referenceMap]);
 
   const filteredRows = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -138,13 +188,24 @@ export default function TransferToolsPickerModal({
     });
   }, [sortedRows, search, category, referenceMap]);
 
-  const cartRows = useMemo(
-    () =>
-      sortedRows.filter(
-        (row) => (Number(row.transferQty) || 0) > 0 || qtyDrafts[row.analiticId] !== undefined,
-      ),
-    [sortedRows, qtyDrafts],
-  );
+  const cartRows = useMemo(() => {
+    const byId = new Map(rows.map((row) => [row.analiticId, row]));
+    const visible = (row: TransferPickerSelectionRow) =>
+      (Number(row.transferQty) || 0) > 0 || qtyDrafts[row.analiticId] !== undefined;
+    const ordered: TransferPickerSelectionRow[] = [];
+    const seen = new Set<number>();
+    for (const id of cartOrder) {
+      const row = byId.get(id);
+      if (!row || !visible(row)) continue;
+      ordered.push(row);
+      seen.add(id);
+    }
+    for (const row of rows) {
+      if (seen.has(row.analiticId) || !visible(row)) continue;
+      ordered.push(row);
+    }
+    return ordered;
+  }, [rows, cartOrder, qtyDrafts]);
 
   const dailyTotal = useMemo(
     () =>
@@ -165,25 +226,46 @@ export default function TransferToolsPickerModal({
     });
   };
 
-  const setTransferQty = (analiticId: number, next: number) => {
-    setRows((prev) =>
-      prev.map((row) =>
-        row.analiticId === analiticId
-          ? { ...row, transferQty: clampQty(next, row.remainQty) }
-          : row,
-      ),
+  const rememberCart = (analiticId: number, prevQty: number, nextQty: number) => {
+    if (prevQty <= 0 && nextQty > 0) {
+      cartDirtyRef.current = true;
+      setCartOrder((order) => (order.includes(analiticId) ? order : [...order, analiticId]));
+      return;
+    }
+    if (prevQty > 0 && nextQty <= 0) {
+      cartDirtyRef.current = true;
+      setCartOrder((order) => order.filter((id) => id !== analiticId));
+    }
+  };
+
+  const setTransferQty = (analiticId: number, next: number, keepZeroInCart = false) => {
+    const current = rowsRef.current.find((row) => row.analiticId === analiticId);
+    if (!current) return;
+    const prevQty = Number(current.transferQty) || 0;
+    const transferQty = clampQty(next, current.remainQty);
+    cartDirtyRef.current = true;
+    const nextRows = rowsRef.current.map((row) =>
+      row.analiticId === analiticId ? { ...row, transferQty } : row,
     );
+    rowsRef.current = nextRows;
+    setRows(nextRows);
+    if (keepZeroInCart && transferQty <= 0) return;
+    rememberCart(analiticId, prevQty, transferQty);
   };
 
   const bumpQty = (analiticId: number, delta: number) => {
     clearQtyDraft(analiticId);
-    setRows((prev) =>
-      prev.map((row) => {
-        if (row.analiticId !== analiticId) return row;
-        const current = Number(row.transferQty) || 0;
-        return { ...row, transferQty: clampQty(current + delta, row.remainQty) };
-      }),
+    const current = rowsRef.current.find((row) => row.analiticId === analiticId);
+    if (!current) return;
+    const prevQty = Number(current.transferQty) || 0;
+    const transferQty = clampQty(prevQty + delta, current.remainQty);
+    cartDirtyRef.current = true;
+    const nextRows = rowsRef.current.map((row) =>
+      row.analiticId === analiticId ? { ...row, transferQty } : row,
     );
+    rowsRef.current = nextRows;
+    setRows(nextRows);
+    rememberCart(analiticId, prevQty, transferQty);
   };
 
   const handleQtyInput = (analiticId: number, remain: number, value: string) => {
@@ -192,7 +274,7 @@ export default function TransferToolsPickerModal({
     const parsed = loose ? Number(normalized === '.' ? '' : normalized) : Number(normalized);
     const finite = Number.isFinite(parsed) ? parsed : 0;
     const clamped = clampQty(finite, remain);
-    setTransferQty(analiticId, clamped);
+    setTransferQty(analiticId, clamped, true);
     setQtyDrafts((prev) => ({
       ...prev,
       [analiticId]: clamped === finite ? normalized : formatQty(clamped),
@@ -208,8 +290,22 @@ export default function TransferToolsPickerModal({
   };
 
   const handleFillAll = () => {
+    cartDirtyRef.current = true;
     setQtyDrafts({});
-    setRows((prev) => prev.map((row) => ({ ...row, transferQty: row.remainQty })));
+    const source = rowsRef.current;
+    const filled = source.map((row) => ({ ...row, transferQty: row.remainQty }));
+    rowsRef.current = filled;
+    setRows(filled);
+    setCartOrder((order) => {
+      const rowById = new Map(source.map((row) => [row.analiticId, row]));
+      const kept = order.filter((id) => (Number(rowById.get(id)?.remainQty) || 0) > 0);
+      const keptSet = new Set(kept);
+      const extras = [...source]
+        .filter((row) => !keptSet.has(row.analiticId) && (Number(row.remainQty) || 0) > 0)
+        .sort((a, b) => compareByReferenceName(a, b, referenceMapRef.current))
+        .map((row) => row.analiticId);
+      return [...kept, ...extras];
+    });
   };
 
   const handleApply = async () => {
@@ -252,6 +348,14 @@ export default function TransferToolsPickerModal({
     if ((Number(row.transferQty) || 0) > 0) return true;
     return getTransferIssueQty(allDocItems, row.analiticId) > 0;
   });
+
+  const handleCartKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    if (loading || applying || !canApply) return;
+    void handleApply();
+  };
+
   const catalogEmpty = !loading && !loadError && sortedRows.length === 0;
   const filterEmpty = !loading && !loadError && sortedRows.length > 0 && filteredRows.length === 0;
 
@@ -361,7 +465,7 @@ export default function TransferToolsPickerModal({
 
           <aside className={styles.cart}>
             <div className={styles.cartHead}>{t("Саватча")}</div>
-            <div className={styles.cartBody}>
+            <div className={styles.cartBody} onKeyDown={handleCartKeyDown}>
               {cartRows.length === 0 && (
                 <div className={styles.cartEmpty}>{t("Саватча буш")}</div>
               )}
@@ -398,7 +502,18 @@ export default function TransferToolsPickerModal({
                         onChange={(event) =>
                           handleQtyInput(row.analiticId, row.remainQty, event.target.value)
                         }
-                        onBlur={() => clearQtyDraft(row.analiticId)}
+                        onBlur={() => {
+                          clearQtyDraft(row.analiticId);
+                          const qty =
+                            Number(
+                              rowsRef.current.find((item) => item.analiticId === row.analiticId)
+                                ?.transferQty,
+                            ) || 0;
+                          if (qty <= 0) {
+                            cartDirtyRef.current = true;
+                            setCartOrder((order) => order.filter((id) => id !== row.analiticId));
+                          }
+                        }}
                       />
                       <button
                         type="button"

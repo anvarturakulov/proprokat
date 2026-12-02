@@ -72,10 +72,10 @@ export default function MiniJournal({ className, ...props}:MiniJournalProps):JSX
                                 )
                             })
                             .sort((a:DocumentModel, b:DocumentModel) => {
-                                const dateComparison = a.date - b.date;
+                                const dateComparison = b.date - a.date;
 
                                 if (dateComparison === 0 && a.id && b.id) {
-                                    return a.id - b.id;
+                                    return b.id - a.id;
                                 }
                                 
                                 return dateComparison;
