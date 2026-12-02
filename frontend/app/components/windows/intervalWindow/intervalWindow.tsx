@@ -84,6 +84,13 @@ export const IntervalWindow = ({className, ...props}: IntervalProps): JSX.Elemen
   const handleDateKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key !== 'Enter') return;
     event.preventDefault();
+    event.stopPropagation();
+  }
+
+  const handleDateKeyUp = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    event.stopPropagation();
     saveFromInputs();
   }
 
@@ -117,6 +124,7 @@ export const IntervalWindow = ({className, ...props}: IntervalProps): JSX.Elemen
                   onChange={dateStartInput.handleChange}
                   onBlur={dateStartInput.handleBlur}
                   onKeyDown={handleDateKeyDown}
+                  onKeyUp={handleDateKeyUp}
                   min={dateStartInput.min}
                   max={dateStartInput.max}
                 />
@@ -129,12 +137,13 @@ export const IntervalWindow = ({className, ...props}: IntervalProps): JSX.Elemen
                   onChange={dateEndInput.handleChange}
                   onBlur={dateEndInput.handleBlur}
                   onKeyDown={handleDateKeyDown}
+                  onKeyUp={handleDateKeyUp}
                   min={dateEndInput.min}
                   max={dateEndInput.max}
                 />
                 <div className={styles.btnBox}>
-                  <Button appearance='primary' onClick={saveFromInputs}> {t("Саклаш")} </Button>
-                  <Button appearance='ghost' onClick={closeWindow}> {t("Чикиш")} </Button>
+                  <Button type="button" appearance='primary' onClick={saveFromInputs}> {t("Саклаш")} </Button>
+                  <Button type="button" appearance='ghost' onClick={closeWindow}> {t("Чикиш")} </Button>
                 </div>
               </div>
             </div>

@@ -214,7 +214,9 @@ export default function Header({
     }
 
     const allDocsToggle = isDocumentJournal ? (
-        <label className={styles.allDocsToggle}>
+        <label className={cn(styles.allDocsToggle, {
+            [styles.allDocsToggleChecked]: showAllDocuments,
+        })}>
             <input
                 type="checkbox"
                 checked={showAllDocuments}
