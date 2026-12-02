@@ -75,6 +75,7 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
     const usdInSum = usdAmount * currency;
     const nakdTotal = (Number(document.docValues?.initialPayment) || 0) + usdInSum;
     const plastic = Number(document.docValues?.cashFromPartner) || 0;
+    const bank = Number(document.docValues?.bankPayment) || 0;
     const changeToClient = Number(document.docValues?.changeToClient) || 0;
     const debtSum = Number(document.docValues?.debtSum) || 0;
 
@@ -84,6 +85,9 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
     }
     if (plastic > 0) {
       paymentParts.push(`Пластик: ${numberValue(plastic)} сўм`);
+    }
+    if (bank > 0) {
+      paymentParts.push(`Банк: ${numberValue(bank)} сўм`);
     }
     if (changeToClient > 0) {
       paymentParts.push(`Кайтим: ${numberValue(changeToClient)} сўм`);

@@ -47,6 +47,7 @@ export class StocksController {
     const schetsWithOneSubconto = [
       Schet.S40,
       Schet.S50,
+      Schet.S51,
       Schet.S60,
       Schet.S66,
       Schet.S67,

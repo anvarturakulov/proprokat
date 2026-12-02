@@ -634,7 +634,9 @@ export class ReportsService {
       const entryDate = Number(entry.date);
       const isInPeriod = entryDate >= startDate && entryDate <= endDate;
       const isCorrectDebet =
-        entry.debet === Schet.S50 || entry.debet === Schet.S00;
+        entry.debet === Schet.S50 ||
+        entry.debet === Schet.S51 ||
+        entry.debet === Schet.S00;
       const isCorrectKredit = entry.kredit === Schet.S40;
       const isClientMatch =
         entry.debetSecondSubcontoId === clientId ||

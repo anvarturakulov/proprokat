@@ -16,7 +16,7 @@ export const ClientPaymentCashBox = (): JSX.Element => {
   mainDataRef.current = mainData;
   const token = mainData.users.user?.token;
   const { data: references } = useAllReferences(token);
-  const { cash, foreign, plastic } = splitUserPaymentStorages(
+  const { cash, foreign, plastic, bank } = splitUserPaymentStorages(
     references as ReferenceModel[] | undefined,
     mainData.users.user?.allowedStorageIds,
   );
@@ -26,6 +26,8 @@ export const ClientPaymentCashBox = (): JSX.Element => {
   const editable = !status || status === DocSTATUS.OPEN;
   const onlyPlasticId = plastic.length === 1 ? Number(plastic[0].id) : 0;
   const currentPlasticId = Number(doc?.docValues?.plasticStorageId) || 0;
+  const onlyBankId = bank.length === 1 ? Number(bank[0].id) : 0;
+  const currentBankId = Number(doc?.docValues?.bankStorageId) || 0;
 
   useEffect(() => {
     if (!editable || !setMainData || !onlyPlasticId) return;
@@ -41,6 +43,20 @@ export const ClientPaymentCashBox = (): JSX.Element => {
     });
   }, [editable, onlyPlasticId, currentPlasticId, setMainData]);
 
+  useEffect(() => {
+    if (!editable || !setMainData || !onlyBankId) return;
+    const current = mainDataRef.current.document.currentDocument;
+    if (!current?.docValues) return;
+    if (Number(current.docValues.bankStorageId) === onlyBankId) return;
+    setMainData('currentDocument', {
+      ...current,
+      docValues: {
+        ...current.docValues,
+        bankStorageId: onlyBankId,
+      },
+    });
+  }, [editable, onlyBankId, currentBankId, setMainData]);
+
   const setPlasticId = (value: string) => {
     const current = mainDataRef.current.document.currentDocument;
     if (!editable || !setMainData || !current?.docValues) return;
@@ -50,6 +66,19 @@ export const ClientPaymentCashBox = (): JSX.Element => {
       docValues: {
         ...current.docValues,
         plasticStorageId: Number.isFinite(id) && id > 0 ? id : null,
+      },
+    });
+  };
+
+  const setBankId = (value: string) => {
+    const current = mainDataRef.current.document.currentDocument;
+    if (!editable || !setMainData || !current?.docValues) return;
+    const id = Number(value);
+    setMainData('currentDocument', {
+      ...current,
+      docValues: {
+        ...current.docValues,
+        bankStorageId: Number.isFinite(id) && id > 0 ? id : null,
       },
     });
   };
@@ -93,6 +122,33 @@ export const ClientPaymentCashBox = (): JSX.Element => {
         )}
         {plastic.length === 1 && (
           <div className={styles.cashStorageName}>{plastic[0].name}</div>
+        )}
+      </div>
+      <div>
+        <InputInForm
+          nameControl="bankPayment"
+          type="number"
+          label="Банк"
+          labelPosition="top"
+          visible={true}
+        />
+        {bank.length > 1 && (
+          <select
+            className={styles.plasticSelect}
+            value={currentBankId || ''}
+            disabled={!editable}
+            onChange={(event) => setBankId(event.target.value)}
+          >
+            <option value="">{t("Ҳисобни танланг")}</option>
+            {bank.map((account) => (
+              <option key={account.id} value={account.id}>
+                {account.name}
+              </option>
+            ))}
+          </select>
+        )}
+        {bank.length === 1 && (
+          <div className={styles.cashStorageName}>{bank[0].name}</div>
         )}
       </div>
       <InputInForm

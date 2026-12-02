@@ -2081,6 +2081,10 @@ export const getValuesForEntry = async (
           const plasticPayment =
             parseNumberOrFallback(cashFromPartner, 0) ||
             parseNumberOrFallback(doc.docValues?.plasticReceived, 0);
+          const bankPayment = parseNumberOrFallback(
+            doc.docValues?.bankPayment,
+            0,
+          );
           const usdAmount = parseNumberOrFallback(usd, 0);
           const currencyRate = parseNumberOrFallback(
             doc.docValues?.currency,
@@ -2094,6 +2098,7 @@ export const getValuesForEntry = async (
           if (
             cashPayment <= 0 &&
             plasticPayment <= 0 &&
+            bankPayment <= 0 &&
             (usdAmount <= 0 || currencyRate <= 0) &&
             changeToClient <= 0
           ) {
@@ -2101,18 +2106,21 @@ export const getValuesForEntry = async (
           }
 
           const entries: ResultgetValuesForEntry[] = [];
+          const cashSchet = useNewAccount ? Schet.S50 : Schet.S00;
+          const bankSchet = useNewAccount ? Schet.S51 : Schet.S00;
 
           const pushReceivePaymentEntry = (
             storageId: number,
             totalAmount: number,
             entryUsd: number,
+            schet: Schet = cashSchet,
           ) => {
             const { description, fullDescription } =
               buildToolsRentPaymentEntryDescription(
                 descriptionWithSenderAndAnalitic,
               );
             entries.push({
-              debet: useNewAccount ? Schet.S50 : Schet.S00,
+              debet: schet,
               kredit: Schet.S40,
               debetFirstSubcontoId: storageId,
               debetSecondSubcontoId: senderId,
@@ -2133,6 +2141,7 @@ export const getValuesForEntry = async (
             needCash: cashPayment > 0 || changeToClient > 0,
             needPlastic: plasticPayment > 0,
             needForeign: usdAmount > 0 && currencyRate > 0,
+            needBank: bankPayment > 0,
           });
 
           if (cashPayment > 0 && storages.cashStorageId) {
@@ -2148,6 +2157,15 @@ export const getValuesForEntry = async (
               storages.plasticStorageId,
               plasticPayment,
               usd ?? 0,
+            );
+          }
+
+          if (bankPayment > 0 && storages.bankStorageId) {
+            pushReceivePaymentEntry(
+              storages.bankStorageId,
+              bankPayment,
+              0,
+              bankSchet,
             );
           }
 
@@ -2235,6 +2253,10 @@ export const getValuesForEntry = async (
             0,
           );
           const plasticPayment = parseNumberOrFallback(cashFromPartner, 0);
+          const bankPayment = parseNumberOrFallback(
+            doc.docValues?.bankPayment,
+            0,
+          );
           const usdAmount = parseNumberOrFallback(usd, 0);
           const currencyRate = parseNumberOrFallback(
             doc.docValues?.currency,
@@ -2248,6 +2270,7 @@ export const getValuesForEntry = async (
           if (
             cashPayment <= 0 &&
             plasticPayment <= 0 &&
+            bankPayment <= 0 &&
             (usdAmount <= 0 || currencyRate <= 0) &&
             changeToClient <= 0
           ) {
@@ -2255,17 +2278,20 @@ export const getValuesForEntry = async (
           }
 
           const entries: ResultgetValuesForEntry[] = [];
+          const cashSchet = useNewAccount ? Schet.S50 : Schet.S00;
+          const bankSchet = useNewAccount ? Schet.S51 : Schet.S00;
           const pushPaymentEntry = (
             storageId: number,
             totalAmount: number,
             entryUsd: number,
+            schet: Schet = cashSchet,
           ) => {
             const { description, fullDescription } =
               buildToolsRentPaymentEntryDescription(
                 descriptionWithSenderAndAnalitic,
               );
             entries.push({
-              debet: useNewAccount ? Schet.S50 : Schet.S00,
+              debet: schet,
               kredit: Schet.S40,
               debetFirstSubcontoId: storageId,
               debetSecondSubcontoId: receiverId,
@@ -2286,6 +2312,7 @@ export const getValuesForEntry = async (
             needCash: cashPayment > 0 || changeToClient > 0,
             needPlastic: plasticPayment > 0,
             needForeign: usdAmount > 0 && currencyRate > 0,
+            needBank: bankPayment > 0,
           });
 
           if (cashPayment > 0 && storages.cashStorageId) {
@@ -2293,6 +2320,9 @@ export const getValuesForEntry = async (
           }
           if (plasticPayment > 0 && storages.plasticStorageId) {
             pushPaymentEntry(storages.plasticStorageId, plasticPayment, 0);
+          }
+          if (bankPayment > 0 && storages.bankStorageId) {
+            pushPaymentEntry(storages.bankStorageId, bankPayment, 0, bankSchet);
           }
           if (usdAmount > 0 && currencyRate > 0 && storages.foreignStorageId) {
             pushPaymentEntry(
@@ -2419,6 +2449,10 @@ export const getValuesForEntry = async (
           const plasticPayment =
             parseNumberOrFallback(cashFromPartner, 0) ||
             parseNumberOrFallback(doc.docValues?.plasticReceived, 0);
+          const bankPayment = parseNumberOrFallback(
+            doc.docValues?.bankPayment,
+            0,
+          );
           const usdAmount = parseNumberOrFallback(usd, 0);
           const currencyRate = parseNumberOrFallback(
             doc.docValues?.currency,
@@ -2432,6 +2466,7 @@ export const getValuesForEntry = async (
           if (
             cashPayment <= 0 &&
             plasticPayment <= 0 &&
+            bankPayment <= 0 &&
             (usdAmount <= 0 || currencyRate <= 0) &&
             changeToClient <= 0
           ) {
@@ -2439,17 +2474,20 @@ export const getValuesForEntry = async (
           }
 
           const entries: ResultgetValuesForEntry[] = [];
+          const cashSchet = useNewAccount ? Schet.S50 : Schet.S00;
+          const bankSchet = useNewAccount ? Schet.S51 : Schet.S00;
           const pushReceivePaymentEntry = (
             storageId: number,
             totalAmount: number,
             entryUsd: number,
+            schet: Schet = cashSchet,
           ) => {
             const { description, fullDescription } =
               buildToolsRentPaymentEntryDescription(
                 descriptionWithSenderAndAnalitic,
               );
             entries.push({
-              debet: useNewAccount ? Schet.S50 : Schet.S00,
+              debet: schet,
               kredit: Schet.S40,
               debetFirstSubcontoId: storageId,
               debetSecondSubcontoId: senderId,
@@ -2470,6 +2508,7 @@ export const getValuesForEntry = async (
             needCash: cashPayment > 0 || changeToClient > 0,
             needPlastic: plasticPayment > 0,
             needForeign: usdAmount > 0 && currencyRate > 0,
+            needBank: bankPayment > 0,
           });
 
           if (cashPayment > 0 && storages.cashStorageId) {
@@ -2480,6 +2519,14 @@ export const getValuesForEntry = async (
               storages.plasticStorageId,
               plasticPayment,
               0,
+            );
+          }
+          if (bankPayment > 0 && storages.bankStorageId) {
+            pushReceivePaymentEntry(
+              storages.bankStorageId,
+              bankPayment,
+              0,
+              bankSchet,
             );
           }
           if (usdAmount > 0 && currencyRate > 0 && storages.foreignStorageId) {

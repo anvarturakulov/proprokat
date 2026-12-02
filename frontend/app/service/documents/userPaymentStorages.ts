@@ -45,5 +45,8 @@ export const splitUserPaymentStorages = (
     plastic: storages.filter(
       (item) => item.refValues?.typeSection === TypeSECTION.PLASTIK,
     ),
+    bank: storages.filter(
+      (item) => item.refValues?.typeSection === TypeSECTION.BANK,
+    ),
   };
 };

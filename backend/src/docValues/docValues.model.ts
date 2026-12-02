@@ -61,6 +61,8 @@ export interface DocValuesCreationAttrs {
   cashReceived?: number;
   plasticReceived?: number;
   plasticStorageId?: number | null;
+  bankPayment?: number;
+  bankStorageId?: number | null;
   changeToClient?: number;
   debtSum?: number;
   debtComment?: string;
@@ -423,6 +425,22 @@ export class DocValues extends Model<DocValues, DocValuesCreationAttrs> {
   })
   @Column({ type: DataType.INTEGER, allowNull: true })
   plasticStorageId?: number | null;
+
+  @ApiProperty({
+    example: 40000,
+    description: "Оплата через банковский счёт",
+    required: false,
+  })
+  @Column({ type: DataType.DECIMAL(15, 2), allowNull: true })
+  bankPayment?: number;
+
+  @ApiProperty({
+    example: 16,
+    description: "Банковский счёт (STORAGES, BANK) из списка пользователя",
+    required: false,
+  })
+  @Column({ type: DataType.INTEGER, allowNull: true })
+  bankStorageId?: number | null;
 
   @ApiProperty({
     example: 10000,

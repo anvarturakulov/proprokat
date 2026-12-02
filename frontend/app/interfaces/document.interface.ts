@@ -194,6 +194,8 @@ export interface DocValues {
     cashReceived?: number,
     plasticReceived?: number,
     plasticStorageId?: number | null,
+    bankPayment?: number,
+    bankStorageId?: number | null,
     changeToClient?: number,
     debtSum?: number,
     debtComment?: string,
@@ -302,7 +304,7 @@ export type NameControl = 'count' | 'price' | 'total' |
                           'comment' | 'cashFromPartner' | 
                           'balance' | 'currency' | 'usd' | 
                           'finPerson' | 'driver' | 'deadlineDate' | 'initialPayment' | 'contractNumber' | 'remainCount' |
-                          'cashReceived' | 'plasticReceived' | 'changeToClient' | 'debtSum' | 'debtComment' | 'deliverySum' | 'defectCost'
+                          'cashReceived' | 'plasticReceived' | 'bankPayment' | 'changeToClient' | 'debtSum' | 'debtComment' | 'deliverySum' | 'defectCost'
 
 export type NameDocs = 'sd' | 'ds'
 

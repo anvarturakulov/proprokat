@@ -46,6 +46,7 @@ export function getToolsRentalAmountsLines(item: DocumentModel): string[] {
   pushNonZeroAmount(lines, 'Брак', dv?.defectCost);
   pushNonZeroAmount(lines, 'Нақд', dv?.initialPayment);
   pushNonZeroAmount(lines, 'Пластик', dv?.cashFromPartner);
+  pushNonZeroAmount(lines, 'Банк', dv?.bankPayment);
   pushNonZeroAmount(lines, 'Дол', dv?.usd);
   pushNonZeroAmount(lines, 'Сдачи', dv?.changeToClient);
   pushNonZeroAmount(lines, 'Насия', dv?.debtSum);

@@ -17,6 +17,7 @@ export type ResolvedClientPaymentStorages = {
   cashStorageId: number | null;
   plasticStorageId: number | null;
   foreignStorageId: number | null;
+  bankStorageId: number | null;
 };
 
 const isNakd = (storage: StorageRow): boolean =>
@@ -29,6 +30,9 @@ const isForeignCash = (storage: StorageRow): boolean =>
 
 const isPlastic = (storage: StorageRow): boolean =>
   storage.refValues?.typeSection === TypeSECTION.PLASTIK;
+
+const isBank = (storage: StorageRow): boolean =>
+  storage.refValues?.typeSection === TypeSECTION.BANK;
 
 const allowedIdsOf = (user: User): number[] => {
   const raw = user.allowedStorageIds;
@@ -52,9 +56,35 @@ const pickSingle = (
   return Number(items[0].id);
 };
 
+const resolveChosenStorage = (
+  items: StorageRow[],
+  requested: number,
+  noneMessage: string,
+  chooseMessage: string,
+  notAllowedMessage: string,
+): number => {
+  if (items.length === 0) {
+    throw new Error(noneMessage);
+  }
+  if (items.length === 1) {
+    const onlyId = Number(items[0].id);
+    if (requested && requested !== onlyId) {
+      throw new Error(notAllowedMessage);
+    }
+    return onlyId;
+  }
+  if (!requested) {
+    throw new Error(chooseMessage);
+  }
+  if (!items.some((item) => Number(item.id) === requested)) {
+    throw new Error(notAllowedMessage);
+  }
+  return requested;
+};
+
 /**
  * Накд и валюта — единственная касса этого вида в allowedStorageIds автора.
- * Пластик — единственная карта из того же списка, либо карта, выбранная в документе.
+ * Пластик и банк — единственный счёт из того же списка, либо счёт, выбранный в документе.
  */
 export const resolveClientPaymentStorages = async ({
   doc,
@@ -63,6 +93,7 @@ export const resolveClientPaymentStorages = async ({
   needCash,
   needPlastic,
   needForeign,
+  needBank,
 }: {
   doc: Document;
   referencesService: ReferencesService;
@@ -70,13 +101,15 @@ export const resolveClientPaymentStorages = async ({
   needCash: boolean;
   needPlastic: boolean;
   needForeign: boolean;
+  needBank?: boolean;
 }): Promise<ResolvedClientPaymentStorages> => {
   const empty: ResolvedClientPaymentStorages = {
     cashStorageId: null,
     plasticStorageId: null,
     foreignStorageId: null,
+    bankStorageId: null,
   };
-  if (!needCash && !needPlastic && !needForeign) {
+  if (!needCash && !needPlastic && !needForeign && !needBank) {
     return empty;
   }
 
@@ -117,35 +150,31 @@ export const resolveClientPaymentStorages = async ({
 
   let plasticStorageId: number | null = null;
   if (needPlastic) {
-    const cards = storages.filter(isPlastic);
-    if (cards.length === 0) {
-      throw new Error(
-        `${errorPrefix}: в списке складов пользователя нет пластиковой карты`,
-      );
-    }
-    const requested = Number(doc.docValues?.plasticStorageId) || 0;
-    if (cards.length === 1) {
-      const onlyId = Number(cards[0].id);
-      if (requested && requested !== onlyId) {
-        throw new Error(
-          `${errorPrefix}: выбранная пластиковая карта не входит в список складов пользователя`,
-        );
-      }
-      plasticStorageId = onlyId;
-    } else if (!requested) {
-      throw new Error(`${errorPrefix}: выберите пластиковую карту`);
-    } else if (!cards.some((card) => Number(card.id) === requested)) {
-      throw new Error(
-        `${errorPrefix}: выбранная пластиковая карта не входит в список складов пользователя`,
-      );
-    } else {
-      plasticStorageId = requested;
-    }
-
+    plasticStorageId = resolveChosenStorage(
+      storages.filter(isPlastic),
+      Number(doc.docValues?.plasticStorageId) || 0,
+      `${errorPrefix}: в списке складов пользователя нет пластиковой карты`,
+      `${errorPrefix}: выберите пластиковую карту`,
+      `${errorPrefix}: выбранная пластиковая карта не входит в список складов пользователя`,
+    );
     if (doc.docValues && plasticStorageId) {
       doc.docValues.plasticStorageId = plasticStorageId;
     }
   }
 
-  return { cashStorageId, plasticStorageId, foreignStorageId };
+  let bankStorageId: number | null = null;
+  if (needBank) {
+    bankStorageId = resolveChosenStorage(
+      storages.filter(isBank),
+      Number(doc.docValues?.bankStorageId) || 0,
+      `${errorPrefix}: в списке складов пользователя нет банковского счёта`,
+      `${errorPrefix}: выберите банковский счёт`,
+      `${errorPrefix}: выбранный банковский счёт не входит в список складов пользователя`,
+    );
+    if (doc.docValues && bankStorageId) {
+      doc.docValues.bankStorageId = bankStorageId;
+    }
+  }
+
+  return { cashStorageId, plasticStorageId, foreignStorageId, bankStorageId };
 };

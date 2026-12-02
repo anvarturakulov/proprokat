@@ -3363,15 +3363,25 @@ export class DocumentsService {
     );
 
     const plasticStorageId = Number(tempDoc.docValues?.plasticStorageId) || 0;
+    const bankStorageId = Number(tempDoc.docValues?.bankStorageId) || 0;
+    const storagePatch: { plasticStorageId?: number; bankStorageId?: number } =
+      {};
     if (
       plasticStorageId > 0 &&
       document.docValues &&
       Number(document.docValues.plasticStorageId) !== plasticStorageId
     ) {
-      await document.docValues.update(
-        { plasticStorageId },
-        { transaction },
-      );
+      storagePatch.plasticStorageId = plasticStorageId;
+    }
+    if (
+      bankStorageId > 0 &&
+      document.docValues &&
+      Number(document.docValues.bankStorageId) !== bankStorageId
+    ) {
+      storagePatch.bankStorageId = bankStorageId;
+    }
+    if (document.docValues && Object.keys(storagePatch).length) {
+      await document.docValues.update(storagePatch, { transaction });
     }
 
     return entries;

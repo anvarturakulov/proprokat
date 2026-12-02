@@ -20,6 +20,7 @@ export const NUMERIC_CONTROLS: NameControl[] = [
   'usd',
   'cashReceived',
   'plasticReceived',
+  'bankPayment',
   'changeToClient',
   'debtSum',
   'deliverySum',

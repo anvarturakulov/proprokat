@@ -29,6 +29,7 @@ function getDocValue(docValues: DocValues, key: NameControl): any {
 const OPTIONAL_PAYMENT_CONTROLS: NameControl[] = [
   'initialPayment',
   'cashFromPartner',
+  'bankPayment',
   'currency',
   'usd',
   'changeToClient',

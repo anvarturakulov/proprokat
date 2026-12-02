@@ -37,9 +37,10 @@ export const getBalanceTargetDate = (documentDate: number | undefined | null): n
 export const getTransferAdvanceSum = (docValues: DocValues | undefined): number => {
   const cash = parseNum(docValues?.initialPayment);
   const plastic = parseNum(docValues?.cashFromPartner);
+  const bank = parseNum(docValues?.bankPayment);
   const usd = parseNum(docValues?.usd);
   const rate = parseNum(docValues?.currency);
-  return cash + plastic + rate * usd;
+  return cash + plastic + bank + rate * usd;
 };
 
 export const getTransferToolsSum = (docTableItems: DocTableItem[] | undefined): number =>

@@ -24,6 +24,7 @@ interface ToolListItem {
 interface PaymentBreakdown {
   cash: number;
   plastic: number;
+  bank: number;
   usd: number;
   usdRate: number;
   usdInSom: number;
@@ -333,6 +334,7 @@ export class RentalClientTelegramNotifierService {
         ? parseNumberOrFallback(dv?.cashFromPartner, 0)
         : parseNumberOrFallback(dv?.cashFromPartner, 0) ||
           parseNumberOrFallback(dv?.plasticReceived, 0);
+    const bank = parseNumberOrFallback(dv?.bankPayment, 0);
     const usd = parseNumberOrFallback(dv?.usd, 0);
     const usdRate = parseNumberOrFallback(dv?.currency, 0);
     const usdInSom = usd > 0 && usdRate > 0 ? usd * usdRate : 0;
@@ -340,10 +342,11 @@ export class RentalClientTelegramNotifierService {
     return {
       cash,
       plastic,
+      bank,
       usd,
       usdRate,
       usdInSom,
-      total: cash + plastic + usdInSom,
+      total: cash + plastic + bank + usdInSom,
     };
   }
 
@@ -354,6 +357,9 @@ export class RentalClientTelegramNotifierService {
     }
     if (breakdown.plastic > 0) {
       lines.push(`Пластик: <b>${formatMoneyRu(breakdown.plastic)}</b> so'm`);
+    }
+    if (breakdown.bank > 0) {
+      lines.push(`Банк: <b>${formatMoneyRu(breakdown.bank)}</b> so'm`);
     }
     if (breakdown.usd > 0) {
       const somPart =

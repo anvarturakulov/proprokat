@@ -16,6 +16,7 @@ import {
 export const OPTIONAL_PAYMENT_DOC_VALUE_KEYS = [
   'initialPayment',
   'cashFromPartner',
+  'bankPayment',
   'currency',
   'usd',
   'cashReceived',
@@ -31,6 +32,7 @@ export type OptionalPaymentDocValueKey = (typeof OPTIONAL_PAYMENT_DOC_VALUE_KEYS
 const TOOLS_TRANSFER_OPTIONAL_KEYS: OptionalPaymentDocValueKey[] = [
   'initialPayment',
   'cashFromPartner',
+  'bankPayment',
   'currency',
   'usd',
   'changeToClient',
@@ -41,6 +43,7 @@ const TOOLS_TRANSFER_OPTIONAL_KEYS: OptionalPaymentDocValueKey[] = [
 const TOOLS_RECEIVE_OPTIONAL_KEYS: OptionalPaymentDocValueKey[] = [
   'initialPayment',
   'cashFromPartner',
+  'bankPayment',
   'currency',
   'usd',
   'cashReceived',
@@ -54,6 +57,7 @@ const TOOLS_RECEIVE_OPTIONAL_KEYS: OptionalPaymentDocValueKey[] = [
 const SALE_TOVAR_OPTIONAL_KEYS: OptionalPaymentDocValueKey[] = [
   'initialPayment',
   'cashFromPartner',
+  'bankPayment',
   'currency',
   'usd',
   'changeToClient',
@@ -223,6 +227,11 @@ export const isReceiveToolsPaymentFilled = (
     return true;
   }
 
+  const bank = coerceOptionalPaymentNumber(docValues.bankPayment) ?? 0;
+  if (bank > 0) {
+    return true;
+  }
+
   const currency = coerceOptionalPaymentNumber(docValues.currency) ?? 0;
   const usd = coerceOptionalPaymentNumber(docValues.usd) ?? 0;
   if (currency > 0 && usd > 0) {
@@ -301,7 +310,7 @@ export const getReceiveToolsIncomeTotal = (
 
 /**
  * Если Насияга заполнена — сумма не меньше остатка
- * (Итог − Накд − Пластик − Курс×USD).
+ * (Итог − Накд − Пластик − Банк − Курс×USD).
  */
 export const isReceiveToolsDebtSumValid = (
   docValues: DocValues | Record<string, unknown> | undefined | null,
@@ -318,7 +327,7 @@ export const isReceiveToolsDebtSumValid = (
   return debtSum + DEBT_SUM_TOLERANCE >= remainder;
 };
 
-/** Оплаты (Накд+Пластик+Курс×USD+Насия) >= начисления (Итог). */
+/** Оплаты (Накд+Пластик+Банк+Курс×USD+Насия) >= начисления (Итог). */
 export const isReceiveToolsPaymentCoversIncome = (
   docValues: DocValues | Record<string, unknown> | undefined | null,
   docTableItems: DocTableItem[] | undefined | null,

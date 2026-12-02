@@ -56,7 +56,7 @@ export default function PaymentLessThanIncomeModal({
             {t("Хужжатни ўтказиш учун тўловлар суммаси начислениедан кам бўлмаслиги керак:")}
           </p>
           <ul className={styles.optionsList}>
-            <li>{t("Накд + Пластик + (Курс × USD) + Насияга")}</li>
+            <li>{t("Накд + Пластик + Банк + (Курс × USD) + Насияга")}</li>
             <li>{t("≥ Итог (қайтариш/сотиш + доставка + брак)")}</li>
           </ul>
         </div>

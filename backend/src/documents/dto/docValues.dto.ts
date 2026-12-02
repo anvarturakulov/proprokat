@@ -582,6 +582,28 @@ export class DocValuesDto {
   plasticStorageId?: number | null;
 
   @ApiProperty({
+    example: 40000,
+    description: "Оплата через банковский счёт",
+    required: false,
+  })
+  @Transform(transformOptionalPaymentNumber)
+  @IsOptional()
+  @ValidateIf((o, v) => v !== undefined && v !== null)
+  @IsNumber({}, { message: "bankPayment - должно быть номером" })
+  bankPayment?: number | null;
+
+  @ApiProperty({
+    example: 16,
+    description: "Банковский счёт из списка складов пользователя",
+    required: false,
+  })
+  @Transform(transformOptionalInt)
+  @IsOptional()
+  @ValidateIf((_, v) => v !== undefined && v !== null)
+  @IsInt({ message: "bankStorageId - должен быть целым числом" })
+  bankStorageId?: number | null;
+
+  @ApiProperty({
     example: 10000,
     description: "Сдачи клиенту наличными из кассы",
     required: false,

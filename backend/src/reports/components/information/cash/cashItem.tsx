@@ -1,4 +1,5 @@
 import { Schet, TypeQuery } from 'src/interfaces/report.interface';
+import { TypeSECTION } from 'src/interfaces/reference.interface';
 import { query } from 'src/reports/querys/query';
 import { queryKor } from 'src/reports/querys/queryKor';
 import { StocksService } from 'src/stocks/stocks.service';
@@ -25,11 +26,15 @@ export const cashItem = async (
 
   // Для оборотов (ODU/OKU) — тот же счёт или isForeign, без смены правил конвертации остатков
   let useForeignCurrencyKor = isUsdBalanceConvert;
-  if (!useForeignCurrencyKor && currentSectionId !== null) {
+  let isBankStorage = false;
+  if (currentSectionId !== null) {
     try {
       const reference = await referencesService.getReferenceById(currentSectionId);
       if (reference?.refValues?.isForeign === true) {
         useForeignCurrencyKor = true;
+      }
+      if (reference?.refValues?.typeSection === TypeSECTION.BANK) {
+        isBankStorage = true;
       }
     } catch (error) {
       console.error(`Ошибка при получении справочника ${currentSectionId}:`, error);
@@ -107,20 +112,71 @@ export const cashItem = async (
 
   const CHARGES = OUTFORCHARGES20 + OUTFORCHARGES67;
 
-  if (!(POSUM) && !(INCOME40 + MOVEINCOME) && !(CHARGES + OUTFORDEPARTMENTS + MOVEOUT + OUTFORFOUNDER) && !(KOSUM)) return {};
+  let startBalans = POSUM;
+  let endBalans = KOSUM;
+  let incomeFromClients = INCOME40;
+  let incomeFromDepartments = INCOME41;
+  let moveIncome = MOVEINCOME;
+  let moveOut = MOVEOUT;
+  let outForCharges = CHARGES;
+  let outForSuppliers = OUTFORSUPPLIERS;
+  let outForDepartments = OUTFORDEPARTMENTS;
+  let outForFounder = OUTFORFOUNDER;
+
+  if (isBankStorage && !isUsdBalanceConvert) {
+    const inType = !useForeignCurrencyKor ? TypeQuery.ODS : TypeQuery.ODU;
+    const outType = !useForeignCurrencyKor ? TypeQuery.OKS : TypeQuery.OKU;
+    const [
+      bankStart,
+      bankEnd,
+      bankIncome40,
+      bankIncome41,
+      bankMoveIn,
+      bankMoveOut,
+      bankCharges20,
+      bankCharges67,
+      bankDepartments,
+      bankSuppliers,
+      bankFounder,
+    ] = await Promise.all([
+      query(Schet.S51, TypeQuery.POSUM, startDate, endDate, currentSectionId, null, null, stocksService, oborotsService, enterpriseId),
+      query(Schet.S51, TypeQuery.KOSUM, startDate, endDate, currentSectionId, null, null, stocksService, oborotsService, enterpriseId),
+      queryKor(Schet.S51, Schet.S40, inType, startDate, endDate, currentSectionId, null, null, oborotsService, enterpriseId),
+      queryKor(Schet.S51, Schet.S41, inType, startDate, endDate, currentSectionId, null, null, oborotsService, enterpriseId),
+      queryKor(Schet.S51, Schet.S50, inType, startDate, endDate, currentSectionId, null, null, oborotsService, enterpriseId),
+      queryKor(Schet.S51, Schet.S51, outType, startDate, endDate, currentSectionId, null, null, oborotsService, enterpriseId),
+      queryKor(Schet.S20, Schet.S51, outType, startDate, endDate, currentSectionId, null, null, oborotsService, enterpriseId),
+      queryKor(Schet.S67, Schet.S51, outType, startDate, endDate, currentSectionId, null, null, oborotsService, enterpriseId),
+      queryKor(Schet.S41, Schet.S51, outType, startDate, endDate, currentSectionId, null, null, oborotsService, enterpriseId),
+      queryKor(Schet.S60, Schet.S51, outType, startDate, endDate, currentSectionId, null, null, oborotsService, enterpriseId),
+      queryKor(Schet.S66, Schet.S51, outType, startDate, endDate, currentSectionId, null, null, oborotsService, enterpriseId),
+    ]);
+    startBalans += bankStart;
+    endBalans += bankEnd;
+    incomeFromClients += bankIncome40;
+    incomeFromDepartments += bankIncome41;
+    moveIncome += bankMoveIn;
+    moveOut += bankMoveOut;
+    outForCharges += bankCharges20 + bankCharges67;
+    outForDepartments += bankDepartments;
+    outForSuppliers += bankSuppliers;
+    outForFounder += bankFounder;
+  }
+
+  if (!(startBalans) && !(incomeFromClients + moveIncome) && !(outForCharges + outForDepartments + moveOut + outForFounder) && !(endBalans)) return {};
   return {
     section: title,
-    startBalans: POSUM,
-    incomeFromClients: INCOME40,
-    incomeFromDepartments: INCOME41,
-    moveIncome: MOVEINCOME,
-    moveOut: MOVEOUT,
-    outForCharges: CHARGES,
-    outForSuppliers: OUTFORSUPPLIERS,
-    outForDepartments: OUTFORDEPARTMENTS,
-    outForFounder: OUTFORFOUNDER,
-    allIncome: INCOME40 + MOVEINCOME + INCOME41,
-    allOut: CHARGES + OUTFORSUPPLIERS + OUTFORDEPARTMENTS + MOVEOUT + OUTFORFOUNDER,
-    endBalans: KOSUM,
+    startBalans,
+    incomeFromClients,
+    incomeFromDepartments,
+    moveIncome,
+    moveOut,
+    outForCharges,
+    outForSuppliers,
+    outForDepartments,
+    outForFounder,
+    allIncome: incomeFromClients + moveIncome + incomeFromDepartments,
+    allOut: outForCharges + outForSuppliers + outForDepartments + moveOut + outForFounder,
+    endBalans,
   };
 };

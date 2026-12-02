@@ -52,6 +52,7 @@ export const buildClientCashPaymentEntries = async ({
 > => {
   const cashPayment = parseNumberOrFallback(doc.docValues?.initialPayment, 0);
   const plasticPayment = parseNumberOrFallback(cashFromPartner, 0);
+  const bankPayment = parseNumberOrFallback(doc.docValues?.bankPayment, 0);
   const usdAmount = parseNumberOrFallback(usd, 0);
   const currencyRate = parseNumberOrFallback(doc.docValues?.currency, 0);
   const changeToClient = parseNumberOrFallback(
@@ -62,6 +63,7 @@ export const buildClientCashPaymentEntries = async ({
   if (
     cashPayment <= 0 &&
     plasticPayment <= 0 &&
+    bankPayment <= 0 &&
     (usdAmount <= 0 || currencyRate <= 0) &&
     changeToClient <= 0
   ) {
@@ -69,19 +71,21 @@ export const buildClientCashPaymentEntries = async ({
   }
 
   const cashSchet = useNewAccount ? Schet.S50 : Schet.S00;
+  const bankSchet = useNewAccount ? Schet.S51 : Schet.S00;
   const entries: ResultgetValuesForEntry[] = [];
 
   const pushPaymentEntry = (
     storageId: number,
     totalAmount: number,
     entryUsd: number,
+    schet: Schet = cashSchet,
   ) => {
     const { description, fullDescription } = buildEntryDescription(
       paymentDescription,
       descriptionWithParties,
     );
     entries.push({
-      debet: cashSchet,
+      debet: schet,
       kredit: Schet.S40,
       debetFirstSubcontoId: storageId,
       debetSecondSubcontoId: clientId ?? null,
@@ -102,6 +106,7 @@ export const buildClientCashPaymentEntries = async ({
     needCash: cashPayment > 0 || changeToClient > 0,
     needPlastic: plasticPayment > 0,
     needForeign: usdAmount > 0 && currencyRate > 0,
+    needBank: bankPayment > 0,
   });
 
   if (cashPayment > 0 && storages.cashStorageId) {
@@ -110,6 +115,10 @@ export const buildClientCashPaymentEntries = async ({
 
   if (plasticPayment > 0 && storages.plasticStorageId) {
     pushPaymentEntry(storages.plasticStorageId, plasticPayment, 0);
+  }
+
+  if (bankPayment > 0 && storages.bankStorageId) {
+    pushPaymentEntry(storages.bankStorageId, bankPayment, 0, bankSchet);
   }
 
   if (usdAmount > 0 && currencyRate > 0 && storages.foreignStorageId) {

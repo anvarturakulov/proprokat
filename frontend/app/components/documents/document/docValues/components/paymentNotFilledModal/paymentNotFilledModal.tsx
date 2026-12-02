@@ -58,6 +58,7 @@ export default function PaymentNotFilledModal({
           <ul className={styles.optionsList}>
             <li>{t("Накд")}</li>
             <li>{t("Пластик")}</li>
+            <li>{t("Банк")}</li>
             <li>{t("Курс + USD")}</li>
             <li>{t("Насияга + Насия учун изох")}</li>
           </ul>

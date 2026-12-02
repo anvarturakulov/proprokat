@@ -1,4 +1,4 @@
-import { TypeReference } from "src/interfaces/reference.interface";
+import { TypeReference, TypeSECTION } from "src/interfaces/reference.interface";
 import { Schet, TypeQuery } from "src/interfaces/report.interface";
 import { OborotsService } from "src/oborots/oborots.service";
 import { Reference } from "src/references/reference.model";
@@ -63,8 +63,24 @@ export const remain = async (
       oborotsService,
       enterpriseId,
     );
-    total += value;
-    return value;
+    const bankValue =
+      item.refValues?.typeSection === TypeSECTION.BANK
+        ? await query(
+            Schet.S51,
+            queryType,
+            startDate,
+            endDate,
+            item.id,
+            null,
+            null,
+            stocksService,
+            oborotsService,
+            enterpriseId,
+          )
+        : 0;
+    const rowValue = value + bankValue;
+    total += rowValue;
+    return rowValue;
   });
 
   const values = await Promise.all(valuePromises);

@@ -43,12 +43,12 @@ export const CashOperationsItem = ({className, item, references, ...props }: Cas
             let firstSubcontoId = -1;
             let secondSubcontoId = -1;
 
-            if (element.debet == Schet.S50 && element.debetFirstSubcontoId == item?.sectionId) {
+            if ((element.debet == Schet.S50 || element.debet == Schet.S51) && element.debetFirstSubcontoId == item?.sectionId) {
                 debet = Number(isForeignStorage ? element.usd : element.total) || 0;
                 firstSubcontoId = element.kreditFirstSubcontoId;
                 secondSubcontoId = element.kreditSecondSubcontoId;
             }
-            if (element.kredit == Schet.S50 && element.kreditFirstSubcontoId == item?.sectionId) {
+            if ((element.kredit == Schet.S50 || element.kredit == Schet.S51) && element.kreditFirstSubcontoId == item?.sectionId) {
                 kredit = Number(isForeignStorage ? element.usd : element.total) || 0;
                 firstSubcontoId = element.debetFirstSubcontoId;
                 secondSubcontoId = element.debetSecondSubcontoId;
@@ -135,7 +135,7 @@ export const CashOperationsItem = ({className, item, references, ...props }: Cas
                                         {numberValue(
                                             item.results
                                                 .filter((element: any) => 
-                                                    element.debet == Schet.S50 && element.debetFirstSubcontoId == item?.sectionId
+                                                    (element.debet == Schet.S50 || element.debet == Schet.S51) && element.debetFirstSubcontoId == item?.sectionId
                                                 )
                                                 .reduce((sum: number, element: any) => sum + (isForeignStorage ? element.usd : element.total || 0), 0)
                                         )}
@@ -144,7 +144,7 @@ export const CashOperationsItem = ({className, item, references, ...props }: Cas
                                         {numberValue(
                                             item.results
                                                 .filter((element: any) => 
-                                                    element.kredit == Schet.S50 && element.kreditFirstSubcontoId == item?.sectionId
+                                                    (element.kredit == Schet.S50 || element.kredit == Schet.S51) && element.kreditFirstSubcontoId == item?.sectionId
                                                 )
                                                 .reduce((sum: number, element: any) => sum + (isForeignStorage ? element.usd : element.total || 0), 0)
                                         )}
