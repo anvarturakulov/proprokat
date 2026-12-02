@@ -76,6 +76,12 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
           fontSize: compact ? 11 : 14,
         }}
       >
+        <p style={{ textAlign: 'center', fontWeight: 700, margin: '0 0 4px' }}>
+          {t('"PRO PROKAT" Хусусий корхонаси')}
+        </p>
+        <p style={{ textAlign: 'center', margin: '0 0 12px' }}>
+          {t("Тел.:")} 94-123-37-00, 90-578-37-00
+        </p>
         <h2
           style={{
             textAlign: 'center',
@@ -87,13 +93,9 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
           {t("Ускуналарни топшириш кабул килиш далолатномаси")}
         </h2>
         <p style={{ textAlign: 'center' }}>{t("Асос:")} {contractBasis || '—'}</p>
-        <p>
-          {t("Руйхатга куйиш санаси:")} {formatDisplayDateTime(document.date)}
-          <span style={{ marginLeft: 40 }}>
-            {t("Ижарани хисоблаш санаси:")} {settlementDate}
-          </span>
-        </p>
-        <p>{t("Мижоз:")} {clientName || '—'}</p>
+        <p>{t("Руйхатга куйиш санаси:")} {formatDisplayDateTime(document.date)}</p>
+        <p>{t("Ижарани хисоблаш санаси:")} {settlementDate}</p>
+        <p>{t("Олувчи мижоз:")} {clientName || '—'}</p>
         <p>
           {t("Кунлик ижара:")} {numberValue(totalDailyRent)} {t("сўм")}
           <span style={{ marginLeft: 40 }}>
@@ -105,7 +107,6 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
             </span>
           )}
         </p>
-        <p>{t("Корхона тел.: +99899-262-6989, +998 95 090 04 25")}</p>
         {toolItems.length > 0 && (
           <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: compact ? 8 : 16 }}>
             <thead>

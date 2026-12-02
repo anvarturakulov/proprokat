@@ -232,6 +232,12 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
           fontSize: compact ? 11 : 14,
         }}
       >
+        <p style={{ textAlign: 'center', fontWeight: 700, margin: '0 0 4px' }}>
+          {t('"PRO PROKAT" Хусусий корхонаси')}
+        </p>
+        <p style={{ textAlign: 'center', margin: '0 0 12px' }}>
+          {t("Тел.:")} 94-123-37-00, 90-578-37-00
+        </p>
         <h2
           style={{
             textAlign: 'center',
@@ -243,13 +249,9 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
           {t("Ускуналарни қайтариш ва ҳисоб-китоб қилиш далолатномаси")}
         </h2>
         <p style={{ textAlign: 'center' }}>{t("Асос:")} {contractBasis || '—'}</p>
-        <p>
-          {t("Руйхатга куйиш санаси:")} {formatDisplayDateTime(document.date)}
-          <span style={{ marginLeft: 40 }}>
-            {t("Қайтариш санаси:")} {formatDisplayDateTime(returnDateTime)}
-          </span>
-        </p>
-        <p>{t("Мижоз:")} {clientName || '—'}</p>
+        <p>{t("Руйхатга куйиш санаси:")} {formatDisplayDateTime(document.date)}</p>
+        <p>{t("Қайтариш санаси:")} {formatDisplayDateTime(returnDateTime)}</p>
+        <p>{t("Олувчи мижоз:")} {clientName || '—'}</p>
         <p>
           {t("Ижарадан даромад:")} {numberValue(totalRent)} {t("сўм")}
           <span style={{ marginLeft: 40 }}>
@@ -262,7 +264,6 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
             </span>
           )}
         </p>
-        <p>{t("Корхона тел.: +99899-262-6989, +998 95 090 04 25")}</p>
 
         {renderReturnTable()}
         {renderAmountTable(t("Брак"), brakItems, false)}
