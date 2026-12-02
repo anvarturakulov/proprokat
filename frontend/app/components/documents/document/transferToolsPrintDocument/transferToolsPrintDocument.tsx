@@ -76,12 +76,6 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
           fontSize: compact ? 11 : 14,
         }}
       >
-        <p style={{ textAlign: 'center', fontWeight: 700, margin: '0 0 4px' }}>
-          {t('"PRO PROKAT" Хусусий корхонаси')}
-        </p>
-        <p style={{ textAlign: 'center', margin: '0 0 12px' }}>
-          {t("Тел.:")} 94-123-37-00, 90-578-37-00
-        </p>
         <h2
           style={{
             textAlign: 'center',
@@ -95,6 +89,9 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
         <p style={{ textAlign: 'center' }}>{t("Асос:")} {contractBasis || '—'}</p>
         <p>{t("Руйхатга куйиш санаси:")} {formatDisplayDateTime(document.date)}</p>
         <p>{t("Ижарани хисоблаш санаси:")} {settlementDate}</p>
+        <p>
+          {t('Берувчи: "PRO PROKAT" Хусусий корхонаси ( Тел.: 94-123-37-00, 90-578-37-00 )')}
+        </p>
         <p>{t("Олувчи мижоз:")} {clientName || '—'}</p>
         <p>
           {t("Кунлик ижара:")} {numberValue(totalDailyRent)} {t("сўм")}
