@@ -489,7 +489,7 @@ export const TableRow = memo<TableRowProps>(({
                             className={cn(styles.icoPrint, {
                                 [styles.disabled]: isDisabled
                             })}
-                            onClick={(e) => {
+                            onClick={(e: React.MouseEvent<SVGElement>) => {
                                 e.stopPropagation();
                                 if (isDisabled) return;
                                 if (isToolsWaybill) {
