@@ -82,9 +82,14 @@ const resolveChosenStorage = (
   return requested;
 };
 
+const activeStorages = (rows: StorageRow[]): StorageRow[] =>
+  rows.filter(
+    (storage) => !storage.isFolder && storage.refValues?.markToDeleted !== true,
+  );
+
 /**
  * Накд и валюта — единственная касса этого вида в allowedStorageIds автора.
- * Пластик и банк — единственный счёт из того же списка, либо счёт, выбранный в документе.
+ * Пластик и банк — из того же списка, либо (plasticBankFromEnterprise) все счета предприятия документа.
  */
 export const resolveClientPaymentStorages = async ({
   doc,
@@ -94,6 +99,7 @@ export const resolveClientPaymentStorages = async ({
   needPlastic,
   needForeign,
   needBank,
+  plasticBankFromEnterprise,
 }: {
   doc: Document;
   referencesService: ReferencesService;
@@ -102,6 +108,7 @@ export const resolveClientPaymentStorages = async ({
   needPlastic: boolean;
   needForeign: boolean;
   needBank?: boolean;
+  plasticBankFromEnterprise?: boolean;
 }): Promise<ResolvedClientPaymentStorages> => {
   const empty: ResolvedClientPaymentStorages = {
     cashStorageId: null,
@@ -113,24 +120,31 @@ export const resolveClientPaymentStorages = async ({
     return empty;
   }
 
+  const needsAuthorList =
+    needCash || needForeign || ((needPlastic || needBank) && !plasticBankFromEnterprise);
   const userId = Number(doc.userId);
-  if (!userId) {
-    throw new Error(
-      `${errorPrefix}: не найден автор документа для подбора кассы`,
-    );
-  }
-  const user = await User.findByPk(userId);
-  if (!user) {
-    throw new Error(
-      `${errorPrefix}: не найден автор документа для подбора кассы`,
-    );
+  let user: User | null = null;
+  if (needsAuthorList || !Number(doc.enterpriseId)) {
+    if (!userId) {
+      throw new Error(
+        `${errorPrefix}: не найден автор документа для подбора кассы`,
+      );
+    }
+    user = await User.findByPk(userId);
+    if (!user && needsAuthorList) {
+      throw new Error(
+        `${errorPrefix}: не найден автор документа для подбора кассы`,
+      );
+    }
   }
 
-  const storages = (
-    await referencesService.findStoragesByIds(allowedIdsOf(user))
-  ).filter(
-    (storage) => !storage.isFolder && storage.refValues?.markToDeleted !== true,
-  ) as StorageRow[];
+  const storages = user
+    ? activeStorages(
+        (await referencesService.findStoragesByIds(
+          allowedIdsOf(user),
+        )) as StorageRow[],
+      )
+    : [];
 
   const cashStorageId = needCash
     ? pickSingle(
@@ -148,14 +162,47 @@ export const resolveClientPaymentStorages = async ({
       )
     : null;
 
+  let plasticPool = storages;
+  let bankPool = storages;
+  if (plasticBankFromEnterprise && (needPlastic || needBank)) {
+    const enterpriseId =
+      Number(doc.enterpriseId) || Number(user?.enterpriseId) || 0;
+    if (!enterpriseId) {
+      throw new Error(
+        `${errorPrefix}: не найдено предприятие для подбора пластика и банка`,
+      );
+    }
+    const enterpriseStorages = activeStorages(
+      (await referencesService.findEnterpriseSectionStorages(enterpriseId, [
+        TypeSECTION.PLASTIK,
+        TypeSECTION.BANK,
+      ])) as StorageRow[],
+    );
+    plasticPool = enterpriseStorages;
+    bankPool = enterpriseStorages;
+  }
+
+  const plasticNone = plasticBankFromEnterprise
+    ? `${errorPrefix}: на предприятии нет пластиковой карты`
+    : `${errorPrefix}: в списке складов пользователя нет пластиковой карты`;
+  const plasticOutside = plasticBankFromEnterprise
+    ? `${errorPrefix}: выбранная пластиковая карта не относится к предприятию документа`
+    : `${errorPrefix}: выбранная пластиковая карта не входит в список складов пользователя`;
+  const bankNone = plasticBankFromEnterprise
+    ? `${errorPrefix}: на предприятии нет банковского счёта`
+    : `${errorPrefix}: в списке складов пользователя нет банковского счёта`;
+  const bankOutside = plasticBankFromEnterprise
+    ? `${errorPrefix}: выбранный банковский счёт не относится к предприятию документа`
+    : `${errorPrefix}: выбранный банковский счёт не входит в список складов пользователя`;
+
   let plasticStorageId: number | null = null;
   if (needPlastic) {
     plasticStorageId = resolveChosenStorage(
-      storages.filter(isPlastic),
+      plasticPool.filter(isPlastic),
       Number(doc.docValues?.plasticStorageId) || 0,
-      `${errorPrefix}: в списке складов пользователя нет пластиковой карты`,
+      plasticNone,
       `${errorPrefix}: выберите пластиковую карту`,
-      `${errorPrefix}: выбранная пластиковая карта не входит в список складов пользователя`,
+      plasticOutside,
     );
     if (doc.docValues && plasticStorageId) {
       doc.docValues.plasticStorageId = plasticStorageId;
@@ -165,11 +212,11 @@ export const resolveClientPaymentStorages = async ({
   let bankStorageId: number | null = null;
   if (needBank) {
     bankStorageId = resolveChosenStorage(
-      storages.filter(isBank),
+      bankPool.filter(isBank),
       Number(doc.docValues?.bankStorageId) || 0,
-      `${errorPrefix}: в списке складов пользователя нет банковского счёта`,
+      bankNone,
       `${errorPrefix}: выберите банковский счёт`,
-      `${errorPrefix}: выбранный банковский счёт не входит в список складов пользователя`,
+      bankOutside,
     );
     if (doc.docValues && bankStorageId) {
       doc.docValues.bankStorageId = bankStorageId;

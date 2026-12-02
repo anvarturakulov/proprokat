@@ -35,6 +35,7 @@ export type BuildClientCashPaymentEntriesParams = {
   paymentDescription: string;
   errorPrefix: string;
   referencesService: ReferencesService;
+  plasticBankFromEnterprise?: boolean;
 };
 
 export const buildClientCashPaymentEntries = async ({
@@ -47,6 +48,7 @@ export const buildClientCashPaymentEntries = async ({
   paymentDescription,
   errorPrefix,
   referencesService,
+  plasticBankFromEnterprise,
 }: BuildClientCashPaymentEntriesParams): Promise<
   ResultgetValuesForEntry[] | null
 > => {
@@ -107,6 +109,7 @@ export const buildClientCashPaymentEntries = async ({
     needPlastic: plasticPayment > 0,
     needForeign: usdAmount > 0 && currencyRate > 0,
     needBank: bankPayment > 0,
+    plasticBankFromEnterprise,
   });
 
   if (cashPayment > 0 && storages.cashStorageId) {

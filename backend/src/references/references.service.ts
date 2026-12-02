@@ -652,6 +652,27 @@ export class ReferencesService implements OnModuleInit {
     });
   }
 
+  /** Пластик и банк предприятия, без фильтра по доступу пользователя. */
+  async findEnterpriseSectionStorages(
+    enterpriseId: number,
+    typeSections: TypeSECTION[],
+  ) {
+    if (!enterpriseId || !typeSections.length) return [];
+    return this.referenceRepository.findAll({
+      where: {
+        typeReference: TypeReference.STORAGES,
+        enterpriseId,
+      },
+      include: [
+        {
+          model: RefValues,
+          where: { typeSection: { [Op.in]: typeSections } },
+          required: true,
+        },
+      ],
+    });
+  }
+
   /**
    * Касса STORAGES по предприятию: накд, пластик или валютная касса (Валюта х.р).
    */

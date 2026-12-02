@@ -3,9 +3,12 @@ import { t } from '@/app/i18n/t';
 import { useEffect, useRef } from 'react';
 import { useAppContext } from '@/app/context/app.context';
 import { useAllReferences } from '@/app/components/lists/referencesList/hooks/useReferencesData';
-import { DocSTATUS } from '@/app/interfaces/document.interface';
-import { ReferenceModel } from '@/app/interfaces/reference.interface';
-import { splitUserPaymentStorages } from '@/app/service/documents/userPaymentStorages';
+import { DocSTATUS, DocumentType } from '@/app/interfaces/document.interface';
+import { ReferenceModel, TypeSECTION } from '@/app/interfaces/reference.interface';
+import {
+  enterpriseSectionStorages,
+  splitUserPaymentStorages,
+} from '@/app/service/documents/userPaymentStorages';
 import { InputInForm } from '../../../inputs/inputInForm/inputInForm';
 import styles from '../../docValues.module.css';
 
@@ -16,12 +19,27 @@ export const ClientPaymentCashBox = (): JSX.Element => {
   mainDataRef.current = mainData;
   const token = mainData.users.user?.token;
   const { data: references } = useAllReferences(token);
-  const { cash, foreign, plastic, bank } = splitUserPaymentStorages(
-    references as ReferenceModel[] | undefined,
-    mainData.users.user?.allowedStorageIds,
-  );
-
   const doc = mainData.document.currentDocument;
+  const documentType = doc?.documentType || mainData.document.contentName;
+  const plasticBankFromEnterprise =
+    documentType === DocumentType.TransferToolsToClient ||
+    documentType === DocumentType.ReceiveToolsFromClient ||
+    documentType === DocumentType.TransferSubleaseToolsToClient ||
+    documentType === DocumentType.ReceiveSubleaseToolsFromClient;
+  const paymentRefs = references as ReferenceModel[] | undefined;
+  const { cash, foreign, plastic: allowedPlastic, bank: allowedBank } =
+    splitUserPaymentStorages(
+      paymentRefs,
+      mainData.users.user?.allowedStorageIds,
+    );
+  const enterpriseId =
+    doc?.enterpriseId ?? mainData.users.user?.enterpriseId ?? null;
+  const plastic = plasticBankFromEnterprise
+    ? enterpriseSectionStorages(paymentRefs, enterpriseId, TypeSECTION.PLASTIK)
+    : allowedPlastic;
+  const bank = plasticBankFromEnterprise
+    ? enterpriseSectionStorages(paymentRefs, enterpriseId, TypeSECTION.BANK)
+    : allowedBank;
   const status = doc?.docStatus;
   const editable = !status || status === DocSTATUS.OPEN;
   const onlyPlasticId = plastic.length === 1 ? Number(plastic[0].id) : 0;

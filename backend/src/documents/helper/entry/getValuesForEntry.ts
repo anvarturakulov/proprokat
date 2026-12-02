@@ -1888,6 +1888,7 @@ export const getValuesForEntry = async (
             paymentDescription: TOOLS_RENT_PAYMENT_DESCRIPTION,
             errorPrefix: "TransferToolsToClient",
             referencesService,
+            plasticBankFromEnterprise: true,
           });
         }
         if (entryType === "deliveryEntry" && !tableItem) {
@@ -2142,6 +2143,7 @@ export const getValuesForEntry = async (
             needPlastic: plasticPayment > 0,
             needForeign: usdAmount > 0 && currencyRate > 0,
             needBank: bankPayment > 0,
+            plasticBankFromEnterprise: true,
           });
 
           if (cashPayment > 0 && storages.cashStorageId) {
@@ -2313,6 +2315,7 @@ export const getValuesForEntry = async (
             needPlastic: plasticPayment > 0,
             needForeign: usdAmount > 0 && currencyRate > 0,
             needBank: bankPayment > 0,
+            plasticBankFromEnterprise: true,
           });
 
           if (cashPayment > 0 && storages.cashStorageId) {
@@ -2509,6 +2512,7 @@ export const getValuesForEntry = async (
             needPlastic: plasticPayment > 0,
             needForeign: usdAmount > 0 && currencyRate > 0,
             needBank: bankPayment > 0,
+            plasticBankFromEnterprise: true,
           });
 
           if (cashPayment > 0 && storages.cashStorageId) {

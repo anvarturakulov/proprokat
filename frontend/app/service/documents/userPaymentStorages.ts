@@ -50,3 +50,24 @@ export const splitUserPaymentStorages = (
     ),
   };
 };
+
+/** Пластик или банк предприятия, без фильтра по доступу пользователя. */
+export const enterpriseSectionStorages = (
+  references: ReferenceModel[] | undefined,
+  enterpriseId: number | null | undefined,
+  typeSection: TypeSECTION,
+): ReferenceModel[] => {
+  const enterprise = Number(enterpriseId);
+  if (!Number.isFinite(enterprise) || enterprise <= 0) return [];
+  return (references || []).filter((item) => {
+    const id = Number(item.id);
+    return (
+      id > 0 &&
+      Number(item.enterpriseId) === enterprise &&
+      item.typeReference === TypeReference.STORAGES &&
+      !item.isFolder &&
+      item.refValues?.markToDeleted !== true &&
+      item.refValues?.typeSection === typeSection
+    );
+  });
+};
