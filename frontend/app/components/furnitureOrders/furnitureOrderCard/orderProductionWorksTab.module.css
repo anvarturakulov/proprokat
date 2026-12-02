@@ -40,7 +40,7 @@
 }
 
 .sectionActive {
-    border-left-color: #2563eb;
+    border-left-color: var(--primary);
     box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.12);
 }
 
@@ -88,7 +88,7 @@
 }
 
 .queueStatusActive {
-    color: #1976d2;
+    color: var(--text-accent);
     font-size: 13px;
     font-weight: 600;
 }
@@ -222,7 +222,7 @@
 
 .btnFinish {
     background: #dbeafe;
-    color: #1d4ed8;
+    color: var(--text-accent);
     border-color: #93c5fd;
 }
 
@@ -251,7 +251,7 @@
     border-radius: 8px;
     border: 1px solid #93c5fd;
     background: var(--surface-muted);
-    color: #1d4ed8;
+    color: var(--text-accent);
     cursor: pointer;
 }
 

@@ -12,7 +12,7 @@
 .title{
   margin: 20px 0px;
   font-weight: 600;
-  background: #2563EB;
+  background: var(--primary);
   color: #fff;
   padding: 15px 20px;
   border-radius: 5px;
@@ -93,7 +93,7 @@
   font-size: 14px;
   font-weight: 600;
   color: #fff;
-  background: #2563eb;
+  background: var(--primary);
   border: none;
   border-radius: 6px;
   cursor: pointer;

@@ -6,6 +6,10 @@ export type RentalExpectedIncomeToolRow = {
   count: number;
   settlementDate: number;
   hourlyTariff: number;
+  dailyTariff?: number;
+  tariffIsDaily?: boolean;
+  toolCategory?: string | null;
+  rentBasis?: 'legacy' | 'hour' | 'day';
   rentHours: number;
   rentSum: number;
   transferDocId: number;

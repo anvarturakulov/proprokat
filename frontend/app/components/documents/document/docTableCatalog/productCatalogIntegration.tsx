@@ -20,7 +20,6 @@ import {
   enrichSubleaseToolsRow,
   recalcSubleaseToolsRowTotals,
 } from '@/app/service/documents/buildSubleaseToolsRow';
-import { getRentTariffFallbackFromRefValues } from '@/app/service/documents/rentTariffType';
 import { showMessage } from '@/app/service/common/showMessage';
 
 const getHasRequiredStorage = (
@@ -105,11 +104,9 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
     
     const documentDate = currentDocument.date || Date.now();
     const enterpriseId = currentDocument.enterpriseId || mainData.users.user?.enterpriseId;
-    const rentTariffType = currentDocument.docValues?.rentTariffType;
-    const rentTariffFallback = getRentTariffFallbackFromRefValues(
-      product.refValues,
-      rentTariffType,
-    );
+    const hourlyFallback = product.refValues?.firstPrice;
+    const dailyFallback = product.refValues?.thirdPrice;
+    const toolCategory = product.refValues?.toolCategory ?? null;
 
     // Получаем остаток через REST API с учетом организации для расчета себестоимости
     // Субаренда: остаток партнёра неизвестен — не запрашиваем и не блокируем
@@ -203,8 +200,9 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
             documentDate,
             mainData.users.user?.token,
             enterpriseId ?? undefined,
-            rentTariffFallback,
-            rentTariffType,
+            hourlyFallback,
+            dailyFallback,
+            toolCategory,
           );
         }
         if (documentType === DocumentType.TransferSubleaseToolsToClient) {
@@ -252,8 +250,9 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
           documentDate,
           mainData.users.user?.token,
           enterpriseId ?? undefined,
-          rentTariffFallback,
-          rentTariffType,
+          hourlyFallback,
+          dailyFallback,
+          toolCategory,
         );
       } else if (documentType === DocumentType.TransferSubleaseToolsToClient) {
         const recalced = recalcSubleaseToolsRowTotals(existingItem, newQuantity);
@@ -292,8 +291,9 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
             documentDate,
             mainData.users.user?.token,
             enterpriseId ?? undefined,
-            rentTariffFallback,
-            rentTariffType,
+            hourlyFallback,
+            dailyFallback,
+            toolCategory,
           );
         }
         if (documentType === DocumentType.TransferSubleaseToolsToClient) {

@@ -17,10 +17,12 @@ import { ClientContract } from "src/clientContracts/clientContract.model";
 import { FurnitureOrder } from "src/furnitureOrders/furnitureOrder.model";
 import { ClientToolOpenBatch } from "src/clientToolBatches/clientToolOpenBatch.model";
 import { SubleaseToolOpenBatch } from "src/subleaseToolBatches/subleaseToolOpenBatch.model";
+import { Pereodic } from "src/pereodic/pereodic.model";
+import { ImportComeToolsSheetService } from "./importComeToolsSheet.service";
 
 @Module({
   controllers: [ReferencesController],
-  providers: [ReferencesService],
+  providers: [ReferencesService, ImportComeToolsSheetService],
   imports: [
     SequelizeModule.forFeature([
       User,
@@ -35,6 +37,7 @@ import { SubleaseToolOpenBatch } from "src/subleaseToolBatches/subleaseToolOpenB
       FurnitureOrder,
       ClientToolOpenBatch,
       SubleaseToolOpenBatch,
+      Pereodic,
     ]),
     forwardRef(() => AuthModule),
     UsersModule,

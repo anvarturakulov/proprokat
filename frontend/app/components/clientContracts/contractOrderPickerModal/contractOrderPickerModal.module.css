@@ -120,7 +120,7 @@
 
 .btn:hover {
     border-color: #1976d2;
-    color: #1976d2;
+    color: var(--text-accent);
 }
 
 .btnPrimary {
@@ -161,7 +161,7 @@
 
 .iconBtn:hover {
     border-color: #1976d2;
-    color: #1976d2;
+    color: var(--text-accent);
     background: var(--surface-muted);
 }
 

@@ -1,10 +1,8 @@
 import { ClientToolBatchesService } from "src/clientToolBatches/clientToolBatches.service";
+import { calcClientToolRent } from "src/documents/helper/clientRentCalc";
 import { ReferencesService } from "src/references/references.service";
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
-
-/** Same minimum as receive-tools return billing (`MIN_RENT_HOURS` / buildPreviewRows). */
-const MIN_RENT_HOURS = 24;
 
 export type RentalExpectedIncomeToolRow = {
   toolId: number;
@@ -12,6 +10,10 @@ export type RentalExpectedIncomeToolRow = {
   count: number;
   settlementDate: number;
   hourlyTariff: number;
+  dailyTariff: number;
+  tariffIsDaily: boolean;
+  toolCategory?: string | null;
+  rentBasis: "legacy" | "hour" | "day";
   rentHours: number;
   rentSum: number;
   transferDocId: number;
@@ -76,10 +78,19 @@ export async function rentalExpectedIncome(
     if (!Number.isFinite(settlementDate) || settlementDate > asOf) continue;
 
     const hourlyTariff = Number(batch.hourlyTariff) || 0;
-    const rentHours = round2(
-      Math.max(MIN_RENT_HOURS, (asOf - settlementDate) / 3_600_000),
-    );
-    const rentSum = round2(rentHours * hourlyTariff * openQty);
+    const dailyTariff = Number(batch.dailyTariff) || 0;
+    const tariffIsDaily = batch.tariffIsDaily === true;
+    const rawHours = Math.max(0, (asOf - settlementDate) / 3_600_000);
+    const rent = calcClientToolRent({
+      rawHours,
+      count: openQty,
+      hourlyTariff,
+      dailyTariff,
+      toolCategory: batch.toolCategory,
+      tariffIsDaily,
+      settlementDate,
+      returnDateTime: asOf,
+    });
 
     const cid = Number(batch.clientId);
     let group = byClient.get(cid);
@@ -100,11 +111,15 @@ export async function rentalExpectedIncome(
       count: openQty,
       settlementDate,
       hourlyTariff,
-      rentHours,
-      rentSum,
+      dailyTariff,
+      tariffIsDaily,
+      toolCategory: batch.toolCategory ?? null,
+      rentBasis: rent.basis,
+      rentHours: rent.rentHours,
+      rentSum: rent.rentSum,
       transferDocId: Number(batch.transferDocId),
     });
-    group.totalRentSum = round2(group.totalRentSum + rentSum);
+    group.totalRentSum = round2(group.totalRentSum + rent.rentSum);
   }
 
   const clients = Array.from(byClient.values()).sort((a, b) =>

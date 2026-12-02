@@ -5,7 +5,7 @@
   --text-primary: var(--text);
   --text-secondary: var(--text-muted);
   --text-muted: var(--text-muted);
-  --brand: #2563eb;
+  --brand: var(--primary);
   padding: 16px;
   background: var(--bg-page);
   min-height: 100vh;
@@ -68,7 +68,7 @@
   border-radius: 999px;
   font-size: 13px;
   font-weight: 700;
-  color: #1d4ed8;
+  color: var(--text-accent);
   background: #e8f0ff;
   border: 1px solid #bdd4ff;
 }
@@ -122,7 +122,7 @@
 
 .fileItem {
   font-size: 14px;
-  color: #1d4ed8;
+  color: var(--text-accent);
   text-decoration: none;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -142,7 +142,7 @@
   min-height: 46px;
   border-radius: 14px;
   border: 1px solid #93c5fd;
-  color: #1d4ed8;
+  color: var(--text-accent);
   font-weight: 700;
   cursor: pointer;
   background: var(--surface-muted);

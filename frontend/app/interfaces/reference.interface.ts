@@ -54,7 +54,24 @@ export enum TypeTMZ {
     TOVAR = 'TOVAR', // Товары
 }
 
-/** Роль элемента в системе опалубки (TMZ TOOLS) */
+/** Вид инструмента аренды (TMZ TOOLS) */
+export enum ToolCategory {
+    ELECTRIC = 'ELECTRIC',
+    CONSTRUCTION = 'CONSTRUCTION',
+}
+
+export const TOOL_CATEGORY_LABELS: Record<ToolCategory, string> = {
+    [ToolCategory.ELECTRIC]: 'Электро инструмент',
+    [ToolCategory.CONSTRUCTION]: 'Строй инструменты',
+}
+
+export function toolCategoryLabel(value?: string | null): string {
+    if (value === ToolCategory.ELECTRIC || value === ToolCategory.CONSTRUCTION) {
+        return TOOL_CATEGORY_LABELS[value]
+    }
+    return ''
+}
+
 export enum FormworkKind {
     PANEL = 'PANEL',
     CORNER_OUTER = 'CORNER_OUTER',
@@ -220,6 +237,8 @@ export interface RefValues {
     isSheetMaterial?: boolean,
     /** Инструмент субаренды (партнёрский) */
     isSubleaseTool?: boolean,
+    /** Электроинструмент или стройинструмент */
+    toolCategory?: ToolCategory | string | null,
     /** Роль элемента опалубки */
     formworkKind?: FormworkKind | null,
     /** Норма расхода комплектующих опалубки */

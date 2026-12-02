@@ -39,6 +39,14 @@ import { ReplaceRowContext } from './replaceRowContext';
 import { getTransferToolsPreviewParams } from '@/app/service/documents/fetchTransferToolsPreview';
 import { showMessage } from '@/app/service/common/showMessage';
 import { getSettingByKeyFromDB } from '@/app/service/settings/getSettingByKeyFromDB';
+import {
+  clearComeToolsImport,
+  dropClearedComeToolsLines,
+  formatClearComeToolsMessage,
+  formatComeToolsImportMessage,
+  importComeToolsSheet,
+  mergeComeToolsLines,
+} from '@/app/service/documents/importComeToolsSheet';
 
 export const DocTableCatalog = ({ 
   items, 
@@ -48,6 +56,9 @@ export const DocTableCatalog = ({
   const { currentDocument } = mainData.document;
   const { user } = mainData.users;
   const [isCalculating, setIsCalculating] = useState(false);
+  const [isImportingComeTools, setIsImportingComeTools] = useState(false);
+  const [isClearingComeTools, setIsClearingComeTools] = useState(false);
+  const comeToolsFileInputRef = useRef<HTMLInputElement>(null);
   const [replaceRowContext, setReplaceRowContext] = useState<ReplaceRowContext | null>(null);
   const [transferPickerOpen, setTransferPickerOpen] = useState(false);
   const [formworkOpen, setFormworkOpen] = useState(false);
@@ -200,6 +211,74 @@ export const DocTableCatalog = ({
       openCatalogRef.current();
     }
   }, [currentDocument?.docTableItems, references]);
+
+  const handleClearComeTools = useCallback(async () => {
+    if (!user?.token || !setMainData || !currentDocument) return;
+    const confirmed = window.confirm(
+      t('Удалить карточки, загруженные из ведомости (артикулы FE- и FC-)? Строки этого документа по ним тоже уберутся.'),
+    );
+    if (!confirmed) return;
+
+    setIsClearingComeTools(true);
+    try {
+      const result = await clearComeToolsImport(user.token);
+      const nextItems = dropClearedComeToolsLines(
+        currentDocument.docTableItems || [],
+        result.deletedIds || [],
+      );
+      setMainData('docTableItems', nextItems);
+      showMessage(
+        formatClearComeToolsMessage(result),
+        result.blocked.length ? 'warm' : 'success',
+        setMainData,
+      );
+    } catch (error: unknown) {
+      const axiosMessage =
+        error && typeof error === 'object' && 'response' in error
+          ? (error as { response?: { data?: { message?: string | string[] } } }).response?.data?.message
+          : undefined;
+      const text = Array.isArray(axiosMessage)
+        ? axiosMessage.join('; ')
+        : axiosMessage || (error instanceof Error ? error.message : t('Не удалось очистить импорт'));
+      showMessage(text, 'error', setMainData);
+    } finally {
+      setIsClearingComeTools(false);
+    }
+  }, [user?.token, setMainData, currentDocument]);
+
+  const handleImportComeToolsClick = useCallback(() => {
+    comeToolsFileInputRef.current?.click();
+  }, []);
+
+  const handleComeToolsFile = useCallback(async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file || !user?.token || !setMainData || !currentDocument) return;
+
+    setIsImportingComeTools(true);
+    try {
+      const result = await importComeToolsSheet(file, user.token);
+      const merged = mergeComeToolsLines(currentDocument.docTableItems || [], result.lines);
+      setMainData('docTableItems', merged);
+      const hasProblems = result.errors.length > 0 || result.warnings.length > 0 || result.skipped.length > 0;
+      showMessage(
+        formatComeToolsImportMessage(result),
+        result.errors.length ? 'error' : hasProblems ? 'warm' : 'success',
+        setMainData,
+      );
+    } catch (error: unknown) {
+      const axiosMessage =
+        error && typeof error === 'object' && 'response' in error
+          ? (error as { response?: { data?: { message?: string | string[] } } }).response?.data?.message
+          : undefined;
+      const text = Array.isArray(axiosMessage)
+        ? axiosMessage.join('; ')
+        : axiosMessage || (error instanceof Error ? error.message : t('Не удалось импортировать ведомость'));
+      showMessage(text, 'error', setMainData);
+    } finally {
+      setIsImportingComeTools(false);
+    }
+  }, [user?.token, setMainData, currentDocument]);
 
   // Функция импорта товаров
   const handleImportProducts = useCallback(async () => {
@@ -490,9 +569,28 @@ export const DocTableCatalog = ({
 
   return (
     <div className={`${styles.mainBox}${isToolsTransferDoc ? ` ${styles.mainBoxTools}` : ''}`}>
+      <input
+        ref={comeToolsFileInputRef}
+        type="file"
+        accept=".xlsx,.xls"
+        style={{ display: 'none' }}
+        onChange={handleComeToolsFile}
+      />
       <TableHeader 
         typeDocumentByComeOut={typeDocumentByComeOut} 
         onOpenCatalog={handleOpenCatalogFromHeader}
+        onImportComeTools={
+          currentDocument?.documentType === DocumentType.ComeTools
+            ? handleImportComeToolsClick
+            : undefined
+        }
+        isImportingComeTools={isImportingComeTools}
+        onClearComeTools={
+          currentDocument?.documentType === DocumentType.ComeTools
+            ? handleClearComeTools
+            : undefined
+        }
+        isClearingComeTools={isClearingComeTools}
         onOpenPicker={
           currentDocument?.documentType === DocumentType.TransferToolsToClient
             ? handleOpenTransferPicker
@@ -507,6 +605,17 @@ export const DocTableCatalog = ({
         isCalculating={isCalculating}
       />
       
+      {(isTransferTools || isOrderTools) && catalogItems && catalogItems.length > 0 && (
+        <div className={`${styles.box} ${styles.boxClientToolsIssue} ${styles.receiveToolsColumnHeader}`}>
+          <div>{t("Номи")}</div>
+          <div>{t("Миқдор")}</div>
+          <div>{t("Кунлик тариф")}</div>
+          <div>{t("Соатлик тариф")}</div>
+          <div>{t("Кунлик ижара")}</div>
+          <div />
+        </div>
+      )}
+
 		{catalogItems && catalogItems.length > 0 && catalogItems.map((item, index) => {
         const documentRowIndex = catalogIndicesInFullDoc[index] ?? index;
         return (

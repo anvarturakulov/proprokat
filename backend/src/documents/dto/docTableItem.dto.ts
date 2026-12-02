@@ -6,6 +6,7 @@ import {
   IsInt,
   IsOptional,
   IsEnum,
+  IsBoolean,
   ValidateIf,
 } from "class-validator";
 
@@ -175,6 +176,33 @@ export class DocTableItemDto {
   @IsOptional()
   @IsNumber({}, { message: "hourlyTariff - должен быть числом" })
   hourlyTariff?: number;
+
+  @ApiProperty({
+    example: 50000,
+    description: "Дневная ставка аренды",
+    required: false,
+  })
+  @IsOptional()
+  @IsNumber({}, { message: "dailyTariff - должен быть числом" })
+  dailyTariff?: number;
+
+  @ApiProperty({
+    example: true,
+    description: "Строка по дневному тарифу",
+    required: false,
+  })
+  @IsOptional()
+  @IsBoolean({ message: "tariffIsDaily - значение должно быть TRUE или FALSE" })
+  tariffIsDaily?: boolean;
+
+  @ApiProperty({
+    example: "ELECTRIC",
+    description: "Снимок вида инструмента",
+    required: false,
+  })
+  @IsOptional()
+  @IsString({ message: "toolCategory - должен быть строкой" })
+  toolCategory?: string | null;
 
   @ApiProperty({
     example: 120000,

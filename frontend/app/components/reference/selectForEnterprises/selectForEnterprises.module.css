@@ -12,7 +12,7 @@
 }
 .option {
     font-size: 14px;
-    color: blue;
+    color: var(--text-accent);
 }
 
 .label {

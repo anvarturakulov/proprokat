@@ -10,7 +10,6 @@ import {
 import { formatDisplayDateTime } from '@/app/utils/formatDisplayDate';
 import { numberValue } from '@/app/service/common/converters';
 import { PrintCopiesWithTearOff } from '../printCopies/printCopies';
-import { getRentTariffTypeLabel } from '@/app/service/documents/rentTariffType';
 
 const cellBorder = { border: '1.5px solid #000', padding: 6 } as const;
 const cellCenter = { ...cellBorder, textAlign: 'center' as const };
@@ -34,6 +33,7 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
     const defectCost = Number(document.docValues?.defectCost || 0);
     const saleTotal = saleItems.reduce((s, i) => s + (Number(i.total) || 0), 0);
 
+    const showHourlyTariff = toolItems.some((item) => item.toolCategory === 'ELECTRIC');
     const totalCount = toolItems.reduce((s, i) => s + (Number(i.count) || 0), 0);
     const totalDailyRent = toolItems.reduce((s, i) => s + (Number(i.dailyRent) || 0), 0);
     const totalCost = toolItems.reduce((s, i) => s + (Number(i.costTotal) || 0), 0);
@@ -94,7 +94,6 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
           </span>
         </p>
         <p>{t("Мижоз:")} {clientName || '—'}</p>
-        <p>{t("Тариф:")} {getRentTariffTypeLabel(document.docValues?.rentTariffType)}</p>
         <p>
           {t("Кунлик ижара:")} {numberValue(totalDailyRent)} {t("сўм")}
           <span style={{ marginLeft: 40 }}>
@@ -115,6 +114,9 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
                 <th style={thCenter}>{t("Номи")}</th>
                 <th style={thCenter}>{t("Миқдор")}</th>
                 <th style={thCenter}>{t("Кунлик тариф")}</th>
+                {showHourlyTariff && (
+                  <th style={thCenter}>{t("Соатлик тариф")}</th>
+                )}
                 <th style={thCenter}>{t("Кунлик ижара")}</th>
                 <th style={thCenter}>{t("Ускуна нархи")}</th>
                 <th style={thCenter}>{t("Берилаётган ускуналар киймати")}</th>
@@ -129,8 +131,19 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
                   </td>
                   <td style={cellCenter}>{item.count}</td>
                   <td style={cellRight}>
-                    {numberValue((Number(item.hourlyTariff) || 0) * 24)}
+                    {numberValue(
+                      item.tariffIsDaily || Number(item.dailyTariff) > 0
+                        ? Number(item.dailyTariff) || 0
+                        : (Number(item.hourlyTariff) || 0) * 24,
+                    )}
                   </td>
+                  {showHourlyTariff && (
+                    <td style={cellRight}>
+                      {item.toolCategory === 'ELECTRIC'
+                        ? numberValue(item.hourlyTariff ?? 0)
+                        : '—'}
+                    </td>
+                  )}
                   <td style={cellRight}>
                     {numberValue(item.dailyRent ?? 0)}
                   </td>
@@ -150,6 +163,7 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
                 </td>
                 <td style={cellCenter}>{numberValue(totalCount)}</td>
                 <td style={cellRight} />
+                {showHourlyTariff && <td style={cellRight} />}
                 <td style={cellRight}>{numberValue(totalDailyRent)}</td>
                 <td style={cellRight} />
                 <td style={cellRight}>{numberValue(totalCost)}</td>

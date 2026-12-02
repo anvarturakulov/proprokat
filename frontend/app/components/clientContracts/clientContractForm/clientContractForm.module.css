@@ -292,7 +292,7 @@
 }
 .btnSm:hover:not(:disabled) {
     border-color: var(--primary);
-    color: var(--primary);
+    color: var(--text-accent);
     background: color-mix(in srgb, var(--primary) 6%, var(--surface));
 }
 .btnSm:disabled {
@@ -314,7 +314,7 @@
     color: var(--black-800);
 }
 .footerTotals strong {
-    color: var(--primary);
+    color: var(--text-accent);
     font-weight: 700;
 }
 

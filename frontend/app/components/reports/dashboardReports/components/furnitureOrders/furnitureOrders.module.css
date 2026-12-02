@@ -1,7 +1,7 @@
 .title {
   margin: 20px 0 12px;
   font-weight: 600;
-  background: #2563eb;
+  background: var(--primary);
   color: #fff;
   padding: 15px 20px;
   border-radius: 5px;
@@ -32,8 +32,8 @@
 }
 
 .filterBtnActive {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: var(--primary);
+  border-color: var(--primary);
   color: #fff;
 }
 

@@ -6,6 +6,9 @@ export interface TransferToolsPreviewRow {
   costTotal: number;
   price: number;
   total: number;
-  /** Часовой тариф аренды (периодика firstPrice или thirdPrice по типу тарифа). */
+  /** Часовой снимок firstPrice. */
   hourlyTariff: number;
+  /** Дневная ставка thirdPrice. */
+  dailyTariff: number;
+  toolCategory: string | null;
 }

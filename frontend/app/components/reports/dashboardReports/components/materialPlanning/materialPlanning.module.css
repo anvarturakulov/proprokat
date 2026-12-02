@@ -137,7 +137,7 @@
 
 /* subtle numeric differentiation in main table */
 .table tbody td:nth-child(3) {
-  color: #1d4ed8;
+  color: var(--text-accent);
 }
 .table tbody td:nth-child(4) {
   color: #7c3aed;

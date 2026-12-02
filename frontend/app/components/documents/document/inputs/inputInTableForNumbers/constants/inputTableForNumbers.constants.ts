@@ -13,6 +13,7 @@ export const NUMERIC_CONTROLS: (keyof DocTableItem)[] = [
   INPUT_CONTROL_TYPES.TOTAL,
   INPUT_CONTROL_TYPES.COUNT_BY_BOX,
   'hourlyTariff',
+  'dailyTariff',
   'dailyRent',
   'rentHours',
 ] as const;
@@ -22,6 +23,7 @@ export const CALCULATION_CONTROLS: (keyof DocTableItem)[] = [
   INPUT_CONTROL_TYPES.PRICE,
   INPUT_CONTROL_TYPES.COUNT_BY_BOX,
   'hourlyTariff',
+  'dailyTariff',
   'rentHours',
 ] as const;
 

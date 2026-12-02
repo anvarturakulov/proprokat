@@ -16,9 +16,6 @@ import { isGlobalRole } from '@/app/utils/roleHelpers';
 import useSWR from 'swr';
 import { getDataForSwr } from '@/app/service/common/getDataForSwr';
 import { getEnterprises } from '@/app/service/enterprises/getEnterprises';
-import { LanguageSwitch } from '@/app/i18n/LanguageSwitch';
-import { ThemeSwitch } from '@/app/theme/ThemeSwitch';
-
 export const Sidebar = ({
     className,
     onStateChange,
@@ -148,10 +145,6 @@ export const Sidebar = ({
                 [styles.collapsed]: isCollapsed
             })}>
                 <div className={styles.headerTop}>
-                    <div className={styles.headerTools}>
-                        <LanguageSwitch compact className={styles.langSwitch} />
-                        <ThemeSwitch compact className={styles.themeSwitch} />
-                    </div>
                     {!isCollapsed && <h2 className={styles.brand}>KORD ERP</h2>}
                     <button
                         className={styles.collapseButton}

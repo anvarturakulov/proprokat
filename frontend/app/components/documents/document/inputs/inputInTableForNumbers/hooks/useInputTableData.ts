@@ -7,6 +7,7 @@ import { useGlobalStockManagement, useGlobalWebSocket } from '@/app/context/webs
 import { getDocumentTypeByComeOut } from '@/app/components/documents/document/docValues/components/helpers/getDocumentTypeByComeOut';
 import { getStorageIdForDocument } from '@/app/service/documents/getStorageIdForDocument';
 import { UserRoles } from '@/app/interfaces/user.interface';
+import { billableRentDays } from '@/app/service/documents/clientRentCalc';
 import {
   clampRentHours,
   getReceiveToolsReturnDateTime,
@@ -41,10 +42,27 @@ export const useInputTableForNumbersData = ({ nameControl, itemIndexInTable }: U
     const isReceiveToolsReturn =
       isReceiveToolsDocument(currentDocument?.documentType) &&
       isReceiveToolsReturnRow(item);
+    const isClientReceiveDays =
+      currentDocument?.documentType === DocumentType.ReceiveToolsFromClient &&
+      isReceiveToolsReturn &&
+      nameControl === 'rentHours';
 
     if (isReceiveToolsReturn && nameControl === 'price' && (value === 0 || value === undefined || value === null)) {
       return '';
     }
+
+    if (isClientReceiveDays) {
+      if (item.tariffIsDaily && currentDocument) {
+        const settlement = Number(item.settlementDate) || 0;
+        const returnDateTime = getReceiveToolsReturnDateTime(currentDocument);
+        if (settlement > 0 && returnDateTime > 0) {
+          return billableRentDays(settlement, returnDateTime);
+        }
+      }
+      return roundToTwoDecimals((Number(value) || 0) / 24);
+    }
+
+    if (typeof value === 'boolean') return '';
     
     // Convert bigint to number for input compatibility
     if (typeof value === 'bigint') {
@@ -141,8 +159,30 @@ export const useInputTableForNumbersData = ({ nameControl, itemIndexInTable }: U
     const oldQuantity = currentItem.count || 0;
 
     // Обработка числовых полей (кроме price, count, countByBox и total, которые обрабатываются отдельно)
+    const isClientReceiveDays =
+      currentDocument.documentType === DocumentType.ReceiveToolsFromClient &&
+      isReceiveToolsReturn &&
+      nameControl === 'rentHours';
+
     if (NUMERIC_CONTROLS.includes(nameControl) && nameControl !== 'price' && nameControl !== 'count' && nameControl !== 'countByBox' && nameControl !== 'total') {
-      if (isReceiveToolsReturn && nameControl === 'rentHours') {
+      if (isClientReceiveDays) {
+        const settlement = Number(currentItem.settlementDate) || 0;
+        const returnDateTime = getReceiveToolsReturnDateTime(currentDocument);
+        if (currentItem.tariffIsDaily && settlement > 0 && returnDateTime > 0) {
+          return;
+        }
+        const hours = roundToTwoDecimals(value * 24);
+        if (!currentItem.tariffIsDaily && hours > 0 && hours < MIN_RENT_HOURS) {
+          setValidationError({
+            hasError: true,
+            message: 'Ижара вақти камида 1 кун бўлиши керак',
+          });
+          currentItem.rentHours = clampRentHours(hours);
+        } else {
+          setValidationError({ hasError: false });
+          currentItem.rentHours = currentItem.tariffIsDaily ? Math.max(0, hours) : clampRentHours(hours);
+        }
+      } else if (isReceiveToolsReturn && nameControl === 'rentHours') {
         if (value > 0 && value < MIN_RENT_HOURS) {
           setValidationError({
             hasError: true,
@@ -352,12 +392,18 @@ export const useInputTableForNumbersData = ({ nameControl, itemIndexInTable }: U
       }
 
       if (
-        currentDocument.documentType === DocumentType.TransferToolsToClient ||
-        currentDocument.documentType === DocumentType.OrderToolsToClient ||
-        currentDocument.documentType === DocumentType.TransferSubleaseToolsToClient
+        currentDocument.documentType === DocumentType.TransferSubleaseToolsToClient ||
+        ((currentDocument.documentType === DocumentType.TransferToolsToClient ||
+          currentDocument.documentType === DocumentType.OrderToolsToClient) &&
+          !currentItem.tariffIsDaily)
       ) {
         const tariff = currentItem.hourlyTariff || 0;
         currentItem.dailyRent = roundToTwoDecimals(tariff * count * 24);
+      } else if (
+        currentDocument.documentType === DocumentType.TransferToolsToClient ||
+        currentDocument.documentType === DocumentType.OrderToolsToClient
+      ) {
+        currentItem.dailyRent = roundToTwoDecimals((currentItem.dailyTariff || 0) * count);
       }
       
       console.log(`🧮 Пересчет: ${count} × ${price} = ${currentItem.total} (${nameControl})`);
@@ -365,21 +411,30 @@ export const useInputTableForNumbersData = ({ nameControl, itemIndexInTable }: U
 
     if (
       isReceiveToolsReturn &&
-      (nameControl === 'rentHours' || nameControl === 'hourlyTariff')
+      (nameControl === 'rentHours' || nameControl === 'hourlyTariff' || nameControl === 'dailyTariff')
     ) {
       const returnDateTime = getReceiveToolsReturnDateTime(currentDocument);
       Object.assign(currentItem, recalcReceiveToolsReturnRow(currentItem, returnDateTime));
     }
 
     if (
-      (currentDocument.documentType === DocumentType.TransferToolsToClient ||
-        currentDocument.documentType === DocumentType.OrderToolsToClient ||
-        currentDocument.documentType === DocumentType.TransferSubleaseToolsToClient) &&
+      currentDocument.documentType === DocumentType.TransferSubleaseToolsToClient &&
       (nameControl === 'hourlyTariff' || nameControl === 'count')
     ) {
       const count = currentItem.count || 0;
       const tariff = currentItem.hourlyTariff || 0;
       currentItem.dailyRent = roundToTwoDecimals(tariff * count * 24);
+    }
+
+    if (
+      (currentDocument.documentType === DocumentType.TransferToolsToClient ||
+        currentDocument.documentType === DocumentType.OrderToolsToClient) &&
+      (nameControl === 'hourlyTariff' || nameControl === 'dailyTariff' || nameControl === 'count')
+    ) {
+      const count = currentItem.count || 0;
+      currentItem.dailyRent = currentItem.tariffIsDaily
+        ? roundToTwoDecimals((currentItem.dailyTariff || 0) * count)
+        : roundToTwoDecimals((currentItem.hourlyTariff || 0) * count * 24);
     }
 
     // Обновление состояния

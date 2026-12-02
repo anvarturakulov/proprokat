@@ -18,6 +18,8 @@ export interface RentalActiveToolRow {
   openQty: number;
   settlementDate: number;
   hourlyTariff: number;
+  dailyTariff: number;
+  tariffIsDaily: boolean;
   accruedRentLine: number;
   transferDocId: number;
 }
@@ -97,6 +99,8 @@ export class RentalClientSummaryService {
         openQty: Number(batch.openQty),
         settlementDate: Number(batch.settlementDate),
         hourlyTariff: Number(batch.hourlyTariff),
+        dailyTariff: Number(preview?.dailyTariff ?? batch.dailyTariff) || 0,
+        tariffIsDaily: preview?.tariffIsDaily === true || batch.tariffIsDaily === true,
         accruedRentLine: Number(preview?.rentSum ?? 0),
         transferDocId: Number(batch.transferDocId),
       });

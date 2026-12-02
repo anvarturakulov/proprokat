@@ -24,6 +24,15 @@
     overflow: hidden;
 }
 
+.topBar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 8px 20px 0;
+}
+
 .dashboard_content {
     position: relative;
     flex: 1;

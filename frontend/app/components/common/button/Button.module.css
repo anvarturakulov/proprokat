@@ -20,7 +20,7 @@
 
 .ghost:hover {
     color: var(--white);
-    background: #2563EB;
+    background: var(--primary);
     border: 1px solid var(--white);
 }
 

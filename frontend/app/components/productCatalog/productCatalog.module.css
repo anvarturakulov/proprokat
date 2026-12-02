@@ -103,7 +103,7 @@
     border: 1px solid #3b82f6;
     border-radius: 6px;
     background: var(--surface-muted);
-    color: #1d4ed8;
+    color: var(--text-accent);
     font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
@@ -356,7 +356,7 @@
   }
 
   .gridView .gridItem.focusedItem {
-    border-color: #2563eb;
+    border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28);
   }
   
@@ -637,7 +637,7 @@
   
   .loadingDot {
     animation: pulse 1.5s ease-in-out infinite;
-    color: #3b82f6;
+    color: var(--text-accent);
   }
   
   @keyframes pulse {
@@ -764,7 +764,7 @@
   }
 
   .listItem.focusedItem {
-    border-color: #2563eb;
+    border-color: var(--primary);
     background-color: var(--surface-muted);
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
   }
@@ -939,7 +939,7 @@
   }
 
   .calculationsButton:hover {
-    background: #2563EB;
+    background: var(--primary);
     transform: translateY(-1px);
     box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
   }

@@ -10,11 +10,13 @@ interface TableFooterProps {
   items: DocTableItem[];
   className?: string;
   documentType?: DocumentType;
+  /** В получении дневной итог выдачи не совпадает с суммой возврата. */
+  showDailyRent?: boolean;
 }
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-const TableFooter = memo<TableFooterProps>(({ items, className, documentType }) => { useLang();
+const TableFooter = memo<TableFooterProps>(({ items, className, documentType, showDailyRent = true }) => { useLang();
   const totals = useMemo(() => {
     if (!items || items.length === 0) {
       return {
@@ -26,11 +28,16 @@ const TableFooter = memo<TableFooterProps>(({ items, className, documentType }) 
     }
 
     const totalQuantity = items.reduce((sum, item) => sum + (item.count || 0), 0);
+    const clientDailyIssue =
+      documentType === DocumentType.TransferToolsToClient ||
+      documentType === DocumentType.OrderToolsToClient;
     const totalDailyRent = items.reduce((sum, item) => {
       const daily =
         Number(item.dailyRent) > 0
           ? Number(item.dailyRent)
-          : round2((Number(item.hourlyTariff) || 0) * (Number(item.count) || 0) * 24);
+          : clientDailyIssue
+            ? round2((Number(item.dailyTariff) || 0) * (Number(item.count) || 0))
+            : round2((Number(item.hourlyTariff) || 0) * (Number(item.count) || 0) * 24);
       return sum + daily;
     }, 0);
     const rawTotal = items.reduce((sum, item) => sum + (item.total || 0), 0);
@@ -67,10 +74,12 @@ const TableFooter = memo<TableFooterProps>(({ items, className, documentType }) 
             <span className={styles.footerStatValueMain}>{numberValue(totals.totalSum)} {t("сум")}</span>
           </div>
 
-          <div className={styles.footerStatItem}>
-            <span className={styles.footerStatLabel}>{t("КУНЛИК ЖАМИ:")}</span>
-            <span className={styles.footerStatValueMain}>{numberValue(totals.totalDailyRent)} {t("сум")}</span>
-          </div>
+          {showDailyRent && (
+            <div className={styles.footerStatItem}>
+              <span className={styles.footerStatLabel}>{t("КУНЛИК ЖАМИ:")}</span>
+              <span className={styles.footerStatValueMain}>{numberValue(totals.totalDailyRent)} {t("сум")}</span>
+            </div>
+          )}
         </div>
       </div>
     </div>

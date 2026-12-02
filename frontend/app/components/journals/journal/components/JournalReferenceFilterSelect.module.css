@@ -88,7 +88,7 @@
 
 .option.selected {
     background-color: #e3f2fd;
-    color: #1976d2;
+    color: var(--text-accent);
 }
 
 .option.highlighted {

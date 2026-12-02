@@ -147,7 +147,7 @@
   border: 1px solid #3b82f6;
   border-radius: 6px;
   background: var(--surface-muted);
-  color: #1d4ed8;
+  color: var(--text-accent);
   cursor: pointer;
 }
 

@@ -24,6 +24,9 @@ export interface DocTableItemCreationAttrs {
   tableType?: "income" | "expense" | "return" | "brak" | "sale" | "tovar";
   plannedCount?: number;
   hourlyTariff?: number;
+  dailyTariff?: number;
+  tariffIsDaily?: boolean;
+  toolCategory?: string | null;
   dailyRent?: number;
   sourceTransferDocId?: number;
   rentSum?: number;
@@ -130,8 +133,32 @@ export class DocTableItems extends Model<
   hourlyTariff?: number;
 
   @ApiProperty({
+    example: 50000,
+    description: "Дневная ставка аренды (снимок thirdPrice)",
+    required: false,
+  })
+  @Column({ type: DataType.FLOAT, allowNull: true })
+  dailyTariff?: number;
+
+  @ApiProperty({
+    example: true,
+    description: "Строка выдана по дневному тарифу",
+    required: false,
+  })
+  @Column({ type: DataType.BOOLEAN, allowNull: true })
+  tariffIsDaily?: boolean;
+
+  @ApiProperty({
+    example: "ELECTRIC",
+    description: "Снимок вида инструмента",
+    required: false,
+  })
+  @Column({ type: DataType.STRING(32), allowNull: true })
+  toolCategory?: string | null;
+
+  @ApiProperty({
     example: 120000,
-    description: "Сумма аренды за сутки (тариф × кол-во × 24)",
+    description: "Сумма аренды за сутки (дневная ставка × кол-во)",
     required: false,
   })
   @Column({ type: DataType.FLOAT, allowNull: true })

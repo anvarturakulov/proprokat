@@ -6,11 +6,11 @@ import { ReferenceProps } from './reference.props';
 import styles from './reference.module.css';
 import cn from 'classnames';
 import { Button, Input, InputNum} from '@/app/components';
-import { ReferenceModel, TypePartners, TypeReference, TypeSECTION, TypeTMZ, CarType, ProductionType, PriceClass, isTmzAttributeDictionaryType, FormworkKind, FORMWORK_KIND_LABELS, FORMWORK_NORM_DEFAULT, FORMWORK_NORM_UNIT } from '../../interfaces/reference.interface';
+import { ReferenceModel, TypePartners, TypeReference, TypeSECTION, TypeTMZ, CarType, ProductionType, PriceClass, isTmzAttributeDictionaryType, FormworkKind, FORMWORK_KIND_LABELS, FORMWORK_NORM_DEFAULT, FORMWORK_NORM_UNIT, ToolCategory, TOOL_CATEGORY_LABELS } from '../../interfaces/reference.interface';
 import { TmzDictionarySelect } from './tmzDictionarySelect/tmzDictionarySelect';
 import { TMZ_ATTR_DICTIONARY_TYPE, TMZ_ATTR_ID_FIELD } from './tmzDictionarySelect/tmzDictionaryConfig';
 import type { TmzDictionaryAttrField } from './tmzDictionarySelect/tmzDictionarySelect.props';
-import { typePartnersList, typeSectionList, typeTMZList, carTypeList, mediatorTypeList, productionTypeList, priceClassList, isSharedDirectoryReferenceType, TMZ_CARD_SHOW_ATTRIBUTE_TEXT_FIELDS } from './helpers/reference.constants';
+import { typePartnersList, typeSectionList, typeTMZList, carTypeList, mediatorTypeList, productionTypeList, isSharedDirectoryReferenceType, TMZ_CARD_SHOW_ATTRIBUTE_TEXT_FIELDS } from './helpers/reference.constants';
 import { useAppContext } from '@/app/context/app.context';
 import { Select } from './helpers/reference.components';
 import { cancelSubmit, defineTypePartners, defineTypeSection, defineTypeTMZ, defineCarType, defineMediatorType, defineProductionType, definePriceClass, canReplaceTmzArticlePrefixFromGroup, extractTmzArticlePrefixFromGroupLabel, getPereodicValue, onSubmit, showPereodicsListWindow } from './helpers/reference.functions';
@@ -1261,21 +1261,6 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                 <Input label={'Ранг (текст)'} value={body.refValues?.color || ''} type="text" id="color" className={styles.input} onChange={(e) => changeElements(e)} disabled={isTMZReadOnly} />
                             )}
                             <TmzDictionarySelect
-                                attrField="texture"
-                                dictionaryType={TMZ_ATTR_DICTIONARY_TYPE.texture}
-                                label="Текстура"
-                                valueId={body.refValues?.textureId}
-                                valueText={body.refValues?.texture}
-                                enterpriseId={body.enterpriseId}
-                                typeTMZ={body.refValues?.typeTMZ}
-                                disabled={isTMZReadOnly}
-                                className={styles.tmzDictSelect}
-                                onChange={(id, text) => setTmzDictionaryAttr('texture', id, text)}
-                            />
-                            {TMZ_CARD_SHOW_ATTRIBUTE_TEXT_FIELDS && (
-                                <Input label={'Текстура (текст)'} value={body.refValues?.texture || ''} type="text" id="texture" className={styles.input} onChange={(e) => changeElements(e)} disabled={isTMZReadOnly} />
-                            )}
-                            <TmzDictionarySelect
                                 attrField="manufacture"
                                 dictionaryType={TMZ_ATTR_DICTIONARY_TYPE.manufacture}
                                 label="Ишлаб чиқарувчи"
@@ -1289,25 +1274,6 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                             />
                             {TMZ_CARD_SHOW_ATTRIBUTE_TEXT_FIELDS && (
                                 <Input label={'Ишлаб чиқарувчи (текст)'} value={body.refValues?.manufacture || ''} type="text" id="manufacture" className={styles.input} onChange={(e) => changeElements(e)} disabled={isTMZReadOnly} />
-                            )}
-                        </>
-                    )}
-                    {body.refValues?.typeTMZ === TypeTMZ.OS && (
-                        <>
-                            <TmzDictionarySelect
-                                attrField="texture"
-                                dictionaryType={TMZ_ATTR_DICTIONARY_TYPE.texture}
-                                label="Текстура"
-                                valueId={body.refValues?.textureId}
-                                valueText={body.refValues?.texture}
-                                enterpriseId={body.enterpriseId}
-                                typeTMZ={body.refValues?.typeTMZ}
-                                disabled={isTMZReadOnly}
-                                className={styles.tmzDictSelect}
-                                onChange={(id, text) => setTmzDictionaryAttr('texture', id, text)}
-                            />
-                            {TMZ_CARD_SHOW_ATTRIBUTE_TEXT_FIELDS && (
-                                <Input label={'Текстура (текст)'} value={body.refValues?.texture || ''} type="text" id="texture" className={styles.input} onChange={(e) => changeElements(e)} disabled={isTMZReadOnly} />
                             )}
                         </>
                     )}
@@ -1369,12 +1335,6 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                             )}
                         </button>
                     </div>
-                    {body.refValues?.typeTMZ === TypeTMZ.PRODUCT && (
-                        <>
-                            {Select(priceClassList, body, 'Класс цен', 'priceClass', changeElements, isTMZReadOnly)}
-                            <div style={{ gridColumn: '1 / -1' }} />
-                        </>
-                    )}
                     {body.refValues?.typeTMZ === TypeTMZ.MATERIAL && (
                         <>
                         <CheckBoxForReference
@@ -1538,9 +1498,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
             }
 
             {
-                typeReference == TypeReference.TMZ &&
-                body.refValues?.typeTMZ == TypeTMZ.PRODUCT &&
-                !body.isFolder &&
+                false &&
                 (
                     <TmzProductTabs
                         body={body}
@@ -1620,6 +1578,25 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                             </button>
                         </div>
                     )}
+                    {body.refValues?.typeTMZ === TypeTMZ.TOOLS && (
+                        <div>
+                            <div className={styles.label}>{t("Тури")}</div>
+                            <select
+                                className={styles.select}
+                                id="toolCategory"
+                                value={body.refValues?.toolCategory ?? ''}
+                                onChange={(e) => changeElements(e)}
+                                disabled={isTMZReadOnly}
+                            >
+                                <option value="">{t("— Танланмаган —")}</option>
+                                {Object.values(ToolCategory).map((kind) => (
+                                    <option key={kind} value={kind}>
+                                        {t(TOOL_CATEGORY_LABELS[kind])}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                    )}
                     {/* Соатлик тариф (часовой тариф аренды) — только для TOOLS, периодический firstPrice */}
                     {
                         body.refValues?.typeTMZ === TypeTMZ.TOOLS && (
@@ -1653,7 +1630,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                         body.refValues?.typeTMZ === TypeTMZ.TOOLS && (
                         <div className={styles.priceSection}>
                             <InputNum
-                                label={'Соатлик тариф (перечисление)'}
+                                label={'Кунлик тариф'}
                                 value={thirdPriceValue}
                                 id='thirdPricePeriodicDisplay'
                                 className={styles.input}
@@ -1667,7 +1644,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                                     e.preventDefault();
                                     e.stopPropagation();
                                     if (body.id && setMainData) {
-                                        showPereodicsListWindow(body.id, body.name, 'thirdPrice', 'Соатлик тариф (перечисление)', setMainData);
+                                        showPereodicsListWindow(body.id, body.name, 'thirdPrice', 'Кунлик тариф', setMainData);
                                     }
                                 }}
                                 style={{ pointerEvents: 'auto', zIndex: 10 }}

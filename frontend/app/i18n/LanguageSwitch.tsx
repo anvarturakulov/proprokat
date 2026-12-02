@@ -5,7 +5,6 @@ import { useLang, useSetLang } from './LanguageProvider';
 import styles from './languageSwitch.module.css';
 
 export function LanguageSwitch({
-  compact = false,
   className,
 }: {
   compact?: boolean;
@@ -13,28 +12,32 @@ export function LanguageSwitch({
 }) {
   const lang = useLang();
   const setLang = useSetLang();
+  const russian = lang === 'ru';
 
   return (
     <div
-      className={cn(styles.switch, compact && styles.compact, className)}
+      className={cn(styles.switch, russian && styles.on, className)}
       role="group"
-      aria-label={lang === 'ru' ? 'Язык' : 'Тил'}
+      aria-label={russian ? 'Язык' : 'Тил'}
     >
+      <span className={styles.thumb} aria-hidden />
       <button
         type="button"
-        className={lang === 'uz' ? styles.active : undefined}
+        className={!russian ? styles.active : undefined}
         onClick={() => setLang('uz')}
-        aria-pressed={lang === 'uz'}
+        aria-pressed={!russian}
+        title="Ўзбекча"
       >
-        {compact ? 'ЎЗ' : 'Ўзбекча'}
+        ЎЗ
       </button>
       <button
         type="button"
-        className={lang === 'ru' ? styles.active : undefined}
+        className={russian ? styles.active : undefined}
         onClick={() => setLang('ru')}
-        aria-pressed={lang === 'ru'}
+        aria-pressed={russian}
+        title="Русский"
       >
-        {compact ? 'РУ' : 'Русский'}
+        РУ
       </button>
     </div>
   );

@@ -20,7 +20,7 @@
     width: 20px;
     height: 20px;
     cursor: pointer;
-    color: blue;
+    color: var(--text-accent);
     fill: red;
 }
 
@@ -86,7 +86,7 @@
     width: 30px;
     height: 30px;
     cursor: pointer;
-    color: blue;
+    color: var(--text-accent);
     fill: red;
 }
 
@@ -251,6 +251,24 @@
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 10px;
+}
+
+.cashStorageName {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--text-muted, #6b7280);
+}
+
+.plasticSelect {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 7px 10px;
+    border: var(--border-width) solid var(--border-color-light);
+    border-radius: var(--border-radius-field);
+    font-size: 14px;
+    background: var(--surface, #fff);
 }
 
 .deliveryBox{

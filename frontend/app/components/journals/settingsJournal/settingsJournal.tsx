@@ -226,7 +226,7 @@ export default function SettingsJournal({className, ...props}: SettingsJournalPr
                     </div>
                 )}
                 {!data && !error && (
-                    <div style={{ color: 'blue', padding: '20px', textAlign: 'center' }}>
+                    <div style={{ color: 'var(--text-accent)', padding: '20px', textAlign: 'center' }}>
                         {t("Загрузка данных...")}
                     </div>
                 )}

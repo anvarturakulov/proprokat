@@ -56,7 +56,7 @@
     transition: all 0.2s;
 }
 
-.filterBtn:hover { border-color: #1976d2; color: #1976d2; }
+.filterBtn:hover { border-color: #1976d2; color: var(--text-accent); }
 .filterBtnActive { background: #1976d2 !important; color: white !important; border-color: #1976d2 !important; }
 
 .addButton {
@@ -111,7 +111,7 @@
 
 .intervalBtn:hover {
     border-color: #1976d2;
-    color: #1976d2;
+    color: var(--text-accent);
 }
 
 .intervalIco {
@@ -282,7 +282,7 @@
 }
 
 .empty { padding: 40px; text-align: center; color: var(--text-muted); font-size: 16px; }
-.loading { padding: 40px; text-align: center; color: #1976d2; font-size: 16px; }
+.loading { padding: 40px; text-align: center; color: var(--text-accent); font-size: 16px; }
 .error { padding: 20px; text-align: center; color: #d32f2f; font-size: 16px; }
 
 .commentCell {

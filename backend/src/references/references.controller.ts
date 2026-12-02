@@ -30,6 +30,8 @@ import {
 } from "src/common/referencePermissions.util";
 import { UserRoles } from "src/interfaces/user.interface";
 import { UsersService } from "src/users/users.service";
+import { ImportComeToolsSheetDto } from "./dto/importComeToolsSheet.dto";
+import { ImportComeToolsSheetService } from "./importComeToolsSheet.service";
 
 @ApiTags("Справочники")
 @Controller("references")
@@ -37,6 +39,7 @@ export class ReferencesController {
   constructor(
     private referencesService: ReferencesService,
     private usersService: UsersService,
+    private importComeToolsSheetService: ImportComeToolsSheetService,
   ) {}
 
   @ApiOperation({ summary: "Получение всех справочников" })
@@ -306,6 +309,75 @@ export class ReferencesController {
       user?.enterpriseId,
       userSuperKassir,
       { allowByReferencePermission: true },
+    );
+  }
+
+  @ApiOperation({
+    summary:
+      "Импорт ведомости в поступление инструментов: карточки, тарифы с 01.01.2026 и строки документа",
+  })
+  @ApiResponse({ status: 200 })
+  @Roles("ALL")
+  @UseGuards(RolesGuard)
+  @Post("/import-come-tools")
+  async importComeToolsSheet(
+    @Body() body: ImportComeToolsSheetDto,
+    @CurrentUser() user: any,
+  ) {
+    const userRole = user?.role;
+    const dbUser = user?.email
+      ? await this.usersService.getUserByEmail(user.email)
+      : null;
+    if (
+      !canCreateReference(
+        dbUser?.referencePermissions ?? null,
+        userRole,
+        TypeReference.TMZ,
+      )
+    ) {
+      throw new HttpException(
+        "Нет доступа к созданию справочника",
+        HttpStatus.FORBIDDEN,
+      );
+    }
+
+    return this.importComeToolsSheetService.importSheet(
+      body.rows,
+      userRole,
+      user?.enterpriseId ?? null,
+      user?.superKassir === true,
+    );
+  }
+
+  @ApiOperation({
+    summary:
+      "Удалить карточки инструментов, загруженные из ведомости (артикулы FE-/FC-)",
+  })
+  @ApiResponse({ status: 200 })
+  @Roles("ALL")
+  @UseGuards(RolesGuard)
+  @Post("/clear-come-tools-import")
+  async clearComeToolsImport(@CurrentUser() user: any) {
+    const userRole = user?.role;
+    const dbUser = user?.email
+      ? await this.usersService.getUserByEmail(user.email)
+      : null;
+    if (
+      !canCreateReference(
+        dbUser?.referencePermissions ?? null,
+        userRole,
+        TypeReference.TMZ,
+      )
+    ) {
+      throw new HttpException(
+        "Нет доступа к удалению справочника",
+        HttpStatus.FORBIDDEN,
+      );
+    }
+
+    return this.importComeToolsSheetService.clearImport(
+      userRole,
+      user?.enterpriseId ?? null,
     );
   }
 

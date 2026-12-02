@@ -63,7 +63,7 @@
 
 .intervalBtn:hover {
     border-color: #1976d2;
-    color: #1976d2;
+    color: var(--text-accent);
 }
 
 .intervalIco {
@@ -117,7 +117,7 @@
 }
 
 .empty { padding: 40px; text-align: center; color: var(--text-muted); }
-.loading { padding: 40px; text-align: center; color: #1976d2; }
+.loading { padding: 40px; text-align: center; color: var(--text-accent); }
 .error { padding: 20px; text-align: center; color: #d32f2f; }
 
 .overlay {

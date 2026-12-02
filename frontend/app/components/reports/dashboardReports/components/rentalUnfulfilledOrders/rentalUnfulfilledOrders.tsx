@@ -94,9 +94,9 @@ const tariffLabel = (value?: string) =>
   value === 'TRANSFER' ? 'Перечисление' : 'Нақд';
 
 const statusLabel = (status: OrderStatus) => {
-  if (status === 'ready') return 'Тайёр';
-  if (status === 'transferDraft') return 'Топшириш яратилган';
-  return 'Қолдиқ етмайди';
+  if (status === 'ready') return t('Тайёр');
+  if (status === 'transferDraft') return t('Узатиш яратилган');
+  return t('Қолдиқ етмайди');
 };
 
 const statusClass = (status: OrderStatus) => {
@@ -199,7 +199,7 @@ export const RentalUnfulfilledOrders = ({
       className={`${styles.filterBtn} ${filter === id ? styles.filterBtnActive : ''}`}
       onClick={() => setFilter(id)}
     >
-      {label}
+      {t(label)}
     </button>
   );
 
@@ -219,11 +219,11 @@ export const RentalUnfulfilledOrders = ({
 
       {values.asOf ? (
         <div className={styles.subtitle}>
-          {t("Қолдиқ вақти:")} {formatDisplayDateTime(values.asOf)} {t("· ўтказилган\r\n          буюртмалар, Топшириш ҳали йўқ")}
+          {t("Қолдиқ вақти:")} {formatDisplayDateTime(values.asOf)} {t("· ўтказилган буюртмалар, Узатиш ҳали йўқ")}
         </div>
       ) : (
         <div className={styles.subtitle}>
-          {t("Ўтказилган буюртмалар, Топшириш ҳали яратилмаган")}
+          {t("Ўтказилган буюртмалар, Узатиш ҳали яратилмаган")}
         </div>
       )}
 
@@ -260,7 +260,7 @@ export const RentalUnfulfilledOrders = ({
           <div className={styles.summaryValue}>{values.summary.waitingCount}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.summaryLabel}>{t("Топшириш яратилган")}</div>
+          <div className={styles.summaryLabel}>{t("Узатиш яратилган")}</div>
           <div className={styles.summaryValue}>
             {values.summary.transferDraftCount}
           </div>
@@ -299,7 +299,7 @@ export const RentalUnfulfilledOrders = ({
         {filterBtn('all', 'Барчаси')}
         {filterBtn('ready', 'Тайёр')}
         {filterBtn('missingStock', 'Қолдиқ етмайди')}
-        {filterBtn('transferDraft', 'Топшириш яратилган')}
+        {filterBtn('transferDraft', 'Узатиш яратилган')}
       </div>
 
       {!hasLoaded ? null : filteredClients.length === 0 ? (
@@ -380,7 +380,7 @@ export const RentalUnfulfilledOrders = ({
                               openDocument(Number(order.transferDraftDocId))
                             }
                           >
-                            {t("Топшириш №")} {order.transferDraftDocId}
+                            {t("Узатиш №")} {order.transferDraftDocId}
                           </button>
                         ) : null}
                         {order.comment ? (

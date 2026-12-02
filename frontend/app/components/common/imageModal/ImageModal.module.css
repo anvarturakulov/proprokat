@@ -191,7 +191,7 @@
 }
 
 .downloadButton:hover {
-  background: #2563eb;
+  background: var(--primary);
 }
 
 /* Медиа-запросы для мобильных устройств */

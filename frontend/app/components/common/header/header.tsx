@@ -240,10 +240,10 @@ export default function Header({
                             <span className={cn(styles.docTypeBadge, styles.docTypeBadgeBlue)}>{t("БУЮРТМА")}</span>
                         )}
                         {contentName === DocumentType.TransferToolsToClient && (
-                            <span className={cn(styles.docTypeBadge, styles.docTypeBadgeGreen)}>{t("ТОПШИРИШ")}</span>
+                            <span className={cn(styles.docTypeBadge, styles.docTypeBadgeGreen)}>{t("УЗАТИШ")}</span>
                         )}
                         {contentName === DocumentType.ReceiveToolsFromClient && (
-                            <span className={cn(styles.docTypeBadge, styles.docTypeBadgeRed)}>{t("КАЙТАРИШ")}</span>
+                            <span className={cn(styles.docTypeBadge, styles.docTypeBadgeRed)}>{t("ОЛИШ")}</span>
                         )}
                     </div>
                     <div className={styles.headerTitleText}>

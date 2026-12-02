@@ -288,7 +288,7 @@ export class DocumentsController {
         throw error;
       }
       throw new BadRequestException(
-        error?.message || "Топшириш яратишда хатолик",
+        error?.message || "Узатиш яратишда хатолик",
       );
     }
   }

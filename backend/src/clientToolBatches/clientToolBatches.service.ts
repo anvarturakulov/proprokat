@@ -11,6 +11,7 @@ import {
 import { ClientToolOpenBatch } from "./clientToolOpenBatch.model";
 import { ReceiveToolsPreviewRow } from "./receiveToolsPreview.types";
 import { planFifoConsumptions } from "./clientToolBatches.fifo";
+import { calcClientToolRent } from "src/documents/helper/clientRentCalc";
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -68,6 +69,9 @@ export class ClientToolBatchesService {
           openQty: Number(row.count),
           settlementDate,
           hourlyTariff: Number(row.hourlyTariff) || 0,
+          dailyTariff: Number(row.dailyTariff) || 0,
+          tariffIsDaily: row.tariffIsDaily === true,
+          toolCategory: row.toolCategory || null,
           costPrice: Number(row.costPrice) || 0,
         },
         { transaction },
@@ -264,11 +268,21 @@ export class ClientToolBatchesService {
       const openQty = Number(batch.openQty);
       if (openQty <= 0) continue;
 
-      const hours = Math.max(
-        24,
+      const rawHours = Math.max(
+        0,
         (returnDateTime - Number(batch.settlementDate)) / 3_600_000,
       );
-      const rentSum = round2(hours * batch.hourlyTariff * openQty);
+      const tariffIsDaily = batch.tariffIsDaily === true;
+      const rent = calcClientToolRent({
+        rawHours,
+        count: openQty,
+        hourlyTariff: Number(batch.hourlyTariff) || 0,
+        dailyTariff: Number(batch.dailyTariff) || 0,
+        toolCategory: batch.toolCategory,
+        tariffIsDaily,
+        settlementDate: Number(batch.settlementDate),
+        returnDateTime,
+      });
 
       let costPrice = batch.costPrice;
       if (costPriceCache.has(batch.toolId)) {
@@ -302,8 +316,11 @@ export class ClientToolBatchesService {
         costPrice,
         costTotal,
         balance: openQty,
-        hourlyTariff: batch.hourlyTariff,
-        rentSum,
+        hourlyTariff: Number(batch.hourlyTariff) || 0,
+        dailyTariff: Number(batch.dailyTariff) || 0,
+        tariffIsDaily,
+        toolCategory: batch.toolCategory ?? null,
+        rentSum: rent.rentSum,
         sourceTransferDocId: Number(batch.transferDocId),
         settlementDate: Number(batch.settlementDate),
         transferDocNumber: String(batch.transferDocId),

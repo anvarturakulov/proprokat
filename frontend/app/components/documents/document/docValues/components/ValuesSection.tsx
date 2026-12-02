@@ -37,6 +37,7 @@ import { AdvanceLinesTable } from './advanceLinesTable/advanceLinesTable';
 import { PayrollLinesTable } from './payrollLinesTable/payrollLinesTable';
 import { WorkAttendanceLinesTable } from './workHoursLinesTable/workAttendanceLinesTable';
 import { ORDERS_IN_DOCUMENTS_ENABLED } from '@/app/components/journals/journal/helpers/orderJournal';
+import { ClientPaymentCashBox } from './clientPaymentCashBox/clientPaymentCashBox';
 
 interface ValuesSectionProps {
   options: any;
@@ -626,43 +627,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
               </div>
             </div>
             {contentName === DocumentType.ReceiveToolsFromClient && <MediatorBonusPreview />}
-            <div className={styles.cashBox}>
-              <InputInForm
-                nameControl="initialPayment"
-                type="number"
-                label="Накд"
-                labelPosition="top"
-                visible={true}
-              />
-              <InputInForm
-                nameControl="cashFromPartner"
-                type="number"
-                label="Пластик"
-                labelPosition="top"
-                visible={true}
-              />
-              <InputInForm
-                nameControl="currency"
-                type="number"
-                label="Курс"
-                labelPosition="top"
-                visible={true}
-              />
-              <InputInForm
-                nameControl="usd"
-                type="number"
-                label="USD"
-                labelPosition="top"
-                visible={true}
-              />
-              <InputInForm
-                nameControl="changeToClient"
-                type="number"
-                label="Кайтим"
-                labelPosition="top"
-                visible={true}
-              />
-            </div>
+            <ClientPaymentCashBox />
             <div className={styles.debtBox}>
               <InputInForm nameControl="debtSum" type="number" label="Насияга" labelPosition="top" visible={true} />
               <InputInForm nameControl="debtComment" type="text" label="Насия учун изох" labelPosition="top" visible={true} />
@@ -737,43 +702,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
                 <div className={styles.toolsPaymentTitleText}>{t("Мижоз туловлари")}</div>
               </div>
             </div>
-            <div className={styles.cashBox}>
-              <InputInForm
-                nameControl="initialPayment"
-                type="number"
-                label="Накд"
-                labelPosition="top"
-                visible={true}
-              />
-              <InputInForm
-                nameControl="cashFromPartner"
-                type="number"
-                label="Пластик"
-                labelPosition="top"
-                visible={true}
-              />
-              <InputInForm
-                nameControl="currency"
-                type="number"
-                label="Курс"
-                labelPosition="top"
-                visible={true}
-              />
-              <InputInForm
-                nameControl="usd"
-                type="number"
-                label="USD"
-                labelPosition="top"
-                visible={true}
-              />
-              <InputInForm
-                nameControl="changeToClient"
-                type="number"
-                label="Кайтим"
-                labelPosition="top"
-                visible={true}
-              />
-            </div>
+            <ClientPaymentCashBox />
           </div>
           {(contentName === DocumentType.TransferToolsToClient ||
             contentName === DocumentType.TransferSubleaseToolsToClient) && (

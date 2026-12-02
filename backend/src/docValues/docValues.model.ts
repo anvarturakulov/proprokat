@@ -60,6 +60,7 @@ export interface DocValuesCreationAttrs {
   returnDateTime?: bigint;
   cashReceived?: number;
   plasticReceived?: number;
+  plasticStorageId?: number | null;
   changeToClient?: number;
   debtSum?: number;
   debtComment?: string;
@@ -414,6 +415,14 @@ export class DocValues extends Model<DocValues, DocValuesCreationAttrs> {
   })
   @Column({ type: DataType.DECIMAL(15, 2), allowNull: true })
   plasticReceived?: number;
+
+  @ApiProperty({
+    example: 15,
+    description: "Пластиковая карта (STORAGES, PLASTIK) из списка пользователя",
+    required: false,
+  })
+  @Column({ type: DataType.INTEGER, allowNull: true })
+  plasticStorageId?: number | null;
 
   @ApiProperty({
     example: 10000,

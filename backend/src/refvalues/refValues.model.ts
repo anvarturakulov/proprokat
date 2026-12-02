@@ -42,6 +42,7 @@ interface RefValuesCreationAttrs {
   unit?: string;
   comment?: string;
   importedFromXlsx?: boolean;
+  markToDeleted?: boolean;
   norma?: number;
   longCharge?: boolean;
   firstPrice?: number;
@@ -99,6 +100,7 @@ interface RefValuesCreationAttrs {
   unitId?: number;
   isSheetMaterial?: boolean;
   isSubleaseTool?: boolean;
+  toolCategory?: string | null;
   formworkKind?: string | null;
   formworkNorm?: number | null;
   height?: number;
@@ -291,6 +293,14 @@ export class RefValues extends Model<RefValues, RefValuesCreationAttrs> {
   })
   @Column({ type: DataType.BOOLEAN, defaultValue: false })
   isSubleaseTool?: boolean;
+
+  @ApiProperty({
+    example: "ELECTRIC",
+    description: "Вид инструмента: ELECTRIC или CONSTRUCTION",
+    required: false,
+  })
+  @Column({ type: DataType.STRING(32), allowNull: true })
+  toolCategory?: string | null;
 
   @ApiProperty({
     example: "PANEL",

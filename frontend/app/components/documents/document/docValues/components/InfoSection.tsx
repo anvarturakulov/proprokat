@@ -1,6 +1,6 @@
 import { useLang } from '@/app/i18n/LanguageProvider';
 import { t } from '@/app/i18n/t';
-import React, { memo, useMemo, useEffect, useCallback } from 'react';
+import React, { memo, useMemo, useEffect } from 'react';
 import { InputForDate } from '../../inputs/inputForDate/inputForDate';
 import { InputForDateTime } from '../../inputs/inputForDateTime/inputForDateTime';
 import { Info } from '@/app/components';
@@ -12,9 +12,7 @@ import { UserRoles } from '@/app/interfaces/user.interface';
 import { isGlobalRole } from '@/app/utils/roleHelpers';
 import { getDataForSwr } from '@/app/service/common/getDataForSwr';
 import { MenuVisibilitySettings } from '@/app/interfaces/enterprise.interface';
-import { DocSTATUS, DocumentType, RentTariffType } from '@/app/interfaces/document.interface';
-import { recalcTransferToolsTableTariffs } from '@/app/service/documents/buildTransferToolsRow';
-import { normalizeRentTariffType } from '@/app/service/documents/rentTariffType';
+import { DocumentType } from '@/app/interfaces/document.interface';
 
 interface InfoSectionProps {
   contentTitle: string;
@@ -127,49 +125,6 @@ const InfoSection = memo<InfoSectionProps>(({
     }
   };
 
-  const rentTariffType = normalizeRentTariffType(
-    currentDocument?.docValues?.rentTariffType,
-  );
-  const isTransferTariffEditable =
-    currentDocument?.docStatus === DocSTATUS.OPEN && !currentDocument?.isLocked;
-
-  const handleRentTariffTypeChange = useCallback(
-    async (next: RentTariffType) => {
-      if (!setMainData || !currentDocument) return;
-      if (normalizeRentTariffType(currentDocument.docValues?.rentTariffType) === next) {
-        return;
-      }
-
-      const docValues = {
-        ...currentDocument.docValues,
-        rentTariffType: next,
-      };
-      const items = currentDocument.docTableItems || [];
-      const hasToolRows = items.some(
-        (item) =>
-          item.tableType !== 'sale' &&
-          item.tableType !== 'tovar' &&
-          Number(item.analiticId) > 0,
-      );
-      const docTableItems = hasToolRows
-        ? await recalcTransferToolsTableTariffs(
-            items,
-            Number(currentDocument.date) || Date.now(),
-            user?.token,
-            currentDocument.enterpriseId ?? user?.enterpriseId,
-            next,
-          )
-        : items;
-
-      setMainData('currentDocument', {
-        ...currentDocument,
-        docValues,
-        docTableItems,
-      });
-    },
-    [currentDocument, setMainData, user?.enterpriseId, user?.token],
-  );
-
   return (
     <div className={styles.infoBox}>
       {1 && (
@@ -195,36 +150,6 @@ const InfoSection = memo<InfoSectionProps>(({
                 />
               )}
             </div>
-            {(contentName === DocumentType.TransferToolsToClient ||
-              contentName === DocumentType.OrderToolsToClient) && (
-              <div className={styles.rentTariffTypeBox}>
-                <div className={styles.rentTariffTypeLabel}>{t("Тариф ижара")}</div>
-                <div className={styles.rentTariffTypeOptions}>
-                  <label className={styles.rentTariffTypeOption}>
-                    <input
-                      type="radio"
-                      name="rentTariffType"
-                      value={RentTariffType.CASH}
-                      checked={rentTariffType === RentTariffType.CASH}
-                      disabled={!isTransferTariffEditable}
-                      onChange={() => handleRentTariffTypeChange(RentTariffType.CASH)}
-                    />
-                    {t("Нақд / физ.шахс")}
-                  </label>
-                  <label className={styles.rentTariffTypeOption}>
-                    <input
-                      type="radio"
-                      name="rentTariffType"
-                      value={RentTariffType.TRANSFER}
-                      checked={rentTariffType === RentTariffType.TRANSFER}
-                      disabled={!isTransferTariffEditable}
-                      onChange={() => handleRentTariffTypeChange(RentTariffType.TRANSFER)}
-                    />
-                    {t("Перечисление")}
-                  </label>
-                </div>
-              </div>
-            )}
           </div>
         ) : contentName === DocumentType.ReceiveToolsFromClient ||
           contentName === DocumentType.ReceiveSubleaseToolsFromClient ? (
@@ -253,7 +178,7 @@ const InfoSection = memo<InfoSectionProps>(({
         {Number(currentDocument?.docValues?.fulfilledByTransferDocId) > 0 && (
           <Info
             content={`${currentDocument.docValues.fulfilledByTransferDocId}`}
-            label='Топшириш'
+            label='Узатиш'
             className={styles.docNumber}
           />
         )}

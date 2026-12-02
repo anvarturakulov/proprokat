@@ -14,30 +14,31 @@ import { formatDisplayDateTime } from '@/app/utils/formatDisplayDate';
 import { numberValue } from '@/app/service/common/converters';
 import { getTotalRentFromReturnRows } from '@/app/service/documents/fillReceiveToolsTable';
 import {
-  formatRentHours,
-  getReceiveToolsRentHours,
+  formatReceiveRentDays,
   getReceiveToolsReturnDateTime,
+  receiveClientLineAmounts,
 } from '@/app/service/documents/receiveToolsRent';
 import { PrintCopiesWithTearOff } from '../printCopies/printCopies';
+
+const cellBorder = { border: '1.5px solid #000', padding: 6 } as const;
+const cellCenter = { ...cellBorder, textAlign: 'center' as const };
+const cellRight = { ...cellBorder, textAlign: 'right' as const };
+const thCenter = { ...cellBorder, textAlign: 'center' as const };
 
 export type ReceiveToolsPrintDocumentProps = {
   document: DocumentModel;
   clientName?: string;
-  warehouseName?: string;
   delivererName?: string;
   contractBasis?: string;
   toolNames: Record<number, string>;
   copyCount?: number;
 };
 
-const cellStyle = { border: '1.5px solid #000', padding: 6 };
-
 const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDocumentProps>(
   (
     {
       document,
       clientName,
-      warehouseName,
       delivererName,
       contractBasis,
       toolNames,
@@ -49,132 +50,175 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
     const brakItems = getBrakItems(document.docTableItems || []);
     const saleItems = getSaleItems(document.docTableItems || []);
     const tovarItems = getTovarItems(document.docTableItems || []);
-    const totalRent = getTotalRentFromReturnRows(document.docTableItems);
     const returnDateTime = getReceiveToolsReturnDateTime(document);
+    const totalRent = getTotalRentFromReturnRows(document.docTableItems, returnDateTime);
     const compact = copyCount >= 2;
 
-    const renderSimpleTable = (title: string, rows: DocTableItem[]) => (
-      <>
-        <h3 style={{ marginTop: compact ? 8 : undefined }}>{title}</h3>
-        {rows.length === 0 ? (
-          <p>—</p>
-        ) : (
-          <table
-            style={{
-              width: '100%',
-              borderCollapse: 'collapse',
-              marginBottom: compact ? 8 : 16,
-            }}
-          >
+    const deliverySum = Number(document.docValues?.deliverySum || 0);
+    const defectCost = Number(document.docValues?.defectCost || 0);
+
+    const returnLines = returnItems.map((item) => {
+      const line = item.tariffIsDaily
+        ? receiveClientLineAmounts(item, returnDateTime)
+        : null;
+      return {
+        item,
+        line,
+        sum: line ? line.total : Number(item.total) || 0,
+      };
+    });
+    const returnCount = returnItems.reduce((s, i) => s + (Number(i.count) || 0), 0);
+    const returnSum = returnLines.reduce((s, row) => s + row.sum, 0);
+
+    const usdAmount = Number(document.docValues?.usd) || 0;
+    const currency = Number(document.docValues?.currency) || 0;
+    const usdInSum = usdAmount * currency;
+    const nakdTotal = (Number(document.docValues?.initialPayment) || 0) + usdInSum;
+    const plastic = Number(document.docValues?.cashFromPartner) || 0;
+    const changeToClient = Number(document.docValues?.changeToClient) || 0;
+    const debtSum = Number(document.docValues?.debtSum) || 0;
+
+    const paymentParts: string[] = [];
+    if (nakdTotal > 0) {
+      paymentParts.push(`Накд: ${numberValue(nakdTotal)} сўм`);
+    }
+    if (plastic > 0) {
+      paymentParts.push(`Пластик: ${numberValue(plastic)} сўм`);
+    }
+    if (changeToClient > 0) {
+      paymentParts.push(`Кайтим: ${numberValue(changeToClient)} сўм`);
+    }
+    if (debtSum > 0) {
+      paymentParts.push(`Насияга: ${numberValue(debtSum)} сўм`);
+    }
+
+    const molId = Number(document.docValues?.materialResponsiblePersonId) || 0;
+    const molName = molId > 0 ? toolNames[molId] || '' : '';
+    const qabulLine = molName
+      ? `Кабул килдим: _______________ ${molName}`
+      : 'Кабул килдим: _______________';
+
+    const tableStyle = {
+      width: '100%',
+      borderCollapse: 'collapse' as const,
+      marginTop: compact ? 8 : 16,
+    };
+
+    const renderAmountTable = (
+      title: string,
+      rows: DocTableItem[],
+      withPrice: boolean,
+    ) => {
+      if (rows.length === 0) return null;
+      const totalCount = rows.reduce((s, i) => s + (Number(i.count) || 0), 0);
+      const totalSum = rows.reduce(
+        (s, i) => s + (Number(withPrice ? i.total : (i.costTotal ?? i.total)) || 0),
+        0,
+      );
+      return (
+        <>
+          <h3 style={{ marginTop: compact ? 12 : 24 }}>{title}</h3>
+          <table style={{ ...tableStyle, marginTop: 8 }}>
             <thead>
               <tr>
-                <th style={cellStyle}>№</th>
-                <th style={cellStyle}>{t("Номи")}</th>
-                <th style={cellStyle}>{t("Миқдор")}</th>
-                <th style={cellStyle}>{t("Сумма")}</th>
+                <th style={thCenter}>№</th>
+                <th style={thCenter}>{t("Номи")}</th>
+                <th style={thCenter}>{t("Миқдор")}</th>
+                {withPrice && <th style={thCenter}>{t("Нарх")}</th>}
+                <th style={thCenter}>{t("Сумма")}</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((item, idx) => (
                 <tr key={idx}>
-                  <td style={cellStyle}>{idx + 1}</td>
-                  <td style={cellStyle}>
+                  <td style={cellCenter}>{idx + 1}</td>
+                  <td style={cellBorder}>
                     {toolNames[item.analiticId] || item.analiticId}
                   </td>
-                  <td style={cellStyle}>{item.count}</td>
-                  <td style={cellStyle}>
-                    {numberValue(item.costTotal ?? item.total ?? 0)}
+                  <td style={cellCenter}>{item.count}</td>
+                  {withPrice && (
+                    <td style={cellRight}>{numberValue(item.price ?? 0)}</td>
+                  )}
+                  <td style={cellRight}>
+                    {numberValue(
+                      withPrice ? (item.total ?? 0) : (item.costTotal ?? item.total ?? 0),
+                    )}
                   </td>
                 </tr>
               ))}
             </tbody>
-          </table>
-        )}
-      </>
-    );
-
-    const renderReturnTable = () => (
-      <>
-        <h3 style={{ marginTop: compact ? 8 : undefined }}>{t("Возврат")}</h3>
-        {returnItems.length === 0 ? (
-          <p>—</p>
-        ) : (
-          <table
-            style={{
-              width: '100%',
-              borderCollapse: 'collapse',
-              marginBottom: compact ? 8 : 16,
-            }}
-          >
-            <thead>
+            <tfoot>
               <tr>
-                <th style={cellStyle}>№</th>
-                <th style={cellStyle}>{t("Номи")}</th>
-                <th style={cellStyle}>{t("Миқдор")}</th>
-                <th style={cellStyle}>{t("Соат")}</th>
-                <th style={cellStyle}>{t("Тариф")}</th>
-                <th style={cellStyle}>{t("Ижара")}</th>
-                <th style={cellStyle}>{t("Нархи")}</th>
-                <th style={cellStyle}>{t("Суммаси")}</th>
+                <td style={cellBorder} colSpan={2}>
+                  {t("Жами")}
+                </td>
+                <td style={cellCenter}>{numberValue(totalCount)}</td>
+                {withPrice && <td style={cellRight} />}
+                <td style={cellRight}>{numberValue(totalSum)}</td>
               </tr>
-            </thead>
-            <tbody>
-              {returnItems.map((item, idx) => (
-                <tr key={idx}>
-                  <td style={cellStyle}>{idx + 1}</td>
-                  <td style={cellStyle}>
-                    {toolNames[item.analiticId] || item.analiticId}
-                  </td>
-                  <td style={cellStyle}>{item.count}</td>
-                  <td style={cellStyle}>
-                    {formatRentHours(getReceiveToolsRentHours(item, returnDateTime))}
-                  </td>
-                  <td style={cellStyle}>{numberValue(item.hourlyTariff ?? 0)}</td>
-                  <td style={cellStyle}>{numberValue(item.rentSum ?? 0)}</td>
-                  <td style={cellStyle}>{numberValue(item.price ?? 0)}</td>
-                  <td style={cellStyle}>{numberValue(item.total ?? 0)}</td>
-                </tr>
-              ))}
-            </tbody>
+            </tfoot>
           </table>
-        )}
-      </>
-    );
+        </>
+      );
+    };
 
-    const renderTovarTable = () => {
-      if (tovarItems.length === 0) return null;
+    const renderReturnTable = () => {
+      if (returnLines.length === 0) return null;
       return (
         <>
-          <h3 style={{ marginTop: compact ? 8 : undefined }}>{t("Мижозга товар сотиш")}</h3>
-          <table
-            style={{
-              width: '100%',
-              borderCollapse: 'collapse',
-              marginBottom: compact ? 8 : 16,
-            }}
-          >
+          <h3 style={{ marginTop: compact ? 12 : 24 }}>{t("Кабул килиш")}</h3>
+          <table style={{ ...tableStyle, marginTop: 8 }}>
             <thead>
               <tr>
-                <th style={cellStyle}>№</th>
-                <th style={cellStyle}>{t("Номи")}</th>
-                <th style={cellStyle}>{t("Миқдор")}</th>
-                <th style={cellStyle}>{t("Нарх")}</th>
-                <th style={cellStyle}>{t("Сумма")}</th>
+                <th style={thCenter}>№</th>
+                <th style={thCenter}>{t("Номи")}</th>
+                <th style={thCenter}>{t("Миқдор")}</th>
+                <th style={thCenter}>{t("Кун")}</th>
+                <th style={thCenter}>{t("Кунлик тариф")}</th>
+                <th style={thCenter}>{t("Соат")}</th>
+                <th style={thCenter}>{t("Соатлик тариф")}</th>
+                <th style={thCenter}>{t("Ижара")}</th>
+                <th style={thCenter}>{t("Чегирма")}</th>
+                <th style={thCenter}>{t("Суммаси")}</th>
               </tr>
             </thead>
             <tbody>
-              {tovarItems.map((item, idx) => (
+              {returnLines.map(({ item, line, sum }, idx) => (
                 <tr key={idx}>
-                  <td style={cellStyle}>{idx + 1}</td>
-                  <td style={cellStyle}>
+                  <td style={cellCenter}>{idx + 1}</td>
+                  <td style={cellBorder}>
                     {toolNames[item.analiticId] || item.analiticId}
                   </td>
-                  <td style={cellStyle}>{item.count}</td>
-                  <td style={cellStyle}>{numberValue(item.price ?? 0)}</td>
-                  <td style={cellStyle}>{numberValue(item.total ?? 0)}</td>
+                  <td style={cellCenter}>{item.count}</td>
+                  <td style={cellCenter}>
+                    {formatReceiveRentDays(item, returnDateTime)}
+                  </td>
+                  <td style={cellRight}>{numberValue(item.dailyTariff ?? 0)}</td>
+                  <td style={cellCenter}>{line ? line.billedHours : '—'}</td>
+                  <td style={cellRight}>{numberValue(item.hourlyTariff ?? 0)}</td>
+                  <td style={cellRight}>
+                    {numberValue(line ? line.unitRent : (item.rentSum ?? 0))}
+                  </td>
+                  <td style={cellRight}>{numberValue(item.price ?? 0)}</td>
+                  <td style={cellRight}>{numberValue(sum)}</td>
                 </tr>
               ))}
             </tbody>
+            <tfoot>
+              <tr>
+                <td style={cellBorder} colSpan={2}>
+                  {t("Жами")}
+                </td>
+                <td style={cellCenter}>{numberValue(returnCount)}</td>
+                <td style={cellRight} />
+                <td style={cellRight} />
+                <td style={cellRight} />
+                <td style={cellRight} />
+                <td style={cellRight} />
+                <td style={cellRight} />
+                <td style={cellRight}>{numberValue(returnSum)}</td>
+              </tr>
+            </tfoot>
           </table>
         </>
       );
@@ -188,52 +232,70 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
           fontSize: compact ? 11 : 14,
         }}
       >
-        <h2 style={{ textAlign: 'center', fontSize: compact ? 16 : undefined, margin: '0 0 8px' }}>
-          {t("Акт приёма ускуналар")}
+        <h2
+          style={{
+            textAlign: 'center',
+            fontSize: compact ? 18 : 28,
+            fontWeight: 700,
+            margin: '0 0 12px',
+          }}
+        >
+          {t("Ускуналарни қайтариш ва ҳисоб-китоб қилиш далолатномаси")}
         </h2>
+        <p style={{ textAlign: 'center' }}>{t("Асос:")} {contractBasis || '—'}</p>
         <p>
-          № {document.id} {t("&nbsp;|&nbsp; Дата:")}{' '}
-          {formatDisplayDateTime(returnDateTime)}
+          {t("Руйхатга куйиш санаси:")} {formatDisplayDateTime(document.date)}
+          <span style={{ marginLeft: 40 }}>
+            {t("Қайтариш санаси:")} {formatDisplayDateTime(returnDateTime)}
+          </span>
         </p>
-        <p>{t("Клиент:")} {clientName || '—'}</p>
-        <p>{t("Склад:")} {warehouseName || '—'}</p>
-        <p>{t("Асос:")} {contractBasis || '—'}</p>
-        <p>{t("Ижарадан даромад:")} {numberValue(totalRent)} {t("сўм")}</p>
-        <p>{t("Накд:")} {numberValue(document.docValues?.initialPayment ?? 0)}</p>
-        <p>{t("Пластик:")} {numberValue(document.docValues?.cashFromPartner ?? 0)}</p>
+        <p>{t("Мижоз:")} {clientName || '—'}</p>
         <p>
-          USD: {numberValue(document.docValues?.usd ?? 0)} {t("(курс:")}{' '}
-          {numberValue(document.docValues?.currency ?? 0)})
+          {t("Ижарадан даромад:")} {numberValue(totalRent)} {t("сўм")}
+          <span style={{ marginLeft: 40 }}>
+            {t("Доставка:")} {numberValue(deliverySum)} {t("сўм")}
+            {deliverySum > 0 && delivererName ? ` (${delivererName})` : ''}
+          </span>
+          {defectCost > 0 && (
+            <span style={{ marginLeft: 40 }}>
+              {t("Брак буйича харажатлар:")} {numberValue(defectCost)} {t("сўм")}
+            </span>
+          )}
         </p>
-        <p>{t("Кайтим:")} {numberValue(document.docValues?.changeToClient ?? 0)}</p>
-        <p>{t("Насияга:")} {numberValue(document.docValues?.debtSum ?? 0)}</p>
-        {Number(document.docValues?.deliverySum || 0) > 0 && (
-          <p>
-            {t("Доставка:")} {numberValue(document.docValues?.deliverySum ?? 0)} {t("сўм")}
-            {delivererName ? ` (${delivererName})` : ''}
-          </p>
-        )}
-        {Number(document.docValues?.defectCost || 0) > 0 && (
-          <p>
-            {t("Брак буйича харажатлар:")} {numberValue(document.docValues?.defectCost ?? 0)} {t("сўм")}
-          </p>
-        )}
+        <p>{t("Корхона тел.: +99899-262-6989, +998 95 090 04 25")}</p>
 
         {renderReturnTable()}
-        {renderSimpleTable('Брак', brakItems)}
-        {renderSimpleTable('Мижозга сотиш', saleItems)}
-        {renderTovarTable()}
+        {renderAmountTable(t("Брак"), brakItems, false)}
+        {renderAmountTable(t("Мижозга сотиш"), saleItems, true)}
+        {renderAmountTable(t("Мижозга товар сотиш"), tovarItems, true)}
 
+        {paymentParts.length > 0 && (
+          <div style={{ marginTop: 12 }}>
+            <p style={{ marginBottom: 4 }}>{t("Мижоз туловлари")}</p>
+            <p>{paymentParts.join('   |   ')}</p>
+          </div>
+        )}
+        <div
+          aria-hidden
+          style={{
+            height: '10mm',
+            minHeight: '10mm',
+            lineHeight: '10mm',
+            fontSize: 1,
+            overflow: 'hidden',
+          }}
+        >
+          &nbsp;
+        </div>
         <div
           style={{
-            marginTop: compact ? 48 : 64,
             paddingBottom: compact ? 16 : 0,
             display: 'flex',
             justifyContent: 'space-between',
           }}
         >
-          <span>{t("Сдал: _______________")}</span>
-          <span>{t("Принял: _______________")}</span>
+          <span>{t("Топширдим: _______________")}</span>
+          <span>{qabulLine}</span>
         </div>
       </div>
     );

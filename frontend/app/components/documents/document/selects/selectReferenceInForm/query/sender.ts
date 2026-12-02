@@ -241,11 +241,22 @@ export const sender = (item: ReferenceModel, type: string, contentName: string, 
                 return true;
             }
             
-            // Для обычных пользователей применяем фильтрацию по активной вкладке
+            // Для обычных пользователей применяем фильтрацию по активной вкладке.
+            // В расходе касса — только из «Рухсат берилган омборхоналар», если список задан.
             const activeTab = mainData.journal?.activeTab || 'CASH';
             
             if (!hasEnterpriseId) {
                 return false;
+            }
+
+            if (contentName == DocumentType.LeaveCash) {
+                const allowed = user?.allowedStorageIds;
+                if (Array.isArray(allowed) && allowed.length > 0) {
+                    const allowedIds = allowed.map((id) => Number(id));
+                    if (item.id === undefined || !allowedIds.includes(Number(item.id))) {
+                        return false;
+                    }
+                }
             }
             
             if (activeTab === 'BANK') {
@@ -285,6 +296,14 @@ export const sender = (item: ReferenceModel, type: string, contentName: string, 
                 item.refValues?.typeSection == TypeSECTION.COMMON &&
                 (isCommonReference || hasEnterpriseId)
             )
+        }
+
+        if (
+            (contentName == DocumentType.ReceiveToolsFromClient ||
+                contentName == DocumentType.ReceiveSubleaseToolsFromClient) &&
+            typeReference == TypeReference.PARTNERS
+        ) {
+            return !item.isFolder && item.refValues?.typePartners == TypePartners.CLIENTS;
         }
         
         // Общая логика для STORAGES при isDepartment = true

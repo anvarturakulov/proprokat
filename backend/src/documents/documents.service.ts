@@ -57,7 +57,6 @@ import { ClientToolBatchesService } from "src/clientToolBatches/clientToolBatche
 import { SubleaseToolBatchesService } from "src/subleaseToolBatches/subleaseToolBatches.service";
 import { PereodicService } from "src/pereodic/pereodic.service";
 import { TransferToolsPreviewRow } from "./transferToolsPreview.types";
-import { getRentTariffPriceName } from "./helper/rentTariffType";
 import {
   matchReadyRentalOrders,
   missingStockLines,
@@ -1696,7 +1695,7 @@ export class DocumentsService {
         const fulfilledBy = Number(orderValues?.fulfilledByTransferDocId) || 0;
         if (fulfilledBy > 0) {
           throw new BadRequestException(
-            "Буюртма Топшириш билан ёпилган. Аввал Топширишни бекор қилинг",
+            "Буюртма Узатиш билан ёпилган. Аввал Узатишни бекор қилинг",
           );
         }
         const linked = await this.findLinkedTransferForOrder(
@@ -1705,7 +1704,7 @@ export class DocumentsService {
         );
         if (linked) {
           throw new BadRequestException(
-            `Бу буюртма бўйича Топшириш бор (№ ${linked.id}). Аввал уни бекор қилинг`,
+            `Бу буюртма бўйича Узатиш бор (№ ${linked.id}). Аввал уни бекор қилинг`,
           );
         }
       }
@@ -3275,7 +3274,7 @@ export class DocumentsService {
 
     // Используем стандартную логику prepareEntrysList
     // Передаем force=true, так как документ уже в статусе PROVEDEN и нам нужно создать проводки
-    return await prepareEntrysList(
+    const entries = await prepareEntrysList(
       tempDoc as Document,
       isGlobalDocument,
       isSender,
@@ -3284,6 +3283,20 @@ export class DocumentsService {
       this.stocksService,
       true,
     );
+
+    const plasticStorageId = Number(tempDoc.docValues?.plasticStorageId) || 0;
+    if (
+      plasticStorageId > 0 &&
+      document.docValues &&
+      Number(document.docValues.plasticStorageId) !== plasticStorageId
+    ) {
+      await document.docValues.update(
+        { plasticStorageId },
+        { transaction },
+      );
+    }
+
+    return entries;
   }
 
   /**
@@ -3787,7 +3800,7 @@ export class DocumentsService {
     const oneDay = 24 * 60 * 60 * 1000;
     const targetDate = Number(documentDate) + oneDay;
     const round2 = (n: number) => Math.round(n * 100) / 100;
-    const priceName = getRentTariffPriceName(rentTariffType);
+    void rentTariffType;
 
     const candidateIds =
       await this.stocksService.getSecondSubcontoIdsWithStockForSchet(
@@ -3835,22 +3848,27 @@ export class DocumentsService {
         const costPrice = round2(remainTotal / remainCount);
         const costTotal = round2(costPrice * remainCount);
 
-        const periodic = await this.pereodicService.getPeredicValueForDate(
-          toolId,
-          priceName,
-          Number(documentDate),
-          enterpriseId,
-        );
         const rv = toolRefById.get(toolId)?.refValues;
-        const fallbackPrice = Number(
-          priceName === "thirdPrice" ? rv?.thirdPrice : rv?.firstPrice,
-        );
+        const [hourlyPeriodic, dailyPeriodic] = await Promise.all([
+          this.pereodicService.getPeredicValueForDate(
+            toolId,
+            "firstPrice",
+            Number(documentDate),
+            enterpriseId,
+          ),
+          this.pereodicService.getPeredicValueForDate(
+            toolId,
+            "thirdPrice",
+            Number(documentDate),
+            enterpriseId,
+          ),
+        ]);
+        const hourlyFallback = Number(rv?.firstPrice) || 0;
+        const dailyFallback = Number(rv?.thirdPrice) || 0;
         const hourlyTariff =
-          Number(periodic) > 0
-            ? Number(periodic)
-            : fallbackPrice > 0
-              ? fallbackPrice
-              : 0;
+          Number(hourlyPeriodic) > 0 ? Number(hourlyPeriodic) : hourlyFallback;
+        const dailyTariff =
+          Number(dailyPeriodic) > 0 ? Number(dailyPeriodic) : dailyFallback;
 
         return {
           analiticId: toolId,
@@ -3861,6 +3879,8 @@ export class DocumentsService {
           price: costPrice,
           total: costTotal,
           hourlyTariff,
+          dailyTariff,
+          toolCategory: rv?.toolCategory ?? null,
         } satisfies TransferToolsPreviewRow;
       }),
     );
@@ -4212,7 +4232,7 @@ export class DocumentsService {
       const have = transferQtyByTool.get(line.toolId) || 0;
       if (have + 0.0001 < line.qty) {
         throw new BadRequestException(
-          `Топшириш буюртмани тўлиқ ёпмайди: ${line.toolName || line.toolId} керак ${line.qty}, ҳужжатда ${have}`,
+          `Узатиш буюртмани тўлиқ ёпмайди: ${line.toolName || line.toolId} керак ${line.qty}, ҳужжатда ${have}`,
         );
       }
     }
@@ -4306,8 +4326,12 @@ export class DocumentsService {
     const warehouseId = need.warehouseId;
     const oneDay = 24 * 60 * 60 * 1000;
     const now = Date.now();
-    const rentTariffType = order.docValues?.rentTariffType || "CASH";
-    const priceName = getRentTariffPriceName(rentTariffType);
+    const allRefs = await this.referencesService.getAllReferencesFromBase();
+    const toolRefById = new Map(
+      allRefs
+        .filter((ref) => ref?.id != null)
+        .map((ref) => [Number(ref.id), ref] as const),
+    );
 
     const tableItems: DocTableItemDto[] = [];
     for (const line of need.lines) {
@@ -4324,13 +4348,29 @@ export class DocumentsService {
       const costPrice =
         remainCount > 0 ? Math.round((remainTotal / remainCount) * 100) / 100 : 0;
       const costTotal = Math.round(costPrice * line.qty * 100) / 100;
-      const periodic = await this.pereodicService.getPeredicValueForDate(
-        line.toolId,
-        priceName,
-        now,
-        enterpriseId,
-      );
-      const hourlyTariff = Number(periodic) > 0 ? Number(periodic) : 0;
+      const rv = toolRefById.get(line.toolId)?.refValues;
+      const [hourlyPeriodic, dailyPeriodic] = await Promise.all([
+        this.pereodicService.getPeredicValueForDate(
+          line.toolId,
+          "firstPrice",
+          now,
+          enterpriseId,
+        ),
+        this.pereodicService.getPeredicValueForDate(
+          line.toolId,
+          "thirdPrice",
+          now,
+          enterpriseId,
+        ),
+      ]);
+      const hourlyTariff =
+        Number(hourlyPeriodic) > 0
+          ? Number(hourlyPeriodic)
+          : Number(rv?.firstPrice) || 0;
+      const dailyTariff =
+        Number(dailyPeriodic) > 0
+          ? Number(dailyPeriodic)
+          : Number(rv?.thirdPrice) || 0;
       tableItems.push({
         analiticId: line.toolId,
         count: line.qty,
@@ -4340,7 +4380,10 @@ export class DocumentsService {
         price: costPrice,
         total: costTotal,
         hourlyTariff,
-        dailyRent: Math.round(hourlyTariff * line.qty * 24 * 100) / 100,
+        dailyTariff,
+        tariffIsDaily: true,
+        toolCategory: rv?.toolCategory ?? null,
+        dailyRent: Math.round(dailyTariff * line.qty * 100) / 100,
         tableType: "income",
       });
     }
@@ -4357,7 +4400,6 @@ export class DocumentsService {
         docValues: {
           senderId: warehouseId,
           receiverId: need.clientId,
-          rentTariffType,
           settlementDate: now,
           sourceRentalOrderDocId: orderId,
           comment: `Буюртма №${orderId}`,

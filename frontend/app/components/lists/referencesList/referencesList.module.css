@@ -392,13 +392,13 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
     font-family: ui-monospace, monospace;
     font-size: 12px;
     line-height: 1.3;
-    color: #2563eb;
+    color: var(--text-accent);
     text-decoration: underline;
     font-weight: 600;
 }
 
 .locationMapLink:hover {
-    color: #1d4ed8;
+    color: var(--text-accent);
 }
 
 .locationRaw {

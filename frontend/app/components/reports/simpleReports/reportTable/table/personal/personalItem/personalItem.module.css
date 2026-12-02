@@ -12,13 +12,13 @@
     /* background-color: rgb(198, 228, 230); */
     /* font-size: 400!important; */
     font-weight: 700!important;
-    color: blue;
+    color: var(--text-accent);
 }
 
 .totalTdKol{
     /* font-size: 14px!important; */
     font-weight: 700!important;
-    /* color: blue; */
+    /* color: var(--text-accent); */
     text-align: right!important;
   }
 

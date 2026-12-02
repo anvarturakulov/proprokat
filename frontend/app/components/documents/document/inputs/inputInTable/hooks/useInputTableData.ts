@@ -24,6 +24,8 @@ export const useInputTableData = ({ nameControl, itemIndexInTable }: UseInputTab
     if (!item) return '';
     
     const value = item[nameControl];
+
+    if (typeof value === 'boolean') return '';
     
     // Convert bigint to number or string for input compatibility
     if (typeof value === 'bigint') {

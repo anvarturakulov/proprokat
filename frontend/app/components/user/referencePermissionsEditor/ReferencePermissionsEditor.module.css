@@ -95,7 +95,7 @@
     font-size: 12px;
     border: none;
     background: transparent;
-    color: #2563eb;
+    color: var(--text-accent);
     cursor: pointer;
 }
 

@@ -32,6 +32,6 @@
 }
 
 .value span{
-    color: blue;
+    color: var(--text-accent);
     /* font-size: 14px; */
 }

@@ -156,7 +156,21 @@ export const reciever = (item: ReferenceModel, type: string, contentName: string
             return item.refValues?.typePartners == TypePartners.CLIENTS;
         }
 
-        if (contentName == DocumentType.SaleProd || contentName == DocumentType.SaleMaterial || contentName == DocumentType.SaleTovar || contentName == DocumentType.SaleTools || contentName == DocumentType.TransferToolsToClient || contentName == DocumentType.OrderToolsToClient || contentName == DocumentType.TransferSubleaseToolsToClient) {
+        if (
+            contentName == DocumentType.TransferToolsToClient ||
+            contentName == DocumentType.OrderToolsToClient ||
+            contentName == DocumentType.TransferSubleaseToolsToClient
+        ) {
+            if (typeReference === TypeReference.STORAGES && currentDocument?.docValues?.isDepartment) {
+                return (
+                    item.refValues?.typeSection === TypeSECTION.COMMON &&
+                    item.enterpriseId !== user?.enterpriseId
+                );
+            }
+            return !item.isFolder && item.refValues?.typePartners == TypePartners.CLIENTS;
+        }
+
+        if (contentName == DocumentType.SaleProd || contentName == DocumentType.SaleMaterial || contentName == DocumentType.SaleTovar || contentName == DocumentType.SaleTools) {
             // Если typeReference === STORAGES и isDepartment = true, фильтруем по TypeSECTION.COMMON
             // но исключаем справочники с enterpriseId === user.enterpriseId
             if (typeReference === TypeReference.STORAGES && currentDocument?.docValues?.isDepartment) {

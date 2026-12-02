@@ -89,7 +89,14 @@ export interface DocTableItem {
     tableType?: 'income' | 'expense' | 'return' | 'brak' | 'sale' | 'tovar',
     /** План списания из заказа (для LeaveMaterial fill); не участвует в проводках */
     plannedCount?: number,
+    /** Часовой снимок firstPrice. У старых выдач — прежний часовой тариф. */
     hourlyTariff?: number,
+    /** Дневная ставка (thirdPrice) на момент выдачи. */
+    dailyTariff?: number,
+    /** true — строка посчитана по дневному тарифу, а не по старой часовой формуле. */
+    tariffIsDaily?: boolean,
+    /** Снимок типа инструмента на момент выдачи. */
+    toolCategory?: string | null,
     dailyRent?: number,
     sourceTransferDocId?: number,
     rentSum?: number,
@@ -116,6 +123,9 @@ export interface ReceiveToolsPreviewRow {
     costTotal: number;
     balance: number;
     hourlyTariff: number;
+    dailyTariff?: number;
+    tariffIsDaily?: boolean;
+    toolCategory?: string | null;
     rentSum: number;
     partnerHourlyTariff?: number;
     partnerRentSum?: number;
@@ -133,8 +143,11 @@ export interface TransferToolsPreviewRow {
     costTotal: number;
     price: number;
     total: number;
-    /** Часовой тариф аренды (периодика firstPrice или thirdPrice по типу тарифа). */
+    /** Часовой снимок firstPrice. */
     hourlyTariff: number;
+    /** Дневная ставка thirdPrice. */
+    dailyTariff: number;
+    toolCategory?: string | null;
 }
 
 export interface DocValues {
@@ -180,6 +193,7 @@ export interface DocValues {
     returnDateTime?: number,
     cashReceived?: number,
     plasticReceived?: number,
+    plasticStorageId?: number | null,
     changeToClient?: number,
     debtSum?: number,
     debtComment?: string,

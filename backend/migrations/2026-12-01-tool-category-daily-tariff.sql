@@ -1,0 +1,7 @@
+ALTER TABLE refvalues ADD COLUMN IF NOT EXISTS "toolCategory" VARCHAR(32);
+ALTER TABLE doctableitems ADD COLUMN IF NOT EXISTS "dailyTariff" DOUBLE PRECISION;
+ALTER TABLE doctableitems ADD COLUMN IF NOT EXISTS "toolCategory" VARCHAR(32);
+ALTER TABLE doctableitems ADD COLUMN IF NOT EXISTS "tariffIsDaily" BOOLEAN;
+ALTER TABLE client_tool_open_batches ADD COLUMN IF NOT EXISTS "dailyTariff" DOUBLE PRECISION NOT NULL DEFAULT 0;
+ALTER TABLE client_tool_open_batches ADD COLUMN IF NOT EXISTS "toolCategory" VARCHAR(32);
+ALTER TABLE client_tool_open_batches ADD COLUMN IF NOT EXISTS "tariffIsDaily" BOOLEAN NOT NULL DEFAULT false;

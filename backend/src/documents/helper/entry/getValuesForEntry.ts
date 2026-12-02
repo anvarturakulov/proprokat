@@ -22,6 +22,7 @@ import {
 } from "../materialWriteoff.helper";
 import { buildReceiveMediatorBonusEntry } from "../mediatorBonus.helper";
 import { buildClientCashPaymentEntries } from "./buildClientCashPaymentEntries";
+import { resolveClientPaymentStorages } from "./resolveClientPaymentStorages";
 
 export interface ResultgetValuesForEntry {
   debet: Schet;
@@ -2099,18 +2100,6 @@ export const getValuesForEntry = async (
             return null;
           }
 
-          let enterpriseId: number | null = doc.enterpriseId ?? null;
-          if (!enterpriseId && receiverId) {
-            const receiverRef =
-              await referencesService.getReferenceById(receiverId);
-            enterpriseId = receiverRef?.enterpriseId ?? null;
-          }
-          if (!enterpriseId) {
-            throw new Error(
-              "ReceiveToolsFromClient: не удалось определить enterpriseId для подбора кассы",
-            );
-          }
-
           const entries: ResultgetValuesForEntry[] = [];
 
           const pushReceivePaymentEntry = (
@@ -2137,69 +2126,41 @@ export const getValuesForEntry = async (
             });
           };
 
-          const resolveReceiveCashStorageId = async (): Promise<number> => {
-            if (analiticId) {
-              return analiticId;
-            }
-            const cashStorage =
-              await referencesService.findCashStorageByEnterpriseId(
-                enterpriseId,
-                "cash",
-              );
-            if (!cashStorage) {
-              throw new Error(
-                "ReceiveToolsFromClient: не найдена касса «Накд» (TypeSECTION.CASH)",
-              );
-            }
-            return cashStorage.id;
-          };
+          const storages = await resolveClientPaymentStorages({
+            doc,
+            referencesService,
+            errorPrefix: "ReceiveToolsFromClient",
+            needCash: cashPayment > 0 || changeToClient > 0,
+            needPlastic: plasticPayment > 0,
+            needForeign: usdAmount > 0 && currencyRate > 0,
+          });
 
-          if (cashPayment > 0) {
+          if (cashPayment > 0 && storages.cashStorageId) {
             pushReceivePaymentEntry(
-              await resolveReceiveCashStorageId(),
+              storages.cashStorageId,
               cashPayment,
               usd ?? 0,
             );
           }
 
-          if (plasticPayment > 0) {
-            const plasticStorage =
-              await referencesService.findCashStorageByEnterpriseId(
-                enterpriseId,
-                "plastic",
-              );
-            if (!plasticStorage) {
-              throw new Error(
-                "ReceiveToolsFromClient: не найдена касса «Пластик» (TypeSECTION.PLASTIK)",
-              );
-            }
+          if (plasticPayment > 0 && storages.plasticStorageId) {
             pushReceivePaymentEntry(
-              plasticStorage.id,
+              storages.plasticStorageId,
               plasticPayment,
               usd ?? 0,
             );
           }
 
-          if (usdAmount > 0 && currencyRate > 0) {
-            const foreignStorage =
-              await referencesService.findCashStorageByEnterpriseId(
-                enterpriseId,
-                "foreignCash",
-              );
-            if (!foreignStorage) {
-              throw new Error(
-                "ReceiveToolsFromClient: не найдена валютная касса (CASH + Валюта х.р)",
-              );
-            }
+          if (usdAmount > 0 && currencyRate > 0 && storages.foreignStorageId) {
             pushReceivePaymentEntry(
-              foreignStorage.id,
+              storages.foreignStorageId,
               currencyRate * usdAmount,
               usdAmount,
             );
           }
 
-          if (changeToClient > 0) {
-            const cashStorageId = await resolveReceiveCashStorageId();
+          if (changeToClient > 0 && storages.cashStorageId) {
+            const cashStorageId = storages.cashStorageId;
             const { description, fullDescription } =
               buildToolsChangeToClientEntryDescription(
                 descriptionWithSenderAndAnalitic,
@@ -2293,18 +2254,6 @@ export const getValuesForEntry = async (
             return null;
           }
 
-          let enterpriseId: number | null = doc.enterpriseId ?? null;
-          if (!enterpriseId && senderId) {
-            const senderRef =
-              await referencesService.getReferenceById(senderId);
-            enterpriseId = senderRef?.enterpriseId ?? null;
-          }
-          if (!enterpriseId) {
-            throw new Error(
-              "TransferSubleaseToolsToClient: не удалось определить enterpriseId для подбора кассы",
-            );
-          }
-
           const entries: ResultgetValuesForEntry[] = [];
           const pushPaymentEntry = (
             storageId: number,
@@ -2330,55 +2279,30 @@ export const getValuesForEntry = async (
             });
           };
 
-          const resolveCashStorageId = async (): Promise<number> => {
-            const cashStorage =
-              await referencesService.findCashStorageByEnterpriseId(
-                enterpriseId,
-                "cash",
-              );
-            if (!cashStorage) {
-              throw new Error(
-                "TransferSubleaseToolsToClient: не найдена касса «Накд»",
-              );
-            }
-            return cashStorage.id;
-          };
+          const storages = await resolveClientPaymentStorages({
+            doc,
+            referencesService,
+            errorPrefix: "TransferSubleaseToolsToClient",
+            needCash: cashPayment > 0 || changeToClient > 0,
+            needPlastic: plasticPayment > 0,
+            needForeign: usdAmount > 0 && currencyRate > 0,
+          });
 
-          if (cashPayment > 0) {
-            pushPaymentEntry(await resolveCashStorageId(), cashPayment, 0);
+          if (cashPayment > 0 && storages.cashStorageId) {
+            pushPaymentEntry(storages.cashStorageId, cashPayment, 0);
           }
-          if (plasticPayment > 0) {
-            const plasticStorage =
-              await referencesService.findCashStorageByEnterpriseId(
-                enterpriseId,
-                "plastic",
-              );
-            if (!plasticStorage) {
-              throw new Error(
-                "TransferSubleaseToolsToClient: не найдена касса «Пластик»",
-              );
-            }
-            pushPaymentEntry(plasticStorage.id, plasticPayment, 0);
+          if (plasticPayment > 0 && storages.plasticStorageId) {
+            pushPaymentEntry(storages.plasticStorageId, plasticPayment, 0);
           }
-          if (usdAmount > 0 && currencyRate > 0) {
-            const foreignStorage =
-              await referencesService.findCashStorageByEnterpriseId(
-                enterpriseId,
-                "foreignCash",
-              );
-            if (!foreignStorage) {
-              throw new Error(
-                "TransferSubleaseToolsToClient: не найдена валютная касса",
-              );
-            }
+          if (usdAmount > 0 && currencyRate > 0 && storages.foreignStorageId) {
             pushPaymentEntry(
-              foreignStorage.id,
+              storages.foreignStorageId,
               currencyRate * usdAmount,
               usdAmount,
             );
           }
-          if (changeToClient > 0) {
-            const cashStorageId = await resolveCashStorageId();
+          if (changeToClient > 0 && storages.cashStorageId) {
+            const cashStorageId = storages.cashStorageId;
             const { description, fullDescription } =
               buildToolsChangeToClientEntryDescription(
                 descriptionWithSenderAndAnalitic,
@@ -2514,18 +2438,6 @@ export const getValuesForEntry = async (
             return null;
           }
 
-          let enterpriseId: number | null = doc.enterpriseId ?? null;
-          if (!enterpriseId && receiverId) {
-            const receiverRef =
-              await referencesService.getReferenceById(receiverId);
-            enterpriseId = receiverRef?.enterpriseId ?? null;
-          }
-          if (!enterpriseId) {
-            throw new Error(
-              "ReceiveSubleaseToolsFromClient: не удалось определить enterpriseId",
-            );
-          }
-
           const entries: ResultgetValuesForEntry[] = [];
           const pushReceivePaymentEntry = (
             storageId: number,
@@ -2551,60 +2463,34 @@ export const getValuesForEntry = async (
             });
           };
 
-          const resolveReceiveCashStorageId = async (): Promise<number> => {
-            if (analiticId) return analiticId;
-            const cashStorage =
-              await referencesService.findCashStorageByEnterpriseId(
-                enterpriseId,
-                "cash",
-              );
-            if (!cashStorage) {
-              throw new Error(
-                "ReceiveSubleaseToolsFromClient: не найдена касса «Накд»",
-              );
-            }
-            return cashStorage.id;
-          };
+          const storages = await resolveClientPaymentStorages({
+            doc,
+            referencesService,
+            errorPrefix: "ReceiveSubleaseToolsFromClient",
+            needCash: cashPayment > 0 || changeToClient > 0,
+            needPlastic: plasticPayment > 0,
+            needForeign: usdAmount > 0 && currencyRate > 0,
+          });
 
-          if (cashPayment > 0) {
+          if (cashPayment > 0 && storages.cashStorageId) {
+            pushReceivePaymentEntry(storages.cashStorageId, cashPayment, 0);
+          }
+          if (plasticPayment > 0 && storages.plasticStorageId) {
             pushReceivePaymentEntry(
-              await resolveReceiveCashStorageId(),
-              cashPayment,
+              storages.plasticStorageId,
+              plasticPayment,
               0,
             );
           }
-          if (plasticPayment > 0) {
-            const plasticStorage =
-              await referencesService.findCashStorageByEnterpriseId(
-                enterpriseId,
-                "plastic",
-              );
-            if (!plasticStorage) {
-              throw new Error(
-                "ReceiveSubleaseToolsFromClient: не найдена касса «Пластик»",
-              );
-            }
-            pushReceivePaymentEntry(plasticStorage.id, plasticPayment, 0);
-          }
-          if (usdAmount > 0 && currencyRate > 0) {
-            const foreignStorage =
-              await referencesService.findCashStorageByEnterpriseId(
-                enterpriseId,
-                "foreignCash",
-              );
-            if (!foreignStorage) {
-              throw new Error(
-                "ReceiveSubleaseToolsFromClient: не найдена валютная касса",
-              );
-            }
+          if (usdAmount > 0 && currencyRate > 0 && storages.foreignStorageId) {
             pushReceivePaymentEntry(
-              foreignStorage.id,
+              storages.foreignStorageId,
               currencyRate * usdAmount,
               usdAmount,
             );
           }
-          if (changeToClient > 0) {
-            const cashStorageId = await resolveReceiveCashStorageId();
+          if (changeToClient > 0 && storages.cashStorageId) {
+            const cashStorageId = storages.cashStorageId;
             const { description, fullDescription } =
               buildToolsChangeToClientEntryDescription(
                 descriptionWithSenderAndAnalitic,

@@ -14,6 +14,10 @@ import styles from '../docTableCatalog.module.css';
 import { InputInTableForNumbers } from '../../inputs/inputInTableForNumbers/inputInTableForNumbers';
 import { DocumentType, DocSTATUS, documentsWithOwnPrice, shouldComeProductHaveEditablePrice, isReceiveToolsDocument } from '@/app/interfaces/document.interface';
 import { numberValue, formatNumberForDisplay } from '@/app/service/common/converters';
+import {
+  getReceiveToolsReturnDateTime,
+  receiveClientLineAmounts,
+} from '@/app/service/documents/receiveToolsRent';
 import { getStorageIdForDocument } from '@/app/service/documents/getStorageIdForDocument';
 import { getSchetForDocumentRow } from '@/app/service/documents/getSchetForDocumentRow';
 import { UserRoles } from '@/app/interfaces/user.interface';
@@ -63,10 +67,14 @@ const TableRow = memo<TableRowProps>(({
   const { user } = mainData.users;
   const { currentDocument } = mainData.document;
   const token = user?.token;
-  const isToolsTransferDoc =
+  const isClientToolsIssue =
     currentDocument?.documentType === DocumentType.TransferToolsToClient ||
-    currentDocument?.documentType === DocumentType.OrderToolsToClient ||
+    currentDocument?.documentType === DocumentType.OrderToolsToClient;
+  const isSubleaseTransfer =
     currentDocument?.documentType === DocumentType.TransferSubleaseToolsToClient;
+  const isToolsTransferDoc = isClientToolsIssue || isSubleaseTransfer;
+  const isClientReceive =
+    currentDocument?.documentType === DocumentType.ReceiveToolsFromClient;
   const isReceiveToolsFromClient = isReceiveToolsDocument(
     currentDocument?.documentType,
   );
@@ -119,6 +127,15 @@ const TableRow = memo<TableRowProps>(({
 	const warehouseId = storageId || 20125;
 
   const product = references?.find((ref: any) => ref.id === item.analiticId);
+  const receiveReturnDateTime =
+    isClientReceive && currentDocument
+      ? getReceiveToolsReturnDateTime(currentDocument)
+      : 0;
+  const settlementMs = Number(item.settlementDate) || 0;
+  const clientLine =
+    isClientReceive && isReturnRow && item.tariffIsDaily
+      ? receiveClientLineAmounts(item, receiveReturnDateTime)
+      : null;
 
   // Определяем счет на основе типа документа, типа ТМЗ и типа строки
   const documentType = contextData.document.currentDocument.documentType;
@@ -242,9 +259,11 @@ const TableRow = memo<TableRowProps>(({
           </div>
         )}
         <div className={styles.rowNumber}>#{index + 1}</div>
-        <div className={styles.productImageContainer}>
-          {renderProductImage()}
-        </div>
+        {!isReceiveToolsFromClient && (
+          <div className={styles.productImageContainer}>
+            {renderProductImage()}
+          </div>
+        )}
         <div className={styles.productDetails}>
           <div className={cn(canCopyFromReturn && styles.productHoverZone)}>
             <div className={styles.productNameWrap}>
@@ -255,17 +274,23 @@ const TableRow = memo<TableRowProps>(({
                     {t(" (колдик: {{v0}} {{v1}})", { v0: formatNumberForDisplay(displayBalance), v1: unit })}
                   </span>
                 )}
-                {!showOrderFillHints && (
+                {!showOrderFillHints && !isReceiveToolsFromClient && (
                   <>
                     <span className={styles.costPriceInName}>{t("( т: {{v0}}", { v0: numberValue(item.costPrice) })}</span>
                     <span className={styles.costPriceInName}>{t(" т.с: {{v0}})", { v0: numberValue(item.costTotal) })}</span>
                   </>
                 )}
               </div>
+              {isReceiveToolsFromClient && !showOrderFillHints && (
+                <div className={styles.costPriceNextLine}>
+                  <span className={cn(styles.costPriceInName, styles.costPriceInNameCompact)}>{t("( т: {{v0}}", { v0: numberValue(item.costPrice) })}</span>
+                  <span className={cn(styles.costPriceInName, styles.costPriceInNameCompact)}>{t(" т.с: {{v0}})", { v0: numberValue(item.costTotal) })}</span>
+                </div>
+              )}
             </div>
-            {(product?.article || canCopyFromReturn) && (
+            {((!isReceiveToolsFromClient && product?.article) || canCopyFromReturn) && (
               <div className={styles.productSecondaryRow}>
-                {product?.article && (
+                {!isReceiveToolsFromClient && product?.article && (
                   <div className={styles.productArticle}>{t("Артикул:")} {product.article}</div>
                 )}
                 {canCopyFromReturn && (
@@ -334,7 +359,9 @@ const TableRow = memo<TableRowProps>(({
       key={effectiveDocIndex}
       className={cn(
         styles.box,
+        isClientToolsIssue && styles.boxClientToolsIssue,
         isReceiveToolsFromClient && styles.boxReceiveTools,
+        isClientReceive && styles.boxReceiveToolsClient,
         isReturnTovarFromClient && styles.boxReturnTovar,
         isOrderFillNoStock && styles.leaveMaterialNoStockRow,
         isOrderFillCapped && styles.leaveMaterialCappedRow,
@@ -373,7 +400,20 @@ const TableRow = memo<TableRowProps>(({
           </div>
         )}
       </div>
-      {isToolsTransferDoc && (
+      {isClientToolsIssue && (
+        <>
+          <InputInTableForNumbers nameControl='dailyTariff' type='number' itemIndexInTable={effectiveDocIndex} />
+          {item.toolCategory === 'ELECTRIC' ? (
+            <InputInTableForNumbers nameControl='hourlyTariff' type='number' itemIndexInTable={effectiveDocIndex} />
+          ) : (
+            <div className={styles.totalField}>—</div>
+          )}
+          <div className={styles.totalField}>
+            {numberValue(item.dailyRent ?? 0)} {t("/ кун")}
+          </div>
+        </>
+      )}
+      {isSubleaseTransfer && (
         <>
           <InputInTableForNumbers nameControl='hourlyTariff' type='number' itemIndexInTable={effectiveDocIndex} />
           <div className={styles.totalField}>
@@ -385,10 +425,30 @@ const TableRow = memo<TableRowProps>(({
         <>
           {isReturnRow ? (
             <>
-              <InputInTableForNumbers nameControl="rentHours" type="number" itemIndexInTable={effectiveDocIndex} />
-              <InputInTableForNumbers nameControl="hourlyTariff" type="number" itemIndexInTable={effectiveDocIndex} />
+              <InputInTableForNumbers
+                nameControl="rentHours"
+                type="number"
+                itemIndexInTable={effectiveDocIndex}
+                disabled={
+                  isClientReceive &&
+                  item.tariffIsDaily === true &&
+                  settlementMs > 0 &&
+                  receiveReturnDateTime > 0
+                }
+              />
+              {isClientReceive ? (
+                <>
+                  <InputInTableForNumbers nameControl="dailyTariff" type="number" itemIndexInTable={effectiveDocIndex} />
+                  <div className={styles.totalField}>
+                    {clientLine ? clientLine.billedHours : '—'}
+                  </div>
+                  <InputInTableForNumbers nameControl="hourlyTariff" type="number" itemIndexInTable={effectiveDocIndex} />
+                </>
+              ) : (
+                <InputInTableForNumbers nameControl="hourlyTariff" type="number" itemIndexInTable={effectiveDocIndex} />
+              )}
               <div className={styles.totalField}>
-                {numberValue(item.rentSum ?? 0)}
+                {numberValue(clientLine ? clientLine.unitRent : (item.rentSum ?? 0))}
               </div>
             </>
           ) : (
@@ -396,6 +456,12 @@ const TableRow = memo<TableRowProps>(({
               <div className={styles.totalField}>—</div>
               <div className={styles.totalField}>—</div>
               <div className={styles.totalField}>—</div>
+              {isClientReceive && (
+                <>
+                  <div className={styles.totalField}>—</div>
+                  <div className={styles.totalField}>—</div>
+                </>
+              )}
             </>
           )}
         </>
@@ -421,7 +487,7 @@ const TableRow = memo<TableRowProps>(({
                 itemIndexInTable={effectiveDocIndex}
               />
               <div className={styles.totalField}>
-                {numberValue(item.total ?? 0)} {t("сум")}
+                {numberValue(clientLine ? clientLine.total : (item.total ?? 0))}
               </div>
             </>
           ) : (
@@ -446,7 +512,7 @@ const TableRow = memo<TableRowProps>(({
               
               {isPriceDisabled && !isReturnTovarFromClient ? (
                 <div className={styles.totalField}>
-                  {numberValue(item.total)} {t("сум")}
+                  {numberValue(item.total)}{isReceiveToolsFromClient ? '' : ` ${t("сум")}`}
                 </div>
               ) : isReturnTovarFromClient ? (
                 <div className={styles.priceField}>

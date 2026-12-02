@@ -81,9 +81,9 @@
 }
 
 .tabBtnActive {
-  background: #2563eb;
+  background: var(--primary);
   color: #fff;
-  border-color: #2563eb;
+  border-color: var(--primary);
 }
 
 .actions {
@@ -316,7 +316,7 @@
   max-width: none;
   flex-shrink: 0;
   cursor: pointer;
-  accent-color: #2563eb;
+  accent-color: var(--primary);
   border: none;
   border-radius: 0;
   background: transparent;

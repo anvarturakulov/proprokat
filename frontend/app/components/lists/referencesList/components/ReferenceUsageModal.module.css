@@ -136,6 +136,6 @@
 }
 
 .okButton:hover {
-    border-color: #2563eb;
-    color: #2563eb;
+    border-color: var(--primary);
+    color: var(--text-accent);
 }

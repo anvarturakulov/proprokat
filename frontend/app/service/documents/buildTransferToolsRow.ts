@@ -1,20 +1,18 @@
 import { DocTableItem } from '@/app/interfaces/document.interface';
 import { getPereodicValueForDate } from '@/app/service/references/getPereodicValueForDate';
-import {
-  getRentTariffPriceName,
-  ToolHourlyTariffPriceName,
-} from '@/app/service/documents/rentTariffType';
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-/** Periodic firstPrice/thirdPrice on date, else fallback. */
+export type ToolTariffPriceName = 'firstPrice' | 'secondPrice' | 'thirdPrice';
+
+/** Periodic price on date, else fallback. */
 export const resolveToolHourlyTariff = async (
   referenceId: number,
   documentDate: number,
   token: string | undefined,
   enterpriseId: number | null | undefined,
   fallbackPrice?: number | null,
-  priceName: ToolHourlyTariffPriceName = 'firstPrice',
+  priceName: ToolTariffPriceName = 'firstPrice',
 ): Promise<number> => {
   const periodic = await getPereodicValueForDate(
     referenceId,
@@ -27,17 +25,23 @@ export const resolveToolHourlyTariff = async (
   return Number(fallbackPrice) || 0;
 };
 
+const clientDailyRent = (dailyTariff: number, count: number) =>
+  round2(dailyTariff * count);
+
 export const buildTransferToolsRow = (params: {
   analiticId: number;
   count: number;
   costPrice: number;
   hourlyTariff: number;
+  dailyTariff?: number;
+  toolCategory?: string | null;
   balance?: number;
 }): DocTableItem => {
   const count = Number(params.count) || 0;
   const costPrice = Number(params.costPrice) || 0;
   const costTotal = round2(costPrice * count);
   const hourlyTariff = Number(params.hourlyTariff) || 0;
+  const dailyTariff = Number(params.dailyTariff) || 0;
 
   return {
     analiticId: params.analiticId,
@@ -48,38 +52,55 @@ export const buildTransferToolsRow = (params: {
     costPrice,
     costTotal,
     hourlyTariff,
-    dailyRent: round2(hourlyTariff * count * 24),
+    dailyTariff,
+    tariffIsDaily: true,
+    toolCategory: params.toolCategory ?? null,
+    dailyRent: clientDailyRent(dailyTariff, count),
   };
 };
 
-/** Enrich row with hourly tariff — periodic by rentTariffType, else fallback. */
+/** Снимок часовой (firstPrice) и дневной (thirdPrice) ставок на дату документа. */
 export const enrichTransferToolsRow = async (
   item: DocTableItem,
   documentDate: number,
   token: string | undefined,
   enterpriseId: number | null | undefined,
-  fallbackPrice?: number | null,
-  rentTariffType?: string | null,
+  fallbackHourly?: number | null,
+  fallbackDaily?: number | null,
+  toolCategory?: string | null,
 ): Promise<DocTableItem> => {
-  const priceName = getRentTariffPriceName(rentTariffType);
-  const hourlyTariff = await resolveToolHourlyTariff(
-    item.analiticId,
-    documentDate,
-    token,
-    enterpriseId,
-    fallbackPrice,
-    priceName,
-  );
+  const [hourlyTariff, dailyTariff] = await Promise.all([
+    resolveToolHourlyTariff(
+      item.analiticId,
+      documentDate,
+      token,
+      enterpriseId,
+      fallbackHourly,
+      'firstPrice',
+    ),
+    resolveToolHourlyTariff(
+      item.analiticId,
+      documentDate,
+      token,
+      enterpriseId,
+      fallbackDaily,
+      'thirdPrice',
+    ),
+  ]);
   const count = Number(item.count) || 0;
   const costPrice = Number(item.costPrice) || 0;
   const costTotal = round2(costPrice * count);
+  const category = toolCategory ?? item.toolCategory ?? null;
 
   return {
     ...item,
     costPrice,
     costTotal,
     hourlyTariff,
-    dailyRent: round2(hourlyTariff * count * 24),
+    dailyTariff,
+    tariffIsDaily: true,
+    toolCategory: category,
+    dailyRent: clientDailyRent(dailyTariff, count),
     total: costTotal,
     price: costPrice,
   };
@@ -92,7 +113,11 @@ export const recalcTransferToolsRowTotals = (
   const count = Number(newCount) || 0;
   const costPrice = Number(item.costPrice) || 0;
   const hourlyTariff = Number(item.hourlyTariff) || 0;
+  const dailyTariff = Number(item.dailyTariff) || 0;
   const costTotal = round2(costPrice * count);
+  const dailyRent = item.tariffIsDaily
+    ? clientDailyRent(dailyTariff, count)
+    : round2(hourlyTariff * count * 24);
 
   return {
     ...item,
@@ -102,7 +127,8 @@ export const recalcTransferToolsRowTotals = (
     price: costPrice,
     total: costTotal,
     hourlyTariff,
-    dailyRent: round2(hourlyTariff * count * 24),
+    dailyTariff,
+    dailyRent,
   };
 };
 
@@ -111,7 +137,6 @@ export const recalcTransferToolsTableTariffs = async (
   documentDate: number,
   token: string | undefined,
   enterpriseId: number | null | undefined,
-  rentTariffType?: string | null,
 ): Promise<DocTableItem[]> => {
   if (!items?.length) {
     return items || [];
@@ -132,8 +157,9 @@ export const recalcTransferToolsTableTariffs = async (
         documentDate,
         token,
         enterpriseId,
-        undefined,
-        rentTariffType,
+        item.hourlyTariff,
+        item.dailyTariff,
+        item.toolCategory,
       );
     }),
   );

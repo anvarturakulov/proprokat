@@ -1,12 +1,12 @@
 'use client';
 
 import cn from 'classnames';
+import { MoonIcon, SunIcon } from '@heroicons/react/24/outline';
 import { useLang } from '@/app/i18n/LanguageProvider';
 import { useSetTheme, useTheme } from './ThemeProvider';
 import styles from './themeSwitch.module.css';
 
 export function ThemeSwitch({
-  compact = false,
   className,
 }: {
   compact?: boolean;
@@ -15,30 +15,34 @@ export function ThemeSwitch({
   const theme = useTheme();
   const setTheme = useSetTheme();
   const lang = useLang();
-  const lightLabel = compact ? (lang === 'ru' ? 'СВ' : 'ЁР') : (lang === 'ru' ? 'Светлая' : 'Ёруғ');
-  const darkLabel = compact ? (lang === 'ru' ? 'ТЁ' : 'ҚОР') : (lang === 'ru' ? 'Тёмная' : 'Қоронғи');
+  const dark = theme === 'dark';
+  const lightTitle = lang === 'ru' ? 'Светлая' : 'Ёруғ';
+  const darkTitle = lang === 'ru' ? 'Тёмная' : 'Қоронғи';
 
   return (
     <div
-      className={cn(styles.switch, compact && styles.compact, className)}
+      className={cn(styles.switch, dark && styles.on, className)}
       role="group"
       aria-label={lang === 'ru' ? 'Тема' : 'Мавзу'}
     >
+      <span className={styles.thumb} aria-hidden />
       <button
         type="button"
-        className={theme === 'light' ? styles.active : undefined}
+        className={!dark ? styles.active : undefined}
         onClick={() => setTheme('light')}
-        aria-pressed={theme === 'light'}
+        aria-pressed={!dark}
+        title={lightTitle}
       >
-        {lightLabel}
+        <SunIcon />
       </button>
       <button
         type="button"
-        className={theme === 'dark' ? styles.active : undefined}
+        className={dark ? styles.active : undefined}
         onClick={() => setTheme('dark')}
-        aria-pressed={theme === 'dark'}
+        aria-pressed={dark}
+        title={darkTitle}
       >
-        {darkLabel}
+        <MoonIcon />
       </button>
     </div>
   );

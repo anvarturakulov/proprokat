@@ -19,7 +19,7 @@
 .title{
   margin: 20px 0px;
   font-weight: 600;
-  background: #2563EB;
+  background: var(--primary);
   color: #fff;
   padding: 15px 20px;
   border-radius: 5px;

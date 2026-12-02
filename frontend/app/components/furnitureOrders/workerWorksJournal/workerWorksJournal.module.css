@@ -6,7 +6,7 @@
     --text-secondary: var(--text-muted);
     --text-muted: var(--text-muted);
     --line-soft: #dbe7ff;
-    --brand: #2563eb;
+    --brand: var(--primary);
     --brand-soft: #eaf2ff;
     --danger: #dc2626;
     --warning: #a16207;
@@ -51,7 +51,7 @@
     display: inline-flex;
     padding: 4px 10px;
     border-radius: 999px;
-    background: #2563eb;
+    background: var(--primary);
     color: #fff;
     font-size: 13px;
     font-weight: 700;
@@ -99,7 +99,7 @@
     padding: 8px 12px;
     border: 1px solid #b7d7ff;
     background: var(--brand-soft);
-    color: #1d4ed8;
+    color: var(--text-accent);
     border-radius: 14px;
     font-size: 14px;
     font-weight: 700;
@@ -286,7 +286,7 @@
 
 .workCardReady {
     border-color: #93c5fd;
-    border-left-color: #2563eb;
+    border-left-color: var(--primary);
 }
 
 .workCardWaiting {
@@ -316,7 +316,7 @@
 }
 
 .workTitleBlue {
-    color: #1d4ed8;
+    color: var(--text-accent);
 }
 
 .workOrder {
@@ -446,7 +446,7 @@
     font-size: 18px;
     font-weight: 700;
     margin-bottom: 12px;
-    color: #1d4ed8;
+    color: var(--text-accent);
 }
 
 .field {
@@ -581,7 +581,7 @@
     border-radius: 999px;
     border: 1px solid #93c5fd;
     background: var(--surface-muted);
-    color: #2563eb;
+    color: var(--text-accent);
     font-size: 24px;
     line-height: 1;
     font-weight: 700;

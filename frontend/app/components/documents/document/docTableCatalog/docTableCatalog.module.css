@@ -13,7 +13,15 @@
 }
 
 .boxReceiveTools {
-    grid-template-columns: 2fr 1.1fr 0.5fr 0.55fr 0.65fr 0.75fr 0.85fr 0.85fr auto;
+    grid-template-columns: 1.7fr 1.05fr 0.5fr 0.55fr 0.65fr 0.75fr 0.85fr 0.85fr auto;
+}
+
+.boxReceiveToolsClient {
+    grid-template-columns: 1.5fr 0.95fr 0.45fr 0.42fr 0.7fr 0.42fr 0.7fr 0.65fr 0.65fr 0.75fr auto;
+}
+
+.boxClientToolsIssue {
+    grid-template-columns: 2fr 0.7fr 0.9fr 0.9fr 0.9fr auto;
 }
 
 .boxReturnTovar {
@@ -486,6 +494,17 @@
     text-align: center;
 }
 
+.costPriceInNameCompact {
+    font-size: 10px;
+}
+
+.costPriceNextLine {
+    display: block;
+    margin-top: 2px;
+    line-height: 1.2;
+    text-align: left;
+}
+
 .buttonGroup {
   display: flex;
   gap: 10px;
@@ -516,6 +535,32 @@
 .importBtn:active {
   transform: translateY(0);
   box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+}
+
+.importBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.clearBtn {
+  background: transparent;
+  color: #b91c1c;
+  border: 1px solid #b91c1c;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.clearBtn:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.clearBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .calculateBtn {

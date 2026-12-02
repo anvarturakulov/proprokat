@@ -230,7 +230,9 @@ export const RentalExpectedIncome = ({
                           {numberValue(tool.rentHours)}
                         </td>
                         <td className={styles.numeric}>
-                          {numberValue(tool.hourlyTariff)}
+                          {tool.rentBasis === 'day'
+                            ? `${numberValue(tool.dailyTariff)} / ${t("кун")}`
+                            : `${numberValue(tool.hourlyTariff)} / ${t("соат")}`}
                         </td>
                         <td className={styles.numeric}>
                           {numberValue(tool.rentSum)}

@@ -89,7 +89,7 @@
 
 .btnSecondary {
     background: var(--surface);
-    color: #1976d2;
+    color: var(--text-accent);
 }
 
 .docInfo {

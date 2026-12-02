@@ -1,7 +1,7 @@
 .title{
   margin: 20px 0px;
   font-weight: 600;
-  background: #2563EB;
+  background: var(--primary);
   color: #fff;
   padding: 15px 20px;
   border-radius: 5px;
@@ -27,7 +27,7 @@
 }
 
 .table thead {
-  background: #2563EB;
+  background: var(--primary);
   color: #fff;
   position: sticky;
   top: 0;
@@ -48,7 +48,7 @@
   text-align: left !important;
   position: sticky;
   left: 0;
-  background: #2563EB;
+  background: var(--primary);
   z-index: 25;
 }
 
@@ -98,7 +98,7 @@
 }
 
 .table thead tr:hover .productColumn {
-  background: #2563EB;
+  background: var(--primary);
 }
 
 .productName {

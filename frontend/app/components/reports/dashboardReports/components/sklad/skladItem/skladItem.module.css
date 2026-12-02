@@ -45,7 +45,7 @@
 }
 
 .value span {
-    color: blue;
+    color: var(--text-accent);
 }
 
 .bottomTitle{

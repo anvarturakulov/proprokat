@@ -252,7 +252,7 @@
 .pipeStepLabel { font-size: 12px; font-weight: 600; color: var(--text-muted); }
 .pipeStepDot { width: 10px; height: 10px; border-radius: 50%; }
 .pipeArrow { color: #ccc; font-size: 20px; margin: 0 2px; }
-.pipeActive .pipeStepLabel { color: #1976d2; }
+.pipeActive .pipeStepLabel { color: var(--text-accent); }
 .pipeActive { border-color: #90caf9; box-shadow: 0 2px 8px rgba(25,118,210,0.15); }
 .pipeDone .pipeStepLabel { color: #4caf50; }
 .pipeDone { border-color: #c8e6c9; background: var(--surface); }
@@ -262,7 +262,7 @@
     padding: 12px 18px; cursor: pointer; font-size: 14px; font-weight: 500;
     color: var(--text-muted); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s;
 }
-.tabActive { color: #1976d2; border-bottom-color: #1976d2; }
+.tabActive { color: var(--text-accent); border-bottom-color: #1976d2; }
 
 .body { padding: 20px 24px; flex: 1; overflow-y: auto; }
 
@@ -593,7 +593,7 @@
     width: 18px;
     height: 18px;
     cursor: pointer;
-    accent-color: #2563eb;
+    accent-color: var(--primary);
     vertical-align: middle;
 }
 
@@ -902,7 +902,7 @@ input.cellEditable {
     cursor: pointer;
     font-size: 14px;
     font-weight: 600;
-    color: #1976d2;
+    color: var(--text-accent);
     transition: background 0.2s;
     white-space: nowrap;
 }
@@ -963,7 +963,7 @@ input.cellEditable {
 .uploadLabel {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 7px 14px; background: var(--surface-muted); border: 1px dashed #90caf9;
-    border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; color: #1976d2;
+    border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-accent);
     transition: background 0.2s;
 }
 .uploadLabel:hover { background: #e3f2fd; }
@@ -973,14 +973,14 @@ input.cellEditable {
     display: flex; align-items: center; gap: 8px;
     padding: 7px 10px; background: var(--border-color-light); border-radius: 6px; font-size: 13px;
 }
-.fileItemName { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #1976d2; text-decoration: none; }
+.fileItemName { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-accent); text-decoration: none; }
 .fileItemName:hover { text-decoration: underline; }
 .fileItemDel {
     background: none; border: none; cursor: pointer; color: #bdbdbd; font-size: 16px;
     padding: 0 2px; transition: color 0.15s; flex-shrink: 0;
 }
 .fileItemDel:hover { color: #d32f2f; }
-.uploadingHint { font-size: 13px; color: #1976d2; margin-top: 6px; }
+.uploadingHint { font-size: 13px; color: var(--text-accent); margin-top: 6px; }
 
 /* Advance comment */
 .advanceSection {
@@ -989,7 +989,7 @@ input.cellEditable {
     background: var(--surface);
 }
 .advanceCommentLabel {
-    font-size: 12px; font-weight: 600; color: #1976d2; text-transform: uppercase;
+    font-size: 12px; font-weight: 600; color: var(--text-accent); text-transform: uppercase;
     letter-spacing: 0.4px; margin-top: 8px; margin-bottom: 4px;
 }
 .advanceCommentArea {
@@ -1002,7 +1002,7 @@ input.cellEditable {
 
 /* Queue status */
 .queueStatusPending { color: var(--text-muted); font-size: 13px; font-weight: 600; }
-.queueStatusActive { color: #1976d2; font-size: 13px; font-weight: 600; }
+.queueStatusActive { color: var(--text-accent); font-size: 13px; font-weight: 600; }
 .queueStatusDone { color: #4caf50; font-size: 13px; font-weight: 600; }
 
 /* Hint text */
@@ -1060,7 +1060,7 @@ input.cellEditable {
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .filesStageItemBtn {
-    padding: 5px 14px; background: #e3f2fd; color: #1976d2;
+    padding: 5px 14px; background: #e3f2fd; color: var(--text-accent);
     border: 1px solid #90caf9; border-radius: 6px; cursor: pointer;
     font-size: 13px; font-weight: 600; white-space: nowrap;
     transition: background 0.15s;

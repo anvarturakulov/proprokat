@@ -42,7 +42,7 @@
     padding: 4px 10px;
     border-radius: 999px;
     background: #dbeafe;
-    color: #1d4ed8;
+    color: var(--text-accent);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.02em;
@@ -130,7 +130,7 @@
 .plannedLabel {
     font-size: 13px;
     font-weight: 700;
-    color: #1d4ed8;
+    color: var(--text-accent);
     text-transform: uppercase;
     letter-spacing: 0.03em;
 }
@@ -149,7 +149,7 @@
 .plannedUnit {
     font-size: 16px;
     font-weight: 700;
-    color: #1d4ed8;
+    color: var(--text-accent);
 }
 
 .qtySection {
@@ -187,7 +187,7 @@
 
 .qtyInput:focus {
     outline: none;
-    border-color: #2563eb;
+    border-color: var(--primary);
     box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
 }
 
@@ -208,7 +208,7 @@
     border: 1px solid #bfdbfe;
     font-size: 15px;
     font-weight: 700;
-    color: #1d4ed8;
+    color: var(--text-accent);
 }
 
 .hint {
@@ -272,7 +272,7 @@
 
 .btnConfirm {
     border: none;
-    background: #2563eb;
+    background: var(--primary);
     color: #fff;
     box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
 }

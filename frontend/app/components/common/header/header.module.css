@@ -97,7 +97,7 @@
 }
 
 .docTypeBadgeBlue{
-    background-color: #2563eb;
+    background-color: var(--primary);
 }
 
 .readyOrdersHint{
@@ -128,7 +128,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 999px;
-    background: #2563eb;
+    background: var(--primary);
     color: #fff;
     font-size: 12px;
     font-weight: 800;
@@ -263,7 +263,7 @@
     background: none;
     font-size: 11px;
     line-height: 1.35;
-    color: #2563EB;
+    color: var(--text-accent);
     text-align: left;
     cursor: pointer;
     text-decoration: underline;
@@ -271,7 +271,7 @@
 }
 
 .floatingInterval:hover {
-    color: #1D4ED8;
+    color: var(--text-accent);
 }
 
 .floatingPanel .addButton {
@@ -297,11 +297,11 @@
     background: none;
     text-align: left;
     cursor: pointer;
-    color: #2563EB;
+    color: var(--text-accent);
 }
 
 .journalMetaButton:hover:not(:disabled) {
-    color: #1D4ED8;
+    color: var(--text-accent);
 }
 
 .journalMetaButton:disabled {

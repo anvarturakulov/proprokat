@@ -27,6 +27,7 @@ import TableFooter from './TableFooter';
 import TableEmptyBox from './TableEmptyBox';
 import styles from '../docTableCatalog.module.css';
 import { fillReceiveToolsTable, getTotalRentFromReturnRows } from '@/app/service/documents/fillReceiveToolsTable';
+import { getReceiveToolsReturnDateTime } from '@/app/service/documents/receiveToolsRent';
 import { getReceiveToolsPreviewParams } from '@/app/service/documents/fetchReceiveToolsPreview';
 import {
   copyReturnRowToSection,
@@ -362,13 +363,21 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => { useLan
           <>
             {section === 'return' && (
               <div
-                className={`${styles.box} ${styles.boxReceiveTools} ${styles.receiveToolsColumnHeader}`}
+                className={`${styles.box} ${styles.boxReceiveTools} ${isKaytarish ? styles.boxReceiveToolsClient : ''} ${styles.receiveToolsColumnHeader}`}
               >
                 <div>{t("Номи")}</div>
                 <div>{t("Олинган сана")}</div>
                 <div>{t("Миқдор")}</div>
-                <div>{t("Соат")}</div>
-                <div>{t("Тариф")}</div>
+                <div>{t(isKaytarish ? "Кун" : "Соат")}</div>
+                {isKaytarish ? (
+                  <>
+                    <div>{t("Кунлик тариф")}</div>
+                    <div>{t("Соат")}</div>
+                    <div>{t("Соатлик тариф")}</div>
+                  </>
+                ) : (
+                  <div>{t("Тариф")}</div>
+                )}
                 <div>{t("Ижара")}</div>
                 <div>{t("Скидка")}</div>
                 <div>{t("Суммаси")}</div>
@@ -376,48 +385,50 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => { useLan
               </div>
             )}
             {section === 'tovar' && (
-              <div
-                className={`${styles.box} ${styles.boxReceiveTools} ${styles.receiveToolsColumnHeader}`}
-              >
-                <div>{t("Номи")}</div>
-                <div>{t("Колдик")}</div>
-                <div>{t("Миқдор")}</div>
-                <div>—</div>
-                <div>—</div>
-                <div>—</div>
-                <div>{t("Нарх")}</div>
-                <div>{t("Суммаси")}</div>
-                <div />
-              </div>
-            )}
-            {sectionItems.map((item, index) => (
-              <TableRow
-                key={`${section}-${indices[index] ?? index}`}
-                item={item}
-                index={index}
-                documentRowIndex={indices[index] ?? index}
-                typeReference={TypeReference.TMZ}
-                tableState={tableState}
-                typeDocumentByComeOut={typeDocumentByComeOut}
-                onDelete={handleDeleteItem}
-                onLoadBalance={handleLoadBalance}
-                onCopyToBrak={
-                  section === 'return' && isDocumentOpen
-                    ? () => handleCopyToSection(indices[index] ?? index, 'brak')
-                    : undefined
-                }
-                onCopyToSale={
-                  section === 'return' && isDocumentOpen
-                    ? () => handleCopyToSection(indices[index] ?? index, 'sale')
-                    : undefined
-                }
-                copyRemainQty={
-                  section === 'return'
-                    ? getReceiveToolsCopyRemainQty(item, items || [])
-                    : undefined
-                }
-              />
-            ))}
+                  <div
+                    className={`${styles.box} ${styles.boxReceiveTools} ${styles.boxReceiveToolsClient} ${styles.receiveToolsColumnHeader}`}
+                  >
+                    <div>{t("Номи")}</div>
+                    <div>{t("Колдик")}</div>
+                    <div>{t("Миқдор")}</div>
+                    <div>—</div>
+                    <div>—</div>
+                    <div>—</div>
+                    <div>—</div>
+                    <div>—</div>
+                    <div>{t("Нарх")}</div>
+                    <div>{t("Суммаси")}</div>
+                    <div />
+                  </div>
+                )}
+                {sectionItems.map((item, index) => (
+                  <TableRow
+                    key={`${section}-${indices[index] ?? index}`}
+                    item={item}
+                    index={index}
+                    documentRowIndex={indices[index] ?? index}
+                    typeReference={TypeReference.TMZ}
+                    tableState={tableState}
+                    typeDocumentByComeOut={typeDocumentByComeOut}
+                    onDelete={handleDeleteItem}
+                    onLoadBalance={handleLoadBalance}
+                    onCopyToBrak={
+                      section === 'return' && isDocumentOpen
+                        ? () => handleCopyToSection(indices[index] ?? index, 'brak')
+                        : undefined
+                    }
+                    onCopyToSale={
+                      section === 'return' && isDocumentOpen
+                        ? () => handleCopyToSection(indices[index] ?? index, 'sale')
+                        : undefined
+                    }
+                    copyRemainQty={
+                      section === 'return'
+                        ? getReceiveToolsCopyRemainQty(item, items || [])
+                        : undefined
+                    }
+                  />
+                ))}
             {sectionItems.length === 0 && (
               <TableEmptyBox
                 docType={
@@ -428,14 +439,17 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => { useLan
                 }
               />
             )}
-            {sectionItems.length > 0 && <TableFooter items={sectionItems} />}
+            {sectionItems.length > 0 && <TableFooter items={sectionItems} showDailyRent={false} />}
           </>
         )}
       </div>
     );
   };
 
-  const totalRent = getTotalRentFromReturnRows(items);
+  const totalRent = getTotalRentFromReturnRows(
+    items,
+    currentDocument ? getReceiveToolsReturnDateTime(currentDocument) : undefined,
+  );
 
   return (
     <div className={`${styles.mainBox} ${styles.mainBoxTools}`}>

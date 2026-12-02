@@ -25,6 +25,7 @@ import {
   PriceClass,
   TypeMediator,
   FormworkKind,
+  ToolCategory,
 } from "src/interfaces/reference.interface";
 
 export class CreateReferenceValueDto {
@@ -1018,6 +1019,18 @@ export class CreateReferenceValueDto {
   @IsOptional()
   @IsBoolean({ message: "isSubleaseTool - значение должно быть TRUE или FALSE" })
   isSubleaseTool?: boolean;
+
+  @ApiProperty({
+    example: "ELECTRIC",
+    description: "Вид инструмента: ELECTRIC или CONSTRUCTION",
+    required: false,
+    enum: ToolCategory,
+  })
+  @Transform(({ value }) => (value === "" ? null : value))
+  @IsOptional()
+  @ValidateIf((_, v) => v !== null)
+  @IsEnum(ToolCategory, { message: "toolCategory - недопустимое значение" })
+  toolCategory?: ToolCategory | null;
 
   @ApiProperty({
     example: "PANEL",

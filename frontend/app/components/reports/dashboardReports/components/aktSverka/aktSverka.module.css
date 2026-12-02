@@ -17,7 +17,7 @@
   min-width: 200px;
   margin: 0;
   font-weight: 600;
-  background: #2563eb;
+  background: var(--primary);
   color: #fff;
   padding: 15px 20px;
   border-radius: 5px;
@@ -30,8 +30,8 @@
   margin-left: auto;
   padding: 15px 18px;
   background: var(--surface);
-  color: #2563eb;
-  border: 2px solid #2563eb;
+  color: var(--text-accent);
+  border: 2px solid var(--primary);
   border-radius: 5px;
   font-weight: 600;
   font-size: 14px;

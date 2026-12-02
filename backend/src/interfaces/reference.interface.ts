@@ -58,6 +58,12 @@ export enum TypeTMZ {
   TOVAR = "TOVAR", // Товары
 }
 
+/** Вид инструмента аренды (TMZ TOOLS) */
+export enum ToolCategory {
+  ELECTRIC = "ELECTRIC",
+  CONSTRUCTION = "CONSTRUCTION",
+}
+
 /** Роль элемента в системе опалубки (TMZ TOOLS) */
 export enum FormworkKind {
   PANEL = "PANEL", // Щит
@@ -195,6 +201,8 @@ export interface RefValues {
   isSheetMaterial?: boolean;
   /** Инструмент субаренды (партнёрский) */
   isSubleaseTool?: boolean;
+  /** Электроинструмент или стройинструмент */
+  toolCategory?: ToolCategory | string | null;
   /** Роль элемента опалубки */
   formworkKind?: FormworkKind | null;
   /** Норма расхода комплектующих опалубки */

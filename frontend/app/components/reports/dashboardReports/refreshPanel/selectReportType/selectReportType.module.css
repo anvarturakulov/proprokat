@@ -3,13 +3,14 @@
     padding: 5px 10px;
     width: 100%;
     font-size: 14px;
-    border: 0.6px dotted blue;
+    border: 0.6px dotted var(--border-color-light);
     background-color: var(--surface);
+    color: var(--text-accent);
     padding: 10px 20px;
 }
 .option {
     font-size: 18px;
-    color: blue;
+    color: var(--text-accent);
 }
 
 .chooseMe{

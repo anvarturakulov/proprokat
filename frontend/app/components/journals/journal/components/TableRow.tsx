@@ -483,7 +483,7 @@ export const TableRow = memo<TableRowProps>(({
                 <td>{
                     item.documentType === DocumentType.OrderToolsToClient &&
                     Number(item.docValues?.fulfilledByTransferDocId) > 0
-                        ? t("ёпилган (Топшириш №{{v0}})", { v0: item.docValues?.fulfilledByTransferDocId })
+                        ? t("ёпилган (Узатиш №{{v0}})", { v0: item.docValues?.fulfilledByTransferDocId })
                         : `${item.documentType === DocumentType.Advance ? `${advancePhaseLabel(item.docValues?.advancePhase, item.docStatus)} ` : ''}${item.docValues?.comment ? `${item.docValues?.comment} - `: ''} ${item.docValues?.count ? `${item.docValues?.count}`: ''} ${item.docValues?.finPerson ? `${item.docValues?.finPerson} `: ''}`
                 }</td>
                 <td>{getUserName(item.userId, mainData)}</td>

@@ -27,7 +27,7 @@
 .h2{
     margin: 5px 0px;
     font-weight: 500!important;
-    color: blue;
+    color: var(--text-accent);
     text-decoration: underline;
 }
 
@@ -45,7 +45,7 @@
 }
 
 .blueValues{
-    color: blue;
+    color: var(--text-accent);
 }
 
 .greyRow{
@@ -62,7 +62,7 @@
 }
 
 .blueText{
-    color: blue;
+    color: var(--text-accent);
 }
 
 .redText{

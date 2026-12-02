@@ -3,6 +3,7 @@ import { t } from '@/app/i18n/t';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { DocTableItem, DocumentModel } from '@/app/interfaces/document.interface';
+import { toolCategoryLabel } from '@/app/interfaces/reference.interface';
 import { useAllReferences } from '@/app/components/lists/referencesList/hooks/useReferencesData';
 import { numberValue } from '@/app/service/common/converters';
 import { fetchReceiveToolsPreview } from '@/app/service/documents/fetchReceiveToolsPreview';
@@ -143,7 +144,7 @@ export default function ReceiveToolsPickerModal({
       <div className={styles.dialog}>
         <h3 className={styles.title}>{t("Мижоздаги ускуналарни танлаб олиш")}</h3>
         <p className={styles.subtitle}>
-          {t("Мижозга топширилган сана бўйича партиялар. Кайтариш миқдорини киритинг.")}
+          {t("Мижозга топширилган сана бўйича партиялар. Олиш миқдорини киритинг.")}
         </p>
 
         <div className={styles.body}>
@@ -157,6 +158,7 @@ export default function ReceiveToolsPickerModal({
               <thead>
                 <tr>
                   <th className={styles.colName}>{t("Номи")}</th>
+                  <th className={styles.colNum}>{t("Тури")}</th>
                   <th className={styles.colNum}>{t("Тариф")}</th>
                   <th className={styles.colNum}>{t("Олинган сана")}</th>
                   <th className={styles.colNum}>{t("Қолдиқ")}</th>
@@ -167,14 +169,18 @@ export default function ReceiveToolsPickerModal({
                 {sortedRows.map((row) => {
                   const key = rowKey(row);
                   const name = referenceMap.get(row.analiticId) || `ID ${row.analiticId}`;
-                  const dailyTariff = round2((Number(row.hourlyTariff) || 0) * 24);
+                  const category = toolCategoryLabel(row.toolCategory);
+                  const shownTariff = row.tariffIsDaily
+                    ? Number(row.dailyTariff) || 0
+                    : round2((Number(row.hourlyTariff) || 0) * 24);
                   return (
                     <tr key={key}>
                       <td className={styles.colName}>
                         {name}
                         <span className={styles.docRef}>№{row.transferDocNumber}</span>
                       </td>
-                      <td className={styles.colNum}>{numberValue(dailyTariff)} {t("сўм")}</td>
+                      <td className={styles.colNum}>{category ? t(category) : '—'}</td>
+                      <td className={styles.colNum}>{numberValue(shownTariff)} {t("сўм")}</td>
                       <td className={styles.colNum}>{formatDate(row.settlementDate)}</td>
                       <td className={styles.colNum}>{row.remainQty}</td>
                       <td className={styles.colQty}>

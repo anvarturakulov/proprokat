@@ -138,7 +138,7 @@
 
 .toolBtn:hover:not(:disabled) {
     border-color: #1976d2;
-    color: #1976d2;
+    color: var(--text-accent);
 }
 
 .toolBtn:disabled {
@@ -407,7 +407,7 @@
 
 .btn:hover:not(:disabled) {
     border-color: #1976d2;
-    color: #1976d2;
+    color: var(--text-accent);
 }
 
 .btn:disabled {

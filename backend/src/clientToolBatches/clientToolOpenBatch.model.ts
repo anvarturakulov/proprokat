@@ -22,6 +22,9 @@ export interface ClientToolOpenBatchCreationAttrs {
   openQty: number;
   settlementDate: number;
   hourlyTariff?: number;
+  dailyTariff?: number;
+  tariffIsDaily?: boolean;
+  toolCategory?: string | null;
   costPrice?: number;
 }
 
@@ -72,6 +75,15 @@ export class ClientToolOpenBatch extends Model<
 
   @Column({ type: DataType.DOUBLE, allowNull: false, defaultValue: 0 })
   hourlyTariff: number;
+
+  @Column({ type: DataType.DOUBLE, allowNull: false, defaultValue: 0 })
+  dailyTariff: number;
+
+  @Column({ type: DataType.BOOLEAN, allowNull: false, defaultValue: false })
+  tariffIsDaily: boolean;
+
+  @Column({ type: DataType.STRING(32), allowNull: true })
+  toolCategory?: string | null;
 
   @Column({ type: DataType.DOUBLE, allowNull: false, defaultValue: 0 })
   costPrice: number;

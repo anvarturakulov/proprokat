@@ -54,7 +54,7 @@
 }
 
 .modalIndividualPrice .orderTypeChipActive {
-    color: #1d4ed8;
+    color: var(--text-accent);
 }
 
 .modalIndividualPrice .footer {
@@ -139,7 +139,7 @@
 
 .orderTypeChipActive {
     background: var(--surface);
-    color: #2563eb;
+    color: var(--text-accent);
     font-weight: 600;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
@@ -253,9 +253,9 @@
 }
 
 .stageChipActive {
-    border-color: #2563eb;
+    border-color: var(--primary);
     background: var(--surface-muted);
-    color: #2563eb;
+    color: var(--text-accent);
 }
 
 .footer {
@@ -302,7 +302,7 @@
     padding: 9px 18px;
     border-radius: 8px;
     border: none;
-    background: #2563eb;
+    background: var(--primary);
     color: #fff;
     cursor: pointer;
     font: inherit;
@@ -362,7 +362,7 @@
     font-size: 1.2em;
     font-weight: 600;
     line-height: 1;
-    color: #2563eb;
+    color: var(--text-accent);
     background: var(--surface);
 }
 

@@ -6,11 +6,17 @@ import {
   getTovarItems,
   ReceiveToolsPreviewRow,
 } from '@/app/interfaces/document.interface';
+import {
+  billableRentDays,
+  calcClientToolRent,
+  MIN_RENT_HOURS,
+  rawRentHours,
+  roundRent,
+} from '@/app/service/documents/clientRentCalc';
 
-const round2 = (n: number) => Math.round(n * 100) / 100;
+export { MIN_RENT_HOURS };
 
-/** Минимальное время аренды при возврате инструментов (сутки). */
-export const MIN_RENT_HOURS = 24;
+const round2 = roundRent;
 
 export function clampRentHours(hours: number): number {
   return round2(Math.max(MIN_RENT_HOURS, hours));
@@ -33,7 +39,7 @@ export function getHoursFromSettlement(
 ): number | null {
   const settlementDate = Number(item.settlementDate) || 0;
   if (settlementDate > 0 && returnDateTime > 0) {
-    return clampRentHours((returnDateTime - settlementDate) / 3_600_000);
+    return rawRentHours(settlementDate, returnDateTime);
   }
   return null;
 }
@@ -43,52 +49,130 @@ export function getReceiveToolsRentHours(
   returnDateTime: number,
 ): number | null {
   if (item.rentHours != null && item.rentHours !== undefined && !Number.isNaN(Number(item.rentHours))) {
-    return clampRentHours(Number(item.rentHours));
+    return item.tariffIsDaily ? round2(Math.max(0, Number(item.rentHours))) : clampRentHours(Number(item.rentHours));
   }
 
   const fromDates = getHoursFromSettlement(item, returnDateTime);
   if (fromDates !== null) {
-    return fromDates;
+    return item.tariffIsDaily ? fromDates : clampRentHours(fromDates);
   }
 
   const hourlyTariff = Number(item.hourlyTariff) || 0;
   const count = Number(item.count) || 0;
   const rentSum = Number(item.rentSum) || 0;
-  if (hourlyTariff > 0 && count > 0) {
+  if (hourlyTariff > 0 && count > 0 && !item.tariffIsDaily) {
     return clampRentHours(rentSum / (hourlyTariff * count));
   }
 
   return null;
 }
 
+export type ReceiveClientLineAmounts = {
+  rentHours: number;
+  billedHours: number;
+  unitRent: number;
+  rentSum: number;
+  total: number;
+};
+
+/** Аренда одной позиции и сумма строки: миқдор × ижара − скидка. */
+export function receiveClientLineAmounts(
+  item: {
+    tariffIsDaily?: boolean;
+    settlementDate?: number;
+    rentHours?: number;
+    count?: number;
+    hourlyTariff?: number;
+    dailyTariff?: number;
+    toolCategory?: string | null;
+    price?: number;
+  },
+  returnDateTime?: number,
+): ReceiveClientLineAmounts {
+  const settlement = Number(item.settlementDate) || 0;
+  const fromDates =
+    returnDateTime && settlement > 0
+      ? rawRentHours(settlement, returnDateTime)
+      : null;
+  const dailyFromDates = fromDates !== null;
+  const rawHours = dailyFromDates
+    ? fromDates
+    : item.rentHours != null && !Number.isNaN(Number(item.rentHours))
+      ? Number(item.rentHours) || 0
+      : 0;
+
+  const unit = calcClientToolRent({
+    rawHours,
+    count: 1,
+    hourlyTariff: Number(item.hourlyTariff) || 0,
+    dailyTariff: Number(item.dailyTariff) || 0,
+    toolCategory: item.toolCategory,
+    tariffIsDaily: true,
+    settlementDate: dailyFromDates ? settlement : undefined,
+    returnDateTime: dailyFromDates ? returnDateTime : undefined,
+  });
+  const count = Number(item.count) || 0;
+  const price = Number(item.price) || 0;
+  const unitRent = unit.rentSum;
+  const rentSum = round2(unitRent * count);
+
+  return {
+    rentHours: unit.rentHours,
+    billedHours: Math.round(unit.rentHours),
+    unitRent,
+    rentSum,
+    total: round2(rentSum - price),
+  };
+}
+
 export function recalcReceiveToolsReturnRow(
   item: DocTableItem,
   returnDateTime?: number,
 ): DocTableItem {
-  const hours = clampRentHours(
-    item.rentHours != null && item.rentHours !== undefined
-      ? Number(item.rentHours) || 0
-      : returnDateTime
-        ? getHoursFromSettlement(item, returnDateTime) ?? 0
-        : 0,
-  );
-
   const count = Number(item.count) || 0;
-  const tariff = Number(item.hourlyTariff) || 0;
-  const partnerTariff = Number(item.partnerHourlyTariff) || 0;
-  const price = Number(item.price) || 0;
   const costPrice = Number(item.costPrice) || 0;
-  const rentSum = round2(hours * tariff * count);
-  const partnerRentSum = round2(hours * partnerTariff * count);
-  const total = round2(rentSum - price);
   const costTotal = round2(costPrice * count);
+  const partnerTariff = Number(item.partnerHourlyTariff) || 0;
+
+  if (item.tariffIsDaily === true) {
+    const line = receiveClientLineAmounts(item, returnDateTime);
+    return {
+      ...item,
+      rentHours: line.rentHours,
+      rentSum: line.rentSum,
+      partnerRentSum: round2(line.rentHours * partnerTariff * count),
+      total: line.total,
+      costTotal,
+    };
+  }
+
+  const fromDates =
+    returnDateTime && Number(item.settlementDate) > 0
+      ? getHoursFromSettlement(item, returnDateTime)
+      : null;
+  const rawHours =
+    item.rentHours != null &&
+    item.rentHours !== undefined &&
+    !Number.isNaN(Number(item.rentHours))
+      ? Number(item.rentHours) || 0
+      : fromDates ?? 0;
+
+  const calc = calcClientToolRent({
+    rawHours,
+    count,
+    hourlyTariff: Number(item.hourlyTariff) || 0,
+    dailyTariff: Number(item.dailyTariff) || 0,
+    toolCategory: item.toolCategory,
+    tariffIsDaily: false,
+  });
+  const price = Number(item.price) || 0;
 
   return {
     ...item,
-    rentHours: hours,
-    rentSum,
-    partnerRentSum,
-    total,
+    rentHours: calc.rentHours,
+    rentSum: calc.rentSum,
+    partnerRentSum: round2(calc.rentHours * partnerTariff * count),
+    total: round2(calc.rentSum - price),
     costTotal,
   };
 }
@@ -100,13 +184,8 @@ export function buildReceiveToolsReturnRow(
   options?: { preservePrice?: number },
 ): DocTableItem {
   const settlementDate = Number(source.settlementDate) || 0;
-  const hours =
-    getHoursFromSettlement({ settlementDate } as DocTableItem, returnDateTime) ??
-    getReceiveToolsRentHours(
-      { ...source, settlementDate, count } as DocTableItem,
-      returnDateTime,
-    ) ??
-    0;
+  const snapshot = source as DocTableItem;
+  const hours = rawRentHours(settlementDate, returnDateTime);
 
   const costPrice = Number(source.costPrice) || 0;
 
@@ -120,7 +199,10 @@ export function buildReceiveToolsReturnRow(
       costTotal: round2(costPrice * count),
       balance: 0,
       hourlyTariff: Number(source.hourlyTariff) || 0,
-      partnerHourlyTariff: Number((source as any).partnerHourlyTariff) || 0,
+      dailyTariff: Number(snapshot.dailyTariff) || 0,
+      tariffIsDaily: snapshot.tariffIsDaily === true,
+      toolCategory: snapshot.toolCategory ?? null,
+      partnerHourlyTariff: Number(snapshot.partnerHourlyTariff) || 0,
       rentHours: hours,
       settlementDate,
       sourceTransferDocId: source.sourceTransferDocId,
@@ -165,6 +247,29 @@ export function formatRentHours(hours: number | null): string {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   });
+}
+
+export function formatRentDays(hours: number | null): string {
+  if (hours === null) return '—';
+  return (hours / 24).toLocaleString('ru-RU', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+}
+
+export function formatReceiveRentDays(
+  item: {
+    tariffIsDaily?: boolean;
+    settlementDate?: number;
+    rentHours?: number;
+  },
+  returnDateTime: number,
+): string {
+  const settlement = Number(item.settlementDate) || 0;
+  if (item.tariffIsDaily && settlement > 0 && returnDateTime > 0) {
+    return String(billableRentDays(settlement, returnDateTime));
+  }
+  return formatRentDays(Number(item.rentHours) || 0);
 }
 
 export const isReceiveToolsReturnRow = (item: DocTableItem): boolean =>

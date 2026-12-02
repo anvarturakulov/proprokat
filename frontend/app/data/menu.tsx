@@ -83,13 +83,13 @@ export const MenuData:Array<MenuItem> = [
                     },
                     {
                         title: DocumentType.TransferToolsToClient,
-                        description: 'Топшириш',
+                        description: 'Узатиш',
                         type: 'document',
                         active: false,
                     },
                     {
                         title: DocumentType.ReceiveToolsFromClient,
-                        description: 'Кайтариш',
+                        description: 'Олиш',
                         type: 'document',
                         active: false,
                     },

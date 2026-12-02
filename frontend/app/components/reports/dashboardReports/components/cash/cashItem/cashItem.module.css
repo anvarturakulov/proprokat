@@ -34,5 +34,5 @@
 
 .bold {
     /* font-weight: 600 !important; */
-    color: blue;
+    color: var(--text-accent);
 }

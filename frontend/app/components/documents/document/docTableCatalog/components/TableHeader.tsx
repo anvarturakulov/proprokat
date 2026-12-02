@@ -11,6 +11,10 @@ interface TableHeaderProps {
   onOpenPicker?: () => void;
   onOpenFormwork?: () => void;
   onImportProducts?: () => void;
+  onImportComeTools?: () => void;
+  isImportingComeTools?: boolean;
+  onClearComeTools?: () => void;
+  isClearingComeTools?: boolean;
   onCalculateMaterials?: () => void;
   docStatus: DocSTATUS;
   docType: DocumentType;
@@ -23,7 +27,11 @@ const TableHeader = memo<TableHeaderProps>(({
   onOpenCatalog,
   onOpenPicker,
   onOpenFormwork,
-  onImportProducts, 
+  onImportProducts,
+  onImportComeTools,
+  isImportingComeTools,
+  onClearComeTools,
+  isClearingComeTools,
   onCalculateMaterials,
   docStatus, 
   docType, 
@@ -105,6 +113,26 @@ const TableHeader = memo<TableHeaderProps>(({
       {
         docStatus == DocSTATUS.OPEN && isDocumentReady && (
           <div className={styles.buttonGroup}>
+            {isComeTools && onImportComeTools && (
+              <button
+                type="button"
+                className={styles.importBtn}
+                onClick={onImportComeTools}
+                disabled={isImportingComeTools || isClearingComeTools}
+              >
+                {isImportingComeTools ? t("Загрузка...") : t("Импорт ведомости")}
+              </button>
+            )}
+            {isComeTools && onClearComeTools && (
+              <button
+                type="button"
+                className={styles.clearBtn}
+                onClick={onClearComeTools}
+                disabled={isImportingComeTools || isClearingComeTools}
+              >
+                {isClearingComeTools ? t("Удаление...") : t("Очистить импорт")}
+              </button>
+            )}
             {false &&isComeProduct && onImportProducts && (
               <button 
                 className={styles.importBtn}

@@ -49,7 +49,7 @@
 }
 
 .blue{
-    color: blue;
+    color: var(--text-accent);
 }
 
 .red {

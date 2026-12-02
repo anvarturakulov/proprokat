@@ -571,6 +571,17 @@ export class DocValuesDto {
   plasticReceived?: number | null;
 
   @ApiProperty({
+    example: 15,
+    description: "Пластиковая карта из списка складов пользователя",
+    required: false,
+  })
+  @Transform(transformOptionalInt)
+  @IsOptional()
+  @ValidateIf((_, v) => v !== undefined && v !== null)
+  @IsInt({ message: "plasticStorageId - должен быть целым числом" })
+  plasticStorageId?: number | null;
+
+  @ApiProperty({
     example: 10000,
     description: "Сдачи клиенту наличными из кассы",
     required: false,

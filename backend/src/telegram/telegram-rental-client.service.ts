@@ -169,7 +169,9 @@ export class TelegramRentalClientService implements OnApplicationBootstrap {
           `• <b>${escapeTelegramHtml(t.toolName)}</b>`,
           `  Миқдор: ${t.openQty} дона`,
           `  Олинган: ${formatDateRu(t.settlementDate)}`,
-          `  Тариф: ${formatMoneyRu(t.hourlyTariff)} so'm/соат`,
+          t.tariffIsDaily
+            ? `  Тариф: ${formatMoneyRu(t.dailyTariff)} so'm/кун`
+            : `  Тариф: ${formatMoneyRu(t.hourlyTariff)} so'm/соат`,
           `  Жорий аренда: ${formatMoneyRu(t.accruedRentLine)} so'm`,
           "",
         );

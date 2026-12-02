@@ -84,8 +84,8 @@
 }
 
 .pageButton.activePage:hover {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
 .dots {

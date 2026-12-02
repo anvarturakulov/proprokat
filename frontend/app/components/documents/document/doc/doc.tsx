@@ -458,14 +458,14 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
             const created = await createTransferFromRentalOrder(orderId, user.token);
             if (created?.id) {
                 setMainData('contentName', DocumentType.TransferToolsToClient);
-                setMainData('contentTitle', 'Топшириш');
+                setMainData('contentTitle', 'Узатиш');
                 getDocumentById(created.id, setMainData, user.token, true, mainData);
             }
         } catch (error: any) {
             const raw =
                 error?.response?.data?.message ||
                 error?.message ||
-                'Топшириш яратишда хатолик';
+                'Узатиш яратишда хатолик';
             const message = Array.isArray(raw) ? raw.join('; ') : String(raw);
             showMessage(message, 'error', setMainData);
         } finally {
@@ -912,9 +912,9 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                     className={styles.button}
                     disabled={creatingTransfer}
                     onClick={handleCreateTransferFromOrder}
-                    title={t("Топшириш яратиш")}
+                    title={t("Узатиш яратиш")}
                 >
-                    {creatingTransfer ? t("Яратилмоқда...") : t("Топшириш яратиш")}
+                    {creatingTransfer ? t("Яратилмоқда...") : t("Узатиш яратиш")}
                 </button>
             )}
             {currentDocument.documentType === DocumentType.TransferToolsToClient && (

@@ -103,7 +103,7 @@
 }
 
 .open .arrow {
-    color: #1976d2;
+    color: var(--text-accent);
 }
 
 /* ---------- dropdown (portal, fixed positioning) ---------- */

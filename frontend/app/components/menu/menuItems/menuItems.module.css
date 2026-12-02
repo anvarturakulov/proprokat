@@ -71,7 +71,7 @@
 }
 
 /* .subItem:hover::before {
-    color: #3b82f6;
+    color: var(--text-accent);
     transform: translateX(2px);
 } */
 
@@ -80,12 +80,12 @@
 }   
 
 .active{
-    background-color: #2563EB;
+    background-color: var(--primary);
     color: #fff;
 }
 
 .item.active:hover{
-    background-color: #2563EB;
+    background-color: var(--primary);
 }
 
 .item:hover{

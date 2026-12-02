@@ -7,6 +7,9 @@ export interface ReceiveToolsPreviewRow {
   costTotal: number;
   balance: number;
   hourlyTariff: number;
+  dailyTariff: number;
+  tariffIsDaily: boolean;
+  toolCategory?: string | null;
   rentSum: number;
   sourceTransferDocId: number;
   settlementDate: number;

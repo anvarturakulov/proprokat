@@ -8,7 +8,7 @@
     position: relative;
     min-height: 80px;
     background-color: var(--surface);
-    color: #2563EB;
+    color: var(--text-accent);
 }
 
 .header.collapsed {
@@ -22,7 +22,6 @@
 .headerTop {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 8px;
     min-width: 0;
 }
@@ -39,8 +38,7 @@
 
 .brand {
     margin: 0;
-    flex: 1 0 100%;
-    order: 2;
+    flex: 1;
     min-width: 0;
     font-size: 18px;
     line-height: 1.2;
@@ -58,28 +56,6 @@
 
 .footer {
     padding: 10px;
-}
-
-.headerTools {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-}
-
-.header.collapsed .headerTools {
-    flex-direction: column;
-    width: 100%;
-}
-
-.langSwitch,
-.themeSwitch {
-    flex: 0 0 auto;
-}
-
-.header.collapsed .langSwitch,
-.header.collapsed .themeSwitch {
-    width: 100%;
 }
 
 .footer.collapsed .itemBox {
@@ -181,7 +157,7 @@
     font-size: 18px;
     font-weight: 400;
     padding: 5px 5px 5px 10px;
-    background-color: #2563EB;
+    background-color: var(--primary);
     border-radius: 5px;
     color: #fff;
     width: 180px;

@@ -1,7 +1,11 @@
 import { t } from '@/app/i18n/t';
 import { DocumentModel } from '@/app/interfaces/document.interface';
 import { fetchReceiveToolsPreview } from '@/app/service/documents/fetchReceiveToolsPreview';
-import { buildReceiveToolsReturnRow, getReceiveToolsReturnDateTime } from '@/app/service/documents/receiveToolsRent';
+import {
+  buildReceiveToolsReturnRow,
+  getReceiveToolsReturnDateTime,
+  receiveClientLineAmounts,
+} from '@/app/service/documents/receiveToolsRent';
 import { getReturnItems, getTovarItems } from '@/app/interfaces/document.interface';
 import { showMessage } from '../common/showMessage';
 
@@ -65,5 +69,13 @@ export const fillReceiveToolsTable = async (
   }
 };
 
-export const getTotalRentFromReturnRows = (items: DocumentModel['docTableItems']) =>
-  getReturnItems(items || []).reduce((s, r) => s + (Number(r.total) || 0), 0);
+export const getTotalRentFromReturnRows = (
+  items: DocumentModel['docTableItems'],
+  returnDateTime?: number,
+) =>
+  getReturnItems(items || []).reduce((s, r) => {
+    if (returnDateTime && r.tariffIsDaily) {
+      return s + receiveClientLineAmounts(r, returnDateTime).total;
+    }
+    return s + (Number(r.total) || 0);
+  }, 0);

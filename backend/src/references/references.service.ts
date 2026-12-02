@@ -361,6 +361,10 @@ export class ReferencesService implements OnModuleInit {
     // console.timeEnd('UpdateRefList');
   }
 
+  async refreshReferenceCache(): Promise<void> {
+    await this.updateRefList();
+  }
+
   // Получение всех references из кэша
   async getAllReferences(): Promise<Reference[]> {
     return this.refList;
@@ -632,6 +636,19 @@ export class ReferencesService implements OnModuleInit {
           required: true,
         },
       ],
+    });
+  }
+
+  /** Склады из списка пользователя (накд, валюта, пластик). */
+  async findStoragesByIds(ids: number[]) {
+    const uniqueIds = [...new Set(ids.filter((id) => Number.isFinite(id) && id > 0))];
+    if (!uniqueIds.length) return [];
+    return this.referenceRepository.findAll({
+      where: {
+        id: { [Op.in]: uniqueIds },
+        typeReference: TypeReference.STORAGES,
+      },
+      include: [RefValues],
     });
   }
 
@@ -1900,8 +1917,15 @@ export class ReferencesService implements OnModuleInit {
 
     this.ensureDeletePermission(reference, userRole);
 
-    reference.refValues.markToDeleted = !reference.refValues.markToDeleted;
-    await reference.refValues.save();
+    if (!reference.refValues) {
+      reference.refValues = await this.refValuesRepository.create({
+        referenceId: reference.id,
+        markToDeleted: true,
+      });
+    } else {
+      reference.refValues.markToDeleted = !reference.refValues.markToDeleted;
+      await reference.refValues.save();
+    }
     await this.updateRefList(); // Обновляем кэш после изменения
     return reference;
   }

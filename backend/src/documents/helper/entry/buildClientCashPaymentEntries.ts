@@ -2,6 +2,7 @@ import { Document } from "src/documents/document.model";
 import { Schet } from "src/interfaces/report.interface";
 import { ReferencesService } from "src/references/references.service";
 import type { ResultgetValuesForEntry } from "./getValuesForEntry";
+import { resolveClientPaymentStorages } from "./resolveClientPaymentStorages";
 
 const CHANGE_TO_CLIENT_DESCRIPTION = "кайтим";
 
@@ -39,7 +40,6 @@ export type BuildClientCashPaymentEntriesParams = {
 export const buildClientCashPaymentEntries = async ({
   doc,
   clientId,
-  senderId,
   cashFromPartner,
   usd,
   useNewAccount,
@@ -66,17 +66,6 @@ export const buildClientCashPaymentEntries = async ({
     changeToClient <= 0
   ) {
     return null;
-  }
-
-  let enterpriseId: number | null = doc.enterpriseId ?? null;
-  if (!enterpriseId && senderId) {
-    const senderRef = await referencesService.getReferenceById(senderId);
-    enterpriseId = senderRef?.enterpriseId ?? null;
-  }
-  if (!enterpriseId) {
-    throw new Error(
-      `${errorPrefix}: не удалось определить enterpriseId для подбора кассы`,
-    );
   }
 
   const cashSchet = useNewAccount ? Schet.S50 : Schet.S00;
@@ -106,53 +95,33 @@ export const buildClientCashPaymentEntries = async ({
     });
   };
 
-  const resolveCashStorageId = async (): Promise<number> => {
-    const cashStorage = await referencesService.findCashStorageByEnterpriseId(
-      enterpriseId,
-      "cash",
+  const storages = await resolveClientPaymentStorages({
+    doc,
+    referencesService,
+    errorPrefix,
+    needCash: cashPayment > 0 || changeToClient > 0,
+    needPlastic: plasticPayment > 0,
+    needForeign: usdAmount > 0 && currencyRate > 0,
+  });
+
+  if (cashPayment > 0 && storages.cashStorageId) {
+    pushPaymentEntry(storages.cashStorageId, cashPayment, 0);
+  }
+
+  if (plasticPayment > 0 && storages.plasticStorageId) {
+    pushPaymentEntry(storages.plasticStorageId, plasticPayment, 0);
+  }
+
+  if (usdAmount > 0 && currencyRate > 0 && storages.foreignStorageId) {
+    pushPaymentEntry(
+      storages.foreignStorageId,
+      currencyRate * usdAmount,
+      usdAmount,
     );
-    if (!cashStorage) {
-      throw new Error(
-        `${errorPrefix}: не найдена касса «Накд» (TypeSECTION.CASH)`,
-      );
-    }
-    return cashStorage.id;
-  };
-
-  if (cashPayment > 0) {
-    pushPaymentEntry(await resolveCashStorageId(), cashPayment, 0);
   }
 
-  if (plasticPayment > 0) {
-    const plasticStorage =
-      await referencesService.findCashStorageByEnterpriseId(
-        enterpriseId,
-        "plastic",
-      );
-    if (!plasticStorage) {
-      throw new Error(
-        `${errorPrefix}: не найдена касса «Пластик» (TypeSECTION.PLASTIK)`,
-      );
-    }
-    pushPaymentEntry(plasticStorage.id, plasticPayment, 0);
-  }
-
-  if (usdAmount > 0 && currencyRate > 0) {
-    const foreignStorage =
-      await referencesService.findCashStorageByEnterpriseId(
-        enterpriseId,
-        "foreignCash",
-      );
-    if (!foreignStorage) {
-      throw new Error(
-        `${errorPrefix}: не найдена валютная касса (CASH + Валюта х.р)`,
-      );
-    }
-    pushPaymentEntry(foreignStorage.id, currencyRate * usdAmount, usdAmount);
-  }
-
-  if (changeToClient > 0) {
-    const cashStorageId = await resolveCashStorageId();
+  if (changeToClient > 0 && storages.cashStorageId) {
+    const cashStorageId = storages.cashStorageId;
     const { description, fullDescription } = buildEntryDescription(
       CHANGE_TO_CLIENT_DESCRIPTION,
       descriptionWithParties,
