@@ -1,5 +1,15 @@
-import { DocumentModel, documentsWithTableItems, DocumentType } from '@/app/interfaces/document.interface';
+import { DocTableItem, DocumentModel, documentsWithTableItems, DocumentType } from '@/app/interfaces/document.interface';
 import { numberValue } from '@/app/service/common/converters';
+
+/** Себестоимость переданных ускун: costTotal строк оборудования, без продажи. */
+export function equipmentIssueCost(items: DocTableItem[]): number {
+    return items.reduce((sum, row) => {
+        if (row.tableType && row.tableType !== 'income') return sum;
+        const cost = Number(row.costTotal) || 0;
+        if (cost !== 0) return sum + cost;
+        return sum + (Number(row.total) || 0);
+    }, 0);
+}
 
 export const documentTotal = (item: DocumentModel) => {
     // Явно определяем, является ли документ документом с табличной частью
@@ -7,12 +17,15 @@ export const documentTotal = (item: DocumentModel) => {
     
     // Если это документ с табличной частью И docTableItems загружены
     if (hasTableItems && item.docTableItems?.length) {
+        if (item.documentType === DocumentType.TransferToolsToClient) {
+            return numberValue(equipmentIssueCost(item.docTableItems));
+        }
         // Для ComeProduct берем только элементы с tableType === 'income' (приход готовой продукции)
         let itemsToSum = item.docTableItems;
         if (item.documentType === DocumentType.ComeProduct) {
-            itemsToSum = item.docTableItems.filter(item => item.tableType === 'income' || !item.tableType);
+            itemsToSum = item.docTableItems.filter(row => row.tableType === 'income' || !row.tableType);
         }
-        return numberValue(itemsToSum.reduce((summa, item) => summa + item.total, 0));
+        return numberValue(itemsToSum.reduce((summa, row) => summa + (Number(row.total) || 0), 0));
     }
     
     // Для всех остальных случаев используем docValues.total
@@ -25,19 +38,26 @@ export const totals = (item: DocumentModel) => {
     let count = item.docValues?.count;
     let totalCost = 0;
 
+    if (
+        item.documentType === DocumentType.TransferToolsToClient &&
+        item.docTableItems?.length
+    ) {
+        total = equipmentIssueCost(item.docTableItems);
+    }
+
     if (( item.documentType == DocumentType.ComeProduct ||  item.documentType == DocumentType.SaleProd) 
         && item.docTableItems?.length ) {
         // Для ComeProduct берем только элементы с tableType === 'income' (приход готовой продукции)
         let itemsToSum = item.docTableItems;
         if (item.documentType === DocumentType.ComeProduct) {
-            itemsToSum = item.docTableItems.filter(item => item.tableType === 'income' || !item.tableType);
+            itemsToSum = item.docTableItems.filter(row => row.tableType === 'income' || !row.tableType);
         }
         
-        let t = itemsToSum.reduce((summa, item) => summa + item.total, 0)
+        let t = itemsToSum.reduce((summa, row) => summa + (Number(row.total) || 0), 0)
         total = t;
-        let c = itemsToSum.reduce((count, item) => count + item.count, 0)
+        let c = itemsToSum.reduce((count, row) => count + row.count, 0)
         count = c;  
-        let cost = itemsToSum.reduce((summa, item) => summa + item.costTotal, 0)
+        let cost = itemsToSum.reduce((summa, row) => summa + (Number(row.costTotal) || 0), 0)
         totalCost = cost;
     }
 

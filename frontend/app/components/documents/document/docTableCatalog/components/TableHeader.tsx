@@ -113,7 +113,7 @@ const TableHeader = memo<TableHeaderProps>(({
       {
         docStatus == DocSTATUS.OPEN && isDocumentReady && (
           <div className={styles.buttonGroup}>
-            {isComeTools && onImportComeTools && (
+            {false && isComeTools && onImportComeTools && (
               <button
                 type="button"
                 className={styles.importBtn}
@@ -123,7 +123,7 @@ const TableHeader = memo<TableHeaderProps>(({
                 {isImportingComeTools ? t("Загрузка...") : t("Импорт ведомости")}
               </button>
             )}
-            {isComeTools && onClearComeTools && (
+            {false && isComeTools && onClearComeTools && (
               <button
                 type="button"
                 className={styles.clearBtn}

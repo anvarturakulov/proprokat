@@ -33,7 +33,12 @@ import { ConfigService } from "@nestjs/config";
 import * as TelegramBot from "node-telegram-bot-api";
 import { ReferencesService } from "src/references/references.service";
 import { UsersService } from "src/users/users.service";
-import { col, fn, Op } from "sequelize"; // Используем импорт вместо require
+import { col, fn, literal, Op } from "sequelize"; // Используем импорт вместо require
+import {
+  isJournalTableDocument,
+  JOURNAL_TABLE_DOCUMENT_TYPES,
+  journalTableTotal,
+} from "./helper/journalTableTotal";
 import { EntriesService } from "src/entries/entries.service";
 import { ProductCalculationsService } from "src/productCalculations/productCalculations.service";
 import { SettingsService } from "src/settings/settings.service";
@@ -540,8 +545,89 @@ export class DocumentsService {
     );
   }
 
+  private documentTypeForViewer(doc: any, enterpriseId?: number): string {
+    if (
+      doc.isInterEnterprise &&
+      enterpriseId !== undefined &&
+      doc.targetEnterpriseId === enterpriseId &&
+      doc.documentTypeForReceiver
+    ) {
+      return doc.documentTypeForReceiver;
+    }
+    return doc.documentType;
+  }
+
+  /**
+   * Суммы табличных документов без загрузки строк в ответ журнала.
+   * Один GROUP BY на пачку id: обычные типы — SUM(total), передача — себестоимость ускун.
+   */
+  private async loadJournalTableTotals(
+    documents: any[],
+    enterpriseId?: number,
+  ): Promise<Map<string, number>> {
+    const otherIds: Array<number | string> = [];
+    const transferIds: Array<number | string> = [];
+    for (const doc of documents) {
+      const documentType = this.documentTypeForViewer(doc, enterpriseId);
+      if (!isJournalTableDocument(documentType)) continue;
+      const id = doc.id;
+      if (documentType === DocumentType.TransferToolsToClient) {
+        transferIds.push(id);
+      } else {
+        otherIds.push(id);
+      }
+    }
+
+    const totals = new Map<string, number>();
+    await this.sumJournalTotals(otherIds, totals, false);
+    await this.sumJournalTotals(transferIds, totals, true);
+    return totals;
+  }
+
+  private async sumJournalTotals(
+    ids: Array<number | string>,
+    totals: Map<string, number>,
+    equipmentCost: boolean,
+  ): Promise<void> {
+    const chunkSize = 1000;
+    for (let offset = 0; offset < ids.length; offset += chunkSize) {
+      const chunk = ids.slice(offset, offset + chunkSize);
+      const where: any = { docId: { [Op.in]: chunk } };
+      if (equipmentCost) {
+        where[Op.or] = [{ tableType: null }, { tableType: "income" }];
+      }
+      const rows = (await this.docTableItemsRepository.findAll({
+        attributes: [
+          "docId",
+          [
+            equipmentCost
+              ? fn(
+                  "SUM",
+                  literal(
+                    `CASE WHEN COALESCE("costTotal", 0) <> 0 THEN "costTotal" ELSE COALESCE("total", 0) END`,
+                  ),
+                )
+              : fn("SUM", col("total")),
+            "journalTotal",
+          ],
+        ],
+        where,
+        group: ["docId"],
+        raw: true,
+      })) as unknown as Array<{ docId: number | string; journalTotal: number | string }>;
+
+      for (const row of rows) {
+        totals.set(String(row.docId), Number(row.journalTotal) || 0);
+      }
+    }
+  }
+
   // Вспомогательная функция для трансформации документа: для получателя показываем documentTypeForReceiver
-  private transformDocumentForViewer(doc: any, enterpriseId?: number): any {
+  private transformDocumentForViewer(
+    doc: any,
+    enterpriseId?: number,
+    journalTotals?: Map<string, number>,
+  ): any {
     const docJson = doc.toJSON ? doc.toJSON() : doc;
     if (
       doc.isInterEnterprise &&
@@ -553,34 +639,9 @@ export class DocumentsService {
       docJson.documentType = doc.documentTypeForReceiver;
     }
 
-    // Массив типов документов с табличной частью
-    const documentsWithTableItems = [
-      DocumentType.ComeMaterial,
-      DocumentType.ComeTools,
-      DocumentType.ComeTovar,
-      DocumentType.LeaveMaterial,
-      DocumentType.LeaveTools,
-      DocumentType.LeaveTovar,
-      DocumentType.LeaveProd,
-      DocumentType.LeaveHalfstuff,
-      DocumentType.MoveProd,
-      DocumentType.MoveMaterial,
-      DocumentType.MoveTools,
-      DocumentType.MoveHalfstuff,
-      DocumentType.SaleHalfStuff,
-      DocumentType.SaleMaterial,
-      DocumentType.SaleProd,
-      DocumentType.SaleTovar,
-      DocumentType.SaleTools,
-      DocumentType.ReturnTovarFromClient,
-      DocumentType.TransferToolsToClient,
-      DocumentType.ReceiveToolsFromClient,
-      DocumentType.ComeOS,
-      DocumentType.LeaveOS,
-      DocumentType.MoveOS,
-      DocumentType.SaleOS,
-      DocumentType.AmortizasiyaOS,
-    ];
+    const isTableDocument = JOURNAL_TABLE_DOCUMENT_TYPES.includes(
+      docJson.documentType,
+    );
 
     // Вычисляем сумму для ВСЕХ документов с табличной частью
     // Это нужно для корректного отображения в журнале
@@ -588,14 +649,10 @@ export class DocumentsService {
       docJson.docValues &&
       docJson.docTableItems &&
       docJson.docTableItems.length > 0 &&
-      documentsWithTableItems.includes(docJson.documentType)
+      isTableDocument
     ) {
       const itemsToSum = docJson.docTableItems;
 
-      const calculatedTotal = itemsToSum.reduce(
-        (sum, item) => sum + (item.total || 0),
-        0,
-      );
       const calculatedCount = itemsToSum.reduce(
         (sum, item) => sum + (item.count || 0),
         0,
@@ -606,8 +663,10 @@ export class DocumentsService {
       );
 
       // Обновляем значения в docValues для корректного отображения в журнале
-      // Для ВСЕХ документов с табличной частью
-      docJson.docValues.total = calculatedTotal;
+      docJson.docValues.total = journalTableTotal(
+        docJson.documentType,
+        itemsToSum,
+      );
       docJson.docValues.count = calculatedCount;
 
       // Себестоимость вычисляем для SaleProd, SaleTovar и SaleTools (используется в футере журнала)
@@ -618,6 +677,17 @@ export class DocumentsService {
         docJson.documentType === DocumentType.ReturnTovarFromClient
       ) {
         docJson.docValues.calculatedCostTotal = calculatedCostTotal;
+      }
+    } else if (
+      journalTotals &&
+      docJson.docValues &&
+      isTableDocument
+    ) {
+      const key = String(docJson.id);
+      if (journalTotals.has(key)) {
+        docJson.docValues.total = journalTotals.get(key);
+      } else if (docJson.documentType === DocumentType.TransferToolsToClient) {
+        docJson.docValues.total = 0;
       }
     }
 
@@ -656,9 +726,13 @@ export class DocumentsService {
       ],
     });
 
+    const journalTotals = await this.loadJournalTableTotals(
+      documents,
+      enterpriseId,
+    );
     // Трансформируем документы: для получателя показываем documentTypeForReceiver
     return documents.map((doc) =>
-      this.transformDocumentForViewer(doc, enterpriseId),
+      this.transformDocumentForViewer(doc, enterpriseId, journalTotals),
     );
   }
 
@@ -774,9 +848,13 @@ export class DocumentsService {
       ],
     });
 
+    const journalTotals = await this.loadJournalTableTotals(
+      documents,
+      enterpriseId,
+    );
     // Трансформируем документы: для получателя показываем documentTypeForReceiver
     return documents.map((doc) =>
-      this.transformDocumentForViewer(doc, enterpriseId),
+      this.transformDocumentForViewer(doc, enterpriseId, journalTotals),
     );
   }
 
