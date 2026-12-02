@@ -10,7 +10,7 @@ import { JournalProps } from './journal.props';
 import Header from '../../common/header/header';
 import { getDataForSwr } from '@/app/service/common/getDataForSwr';
 import { deleteItemDocument, getDocument, setProvodkaToDoc } from './helpers/journal.functions';
-import { DocumentType } from '@/app/interfaces/document.interface';
+import { DocumentModel, DocumentType } from '@/app/interfaces/document.interface';
 import { dateNumberToString } from '@/app/service/common/converterForDates';
 import { getTodayRange } from '@/app/service/common/dateRanges';
 import Footer from '../../common/footer/footer';
@@ -23,7 +23,7 @@ import {
   countActiveJournalFilterRules,
   createDefaultJournalFilterRules,
 } from './constants';
-import { buildUrl, totals } from './helpers/journal.utils';
+import { buildJournalDocumentsUrl, totals } from './helpers/journal.utils';
 import { useDocumentFilter } from './hooks/useDocumentFilter';
 import LoadingIco from '@/app/components/common/loading.svg';
 import loadingStyles from '@/app/components/common/loading.module.css';
@@ -52,11 +52,15 @@ import { showsToolsRentalInJournal } from './helpers/toolsRentalJournal';
 import { getOptionOfDocumentElements } from '@/app/service/documents/getOptionOfDocumentElements';
 import { applyJournalAdvancedFilter } from './helpers/applyJournalAdvancedFilter';
 import { JournalFilterModal } from './components/JournalFilterModal';
+import { JournalToolsWaybillPrint } from './components/JournalToolsWaybillPrint';
+import { fetchDocumentById } from '@/app/service/documents/getDocumentById';
+import { showMessage } from '@/app/service/common/showMessage';
 
 const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { useLang();
     
     const {mainData, setMainData} = useAppContext();
     const {dateStart, dateEnd} = mainData.journal.interval;
+    const showAllDocuments = mainData.journal.showAllDocuments !== false;
     const {
         journalChechboxs,
         updateDataForDocumentJournal,
@@ -65,6 +69,9 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
         navigateToLastActedDocument,
     } = mainData.journal;
     const [isDisabled, setIsDisabled] = useState(false);
+    const [waybillDoc, setWaybillDoc] = useState<DocumentModel | null>(null);
+    const [waybillTick, setWaybillTick] = useState(0);
+    const waybillSeq = useRef(0);
     type TabType = 'CASH' | 'BANK' | 'USD' | 'PLASTIK';
     const activeTab = contextActiveTab || 'CASH';
     
@@ -84,7 +91,9 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
     
     const handlePrint = useReactToPrint({
         contentRef: printRef,
-        documentTitle: `Реестр - ${dateNumberToString(dateStartForUrl)} - ${dateNumberToString(dateEndForUrl)}`,
+        documentTitle: showAllDocuments
+            ? 'Реестр'
+            : `Реестр - ${dateNumberToString(dateStartForUrl)} - ${dateNumberToString(dateEndForUrl)}`,
         pageStyle: `
             @page { size: A4 landscape; margin: 10mm; }
             @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
@@ -124,6 +133,18 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
                           contentName === DocumentType.Advance;
 
     const token = user?.token;
+
+    const requestWaybillPrint = useCallback(async (id: number | undefined) => {
+        const seq = ++waybillSeq.current;
+        const full = await fetchDocumentById(id, token);
+        if (seq !== waybillSeq.current) return;
+        if (!full) {
+            showMessage(t("Хужжат топилмади"), 'error', setMainData);
+            return;
+        }
+        setWaybillDoc(full);
+        setWaybillTick((n) => n + 1);
+    }, [token, setMainData]);
     const enterpriseId = user?.enterpriseId;
     const urlReferences = process.env.NEXT_PUBLIC_DOMAIN+'/api/references/all/';
 
@@ -142,20 +163,17 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
         [furnitureOrders],
     );
 
-    // Определяем URL для загрузки документов
-    const url = useMemo(() => {
-        // Для всех документов используем специальный endpoint
-        if (contentName === 'ALL_DOCUMENTS') {
-            const params = new URLSearchParams();
-            params.append('dateStart', dateStartForUrl.toString());
-            params.append('dateEnd', dateEndForUrl.toString());
-            if (enterpriseId !== undefined && enterpriseId !== null) {
-                params.append('enterpriseId', enterpriseId.toString());
-            }
-            return `${process.env.NEXT_PUBLIC_DOMAIN}/api/documents/byDate?${params}`;
-        }
-        return buildUrl(contentName, dateStartForUrl, dateEndForUrl, enterpriseId);
-    }, [contentName, dateStartForUrl, dateEndForUrl, enterpriseId]);
+    const url = useMemo(
+        () =>
+            buildJournalDocumentsUrl(
+                contentName,
+                showAllDocuments,
+                dateStartForUrl,
+                dateEndForUrl,
+                enterpriseId,
+            ),
+        [contentName, showAllDocuments, dateStartForUrl, dateEndForUrl, enterpriseId],
+    );
 
     const {
         data: documents,
@@ -253,32 +271,13 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
         Math.ceil(filteredDocumentsLength / DEFAULT_TABLE_PAGE_SIZE),
     );
 
-    // При открытии и смене источника данных/фильтров — сразу последняя страница
-    // (документы отсортированы от старых к новым).
-    const openOnLastPageRef = useRef(true);
-    useEffect(() => {
-        openOnLastPageRef.current = true;
-    }, [contentName, url, activeTab, filterKey, checkboxKey]);
+    const navigateToDocRef = useRef(navigateToLastActedDocument);
+    navigateToDocRef.current = navigateToLastActedDocument;
 
     useEffect(() => {
-        if (isLoadingDocuments || isValidatingDocuments || isRefreshingJournal) return;
-        // Пока ждём документ по id — не гасим fallback на последнюю страницу
-        if (navigateToLastActedDocument) return;
-        if (!openOnLastPageRef.current) return;
-        setTablePage(journalTotalPages);
-        openOnLastPageRef.current = false;
-    }, [
-        contentName,
-        url,
-        activeTab,
-        filterKey,
-        checkboxKey,
-        isLoadingDocuments,
-        isValidatingDocuments,
-        isRefreshingJournal,
-        journalTotalPages,
-        navigateToLastActedDocument,
-    ]);
+        if (navigateToDocRef.current) return;
+        setTablePage(1);
+    }, [contentName, url, activeTab, filterKey, checkboxKey]);
 
     useEffect(() => {
         if (tablePage > journalTotalPages) {
@@ -300,16 +299,11 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
             const idx = filteredDocuments.findIndex((d) => d.id === lastActedDocumentId);
             if (idx >= 0) {
                 setTablePage(Math.floor(idx / DEFAULT_TABLE_PAGE_SIZE) + 1);
-                openOnLastPageRef.current = false;
                 setMainData('journal.navigateToLastActedDocument', false);
                 return;
             }
         }
-        // Документ не найден после ревалидации — последняя страница как fallback
-        if (openOnLastPageRef.current) {
-            setTablePage(journalTotalPages);
-            openOnLastPageRef.current = false;
-        }
+        setTablePage(1);
         setMainData('journal.navigateToLastActedDocument', false);
     }, [
         navigateToLastActedDocument,
@@ -318,7 +312,6 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
         isLoadingDocuments,
         isValidatingDocuments,
         isRefreshingJournal,
-        journalTotalPages,
         setMainData,
     ]);
 
@@ -455,7 +448,6 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
                                         <th key='11' className={styles.rowAction}>{t("Учир.")}</th>
                                         <th key='12' className={styles.rowAction}>{t("Чоп.")}</th>
                                         <th key='13' className={styles.rowAction}>{t("Тасдик.")}</th>
-                                        <th key='14' className={styles.rowAction}>{t("Куч.")}</th>
                                     </tr>
                                 )}
                             </thead>
@@ -493,6 +485,7 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
                                             contentName={contentName}
                                             isLastActed={item.id === lastActedDocumentId}
                                             ordersById={ordersById}
+                                            onPrintToolsWaybill={requestWaybillPrint}
                                         />
                                     ),
                                 )}
@@ -504,6 +497,9 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
                             totalItems={filteredDocumentsLength}
                             onPageChange={setTablePage}
                         />
+                        {waybillDoc && waybillTick > 0 && (
+                            <JournalToolsWaybillPrint key={waybillTick} document={waybillDoc} />
+                        )}
                         <PrintRegistry
                             ref={printRef}
                             filteredDocuments={filteredDocuments ?? []}
@@ -513,6 +509,7 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
                             mainData={mainData}
                             dateStart={dateStartForUrl}
                             dateEnd={dateEndForUrl}
+                            showAllDocuments={showAllDocuments}
                             total={total}
                             count={count}
                             ordersById={ordersById}

@@ -38,6 +38,7 @@ interface PrintRegistryProps {
   mainData: any;
   dateStart: number;
   dateEnd: number;
+  showAllDocuments?: boolean;
   total: number;
   count: number;
   ordersById?: Map<number, FurnitureOrder>;
@@ -78,6 +79,7 @@ export const PrintRegistry = forwardRef<HTMLDivElement, PrintRegistryProps>(
       mainData,
       dateStart,
       dateEnd,
+      showAllDocuments,
       total,
       count,
       ordersById,
@@ -94,9 +96,9 @@ export const PrintRegistry = forwardRef<HTMLDivElement, PrintRegistryProps>(
         ? 'Барча хужжатлар'
         : getDescriptionDocument(contentName as DocumentType);
 
-    const dateRangeText = `${secondsToDateString(
-      dateStart,
-    )} - ${secondsToDateString(dateEnd)}`;
+    const dateRangeText = showAllDocuments
+      ? t('Все')
+      : `${secondsToDateString(dateStart)} - ${secondsToDateString(dateEnd)}`;
 
     const getCarModel = (carId: number | undefined): string => {
       if (!carId || !references || !Array.isArray(references)) return '-';

@@ -15,8 +15,6 @@ import IcoSave from '../ico/save.svg';
 import styles from '../journal.module.css';
 import { Check } from './check/check';
 import IcoPrint from '../ico/print.svg';
-import IcoDuplicate from '../ico/copy.svg';
-import { openDuplicateDocumentDraft } from '@/app/service/documents/openDuplicateDocumentDraft';
 import { isDocumentWithAnalitic } from '@/app/service/documents/isDocumentWithAnalitic';
 import { advancePhaseLabel } from '@/app/service/documents/advanceLines';
 import { Maindata } from '@/app/context/app.context.interfaces';
@@ -62,6 +60,7 @@ interface TableRowProps {
     contentName?: string;
     isLastActed?: boolean;
     ordersById?: Map<number, FurnitureOrder>;
+    onPrintToolsWaybill?: (id: number | undefined) => void;
 }
 
 export const TableRow = memo<TableRowProps>(({
@@ -80,6 +79,7 @@ export const TableRow = memo<TableRowProps>(({
     contentName,
     isLastActed,
     ordersById,
+    onPrintToolsWaybill,
 }) => { useLang();
     const showOrderColumn = showsOrderInJournal(contentName || '');
     const showToolsRentalColumns = showsToolsRentalInJournal(contentName || '');
@@ -108,7 +108,11 @@ export const TableRow = memo<TableRowProps>(({
         lastTapRef.current = currentTime;
     };
 
-    const canPrintCheck = item.docTableItems && item.docTableItems.length > 0;
+    const isToolsWaybill =
+        item.documentType === DocumentType.TransferToolsToClient ||
+        item.documentType === DocumentType.ReceiveToolsFromClient;
+    const canPrintCheck = Boolean(item.docTableItems && item.docTableItems.length > 0);
+    const showPrintButton = isToolsWaybill || canPrintCheck;
 
     // Определяем логику кнопок в зависимости от типа документа и статуса
     const handleTrashClick = (e: React.MouseEvent<SVGElement>) => {
@@ -377,24 +381,6 @@ export const TableRow = memo<TableRowProps>(({
               (item.docStatus === DocSTATUS.PENDING && item.targetEnterpriseId === userEnterpriseId) ||
               isHeadGlobalCanAccept);
 
-    const showDuplicateButton =
-        !item.isInterEnterprise &&
-        item.docStatus !== DocSTATUS.DELETED &&
-        user?.role !== UserRoles.GUEST;
-
-    const handleDuplicateClick = (e: React.MouseEvent) => {
-        e.stopPropagation();
-        if (!token || isDisabled) return;
-        openDuplicateDocumentDraft(
-            item.id,
-            token,
-            setMainData as Parameters<typeof openDuplicateDocumentDraft>[2],
-            mainData as Maindata,
-            contentName,
-            setIsDisabled
-        );
-    };
-
     return (
         <>
             <tr 
@@ -498,6 +484,25 @@ export const TableRow = memo<TableRowProps>(({
                     )}
                 </td>
                 <td className={styles.rowAction}>
+                    {showPrintButton && (
+                        <IcoPrint 
+                            className={cn(styles.icoPrint, {
+                                [styles.disabled]: isDisabled
+                            })}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                if (isDisabled) return;
+                                if (isToolsWaybill) {
+                                    onPrintToolsWaybill?.(item.id);
+                                    return;
+                                }
+                                setShowCheck(true);
+                            }}
+                            title={isToolsWaybill ? t("Чоп этиш") : t("Чек")}
+                        />
+                    )}
+                </td>
+                <td className={styles.rowAction}>
                     {showSaveButton && (
                         <IcoSave 
                             className={cn(styles.icoTrash, {
@@ -507,35 +512,13 @@ export const TableRow = memo<TableRowProps>(({
                         />
                     )}
                 </td>
-                <td className={styles.rowAction}>
-                    {canPrintCheck && (
-                        <IcoPrint 
-                            className={cn(styles.icoPrint, {
-                                [styles.disabled]: isDisabled
-                            })}
-                            onClick={() => setShowCheck(true)}
-                            title={t("Чек")}
-                        />
-                    )}
-                </td>
-                <td className={styles.rowAction}>
-                    {showDuplicateButton && (
-                        <IcoDuplicate
-                            className={cn(styles.icoDuplicate, {
-                                [styles.disabled]: isDisabled
-                            })}
-                            onClick={handleDuplicateClick}
-                            title={t("Дубликат (янги хужжат)")}
-                        />
-                    )}
-                </td>
             </tr>
             {/* Модальное окно для печати чека */}
             {showCheck && (
             <tr>
                 <td
                     colSpan={
-                        13 +
+                        12 +
                         (showOrderColumn ? 1 : 0) +
                         (showToolsRentalColumns ? 1 : 0)
                     }

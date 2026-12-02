@@ -307,18 +307,6 @@
     transform: scale(1.1);
 }
 
-.icoDuplicate {
-    width: 20px;
-    cursor: pointer;
-    margin: 0 auto;
-    fill: var(--text-muted);
-}
-
-.icoDuplicate:hover {
-    fill: #0350f6;
-    transform: scale(1.05);
-}
-
 /* Стиль для использованных накладных (exitCompleted = true) */
 .exitCompleted {
     background-color: #0066cc !important;

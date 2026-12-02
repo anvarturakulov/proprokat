@@ -15,10 +15,11 @@ import {
   DEFAULT_PRINT_COPIES,
 } from '../../../printCopies/printCopies';
 
-export const useTransferToolsPrint = () => {
+export const useTransferToolsPrint = (documentOverride?: DocumentModel | null) => {
   const printRef = useRef<HTMLDivElement>(null);
   const { mainData } = useAppContext();
-  const { currentDocument } = mainData.document;
+  const currentDocument =
+    documentOverride !== undefined ? documentOverride : mainData.document.currentDocument;
   const token = mainData.users.user?.token;
   const { data: references } = useAllReferences(token);
 
@@ -56,10 +57,10 @@ export const useTransferToolsPrint = () => {
   });
 
   useEffect(() => {
-    if (!shouldPrint) return;
+    if (!shouldPrint || references === undefined) return;
     setShouldPrint(false);
     printFn();
-  }, [shouldPrint, contractBasis, copyCount, printFn]);
+  }, [shouldPrint, references, contractBasis, copyCount, printFn]);
 
   const handlePrint = useCallback(async () => {
     const n = askPrintCopyCount();

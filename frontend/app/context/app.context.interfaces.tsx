@@ -127,6 +127,10 @@ export interface Maindata {
     updateDataForEnterpriseJournal: boolean,
     interval: Interval,
     showIntervalWindow: boolean,
+    /** Журнал документов: true — все документы, false — только интервал */
+    showAllDocuments: boolean,
+    /** Окно интервала открыто из журнала документов: при сохранении снять «Все» */
+    applyIntervalOnSave: boolean,
     activeTab?: 'CASH' | 'BANK' | 'USD' | 'PLASTIK',
     /** ID последнего документа с действием (открытие/сохранение/редактирование) — для подсветки в журнале */
     lastActedDocumentId?: number | null,

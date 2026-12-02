@@ -44,6 +44,33 @@ export const totals = (item: DocumentModel) => {
     return {t: total, c:count, cost: totalCost}
 }
 
+export const buildJournalDocumentsUrl = (
+    contentName: string,
+    showAllDocuments: boolean,
+    dateStartForUrl: number,
+    dateEndForUrl: number,
+    enterpriseId?: number | null,
+) => {
+    if (showAllDocuments) {
+        if (!contentName || contentName === 'ALL_DOCUMENTS') {
+            return `${process.env.NEXT_PUBLIC_DOMAIN}/api/documents/all/`;
+        }
+        return `${process.env.NEXT_PUBLIC_DOMAIN}/api/documents/byType/${contentName}`;
+    }
+
+    if (contentName === 'ALL_DOCUMENTS') {
+        const params = new URLSearchParams();
+        params.append('dateStart', dateStartForUrl.toString());
+        params.append('dateEnd', dateEndForUrl.toString());
+        if (enterpriseId !== undefined && enterpriseId !== null) {
+            params.append('enterpriseId', enterpriseId.toString());
+        }
+        return `${process.env.NEXT_PUBLIC_DOMAIN}/api/documents/byDate?${params}`;
+    }
+
+    return buildUrl(contentName, dateStartForUrl, dateEndForUrl, enterpriseId);
+};
+
 export const buildUrl = (contentName: string, dateStartForUrl: number, dateEndForUrl: number, enterpriseId?: number | null) => {
     const params = new URLSearchParams();
     

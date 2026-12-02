@@ -13,7 +13,24 @@
 .ico{
     width: 25px;
     height: 25px;
-    margin-left: 20px;
+    margin-left: 8px;
+}
+
+.allDocsToggle{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 12px;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    color: var(--text);
+}
+
+.allDocsToggle input{
+    margin: 0;
+    cursor: pointer;
 }
 
 .ico:hover{
@@ -171,6 +188,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
+    margin-left: auto;
 }
 
 .printBtn{
@@ -254,6 +272,10 @@
     line-height: 1.35;
     color: var(--text-muted);
     word-break: break-word;
+}
+
+.floatingInfo .allDocsToggle{
+    margin-left: 0;
 }
 
 .floatingInterval {

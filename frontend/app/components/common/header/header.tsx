@@ -50,6 +50,8 @@ export default function Header({
     
     const {mainData, setMainData} = useAppContext()
     const {dateStart, dateEnd} = mainData.journal.interval
+    const isDocumentJournal = windowFor === 'document'
+    const showAllDocuments = mainData.journal.showAllDocuments !== false
     const {user} = mainData.users
     const {showReferenceWindow, isNewReference, selectedEnterpriseId } = mainData.reference 
     const {contentType, contentTitle, contentName, showDocumentWindow, isNewDocument } = mainData.document
@@ -200,8 +202,27 @@ export default function Header({
     }, [showAddBtn, isWindowOpen, handleAddNewElement])
 
     const handleDateClick = () => {
-        setMainData && setMainData('showIntervalWindow', true)
+        if (!setMainData) return
+        if (isDocumentJournal) {
+            setMainData('applyIntervalOnSave', true)
+        }
+        setMainData('showIntervalWindow', true)
     }
+
+    const handleShowAllChange = (checked: boolean) => {
+        setMainData && setMainData('showAllDocuments', checked)
+    }
+
+    const allDocsToggle = isDocumentJournal ? (
+        <label className={styles.allDocsToggle}>
+            <input
+                type="checkbox"
+                checked={showAllDocuments}
+                onChange={(e) => handleShowAllChange(e.target.checked)}
+            />
+            {t("Все")}
+        </label>
+    ) : null
 
     const sentinelRef = useRef<HTMLDivElement>(null)
     const [isHeaderHidden, setIsHeaderHidden] = useState(false)
@@ -332,9 +353,8 @@ export default function Header({
 
             {(showAddBtn || showDateBtn || showEnterpriseSelector) && !isWindowOpen && !showReportMeta &&(
                 <div className={styles.box}>
-                    {showDateBtn && (
+                    {showDateBtn && !(isDocumentJournal && showAllDocuments) && (
                         <div>{getDateRangeText(dateStart, dateEnd)}</div>
-
                     )}
                     {showDocumentWindow && <div></div>}
                     {showEnterpriseSelector && enterprises && Array.isArray(enterprises) && (
@@ -380,6 +400,7 @@ export default function Header({
                                 {t("🖨 Реестр")}
                             </button>
                         )}
+                        {allDocsToggle}
                         {showDateBtn && (
                             <DateIco className={styles.ico} onClick={handleDateClick} />
                         )}
@@ -409,13 +430,16 @@ export default function Header({
                         <span className={styles.floatingSubtitle}>
                             {getSecondText(contentType)}
                         </span>
+                        {allDocsToggle}
                         {showDateBtn && (
                             <button
                                 type="button"
                                 className={styles.floatingInterval}
                                 onClick={handleDateClick}
                             >
-                                {getDateRangeText(dateStart, dateEnd)}
+                                {isDocumentJournal && showAllDocuments
+                                    ? t("Все")
+                                    : getDateRangeText(dateStart, dateEnd)}
                             </button>
                         )}
                         {hasJournalMeta && (
