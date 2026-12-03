@@ -26,35 +26,35 @@ const CheckBoxSection = memo<CheckBoxSectionProps>(({ checkboxStates, contentNam
   return (
     <div className={cn(styles.checkBoxs, isLeaveCash && styles.checkBoxsLeaveCash)}>
       {checkboxStates.hasWorkers && (
-        <CheckBoxInForm label={DOC_VALUES_LABELS.WORKER} id={'worker'} />
+        <CheckBoxInForm label={DOC_VALUES_LABELS.WORKER} id={'worker'} compact={isLeaveCash} />
       )}
 
       {checkboxStates.hasMediators && (
-        <CheckBoxInForm label={DOC_VALUES_LABELS.MEDIATOR} id={'mediator'} />
+        <CheckBoxInForm label={DOC_VALUES_LABELS.MEDIATOR} id={'mediator'} compact={isLeaveCash} />
       )}
 
       {checkboxStates.hasDeliverers && (
-        <CheckBoxInForm label={DOC_VALUES_LABELS.DELIVERER} id={'deliverer'} />
+        <CheckBoxInForm label={DOC_VALUES_LABELS.DELIVERER} id={'deliverer'} compact={isLeaveCash} />
       )}
 
       {checkboxStates.hasPartners && (
-        <CheckBoxInForm label={DOC_VALUES_LABELS.PARTNER} id={'partner'} />
+        <CheckBoxInForm label={DOC_VALUES_LABELS.PARTNER} id={'partner'} compact={isLeaveCash} />
       )}
 
       {checkboxStates.hasClients && (
-        <CheckBoxInForm label={DOC_VALUES_LABELS.CLIENT} id={'client'} />
+        <CheckBoxInForm label={DOC_VALUES_LABELS.CLIENT} id={'client'} compact={isLeaveCash} />
       )}
 
       {checkboxStates.hasFounders && (
-        <CheckBoxInForm label={DOC_VALUES_LABELS.FOUNDER} id={'founder'} />
+        <CheckBoxInForm label={DOC_VALUES_LABELS.FOUNDER} id={'founder'} compact={isLeaveCash} />
       )}
 
       {checkboxStates.hasPayroll && (
-        <CheckBoxInForm label={DOC_VALUES_LABELS.PAYROLL} id={'payroll'} />
+        <CheckBoxInForm label={DOC_VALUES_LABELS.PAYROLL} id={'payroll'} compact={isLeaveCash} />
       )}
 
       {checkboxStates.hasDepartments && (
-        <CheckBoxInForm label={DOC_VALUES_LABELS.DEPARTMENT} id={'department'} />
+        <CheckBoxInForm label={DOC_VALUES_LABELS.DEPARTMENT} id={'department'} compact={isLeaveCash} />
       )}
     </div>
   );

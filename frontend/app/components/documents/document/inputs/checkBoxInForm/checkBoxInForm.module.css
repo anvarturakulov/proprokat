@@ -28,3 +28,21 @@
     display: flex;
     /* margin: 15px 0px 0px; */
 }
+
+.boxCompact {
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    width: auto;
+    flex: 0 0 auto;
+}
+
+.boxCompact .input {
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+.boxCompact .label {
+    margin: 0;
+    white-space: nowrap;
+}

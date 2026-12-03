@@ -8,6 +8,7 @@ interface CheckboxInputProps {
   id: string;
   label: string;
   checked: boolean;
+  compact?: boolean;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   [key: string]: any; // Для остальных пропсов
 }
@@ -17,11 +18,12 @@ const CheckboxInput = memo<CheckboxInputProps>(({
   id,
   label,
   checked,
+  compact,
   onChange,
   ...props
 }) => { useLang();
   return (
-    <div className={styles.box}>
+    <div className={cn(styles.box, compact && styles.boxCompact)}>
       <input
         className={cn(className, styles.input)}
         onChange={onChange}

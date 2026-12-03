@@ -137,13 +137,25 @@ export default function ReceiveToolsPickerModal({
     onClose();
   };
 
-  if (!open) return null;
-
   const hasSelection = rows.some((row) => (Number(row.returnQty) || 0) > 0);
+
+  const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Enter') return;
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+    const tag = target.tagName;
+    if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (loading || !hasSelection) return;
+    handleApply();
+  };
+
+  if (!open) return null;
 
   return (
     <div className={styles.overlay}>
-      <div className={styles.dialog}>
+      <div className={styles.dialog} onKeyDown={handleDialogKeyDown}>
         <h3 className={styles.title}>{t("Мижоздаги ускуналарни танлаб олиш")}</h3>
         <p className={styles.subtitle}>
           {t("Мижозга топширилган сана бўйича партиялар. Олиш миқдорини киритинг.")}

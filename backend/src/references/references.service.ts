@@ -1327,6 +1327,19 @@ export class ReferencesService implements OnModuleInit {
       reference.enterpriseId = enterpriseId ?? null;
     }
 
+    const nextTypePartners = (
+      effectiveRefValues as { typePartners?: TypePartners } | null | undefined
+    )?.typePartners;
+    if (
+      referenceType === TypeReference.PARTNERS &&
+      nextTypePartners === TypePartners.DEPARTMENTS &&
+      userRole === UserRoles.GLAVBUX &&
+      reference.enterpriseId == null &&
+      typeof userEnterpriseId === "number"
+    ) {
+      reference.enterpriseId = userEnterpriseId;
+    }
+
     if (referenceType === TypeReference.TMZ) {
       const article = this.normalizeArticle(dto.article);
       if (!article || article.length > 15) {

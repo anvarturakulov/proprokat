@@ -68,6 +68,11 @@
     color: #fff;
 }
 
+.plusButton:focus-visible {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+}
+
 .plusButton:active {
     background-color: #145ca8;
     border-color: #145ca8;

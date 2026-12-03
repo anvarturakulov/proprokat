@@ -4,4 +4,5 @@ export type CheckboxIdTypes = 'partner' | 'client' | 'worker' | 'mediator' | 'de
 export interface checkBoxInFormProps extends DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement> {
     id: CheckboxIdTypes,
     label: string,
+    compact?: boolean,
 }

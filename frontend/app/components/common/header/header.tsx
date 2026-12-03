@@ -16,7 +16,7 @@ import {
 import { UserRoles } from '@/app/interfaces/user.interface'
 import useSWR from 'swr';
 import { getEnterprises } from '@/app/service/enterprises/getEnterprises';
-import { useMemo, useCallback, useEffect, useRef, useState } from 'react';
+import { useMemo, useCallback, useEffect } from 'react';
 import { getTypeReference } from '@/app/service/references/getTypeReference';
 import { TypeReference } from '@/app/interfaces/reference.interface';
 import { getSingleEnterpriseMode } from '@/app/service/settings/getSingleEnterpriseMode';
@@ -228,35 +228,8 @@ export default function Header({
         </label>
     ) : null
 
-    const sentinelRef = useRef<HTMLDivElement>(null)
-    const [isHeaderHidden, setIsHeaderHidden] = useState(false)
-
-    useEffect(() => {
-        if (windowFor !== 'document' || isWindowOpen) {
-            setIsHeaderHidden(false)
-            return
-        }
-
-        const sentinel = sentinelRef.current
-        if (!sentinel) return
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                setIsHeaderHidden(!entry.isIntersecting)
-            },
-            { threshold: 0 },
-        )
-
-        observer.observe(sentinel)
-        return () => observer.disconnect()
-    }, [windowFor, isWindowOpen])
-
-    const showFloatingPanel =
-        windowFor === 'document' && !isWindowOpen && isHeaderHidden
-
     return (
         <>
-            <div ref={sentinelRef} className={styles.scrollSentinel} aria-hidden />
             <div className={styles.headerBox}>
                 <div className={styles.headerTitleBox}>
                     <div className={styles.headerTitleRow}>
@@ -434,64 +407,6 @@ export default function Header({
                     >
                         {journalMetaText}
                     </button>
-                </div>
-            )}
-
-            {showFloatingPanel && (
-                <div className={styles.floatingPanel}>
-                    <div className={styles.floatingInfo}>
-                        <span className={styles.floatingTitle}>{t(contentTitle || '')}</span>
-                        <span className={styles.floatingSubtitle}>
-                            {getSecondText(contentType)}
-                        </span>
-                        {allDocsToggle}
-                        {showDateBtn && (
-                            <button
-                                type="button"
-                                className={styles.floatingInterval}
-                                onClick={handleDateClick}
-                            >
-                                {isDocumentJournal && showAllDocuments
-                                    ? t("Все")
-                                    : getDateRangeText(dateStart, dateEnd)}
-                            </button>
-                        )}
-                        {hasJournalMeta && (
-                            <button
-                                type="button"
-                                className={cn(styles.floatingJournalMeta, styles.journalMetaButton, {
-                                    [styles.journalMetaButtonLoading]: isJournalMetaLoading,
-                                })}
-                                onClick={onJournalMetaClick}
-                                disabled={isJournalMetaLoading}
-                            >
-                                {journalMetaText}
-                            </button>
-                        )}
-                        {readyRentalHint && (
-                            <button
-                                type="button"
-                                className={styles.readyOrdersHint}
-                                onClick={() => setMainData && setMainData('showReadyRentalOrdersModal', true)}
-                                title={t("Ёпиш мумкин бўлган буюртмалар")}
-                            >
-                                <span className={styles.readyOrdersCount}>
-                                    {readyRentalPayload?.orders?.length || 0}
-                                </span>
-                                <span>{readyRentalHint}</span>
-                            </button>
-                        )}
-                    </div>
-                    {showAddBtn && (
-                        <button
-                            type="button"
-                            className={styles.addButton}
-                            onClick={handleAddNewElement}
-                            title={`Insert — ${getButtonText(contentType)}`}
-                        >
-                            <span>+</span> {getButtonText(contentType)}
-                        </button>
-                    )}
                 </div>
             )}
         </>

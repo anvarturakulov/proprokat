@@ -33,9 +33,13 @@
 }
 
 .checkBoxsLeaveCash {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    white-space: nowrap;
+    justify-content: flex-start;
+    column-gap: 18px;
+    row-gap: 4px;
+    white-space: normal;
 }
 
 .partnersBox, .analiticBox{

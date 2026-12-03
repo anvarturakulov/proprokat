@@ -288,13 +288,13 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
             );
     }, [partnersData]);
 
-    // Фильтруем typePartnersList: DEPARTMENTS виден только для ADMINGLOBAL
+    // DEPARTMENTS виден ADMINGLOBAL и GLAVBUX
     const filteredTypePartnersList = useMemo(() => {
-        if (isAdmin) {
+        if (isAdmin || user?.role === UserRoles.GLAVBUX) {
             return typePartnersList;
         }
         return typePartnersList.filter(item => item.name !== TypePartners.DEPARTMENTS);
-    }, [isAdmin]);
+    }, [isAdmin, user?.role]);
 
     const changeElements = (e: React.FormEvent<HTMLInputElement | HTMLSelectElement>) => {
         let target = e.currentTarget

@@ -5,7 +5,8 @@ import CheckboxInput from './components/CheckboxInput';
 export const CheckBoxInForm = ({ 
   className, 
   id, 
-  label, 
+  label,
+  compact,
   ...props 
 }: checkBoxInFormProps): JSX.Element => {
   // Используем кастомный хук для данных
@@ -16,6 +17,7 @@ export const CheckBoxInForm = ({
       className={className}
       id={id}
       label={label}
+      compact={compact}
       checked={currentValue}
       onChange={handleChange}
       {...props}

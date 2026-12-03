@@ -373,6 +373,16 @@ export const SelectReferenceInForm = ({
     [disabled, typeReference]
   );
 
+  const plusButtonTabIndex = useMemo(
+    () =>
+      contentName === DocumentType.TransferToolsToClient &&
+      type === 'receiver' &&
+      typeReference === TypeReference.PARTNERS
+        ? 0
+        : -1,
+    [contentName, type, typeReference]
+  );
+
   const canQuickEdit = useMemo(() => {
     if (!canQuickAdd) return false;
     const id = selectedItem?.id ?? currentItemId;
@@ -646,7 +656,7 @@ export const SelectReferenceInForm = ({
               onClick={handleOpenInlineCreate}
               onMouseDown={(e) => e.preventDefault()}
               title={t("Янги элемент кушиш")}
-              tabIndex={-1}
+              tabIndex={plusButtonTabIndex}
             >
               +
             </button>

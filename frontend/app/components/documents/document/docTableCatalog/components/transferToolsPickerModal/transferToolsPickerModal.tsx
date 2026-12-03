@@ -295,14 +295,6 @@ export default function TransferToolsPickerModal({
     }));
   };
 
-  const handleSearchKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key !== 'Enter') return;
-    event.preventDefault();
-    if (filteredRows.length === 1) {
-      bumpQty(filteredRows[0].analiticId, 1);
-    }
-  };
-
   const handleFillAll = () => {
     cartDirtyRef.current = true;
     setQtyDrafts({});
@@ -381,11 +373,26 @@ export default function TransferToolsPickerModal({
     return getTransferIssueQty(allDocItems, row.analiticId) > 0;
   });
 
-  const handleCartKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Enter') return;
-    event.preventDefault();
-    if (loading || applying || !canApply) return;
-    void handleApply();
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('button')) return;
+
+    if (!loading && !applying && canApply) {
+      event.preventDefault();
+      void handleApply();
+      return;
+    }
+
+    if (
+      target === searchRef.current &&
+      filteredRows.length === 1 &&
+      !loading &&
+      !applying
+    ) {
+      event.preventDefault();
+      bumpQty(filteredRows[0].analiticId, 1);
+    }
   };
 
   const catalogEmpty = !loading && !loadError && sortedRows.length === 0;
@@ -393,7 +400,7 @@ export default function TransferToolsPickerModal({
 
   return (
     <div className={styles.overlay}>
-      <div className={styles.dialog}>
+      <div className={styles.dialog} onKeyDown={handleDialogKeyDown}>
         <header className={styles.header}>
           <h3 className={styles.title}>{t("Складдаги ускуналарни танлаб олиш")}</h3>
           <p className={styles.subtitle}>
@@ -411,7 +418,6 @@ export default function TransferToolsPickerModal({
                 placeholder={t("Қидириш…")}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                onKeyDown={handleSearchKeyDown}
                 aria-label={t("Қидириш…")}
                 disabled={loading}
               />
@@ -497,7 +503,7 @@ export default function TransferToolsPickerModal({
 
           <aside className={styles.cart}>
             <div className={styles.cartHead}>{t("Саватча")}</div>
-            <div className={styles.cartBody} onKeyDown={handleCartKeyDown}>
+            <div className={styles.cartBody}>
               {cartRows.length === 0 && (
                 <div className={styles.cartEmpty}>{t("Саватча буш")}</div>
               )}
