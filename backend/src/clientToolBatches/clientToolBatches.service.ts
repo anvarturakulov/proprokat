@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/sequelize";
-import { Op, Transaction } from "sequelize";
+import { col, fn, Op, Transaction } from "sequelize";
 import { Document } from "src/documents/document.model";
 import { Schet } from "src/interfaces/report.interface";
 import { StocksService } from "src/stocks/stocks.service";
@@ -225,6 +225,49 @@ export class ClientToolBatchesService {
       where: { receiveDocId },
       transaction,
     });
+  }
+
+  /**
+   * Накладные передачи, по которым есть партии и суммарный openQty уже нулевой.
+   * Документы без партий (не проведены или только продажа) сюда не попадают.
+   */
+  async findFullyReturnedTransferDocIds(
+    transferDocIds: Array<number | string>,
+  ): Promise<Set<number>> {
+    const closed = new Set<number>();
+    const ids = transferDocIds
+      .map((id) => Number(id))
+      .filter((id) => Number.isFinite(id) && id > 0);
+    if (!ids.length) return closed;
+
+    const chunkSize = 1000;
+    for (let offset = 0; offset < ids.length; offset += chunkSize) {
+      const chunk = ids.slice(offset, offset + chunkSize);
+      const rows = (await this.batchModel.findAll({
+        attributes: [
+          "transferDocId",
+          [fn("SUM", col("openQty")), "openQtySum"],
+          [fn("COUNT", col("id")), "batchCount"],
+        ],
+        where: { transferDocId: { [Op.in]: chunk } },
+        group: ["transferDocId"],
+        raw: true,
+      })) as unknown as Array<{
+        transferDocId: number | string;
+        openQtySum: number | string | null;
+        batchCount: number | string | null;
+      }>;
+
+      for (const row of rows) {
+        const count = Number(row.batchCount) || 0;
+        const openQty = Number(row.openQtySum) || 0;
+        if (count > 0 && Math.abs(openQty) < 0.0001) {
+          closed.add(Number(row.transferDocId));
+        }
+      }
+    }
+
+    return closed;
   }
 
   async findOpenBatchesForClient(

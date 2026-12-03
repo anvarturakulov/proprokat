@@ -854,9 +854,10 @@ export class DocumentsService {
       enterpriseId,
     );
     // Трансформируем документы: для получателя показываем documentTypeForReceiver
-    return documents.map((doc) =>
+    const mapped = documents.map((doc) =>
       this.transformDocumentForViewer(doc, enterpriseId, journalTotals),
     );
+    return this.withToolsFullyReturned(documentType, mapped);
   }
 
   async getAllDocumentsByTypeForDate(
@@ -903,9 +904,35 @@ export class DocumentsService {
 
     // Трансформируем документы: для получателя показываем documentTypeForReceiver
     // И вычисляем сумму для документов с табличной частью
-    return documents.map((doc) =>
+    const mapped = documents.map((doc) =>
       this.transformDocumentForViewer(doc, enterpriseId),
     );
+    return this.withToolsFullyReturned(documentType, mapped);
+  }
+
+  /** Для журнала передачи: все арендные партии закрыты. Остальные типы не трогаем. */
+  private async withToolsFullyReturned<T extends { id?: number | string }>(
+    documentType: string,
+    documents: T[],
+  ): Promise<Array<T & { toolsFullyReturned?: boolean }>> {
+    if (
+      documentType !== DocumentType.TransferToolsToClient ||
+      documents.length === 0
+    ) {
+      return documents;
+    }
+
+    const closed =
+      await this.clientToolBatchesService.findFullyReturnedTransferDocIds(
+        documents
+          .map((doc) => doc.id)
+          .filter((id): id is number | string => id != null),
+      );
+
+    return documents.map((doc) => ({
+      ...doc,
+      toolsFullyReturned: closed.has(Number(doc.id)),
+    }));
   }
 
   async getAllDocsByDate(

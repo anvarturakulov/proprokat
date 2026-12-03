@@ -383,7 +383,12 @@ export const TableRow = memo<TableRowProps>(({
     return (
         <>
             <tr 
-                className={cn(className, { [styles.lastActed]: isLastActed })}
+                className={cn(className, {
+                    [styles.lastActed]: isLastActed,
+                    [styles.toolsFullyReturned]:
+                        contentName === DocumentType.TransferToolsToClient &&
+                        item.toolsFullyReturned === true,
+                })}
                 onDoubleClick={() => {getDocument(item.id, setMainData, token, mainData, contentName)}}
                 onTouchStart={handleTouchStart}
             >

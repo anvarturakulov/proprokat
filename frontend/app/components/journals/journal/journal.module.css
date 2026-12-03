@@ -26,6 +26,18 @@
     
 }
 
+.table tr.toolsFullyReturned td:not(.rowDate) {
+    background-color: #e4efe6;
+}
+
+.table tr.toolsFullyReturned.lastActed td:not(.rowDate) {
+    background-color: #fff8e1;
+}
+
+.table tr.toolsFullyReturned.lastActed:hover td:not(.rowDate) {
+    background-color: #fff3cd;
+}
+
 .table tr {
     margin: 5px 0;
     border: var(--border-width-divider) solid var(--border-color-table);
