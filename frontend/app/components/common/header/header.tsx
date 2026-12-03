@@ -386,17 +386,17 @@ export default function Header({
                             </select>
                         </div>
                     )}
+                    {isDocumentJournal && !showDocumentWindow && onJournalSearchChange && (
+                        <input
+                            type="search"
+                            className={styles.journalSearch}
+                            value={journalSearch}
+                            onChange={(e) => onJournalSearchChange(e.target.value)}
+                            placeholder={t("Қидирув: мижоз, телефон")}
+                            aria-label={t("Қидирув: мижоз, телефон")}
+                        />
+                    )}
                     <div className={styles.rightActions}>
-                        {isDocumentJournal && !showDocumentWindow && onJournalSearchChange && (
-                            <input
-                                type="search"
-                                className={styles.journalSearch}
-                                value={journalSearch}
-                                onChange={(e) => onJournalSearchChange(e.target.value)}
-                                placeholder={t("Қидирув: мижоз, телефон")}
-                                aria-label={t("Қидирув: мижоз, телефон")}
-                            />
-                        )}
                         {onFilterClick && (
                             <button
                                 type="button"
