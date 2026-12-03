@@ -30,20 +30,30 @@ const isAllowedConcreteWorkCash = (
   cashId: number,
   access?: ValidateBodyAccess,
 ): boolean => {
-  const ref = (access?.references || []).find((item) => Number(item.id) === cashId);
-  const isCash =
-    ref?.typeReference === TypeReference.STORAGES &&
-    !ref.isFolder &&
-    ref.refValues?.typeSection === TypeSECTION.CASH &&
-    ref.refValues?.isForeign !== true;
-  if (!isCash) return false;
-  if (access?.role === UserRoles.ADMINGLOBAL || access?.role === UserRoles.KASSIRGLOBAL) {
-    if (access.enterpriseId == null || access.enterpriseId === undefined) return true;
-    return ref?.enterpriseId == access.enterpriseId;
-  }
+  const fullAccess =
+    access?.role === UserRoles.ADMINGLOBAL || access?.role === UserRoles.KASSIRGLOBAL;
   const allowed = access?.allowedStorageIds;
-  if (!Array.isArray(allowed) || allowed.length === 0) return false;
-  return allowed.some((id) => Number(id) === cashId);
+  const inAllowed =
+    Array.isArray(allowed) &&
+    allowed.some((id) => Number(id) === cashId);
+  const ref = (access?.references || []).find((item) => Number(item.id) === cashId);
+
+  if (ref) {
+    const isCash =
+      ref.typeReference === TypeReference.STORAGES &&
+      !ref.isFolder &&
+      ref.refValues?.typeSection === TypeSECTION.CASH &&
+      ref.refValues?.isForeign !== true;
+    if (!isCash) return false;
+    if (fullAccess) {
+      if (access?.enterpriseId == null || access?.enterpriseId === undefined) return true;
+      return ref.enterpriseId == access.enterpriseId;
+    }
+    return inAllowed;
+  }
+
+  if (fullAccess) return true;
+  return inAllowed;
 };
 
 export const getValidateBodyError = (

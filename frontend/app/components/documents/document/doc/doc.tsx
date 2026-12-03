@@ -285,7 +285,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
             role: user?.role,
             enterpriseId: user?.enterpriseId,
             allowedStorageIds: user?.allowedStorageIds,
-            references: mainData.reference.allReferences,
+            references: allReferences,
         });
         if (validationError) {
             showMessage(validationError, 'error', setMainData);
