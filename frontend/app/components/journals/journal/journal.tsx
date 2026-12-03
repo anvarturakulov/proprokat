@@ -9,7 +9,7 @@ import styles from './journal.module.css';
 import { JournalProps } from './journal.props';
 import Header from '../../common/header/header';
 import { getDataForSwr } from '@/app/service/common/getDataForSwr';
-import { deleteItemDocument, getDocument, setProvodkaToDoc } from './helpers/journal.functions';
+import { deleteItemDocument, documentMatchesJournalSearch, getDocument, setProvodkaToDoc } from './helpers/journal.functions';
 import { DocumentModel, DocumentType } from '@/app/interfaces/document.interface';
 import { dateNumberToString } from '@/app/service/common/converterForDates';
 import { getTodayRange } from '@/app/service/common/dateRanges';
@@ -103,6 +103,7 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
         createDefaultJournalFilterRules(),
     );
     const [filterModalOpen, setFilterModalOpen] = useState(false);
+    const [journalSearch, setJournalSearch] = useState('');
     const [tablePage, setTablePage] = useState(1);
     const [journalMetaRequested, setJournalMetaRequested] = useState(false);
     const filterKey = useMemo(() => JSON.stringify(filterRules), [filterRules]);
@@ -200,6 +201,7 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
         setJournalMetaRequested(false);
         setFilterRules(createDefaultJournalFilterRules());
         setFilterModalOpen(false);
+        setJournalSearch('');
     }, [contentName]);
 
     const allDocumentsOrgOptions = useMemo(() => {
@@ -254,16 +256,18 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
         activeTab,
     );
 
-    const filteredDocuments = useMemo(
-        () =>
-            applyJournalAdvancedFilter(baseFilteredDocuments, filterRules, {
-                references,
-                enterprises,
-                mainData,
-                ordersById,
-            }),
-        [baseFilteredDocuments, filterRules, references, enterprises, mainData, ordersById],
-    );
+    const filteredDocuments = useMemo(() => {
+        const advanced = applyJournalAdvancedFilter(baseFilteredDocuments, filterRules, {
+            references,
+            enterprises,
+            mainData,
+            ordersById,
+        });
+        const query = journalSearch.trim();
+        if (!query || !advanced) return advanced;
+        const refs = Array.isArray(references) ? (references as ReferenceModel[]) : undefined;
+        return advanced.filter((item) => documentMatchesJournalSearch(item, refs, query));
+    }, [baseFilteredDocuments, filterRules, references, enterprises, mainData, ordersById, journalSearch]);
 
     const filteredDocumentsLength = filteredDocuments?.length ?? 0;
     const journalTotalPages = Math.max(
@@ -277,7 +281,7 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
     useEffect(() => {
         if (navigateToDocRef.current) return;
         setTablePage(1);
-    }, [contentName, url, activeTab, filterKey, checkboxKey]);
+    }, [contentName, url, activeTab, filterKey, checkboxKey, journalSearch]);
 
     useEffect(() => {
         if (tablePage > journalTotalPages) {
@@ -334,6 +338,8 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
                             : () => setFilterModalOpen(true)
                     }
                     activeFilterCount={activeFilterCount}
+                    journalSearch={journalSearch}
+                    onJournalSearchChange={setJournalSearch}
                     hasJournalMeta={!!journalMetaUrl}
                     journalMeta={journalMetaRequested ? journalMeta ?? null : undefined}
                     isJournalMetaLoading={journalMetaRequested && isJournalMetaLoading}
@@ -420,7 +426,6 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
                                     <tr key='-1' className={styles.headerRow}>
                                         <th key='1' className={styles.rowId}>{t("Раками")}</th>
                                         <th key='2' className={styles.rowDate}>{t("Сана")}</th>
-                                        <th key='3' className={styles.longRow}>{t("Корхона")}</th>
                                         {contentName === 'ALL_DOCUMENTS' && (
                                             <th key='4' className={styles.longRow}>{t("Хужжат тури")}</th>
                                         )}
@@ -443,6 +448,7 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
                                         {showOrderColumn && (
                                             <th key='8.5' className={styles.longRow}>{t("Заказ")}</th>
                                         )}
+                                        <th key='8.7' className={styles.longRow}>{t("Телефон")}</th>
                                         <th key='9' className={styles.longRow}>{t("Изох")}</th>
                                         <th key='10' className={styles.longRow}>{t("Фойдаланувчи")}</th>
                                         <th key='11' className={styles.rowAction}>{t("Учир.")}</th>

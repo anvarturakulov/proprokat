@@ -239,5 +239,33 @@ export const syncTransferPickerSelectionsIntoDocument = async (
       .filter((_, index) => !dropExtras.has(index));
   }
 
+  const incomeOrder = selections
+    .filter((row) => (Number(row.transferQty) || 0) > 0)
+    .map((row) => row.analiticId);
+  const incomeByAnalitic = new Map<number, DocTableItem>();
+  const nonIncome: DocTableItem[] = [];
+  for (const item of docTableItems) {
+    if (isIssueLine(item) && item.analiticId) {
+      if (!incomeByAnalitic.has(item.analiticId)) {
+        incomeByAnalitic.set(item.analiticId, item);
+      }
+      continue;
+    }
+    nonIncome.push(item);
+  }
+  const orderedIncome: DocTableItem[] = [];
+  const placed = new Set<number>();
+  for (const id of incomeOrder) {
+    const item = incomeByAnalitic.get(id);
+    if (!item || placed.has(id)) continue;
+    orderedIncome.push(item);
+    placed.add(id);
+  }
+  for (const [id, item] of incomeByAnalitic) {
+    if (placed.has(id)) continue;
+    orderedIncome.push(item);
+  }
+  docTableItems = [...orderedIncome, ...nonIncome];
+
   return { docTableItems, addedCount };
 };

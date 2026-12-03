@@ -820,6 +820,44 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
             {
                 typeReference == TypeReference.PARTNERS && 
                 <div className={styles.box}>
+                    <div className={styles.phoneRow}>
+                        <Input
+                            label={'Телефон 1'}
+                            value={body.refValues?.phone || ''}
+                            type="text"
+                            id='phone'
+                            placeholder='+998-__-___-__-__'
+                            className={styles.input}
+                            onChange={(e)=>changeElements(e)}
+                        />
+                        <Input
+                            label={'Контактное лицо 1'}
+                            value={body.refValues?.contactName1 || ''}
+                            type="text"
+                            id='contactName1'
+                            className={styles.input}
+                            onChange={(e)=>changeElements(e)}
+                        />
+                    </div>
+                    <div className={styles.phoneRow}>
+                        <Input
+                            label={'Телефон 2'}
+                            value={body.refValues?.phone2 || ''}
+                            type="text"
+                            id='phone2'
+                            placeholder='+998-__-___-__-__'
+                            className={styles.input}
+                            onChange={(e)=>changeElements(e)}
+                        />
+                        <Input
+                            label={'Контактное лицо 2'}
+                            value={body.refValues?.contactName2 || ''}
+                            type="text"
+                            id='contactName2'
+                            className={styles.input}
+                            onChange={(e)=>changeElements(e)}
+                        />
+                    </div>
                     {Select(filteredTypePartnersList, body, 'Хамкор тури', 'typePartners', changeElements)}
                     <div className={styles.personTypeRow}>
                         <CheckBoxForReference
@@ -964,44 +1002,6 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                         checked={body.refValues?.doNotIssueGoods}
                         id="doNotIssueGoods"
                     />
-                    <div className={styles.phoneRow}>
-                        <Input
-                            label={'Телефон 1'}
-                            value={body.refValues?.phone || ''}
-                            type="text"
-                            id='phone'
-                            placeholder='+998-__-___-__-__'
-                            className={styles.input}
-                            onChange={(e)=>changeElements(e)}
-                        />
-                        <Input
-                            label={'Контактное лицо 1'}
-                            value={body.refValues?.contactName1 || ''}
-                            type="text"
-                            id='contactName1'
-                            className={styles.input}
-                            onChange={(e)=>changeElements(e)}
-                        />
-                    </div>
-                    <div className={styles.phoneRow}>
-                        <Input
-                            label={'Телефон 2'}
-                            value={body.refValues?.phone2 || ''}
-                            type="text"
-                            id='phone2'
-                            placeholder='+998-__-___-__-__'
-                            className={styles.input}
-                            onChange={(e)=>changeElements(e)}
-                        />
-                        <Input
-                            label={'Контактное лицо 2'}
-                            value={body.refValues?.contactName2 || ''}
-                            type="text"
-                            id='contactName2'
-                            className={styles.input}
-                            onChange={(e)=>changeElements(e)}
-                        />
-                    </div>
                     <div className={styles.phoneRow}>
                         <Input
                             label={'Telegram ID'}

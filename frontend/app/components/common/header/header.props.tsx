@@ -10,6 +10,8 @@ export interface HeaderProps extends DetailedHTMLProps<HTMLAttributes<HTMLDivEle
   onRefresh?: () => void,
   onFilterClick?: () => void,
   activeFilterCount?: number,
+  journalSearch?: string,
+  onJournalSearchChange?: (value: string) => void,
   hasJournalMeta?: boolean,
   journalMeta?: JournalMeta | null,
   isJournalMetaLoading?: boolean,

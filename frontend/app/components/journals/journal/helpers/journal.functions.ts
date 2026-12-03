@@ -1,7 +1,7 @@
 import { t } from '@/app/i18n/t';
 import { Maindata } from '@/app/context/app.context.interfaces';
 import { DocSTATUS, DocumentModel, DocumentType } from '@/app/interfaces/document.interface';
-import { ReferenceModel, TypeSECTION } from '@/app/interfaces/reference.interface';
+import { ReferenceModel, TypeReference, TypeSECTION } from '@/app/interfaces/reference.interface';
 import { UserRoles } from '@/app/interfaces/user.interface';
 import { dateNumberToString } from '@/app/service/common/converterForDates';
 import { deleteComeProducts } from '@/app/service/documents/deleteComeProducts';
@@ -268,6 +268,115 @@ export const getPhoneReference = (references: any, id: number | undefined | null
   }
   return '-'
 }
+
+const findReferenceById = (
+  references: ReferenceModel[] | undefined,
+  id: number | undefined | null,
+): ReferenceModel | undefined => {
+  if (!Array.isArray(references) || id == null) return undefined;
+  return references.find((item) => item.id == id);
+};
+
+/** Партнёр документа: первая из ссылок получатель / отправитель / аналитика. */
+export const getDocumentPartnerReference = (
+  references: ReferenceModel[] | undefined,
+  document: DocumentModel,
+): ReferenceModel | undefined => {
+  const ids = [
+    document.docValues?.receiverId,
+    document.docValues?.senderId,
+    document.docValues?.analiticId,
+  ];
+  for (const id of ids) {
+    const ref = findReferenceById(references, id);
+    if (ref?.typeReference === TypeReference.PARTNERS) return ref;
+  }
+  return undefined;
+};
+
+export const getDocumentPartnerPhone = (
+  references: ReferenceModel[] | undefined,
+  document: DocumentModel,
+): string => (getDocumentPartnerReference(references, document)?.refValues?.phone || '').trim();
+
+const searchText = (value: string | undefined | null): string =>
+  (value || '').toLocaleLowerCase();
+
+const phoneDigits = (value: string | undefined | null): string =>
+  (value || '').replace(/\D/g, '');
+
+const referenceNameMatches = (
+  ref: ReferenceModel | undefined,
+  query: string,
+): boolean => searchText(ref?.name).includes(query);
+
+const referencePhonesMatch = (
+  ref: ReferenceModel | undefined,
+  queryDigits: string,
+): boolean => {
+  if (!queryDigits || !ref) return false;
+  return (
+    phoneDigits(ref.refValues?.phone).includes(queryDigits) ||
+    phoneDigits(ref.refValues?.phone2).includes(queryDigits)
+  );
+};
+
+/**
+ * Текстовый поиск журнала: имя и телефоны партнёра.
+ * Для расхода денег дополнительно имя получателя.
+ */
+export const documentMatchesJournalSearch = (
+  document: DocumentModel,
+  references: ReferenceModel[] | undefined,
+  rawQuery: string,
+): boolean => {
+  const query = rawQuery.trim().toLocaleLowerCase();
+  if (!query) return true;
+
+  const queryDigits = phoneDigits(query);
+  const partner = getDocumentPartnerReference(references, document);
+  if (referenceNameMatches(partner, query) || referencePhonesMatch(partner, queryDigits)) {
+    return true;
+  }
+
+  if (document.documentType !== DocumentType.LeaveCash) return false;
+
+  const values = document.docValues;
+  const paidToPerson =
+    values?.isPartner ||
+    values?.isClient ||
+    values?.isWorker ||
+    values?.isMediator ||
+    values?.isDeliverer;
+
+  if (paidToPerson) {
+    if (referenceNameMatches(findReferenceById(references, values?.analiticId), query)) {
+      return true;
+    }
+  } else if (values?.isFounder) {
+    if (referenceNameMatches(findReferenceById(references, values?.receiverId), query)) {
+      return true;
+    }
+  } else {
+    if (
+      referenceNameMatches(findReferenceById(references, values?.receiverId), query) ||
+      referenceNameMatches(findReferenceById(references, values?.analiticId), query)
+    ) {
+      return true;
+    }
+  }
+
+  const lines = document.docTableItems;
+  if (lines?.length) {
+    for (const line of lines) {
+      if (referenceNameMatches(findReferenceById(references, line.analiticId), query)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+};
 
 export const getAddressReference = (references: any, id: number | undefined | null): string => {
   if (references && references.length > 0) {

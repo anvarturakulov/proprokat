@@ -12,7 +12,7 @@ import styles from './printRegistry.module.css';
 import { secondsToDateString } from '../../../documents/document/doc/helpers/doc.functions';
 import { formatDisplayDate, formatDisplayTime } from '@/app/utils/formatDisplayDate';
 import {
-  getNameEnterprise,
+  getDocumentPartnerPhone,
   getNameReference,
   getUserName,
 } from '../helpers/journal.functions';
@@ -75,7 +75,6 @@ export const PrintRegistry = forwardRef<HTMLDivElement, PrintRegistryProps>(
       filteredDocuments,
       contentName,
       references,
-      enterprises,
       mainData,
       dateStart,
       dateEnd,
@@ -131,7 +130,6 @@ export const PrintRegistry = forwardRef<HTMLDivElement, PrintRegistryProps>(
               <tr>
                 <th>{t("Раками")}</th>
                 <th>{t("Сана")}</th>
-                <th>{t("Корхона")}</th>
                 {contentName === 'ALL_DOCUMENTS' && <th>{t("Хужжат тури")}</th>}
                 <th>{t("Сумма")}</th>
                 {showToolsRentalColumns && <th>{t("Ижара")}</th>}
@@ -145,6 +143,7 @@ export const PrintRegistry = forwardRef<HTMLDivElement, PrintRegistryProps>(
                   <th>{t("Аналитика")}</th>
                 )}
                 {showOrderColumn && <th>{t("Заказ")}</th>}
+                <th>{t("Телефон")}</th>
                 <th>{t("Изох")}</th>
                 <th>{t("Фойдаланувчи")}</th>
               </tr>
@@ -187,26 +186,6 @@ export const PrintRegistry = forwardRef<HTMLDivElement, PrintRegistryProps>(
                       </>
                     ) : (
                       secondsToDateString(item.date)
-                    )}
-                  </td>
-                  <td>
-                    {item.isInterEnterprise ? (
-                      <>
-                        {item.sourceEnterprise?.name ||
-                          getNameEnterprise(
-                            enterprises,
-                            item.sourceEnterpriseId,
-                          )}{' '}
-                        →
-                        {item.targetEnterprise?.name ||
-                          getNameEnterprise(
-                            enterprises,
-                            item.targetEnterpriseId,
-                          )}
-                      </>
-                    ) : (
-                      item.enterprise?.name ||
-                      getNameEnterprise(enterprises, item.enterpriseId)
                     )}
                   </td>
                   {contentName === 'ALL_DOCUMENTS' && (
@@ -279,6 +258,7 @@ export const PrintRegistry = forwardRef<HTMLDivElement, PrintRegistryProps>(
                       )}
                     </td>
                   )}
+                  <td>{getDocumentPartnerPhone(references, item)}</td>
                   <td>
                     {`${item.docValues?.comment ? `${item.docValues?.comment} - ` : ''}${
                       item.docValues?.count ? `${item.docValues?.count}` : ''

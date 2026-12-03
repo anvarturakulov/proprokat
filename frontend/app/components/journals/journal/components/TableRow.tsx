@@ -8,7 +8,7 @@ import { getDescriptionDocument } from '@/app/service/documents/getDescriptionDo
 import { secondsToDateString } from '../../../documents/document/doc/helpers/doc.functions';
 import { formatDisplayDate, formatDisplayTime } from '@/app/utils/formatDisplayDate';
 import { documentTotal, totals } from '../helpers/journal.utils';
-import { getNameReference, getNameEnterprise } from '../helpers/journal.functions';
+import { getNameReference, getDocumentPartnerPhone } from '../helpers/journal.functions';
 import { getUserName } from '../helpers/journal.functions';
 import IcoTrash from '../ico/trash.svg';
 import IcoSave from '../ico/save.svg';
@@ -66,7 +66,6 @@ interface TableRowProps {
 export const TableRow = memo<TableRowProps>(({
     item,
     references,
-    enterprises,
     mainData,
     token,
     setMainData,
@@ -404,13 +403,6 @@ export const TableRow = memo<TableRowProps>(({
                         <span className={styles.rowDateLine}>{formatDisplayTime(+item.date)}</span>
                     </>
                 ) : secondsToDateString(item.date)}</td>
-                <td className={cn(styles.longRow)}>
-                    {item.isInterEnterprise ? (
-                        `${item.sourceEnterprise?.name || getNameEnterprise(enterprises, item.sourceEnterpriseId)} → ${item.targetEnterprise?.name || getNameEnterprise(enterprises, item.targetEnterpriseId)}`
-                    ) : (
-                        item.enterprise?.name || getNameEnterprise(enterprises, item.enterpriseId)
-                    )}
-                </td>
                 {contentName === 'ALL_DOCUMENTS' && (
                     <td className={cn(styles.longRow)}>
                         {item.isInterEnterprise ? (
@@ -466,6 +458,7 @@ export const TableRow = memo<TableRowProps>(({
                         )}
                     </td>
                 )}
+                <td>{getDocumentPartnerPhone(references, item)}</td>
                 <td>{
                     item.documentType === DocumentType.OrderToolsToClient &&
                     Number(item.docValues?.fulfilledByTransferDocId) > 0

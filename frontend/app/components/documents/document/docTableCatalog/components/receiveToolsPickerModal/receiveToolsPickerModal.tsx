@@ -9,6 +9,7 @@ import { numberValue } from '@/app/service/common/converters';
 import { fetchReceiveToolsPreview } from '@/app/service/documents/fetchReceiveToolsPreview';
 import {
   buildPickerRowsFromPreview,
+  compareReceiveToolsPreviewRows,
   mergePickerSelectionsIntoDocument,
   PickerSelectionRow,
 } from '@/app/service/documents/applyReceiveToolsPicker';
@@ -86,19 +87,10 @@ export default function ReceiveToolsPickerModal({
     }
   }, [open, loadPreview]);
 
-  const sortedRows = useMemo(() => {
-    return [...rows].sort((a, b) => {
-      const dateDiff = (Number(b.settlementDate) || 0) - (Number(a.settlementDate) || 0);
-      if (dateDiff !== 0) return dateDiff;
-
-      const docDiff = (Number(b.sourceTransferDocId) || 0) - (Number(a.sourceTransferDocId) || 0);
-      if (docDiff !== 0) return docDiff;
-
-      const nameA = referenceMap.get(a.analiticId) || `ID ${a.analiticId}`;
-      const nameB = referenceMap.get(b.analiticId) || `ID ${b.analiticId}`;
-      return nameA.localeCompare(nameB, 'uz');
-    });
-  }, [rows, referenceMap]);
+  const sortedRows = useMemo(
+    () => [...rows].sort(compareReceiveToolsPreviewRows),
+    [rows],
+  );
 
   const handleReturnQtyChange = (key: string, value: string) => {
     const parsed = value === '' ? 0 : Number(value);
@@ -121,7 +113,11 @@ export default function ReceiveToolsPickerModal({
       Number(currentDocument?.date) ||
       0;
 
-    const result = mergePickerSelectionsIntoDocument(currentDocument, rows, returnDateTime);
+    const result = mergePickerSelectionsIntoDocument(
+      currentDocument,
+      sortedRows,
+      returnDateTime,
+    );
     if ('error' in result) {
       setApplyError(result.error);
       return;

@@ -35,10 +35,34 @@ const generateInstanceId = (): string => {
   return `inline-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 };
 
+const TOOLS_CLIENT_DOCUMENTS: DocumentType[] = [
+  DocumentType.TransferToolsToClient,
+  DocumentType.ReceiveToolsFromClient,
+  DocumentType.TransferSubleaseToolsToClient,
+  DocumentType.ReceiveSubleaseToolsFromClient,
+];
+
+const showsPartnerPhoneInSelect = (
+  fieldTypeReference: TypeReference,
+  contentName: string | undefined,
+): boolean =>
+  fieldTypeReference === TypeReference.PARTNERS &&
+  TOOLS_CLIENT_DOCUMENTS.includes(contentName as DocumentType);
+
+const phoneDigits = (value: string | undefined | null): string =>
+  (value || '').replace(/\D/g, '');
+
+const phoneQueryMatches = (phone: string | undefined | null, query: string): boolean => {
+  const digits = phoneDigits(query);
+  if (!digits) return false;
+  return phoneDigits(phone).includes(digits);
+};
+
 const formatReferenceDisplayName = (
   item: ReferenceModel,
   fieldType: string,
   fieldTypeReference: TypeReference,
+  contentName?: string,
 ): string => {
   if (fieldType === 'car' && item.refValues?.carModel) {
     return `${item.name} - ${item.refValues.carModel}`;
@@ -48,6 +72,14 @@ const formatReferenceDisplayName = (
   }
   if (fieldTypeReference === TypeReference.STORAGES && item.refValues?.isMainWarehouse) {
     return `${item.name} (основной)`;
+  }
+  if (showsPartnerPhoneInSelect(fieldTypeReference, contentName)) {
+    const phones = [item.refValues?.phone, item.refValues?.phone2]
+      .map((value) => (value || '').trim())
+      .filter(Boolean);
+    if (phones.length > 0) {
+      return `${item.name} — ${phones.join(', ')}`;
+    }
   }
   return item.name;
 };
@@ -104,9 +136,13 @@ export const SelectReferenceInForm = ({
         type === 'car' && item.refValues?.carModel
           ? matchTmzNameSearch({ name: item.refValues.carModel }, searchTerm)
           : false;
-      return nameMatch || carModelMatch;
+      const phoneMatch = showsPartnerPhoneInSelect(typeReference, contentName)
+        ? phoneQueryMatches(item.refValues?.phone, searchTerm) ||
+          phoneQueryMatches(item.refValues?.phone2, searchTerm)
+        : false;
+      return nameMatch || carModelMatch || phoneMatch;
     });
-  }, [data, searchTerm, type]);
+  }, [data, searchTerm, type, typeReference, contentName]);
 
   // Обработчик выбора опции по умолчанию
   const handleDefaultOptionSelect = useCallback(() => {
@@ -159,7 +195,7 @@ export const SelectReferenceInForm = ({
     // Если выбранный элемент - папка, добавляем иконку
     let displayValue = initialValue;
     if (selectedRef) {
-      displayValue = formatReferenceDisplayName(selectedRef, type, typeReference);
+      displayValue = formatReferenceDisplayName(selectedRef, type, typeReference, contentName);
     } else if (selectedRef?.isFolder && initialValue !== 'Танланмаган') {
       displayValue = `📁 ${initialValue}`;
     }
@@ -170,7 +206,7 @@ export const SelectReferenceInForm = ({
 
   // Обработчик выбора элемента
   const handleItemSelect = useCallback((item: ReferenceModel) => {
-    const displayValue = formatReferenceDisplayName(item, type, typeReference);
+    const displayValue = formatReferenceDisplayName(item, type, typeReference, contentName);
     
     setSelected(displayValue);
     setSelectedItem(item);
@@ -197,7 +233,7 @@ export const SelectReferenceInForm = ({
       maydaSavdo,
       data: rawData || []
     });
-  }, [setMainData, mainData, type, typeReference, maydaSavdo, rawData]);
+  }, [setMainData, mainData, type, typeReference, contentName, maydaSavdo, rawData]);
 
   // Обработчик клика вне дропдауна
   useEffect(() => {
@@ -568,7 +604,7 @@ export const SelectReferenceInForm = ({
                     <div className={styles.noResults}>{t("Ничего не найдено")}</div>
                   ) : (
                     filteredData.map((item: ReferenceModel, index: number) => {
-                      const displayText = formatReferenceDisplayName(item, type, typeReference);
+                      const displayText = formatReferenceDisplayName(item, type, typeReference, contentName);
 
                       return (
                         <div

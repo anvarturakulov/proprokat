@@ -216,6 +216,26 @@
     margin-left: auto;
 }
 
+.journalSearch{
+    box-sizing: border-box;
+    height: 32px;
+    width: 240px;
+    max-width: 40vw;
+    padding: 0 10px;
+    border: 1px solid var(--border-color-light);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1;
+    user-select: text;
+}
+
+.journalSearch:focus{
+    outline: none;
+    border-color: var(--border-color);
+}
+
 .printBtn{
     display: inline-flex;
     align-items: center;

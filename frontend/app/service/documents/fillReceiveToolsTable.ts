@@ -1,5 +1,6 @@
 import { t } from '@/app/i18n/t';
 import { DocumentModel } from '@/app/interfaces/document.interface';
+import { compareReceiveToolsPreviewRows } from '@/app/service/documents/applyReceiveToolsPicker';
 import { fetchReceiveToolsPreview } from '@/app/service/documents/fetchReceiveToolsPreview';
 import {
   buildReceiveToolsReturnRow,
@@ -44,7 +45,8 @@ export const fillReceiveToolsTable = async (
   }
 
   try {
-    const returnRows = await fetchReceiveToolsPreview(currentDocument, token, enterpriseId);
+    const returnRows = [...(await fetchReceiveToolsPreview(currentDocument, token, enterpriseId))]
+      .sort(compareReceiveToolsPreviewRows);
     if (!returnRows.length) {
       showMessage(t("У клиента нет открытых ускуналар"), 'error', setMainData);
       return;

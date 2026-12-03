@@ -2,7 +2,7 @@
 import { t } from '@/app/i18n/t';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { DocTableItem, DocumentModel } from '@/app/interfaces/document.interface';
+import { DocTableItem, DocumentModel, getIncomeItems } from '@/app/interfaces/document.interface';
 import {
   TOOL_CATEGORY_LABELS,
   ToolCategory,
@@ -66,12 +66,28 @@ const compareByReferenceName = (
 
 const initialCartOrder = (
   source: TransferPickerSelectionRow[],
-  referenceMap: Map<number, { name: string; article: string }>,
-) =>
-  [...source]
-    .filter((row) => (Number(row.transferQty) || 0) > 0)
-    .sort((a, b) => compareByReferenceName(a, b, referenceMap))
-    .map((row) => row.analiticId);
+  docItems: DocTableItem[],
+) => {
+  const selected = new Set(
+    source
+      .filter((row) => (Number(row.transferQty) || 0) > 0)
+      .map((row) => row.analiticId),
+  );
+  const order: number[] = [];
+  const seen = new Set<number>();
+  for (const item of getIncomeItems(docItems)) {
+    const id = Number(item.analiticId) || 0;
+    if (!id || !selected.has(id) || seen.has(id)) continue;
+    order.push(id);
+    seen.add(id);
+  }
+  for (const row of source) {
+    if (!selected.has(row.analiticId) || seen.has(row.analiticId)) continue;
+    order.push(row.analiticId);
+    seen.add(row.analiticId);
+  }
+  return order;
+};
 
 export default function TransferToolsPickerModal({
   open,
@@ -94,7 +110,6 @@ export default function TransferToolsPickerModal({
   const [cartOrder, setCartOrder] = useState<number[]>([]);
   const cartDirtyRef = useRef(false);
   const rowsRef = useRef<TransferPickerSelectionRow[]>([]);
-  const referenceMapRef = useRef<Map<number, { name: string; article: string }>>(new Map());
   const searchRef = useRef<HTMLInputElement>(null);
   rowsRef.current = rows;
 
@@ -110,7 +125,6 @@ export default function TransferToolsPickerModal({
     }
     return map;
   }, [references]);
-  referenceMapRef.current = referenceMap;
 
   const loadPreview = useCallback(async () => {
     setLoading(true);
@@ -123,7 +137,7 @@ export default function TransferToolsPickerModal({
       rowsRef.current = built;
       setRows(built);
       if (!cartDirtyRef.current) {
-        setCartOrder(initialCartOrder(built, referenceMapRef.current));
+        setCartOrder(initialCartOrder(built, allDocItems));
       }
     } catch (error: any) {
       const message =
@@ -164,7 +178,7 @@ export default function TransferToolsPickerModal({
 
   useEffect(() => {
     if (!open || loading || cartDirtyRef.current) return;
-    const selected = initialCartOrder(rowsRef.current, referenceMap);
+    const selected = initialCartOrder(rowsRef.current, allDocItems);
     setCartOrder((current) => {
       if (
         current.length === selected.length &&
@@ -174,7 +188,7 @@ export default function TransferToolsPickerModal({
       }
       return selected;
     });
-  }, [open, loading, referenceMap]);
+  }, [open, loading, allDocItems]);
 
   const filteredRows = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -300,9 +314,8 @@ export default function TransferToolsPickerModal({
       const rowById = new Map(source.map((row) => [row.analiticId, row]));
       const kept = order.filter((id) => (Number(rowById.get(id)?.remainQty) || 0) > 0);
       const keptSet = new Set(kept);
-      const extras = [...source]
+      const extras = source
         .filter((row) => !keptSet.has(row.analiticId) && (Number(row.remainQty) || 0) > 0)
-        .sort((a, b) => compareByReferenceName(a, b, referenceMapRef.current))
         .map((row) => row.analiticId);
       return [...kept, ...extras];
     });
@@ -312,9 +325,28 @@ export default function TransferToolsPickerModal({
     setApplying(true);
     setApplyError(null);
     try {
+      const byId = new Map(rows.map((row) => [row.analiticId, row]));
+      const seen = new Set<number>();
+      const selections: TransferPickerSelectionRow[] = [];
+      for (const id of cartOrder) {
+        const row = byId.get(id);
+        if (!row || seen.has(id)) continue;
+        selections.push(row);
+        seen.add(id);
+      }
+      for (const row of rows) {
+        if (seen.has(row.analiticId)) continue;
+        const qty = Number(row.transferQty) || 0;
+        const inDocument = getTransferIssueQty(allDocItems, row.analiticId) > 0;
+        if (qty > 0 || inDocument) {
+          selections.push(row);
+          seen.add(row.analiticId);
+        }
+      }
+
       const result = await syncTransferPickerSelectionsIntoDocument(
         currentDocument,
-        rows,
+        selections,
         token,
         enterpriseId,
       );

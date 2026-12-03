@@ -17,6 +17,16 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export { getBatchKey };
 
+/** Последняя накладная сверху. Внутри накладной порядок партий с API не меняется. */
+export const compareReceiveToolsPreviewRows = (
+  a: Pick<ReceiveToolsPreviewRow, 'settlementDate' | 'sourceTransferDocId'>,
+  b: Pick<ReceiveToolsPreviewRow, 'settlementDate' | 'sourceTransferDocId'>,
+) => {
+  const dateDiff = (Number(b.settlementDate) || 0) - (Number(a.settlementDate) || 0);
+  if (dateDiff !== 0) return dateDiff;
+  return (Number(b.sourceTransferDocId) || 0) - (Number(a.sourceTransferDocId) || 0);
+};
+
 export interface PickerSelectionRow extends ReceiveToolsPreviewRow {
   remainQty: number;
   returnQty: number;

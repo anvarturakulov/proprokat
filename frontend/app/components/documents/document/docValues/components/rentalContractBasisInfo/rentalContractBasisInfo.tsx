@@ -65,11 +65,7 @@ export const RentalContractBasisInfo = ({
       <strong className={styles.label}>{t("Асос:")}</strong>
       <span className={missingContract ? styles.valueMissing : styles.value}>{text}</span>
       {extraWarnings.length > 0 ? (
-        <ul className={styles.warnings}>
-          {extraWarnings.map((warning) => (
-            <li key={warning}>{warning}</li>
-          ))}
-        </ul>
+        <span className={styles.warnings}>{extraWarnings.join(' · ')}</span>
       ) : null}
     </div>
   );

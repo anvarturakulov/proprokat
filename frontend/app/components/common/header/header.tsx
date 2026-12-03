@@ -41,6 +41,8 @@ export default function Header({
     onRefresh,
     onFilterClick,
     activeFilterCount = 0,
+    journalSearch = '',
+    onJournalSearchChange,
     hasJournalMeta,
     journalMeta,
     isJournalMetaLoading,
@@ -385,6 +387,16 @@ export default function Header({
                         </div>
                     )}
                     <div className={styles.rightActions}>
+                        {isDocumentJournal && !showDocumentWindow && onJournalSearchChange && (
+                            <input
+                                type="search"
+                                className={styles.journalSearch}
+                                value={journalSearch}
+                                onChange={(e) => onJournalSearchChange(e.target.value)}
+                                placeholder={t("Қидирув: мижоз, телефон")}
+                                aria-label={t("Қидирув: мижоз, телефон")}
+                            />
+                        )}
                         {onFilterClick && (
                             <button
                                 type="button"
