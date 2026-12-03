@@ -26,16 +26,12 @@
     
 }
 
-.table tr.toolsFullyReturned td:not(.rowDate) {
-    background-color: #e4efe6;
+.toolsReturnedFull {
+    background-color: #7dce82;
 }
 
-.table tr.toolsFullyReturned.lastActed td:not(.rowDate) {
-    background-color: #fff8e1;
-}
-
-.table tr.toolsFullyReturned.lastActed:hover td:not(.rowDate) {
-    background-color: #fff3cd;
+.toolsReturnedPartial {
+    background-color: #ffe082;
 }
 
 .table tr {

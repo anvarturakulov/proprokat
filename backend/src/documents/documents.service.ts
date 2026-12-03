@@ -857,7 +857,7 @@ export class DocumentsService {
     const mapped = documents.map((doc) =>
       this.transformDocumentForViewer(doc, enterpriseId, journalTotals),
     );
-    return this.withToolsFullyReturned(documentType, mapped);
+    return this.withToolsReturnStatus(documentType, mapped);
   }
 
   async getAllDocumentsByTypeForDate(
@@ -907,14 +907,14 @@ export class DocumentsService {
     const mapped = documents.map((doc) =>
       this.transformDocumentForViewer(doc, enterpriseId),
     );
-    return this.withToolsFullyReturned(documentType, mapped);
+    return this.withToolsReturnStatus(documentType, mapped);
   }
 
-  /** Для журнала передачи: все арендные партии закрыты. Остальные типы не трогаем. */
-  private async withToolsFullyReturned<T extends { id?: number | string }>(
+  /** Для журнала передачи: полный или частичный возврат арендных партий. */
+  private async withToolsReturnStatus<T extends { id?: number | string }>(
     documentType: string,
     documents: T[],
-  ): Promise<Array<T & { toolsFullyReturned?: boolean }>> {
+  ): Promise<Array<T & { toolsReturnStatus?: "full" | "partial" }>> {
     if (
       documentType !== DocumentType.TransferToolsToClient ||
       documents.length === 0
@@ -922,17 +922,17 @@ export class DocumentsService {
       return documents;
     }
 
-    const closed =
-      await this.clientToolBatchesService.findFullyReturnedTransferDocIds(
+    const statuses =
+      await this.clientToolBatchesService.findTransferReturnStatuses(
         documents
           .map((doc) => doc.id)
           .filter((id): id is number | string => id != null),
       );
 
-    return documents.map((doc) => ({
-      ...doc,
-      toolsFullyReturned: closed.has(Number(doc.id)),
-    }));
+    return documents.map((doc) => {
+      const status = statuses.get(Number(doc.id));
+      return status ? { ...doc, toolsReturnStatus: status } : doc;
+    });
   }
 
   async getAllDocsByDate(

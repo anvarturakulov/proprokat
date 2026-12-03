@@ -119,8 +119,8 @@ export function filterDocuments(
   return filteredDocs
     .sort((a, b) => {
       if (contentName === DocumentType.TransferToolsToClient) {
-        const aClosed = a.toolsFullyReturned ? 1 : 0;
-        const bClosed = b.toolsFullyReturned ? 1 : 0;
+        const aClosed = a.toolsReturnStatus === 'full' ? 1 : 0;
+        const bClosed = b.toolsReturnStatus === 'full' ? 1 : 0;
         if (aClosed !== bClosed) return aClosed - bClosed;
       }
 

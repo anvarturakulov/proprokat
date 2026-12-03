@@ -243,8 +243,8 @@ export interface DocumentModel {
     documentTypeForReceiver?: DocumentType | null,
     isLocked?: boolean,
     rejectionReason?: string | null,
-    /** Накладная передачи: все арендные партии закрыты (openQty = 0). */
-    toolsFullyReturned?: boolean,
+    /** Накладная передачи: полный или частичный возврат арендных партий. */
+    toolsReturnStatus?: 'full' | 'partial',
 };
 
 export interface OptionsForDocument {

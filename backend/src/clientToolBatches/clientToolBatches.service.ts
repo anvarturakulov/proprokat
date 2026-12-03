@@ -228,17 +228,18 @@ export class ClientToolBatchesService {
   }
 
   /**
-   * Накладные передачи, по которым есть партии и суммарный openQty уже нулевой.
-   * Документы без партий (не проведены или только продажа) сюда не попадают.
+   * Состояние возврата по партиям накладной передачи.
+   * full — остаток нулевой, partial — часть уже вернулась, остаток ещё есть.
+   * Документы без партий в карту не попадают.
    */
-  async findFullyReturnedTransferDocIds(
+  async findTransferReturnStatuses(
     transferDocIds: Array<number | string>,
-  ): Promise<Set<number>> {
-    const closed = new Set<number>();
+  ): Promise<Map<number, "full" | "partial">> {
+    const statuses = new Map<number, "full" | "partial">();
     const ids = transferDocIds
       .map((id) => Number(id))
       .filter((id) => Number.isFinite(id) && id > 0);
-    if (!ids.length) return closed;
+    if (!ids.length) return statuses;
 
     const chunkSize = 1000;
     for (let offset = 0; offset < ids.length; offset += chunkSize) {
@@ -247,6 +248,7 @@ export class ClientToolBatchesService {
         attributes: [
           "transferDocId",
           [fn("SUM", col("openQty")), "openQtySum"],
+          [fn("SUM", col("initialQty")), "initialQtySum"],
           [fn("COUNT", col("id")), "batchCount"],
         ],
         where: { transferDocId: { [Op.in]: chunk } },
@@ -255,19 +257,25 @@ export class ClientToolBatchesService {
       })) as unknown as Array<{
         transferDocId: number | string;
         openQtySum: number | string | null;
+        initialQtySum: number | string | null;
         batchCount: number | string | null;
       }>;
 
       for (const row of rows) {
         const count = Number(row.batchCount) || 0;
+        if (count <= 0) continue;
         const openQty = Number(row.openQtySum) || 0;
-        if (count > 0 && Math.abs(openQty) < 0.0001) {
-          closed.add(Number(row.transferDocId));
+        const initialQty = Number(row.initialQtySum) || 0;
+        const docId = Number(row.transferDocId);
+        if (Math.abs(openQty) < 0.0001) {
+          statuses.set(docId, "full");
+        } else if (openQty + 0.0001 < initialQty) {
+          statuses.set(docId, "partial");
         }
       }
     }
 
-    return closed;
+    return statuses;
   }
 
   async findOpenBatchesForClient(

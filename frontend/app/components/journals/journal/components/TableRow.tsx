@@ -82,6 +82,14 @@ export const TableRow = memo<TableRowProps>(({
 }) => { useLang();
     const showOrderColumn = showsOrderInJournal(contentName || '');
     const showToolsRentalColumns = showsToolsRentalInJournal(contentName || '');
+    const toolsReturnClass =
+        contentName === DocumentType.TransferToolsToClient
+            ? item.toolsReturnStatus === 'full'
+                ? styles.toolsReturnedFull
+                : item.toolsReturnStatus === 'partial'
+                  ? styles.toolsReturnedPartial
+                  : undefined
+            : undefined;
     const toolsRentalAmountsLines = showToolsRentalColumns
         ? getToolsRentalAmountsLines(item)
         : [];
@@ -383,12 +391,7 @@ export const TableRow = memo<TableRowProps>(({
     return (
         <>
             <tr 
-                className={cn(className, {
-                    [styles.lastActed]: isLastActed,
-                    [styles.toolsFullyReturned]:
-                        contentName === DocumentType.TransferToolsToClient &&
-                        item.toolsFullyReturned === true,
-                })}
+                className={cn(className, { [styles.lastActed]: isLastActed })}
                 onDoubleClick={() => {getDocument(item.id, setMainData, token, mainData, contentName)}}
                 onTouchStart={handleTouchStart}
             >
@@ -443,10 +446,10 @@ export const TableRow = memo<TableRowProps>(({
                             : ''}
                     </td>
                 )}
-                <td className={cn(className, {
+                <td className={cn(className, toolsReturnClass, {
                     [styles.exitCompleted]: item.docValues?.exitCompleted === true
                 })}>{getNameReference(references, item.docValues?.receiverId)}</td>
-                <td>{getNameReference(references, item.docValues?.senderId)}</td>
+                <td className={toolsReturnClass}>{getNameReference(references, item.docValues?.senderId)}</td>
                 {/* Для ALL_DOCUMENTS всегда показываем Аналитика колонку, но заполняем только для документов с аналитикой */}
                 {(contentName === 'ALL_DOCUMENTS' || isDocumentWithAnalitic(item.documentType)) && (
                     <td>
