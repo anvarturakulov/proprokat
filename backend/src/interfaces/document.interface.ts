@@ -47,6 +47,7 @@ export enum DocumentType {
 
   ServicesFromPartners = "ServicesFromPartners",
   ServicesToClients = "ServicesToClients",
+  ConcreteWork = "ConcreteWork", // Бетонные работы: касса, доход S93, процент в зарплату
 
   GateIncome = "GateIncome", // Накладная для входа
 

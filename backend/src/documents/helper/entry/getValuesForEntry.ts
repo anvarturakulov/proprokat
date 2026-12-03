@@ -2565,6 +2565,50 @@ export const getValuesForEntry = async (
         return null;
       }
 
+      case DocumentType.ConcreteWork: {
+        const revenue = Number(total) || 0;
+        const percentRaw = Number(doc.docValues?.revenuePercent);
+        const percent = Number.isFinite(percentRaw) ? percentRaw : 0;
+        if (!(revenue > 0)) {
+          throw new Error("Сумма выручки должна быть больше 0");
+        }
+        if (!senderId || !receiverId || !analiticId || !productForChargeId) {
+          throw new Error("Бўлим, касса, ходим ва хизмат тури тўлдирилиши керак");
+        }
+        if (percent < 0 || percent > 100) {
+          throw new Error("Фоиз 0 дан 100 гача бўлиши керак");
+        }
+        const comment = String(doc.docValues?.comment || "").trim().substring(0, 255);
+        if (entryType === "crossEntry") {
+          const salary = round2((revenue * percent) / 100);
+          if (!(salary > 0)) return null;
+          return {
+            debet: Schet.S20,
+            kredit: Schet.S67,
+            debetFirstSubcontoId: senderId,
+            debetSecondSubcontoId: analiticId,
+            kreditFirstSubcontoId: analiticId,
+            kreditSecondSubcontoId: senderId,
+            count: 0,
+            total: salary,
+            usd: 0,
+            description: comment,
+          };
+        }
+        return {
+          debet: Schet.S50,
+          kredit: Schet.S93 ?? ("S93" as Schet),
+          debetFirstSubcontoId: receiverId,
+          debetSecondSubcontoId: analiticId,
+          kreditFirstSubcontoId: senderId,
+          kreditSecondSubcontoId: productForChargeId,
+          count: 0,
+          total: revenue,
+          usd: 0,
+          description: comment,
+        };
+      }
+
       case DocumentType.ZpCalculate:
         return {
           debet: Schet.S20,

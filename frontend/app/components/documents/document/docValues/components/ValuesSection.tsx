@@ -108,9 +108,18 @@ const ValuesSection = memo<ValuesSectionProps>(({
   }, [setMainData, mainData]);
 
   // Мемоизируем лейбл для total
-  const totalLabel = contentName === DocumentType.SaleProd 
-    ? DOC_VALUES_LABELS.PRODUCT_TOTAL 
-    : DOC_VALUES_LABELS.TOTAL;
+  const totalLabel = contentName === DocumentType.SaleProd
+    ? DOC_VALUES_LABELS.PRODUCT_TOTAL
+    : contentName === DocumentType.ConcreteWork
+      ? t("Даромад")
+      : DOC_VALUES_LABELS.TOTAL;
+
+  const concreteRevenue = Number(currentDocument?.docValues?.total) || 0;
+  const concretePercent = Number(currentDocument?.docValues?.revenuePercent);
+  const concreteWorkSalary = Math.round(
+    (concreteRevenue * (Number.isFinite(concretePercent) ? concretePercent : 0)) / 100 * 100,
+  ) / 100;
+  const concreteWorkCompanyShare = Math.round((concreteRevenue - concreteWorkSalary) * 100) / 100;
 
   const documentType = currentDocument?.documentType;
   const isLeaveOnlyOneMaterial = documentType === DocumentType.LeaveOnlyOneMaterial;
@@ -575,6 +584,21 @@ const ValuesSection = memo<ValuesSectionProps>(({
             visible={options.totalIsVisible && !isPayroll}
             disabled={options.totalIsDisabled || (contentName === DocumentType.Advance && currentDocument?.docValues?.advancePhase === 'ISSUED')}
           />
+
+          {contentName === DocumentType.ConcreteWork && (
+            <>
+              <InputInForm
+                nameControl='revenuePercent'
+                type='number'
+                label={t("Фоиз")}
+                visible
+              />
+              <div className={styles.concreteWorkCalc}>
+                <span>{t("Ҳисобланган иш ҳақи")}: <b>{formatOrderAmount(concreteWorkSalary)}</b></span>
+                <span>{t("Корхона улуши")}: <b>{formatOrderAmount(concreteWorkCompanyShare)}</b></span>
+              </div>
+            </>
+          )}
           
           <InputInForm 
             nameControl='cashFromPartner' 

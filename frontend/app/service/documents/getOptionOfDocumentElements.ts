@@ -185,6 +185,10 @@ export const getOptionOfDocumentElements = (documentType: string, documentDate?:
         `${DocumentType.ServicesToClients}`,
     ]
 
+    const documentsConcreteWork = [
+        `${DocumentType.ConcreteWork}`,
+    ]
+
     const documentsSaleHalfStuff = [
         `${DocumentType.SaleHalfStuff}`,
     ]
@@ -1085,6 +1089,30 @@ export const getOptionOfDocumentElements = (documentType: string, documentDate?:
         priceIsVisible = false;
         countIsVisible = false;
         balansIsVisible = false;
+    }
+
+    if (documentsConcreteWork.includes(documentType)) {
+        senderType = TypeReference.STORAGES
+        senderLabel = 'Бўлим'
+        senderIsVisible = true
+
+        receiverType = TypeReference.STORAGES
+        receiverLabel = 'Касса'
+        recieverIsVisible = true
+
+        analiticType = TypeReference.WORKERS
+        analiticLabel = 'Ходим'
+        analiticIsVisible = true
+
+        productForChargeType = TypeReference.SERVICES
+        productForChargeLabel = 'Хизмат тури'
+        productForChargeIsVisible = true
+
+        priceIsVisible = false
+        countIsVisible = false
+        balansIsVisible = false
+        commentIsVisible = true
+        totalIsVisible = true
     }
 
     return {

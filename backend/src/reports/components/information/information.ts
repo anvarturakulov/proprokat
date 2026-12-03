@@ -33,6 +33,7 @@ import { contractFulfillment } from "./contractFulfillment/contractFulfillment";
 import { clientsContractsWork } from "./clientsContractsWork/clientsContractsWork";
 import { clientDebitCredit } from "./clientDebitCredit/clientDebitCredit";
 import { workAttendance } from "./workAttendance/workAttendance";
+import { concreteWork } from "./concreteWork/concreteWork";
 import { ClientToolBatchesService } from "src/clientToolBatches/clientToolBatches.service";
 import { rentalUnfulfilledOrders } from "./rentalUnfulfilledOrders/rentalUnfulfilledOrders";
 import { toolsCurrentBalance } from "./toolsCurrentBalance/toolsCurrentBalance";
@@ -416,6 +417,16 @@ export const information = async (
       enterpriseId,
     );
     result.push(clientDebitCreditResult);
+  }
+
+  if (reportType == "ConcreteWork") {
+    const concreteWorkResult = await concreteWork(
+      data,
+      startDate,
+      endDate,
+      enterpriseId,
+    );
+    result.push(concreteWorkResult);
   }
 
   if (reportType == "WorkAttendance") {

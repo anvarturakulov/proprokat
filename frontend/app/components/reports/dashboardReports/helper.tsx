@@ -34,6 +34,7 @@ import { SubleaseExpectedIncome } from "./components/subleaseExpectedIncome/subl
 import { RentalUnfulfilledOrders } from "./components/rentalUnfulfilledOrders/rentalUnfulfilledOrders"
 import { ClientDebitCredit } from "./components/clientDebitCredit/clientDebitCredit"
 import { WorkAttendance } from "./components/workAttendance/workAttendance"
+import { ConcreteWork } from "./components/concreteWork/concreteWork"
 
 export const getReportByType = (dashboardCurrentReportType: string, informData: any) : JSX.Element => {
     const normalizedType = dashboardCurrentReportType?.trim();
@@ -50,6 +51,8 @@ export const getReportByType = (dashboardCurrentReportType: string, informData: 
             return <ClientDebitCredit data={informData}/>
         case 'WorkAttendance':
             return <WorkAttendance data={informData}/>
+        case 'ConcreteWork':
+            return <ConcreteWork data={informData}/>
         case 'Foyda':
             return <Foyda data={informData}/>
         case 'Cash':

@@ -66,6 +66,7 @@ export enum DocumentType {
 
     ServicesFromPartners = 'ServicesFromPartners',
     ServicesToClients = 'ServicesToClients',
+    ConcreteWork = 'ConcreteWork', // Бетонные работы
 
     GateIncome = 'GateIncome', // Накладная для входа
 
@@ -166,6 +167,8 @@ export interface DocValues {
     count: number,
     price: number,
     total: number,
+    /** Процент сотрудника от выручки бетонных работ */
+    revenuePercent?: number,
     cashFromPartner?: number,
     comment?: string,
     currency?: number,
@@ -300,7 +303,7 @@ export interface DatesForDuplicateDocs {
     dateTo: number
 }
 
-export type NameControl = 'count' | 'price' | 'total' |
+export type NameControl = 'count' | 'price' | 'total' | 'revenuePercent' |
                           'comment' | 'cashFromPartner' | 
                           'balance' | 'currency' | 'usd' | 
                           'finPerson' | 'driver' | 'deadlineDate' | 'initialPayment' | 'contractNumber' | 'remainCount' |

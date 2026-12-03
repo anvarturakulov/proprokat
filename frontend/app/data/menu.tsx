@@ -343,6 +343,12 @@ export const MenuData:Array<MenuItem> = [
                 type: 'document',
                 active: false,
             },
+            {
+                title: DocumentType.ConcreteWork,
+                description: 'Бетон ишлари',
+                type: 'document',
+                active: false,
+            },
             { 
                 title: DocumentType.TakeProfit, 
                 description:'Фойда таксимоти',

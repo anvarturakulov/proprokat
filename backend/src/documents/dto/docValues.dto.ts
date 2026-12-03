@@ -7,6 +7,7 @@ import {
   IsIn,
   IsObject,
   IsOptional,
+  Max,
   Min,
   ValidateIf,
 } from "class-validator";
@@ -209,6 +210,21 @@ export class DocValuesDto {
   @ValidateIf((o, v) => v !== undefined && v !== null)
   @IsNumber({}, { message: "total - должно быть номером" })
   total?: number;
+
+  @ApiProperty({
+    example: 50,
+    description: "Процент сотрудника от выручки бетонных работ",
+    required: false,
+  })
+  @Transform(({ value }) =>
+    value === null || value === "" ? undefined : value,
+  )
+  @IsOptional()
+  @ValidateIf((o, v) => v !== undefined && v !== null)
+  @IsNumber({}, { message: "revenuePercent - должно быть номером" })
+  @Min(0, { message: "revenuePercent - не меньше 0" })
+  @Max(100, { message: "revenuePercent - не больше 100" })
+  revenuePercent?: number;
 
   @ApiProperty({
     example: "150000",

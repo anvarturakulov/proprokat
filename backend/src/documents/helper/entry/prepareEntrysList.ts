@@ -284,6 +284,29 @@ export const prepareEntrysList = async (
             appendEntries(results, defectCostEntry);
           }
         }
+      } else if (document.documentType === DocumentType.ConcreteWork) {
+        const entry = await prepareEntry(
+          document,
+          "primaryEntry",
+          null,
+          isGlobalDocument,
+          isSender,
+          referencesService,
+          settingsService,
+          stocksService,
+        );
+        appendEntries(results, entry);
+        const salaryEntry = await prepareEntry(
+          document,
+          "crossEntry",
+          null,
+          isGlobalDocument,
+          isSender,
+          referencesService,
+          settingsService,
+          stocksService,
+        );
+        appendEntries(results, salaryEntry);
       } else {
         const entry = await prepareEntry(
           document,

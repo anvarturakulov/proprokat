@@ -496,7 +496,8 @@ export class DocumentsService {
     if (
       doc.documentType !== DocumentType.LeaveCash &&
       doc.documentType !== DocumentType.ZpCalculate &&
-      doc.documentType !== DocumentType.SaleMaterial
+      doc.documentType !== DocumentType.SaleMaterial &&
+      doc.documentType !== DocumentType.ConcreteWork
     ) {
       return;
     }

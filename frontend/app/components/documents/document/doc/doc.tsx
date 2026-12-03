@@ -115,6 +115,8 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
         if (isNewDocument && !isDuplicateDraft) {
             const isSaleMaterial =
                 mainData.document.contentName === DocumentType.SaleMaterial;
+            const isConcreteWork =
+                mainData.document.contentName === DocumentType.ConcreteWork;
             const newDocument: DocumentModel= {
                 ...currentDocument,
                 date: currentDocument.date,
@@ -133,6 +135,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                             isFounder: false,
                           }
                         : {}),
+                    ...(isConcreteWork ? { revenuePercent: 50 } : {}),
                 }
             };
             if (setMainData) {
@@ -278,7 +281,12 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
             };
         }
 
-        const validationError = getValidateBodyError(body);
+        const validationError = getValidateBodyError(body, {
+            role: user?.role,
+            enterpriseId: user?.enterpriseId,
+            allowedStorageIds: user?.allowedStorageIds,
+            references: mainData.reference.allReferences,
+        });
         if (validationError) {
             showMessage(validationError, 'error', setMainData);
             releaseSaving()

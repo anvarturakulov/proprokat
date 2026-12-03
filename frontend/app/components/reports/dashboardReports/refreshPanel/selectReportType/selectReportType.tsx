@@ -133,7 +133,7 @@ export const SelectReportType: FC<SelectReportTypeProps> = ({ className, ...prop
                         value={item.code}
                         data-type={item.code}
                         >
-                            {item.title}
+                            {t(item.title)}
                     </option>  
                 ))}
             </select>

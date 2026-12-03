@@ -291,6 +291,21 @@ export const sender = (item: ReferenceModel, type: string, contentName: string, 
             return item.refValues?.typePartners == TypePartners.SUPPLIERS;
         }
 
+        if (contentName == DocumentType.ConcreteWork) {
+            if (typeReference !== TypeReference.STORAGES) return false;
+            if (item.isFolder) return false;
+            const section = item.refValues?.typeSection;
+            const isDepartment =
+                section == TypeSECTION.COMMON || section == TypeSECTION.PRODUCTION;
+            if (!isDepartment) return false;
+            if (user?.superKassir === true) {
+                const isOwn = user?.enterpriseId == item.enterpriseId;
+                if (isOwn) return true;
+                return item.refValues?.hasBuxgalter !== true;
+            }
+            return user?.enterpriseId == item.enterpriseId;
+        }
+
         if (contentName == DocumentType.ServicesToClients) {
             return (
                 item.refValues?.typeSection == TypeSECTION.COMMON &&

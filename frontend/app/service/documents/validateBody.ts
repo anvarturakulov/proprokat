@@ -7,6 +7,8 @@ import {
   getSaleItems,
   getTovarItems,
 } from "../../interfaces/document.interface";
+import { ReferenceModel, TypeReference, TypeSECTION } from "../../interfaces/reference.interface";
+import { UserRoles } from "../../interfaces/user.interface";
 import { getReceiveToolsCopyRemainQty } from '@/app/service/documents/copyReceiveToolsFromReturn';
 import { advanceLineError, filterAdvanceLines } from './advanceLines';
 import { payrollLineError } from './payrollLines';
@@ -17,7 +19,37 @@ import { ORDERS_IN_DOCUMENTS_ENABLED } from '@/app/components/journals/journal/h
 export const getFilledDocTableItems = (docTableItems: DocumentModel['docTableItems']) =>
   (docTableItems || []).filter((item) => Number(item.analiticId) > 0);
 
-export const getValidateBodyError = (body: DocumentModel): string | null => {
+export type ValidateBodyAccess = {
+  role?: string | null;
+  enterpriseId?: number | null;
+  allowedStorageIds?: number[] | null;
+  references?: ReferenceModel[] | null;
+};
+
+const isAllowedConcreteWorkCash = (
+  cashId: number,
+  access?: ValidateBodyAccess,
+): boolean => {
+  const ref = (access?.references || []).find((item) => Number(item.id) === cashId);
+  const isCash =
+    ref?.typeReference === TypeReference.STORAGES &&
+    !ref.isFolder &&
+    ref.refValues?.typeSection === TypeSECTION.CASH &&
+    ref.refValues?.isForeign !== true;
+  if (!isCash) return false;
+  if (access?.role === UserRoles.ADMINGLOBAL || access?.role === UserRoles.KASSIRGLOBAL) {
+    if (access.enterpriseId == null || access.enterpriseId === undefined) return true;
+    return ref?.enterpriseId == access.enterpriseId;
+  }
+  const allowed = access?.allowedStorageIds;
+  if (!Array.isArray(allowed) || allowed.length === 0) return false;
+  return allowed.some((id) => Number(id) === cashId);
+};
+
+export const getValidateBodyError = (
+  body: DocumentModel,
+  access?: ValidateBodyAccess,
+): string | null => {
   const { date, documentType, docTableItems } = body;
   const {
     analiticId,
@@ -85,6 +117,23 @@ export const getValidateBodyError = (body: DocumentModel): string | null => {
       }
       if (!(Number(line.price) > 0)) return `${index + 1}-қатор: ходимнинг оклади киритилмаган`;
       if (!(Number(line.hourNorm) > 0)) return `${index + 1}-қатор: ходимнинг норма соати киритилмаган`;
+    }
+    return null;
+  }
+
+  if (documentType === DocumentType.ConcreteWork) {
+    const serviceId = Number(body.docValues?.productForChargeId || 0);
+    const percent = Number(body.docValues?.revenuePercent);
+    if (!senderId) return 'Бўлимни танланг';
+    if (!receiverId) return 'Кассани танланг';
+    if (!isAllowedConcreteWorkCash(Number(receiverId), access)) {
+      return 'Бу касса сизга рухсат этилмаган';
+    }
+    if (!analiticId || analiticId <= 0) return 'Ходимни танланг';
+    if (serviceId <= 0) return 'Хизмат турини танланг';
+    if (!(Number(total) > 0)) return 'Суммани киритинг';
+    if (!Number.isFinite(percent) || percent < 0 || percent > 100) {
+      return 'Фоиз 0 дан 100 гача бўлиши керак';
     }
     return null;
   }

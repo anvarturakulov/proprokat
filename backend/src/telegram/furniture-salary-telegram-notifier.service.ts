@@ -82,6 +82,7 @@ export class FurnitureSalaryTelegramNotifierService {
 
   private shouldNotifyDocument(doc: Document): boolean {
     if (doc.documentType === DocumentType.ZpCalculate) return true;
+    if (doc.documentType === DocumentType.ConcreteWork) return true;
     if (
       (doc.documentType === DocumentType.LeaveCash ||
         doc.documentType === DocumentType.SaleMaterial) &&
@@ -119,7 +120,8 @@ export class FurnitureSalaryTelegramNotifierService {
       }
 
       if (
-        doc.documentType === DocumentType.ZpCalculate &&
+        (doc.documentType === DocumentType.ZpCalculate ||
+          doc.documentType === DocumentType.ConcreteWork) &&
         entry.kredit === Schet.S67 &&
         entry.kreditFirstSubcontoId &&
         Number(entry.total) > 0
@@ -296,10 +298,13 @@ export class FurnitureSalaryTelegramNotifierService {
     event: WorkerSalaryEvent,
   ): Promise<string> {
     if (event.kind === "accrual") {
-      const receiverId = doc.docValues?.receiverId;
-      if (!receiverId) return "";
+      const sectionId =
+        doc.documentType === DocumentType.ConcreteWork
+          ? doc.docValues?.senderId
+          : doc.docValues?.receiverId;
+      if (!sectionId) return "";
       const ref = await this.referencesService
-        .getReferenceById(receiverId)
+        .getReferenceById(sectionId)
         .catch(() => null);
       return ref?.name || "";
     }

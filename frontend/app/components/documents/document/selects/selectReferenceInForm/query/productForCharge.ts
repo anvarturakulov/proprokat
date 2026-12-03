@@ -7,6 +7,9 @@ import { DocSTATUS, DocumentType } from '@/app/interfaces/document.interface';
 export const productForCharge = (item: ReferenceModel, type: string, contentName: string, typeReference: TypeReference, mainData: Maindata ): boolean => {
     
     if (type == 'productForCharge') {
+        if (contentName === DocumentType.ConcreteWork) {
+            return !item.isFolder;
+        }
         if (contentName === DocumentType.LeaveOnlyOneMaterial) {
             return item.refValues?.typeTMZ == TypeTMZ.MATERIAL && !item.isFolder;
         }
