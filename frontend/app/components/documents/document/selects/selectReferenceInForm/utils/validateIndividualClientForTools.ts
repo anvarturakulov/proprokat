@@ -3,6 +3,8 @@ import { validateUzPassportFields } from '@/app/components/reference/helpers/uzP
 import { validateUzJshshirFields } from '@/app/components/reference/helpers/uzJshshir.validation';
 import { rentalContractsApi } from '@/app/service/rentalContracts/rentalContracts.service';
 
+export const MISSING_RENTAL_CONTRACT_WARNING = 'Мижоз билан шартнома топилмади';
+
 export async function validateIndividualClientForTools(
   partner: ReferenceModel | null | undefined,
   token: string | undefined,
@@ -41,13 +43,13 @@ export async function validateIndividualClientForTools(
         asOf,
       );
       if (!activeContract) {
-        errors.push('Мижоз билан шартнома топилмади');
+        errors.push(MISSING_RENTAL_CONTRACT_WARNING);
       }
     } catch {
-      errors.push('Мижоз билан шартнома топилмади');
+      errors.push(MISSING_RENTAL_CONTRACT_WARNING);
     }
   } else {
-    errors.push('Мижоз билан шартнома топилмади');
+    errors.push(MISSING_RENTAL_CONTRACT_WARNING);
   }
 
   return errors;

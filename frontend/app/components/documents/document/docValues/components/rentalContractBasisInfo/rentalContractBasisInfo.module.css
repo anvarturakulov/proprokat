@@ -15,3 +15,15 @@
 .value {
   color: var(--text);
 }
+
+.valueMissing {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.warnings {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: #dc2626;
+  font-weight: 600;
+}

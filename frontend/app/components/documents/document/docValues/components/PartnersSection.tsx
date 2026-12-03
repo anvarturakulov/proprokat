@@ -288,7 +288,7 @@ const PartnersSection = memo<PartnersSectionProps>(({
         definedItemId={definedIds.receiver}
       />
 
-      <RentalContractBasisInfo />
+      <RentalContractBasisInfo warnings={isSublease ? [] : warningErrors} />
 
       {showDoNotIssueBanner ? (
         <div className={styles.doNotIssueBanner} role="alert">
@@ -302,7 +302,7 @@ const PartnersSection = memo<PartnersSectionProps>(({
         </div>
       ) : null}
 
-      {warningErrors.length > 0 ? (
+      {isSublease && warningErrors.length > 0 ? (
         <IndividualClientWarningModal
           partnerName={warningPartnerName}
           errors={warningErrors}

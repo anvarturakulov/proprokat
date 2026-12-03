@@ -88,6 +88,12 @@ export default function ReceiveToolsPickerModal({
 
   const sortedRows = useMemo(() => {
     return [...rows].sort((a, b) => {
+      const dateDiff = (Number(b.settlementDate) || 0) - (Number(a.settlementDate) || 0);
+      if (dateDiff !== 0) return dateDiff;
+
+      const docDiff = (Number(b.sourceTransferDocId) || 0) - (Number(a.sourceTransferDocId) || 0);
+      if (docDiff !== 0) return docDiff;
+
       const nameA = referenceMap.get(a.analiticId) || `ID ${a.analiticId}`;
       const nameB = referenceMap.get(b.analiticId) || `ID ${b.analiticId}`;
       return nameA.localeCompare(nameB, 'uz');
