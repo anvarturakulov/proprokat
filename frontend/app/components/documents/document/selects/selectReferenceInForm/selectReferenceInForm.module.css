@@ -271,8 +271,7 @@
     border: var(--border-width) solid var(--border-color-light);
     border-top: none;
     border-radius: 0 0 var(--border-radius-field) var(--border-radius-field);
-    max-height: 200px;
-    overflow-y: auto;
+    overflow: visible;
     z-index: 1000;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
@@ -299,12 +298,6 @@
     color: var(--text-accent);
 }
 
-.option.highlighted {
-    outline: 2px solid #1976d2;
-    outline-offset: -2px;
-    background-color: var(--surface-muted);
-}
-
 .defaultOption {
     color: red;
     font-weight: bold;
@@ -314,6 +307,16 @@
 
 .defaultOption:hover {
     background-color: #ffebee;
+}
+
+.option.highlighted,
+.option.selected.highlighted,
+.defaultOption.highlighted,
+.option.highlighted:hover,
+.defaultOption.highlighted:hover {
+    background-color: #1976d2;
+    color: #fff;
+    outline: none;
 }
 
 .noResults {

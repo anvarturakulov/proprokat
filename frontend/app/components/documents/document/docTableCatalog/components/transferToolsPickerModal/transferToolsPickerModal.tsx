@@ -376,7 +376,9 @@ export default function TransferToolsPickerModal({
   const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Enter') return;
     const target = event.target as HTMLElement | null;
-    if (target?.closest('button')) return;
+    const button = target?.closest('button');
+    const plusButton = Boolean(button?.classList.contains(styles.plus));
+    if (button && !plusButton) return;
 
     if (!loading && !applying && canApply) {
       event.preventDefault();

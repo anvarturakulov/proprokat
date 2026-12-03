@@ -282,8 +282,16 @@ export const SelectReferenceInForm = ({
 
   useEffect(() => {
     if (!isOpen || !dropdownRef.current) return;
-    const el = dropdownRef.current.querySelector('[data-highlight-active="true"]');
-    el?.scrollIntoView({ block: 'nearest' });
+    const list = dropdownRef.current.querySelector<HTMLElement>('[data-options-list]');
+    const el = dropdownRef.current.querySelector<HTMLElement>('[data-highlight-active="true"]');
+    if (!list || !el) return;
+    const listRect = list.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    if (elRect.top < listRect.top) {
+      list.scrollTop -= listRect.top - elRect.top;
+    } else if (elRect.bottom > listRect.bottom) {
+      list.scrollTop += elRect.bottom - listRect.bottom;
+    }
   }, [highlightIndex, isOpen, filteredData]);
 
   // Обработчик клавиш
@@ -596,7 +604,7 @@ export const SelectReferenceInForm = ({
 
             {isOpen && (
               <div className={styles.dropdown}>
-                <div className={styles.optionsList}>
+                <div className={styles.optionsList} data-options-list>
                   {/* Опция по умолчанию */}
                   <div
                     data-highlight-active={highlightIndex === -1 ? true : undefined}
