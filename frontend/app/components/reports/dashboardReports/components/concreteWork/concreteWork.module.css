@@ -140,6 +140,12 @@
   background: var(--surface);
 }
 
+.hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
 .empty {
   padding: 16px;
   color: var(--text-muted);

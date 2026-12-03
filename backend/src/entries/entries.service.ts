@@ -98,6 +98,35 @@ export class EntriesService {
     return [];
   }
 
+  /** Проводки S67 сотрудников до конца периода: остаток на начало и выплаты. */
+  async findS67ByWorkers(
+    workerIds: number[],
+    endDate: number,
+    enterpriseId?: number | null,
+  ): Promise<Entry[]> {
+    const ids = workerIds.filter((id) => Number(id) > 0);
+    if (!ids.length || !endDate) return [];
+
+    const where: any = {
+      date: { [Op.lte]: endDate },
+      [Op.or]: [
+        { debet: Schet.S67, debetFirstSubcontoId: { [Op.in]: ids } },
+        { kredit: Schet.S67, kreditFirstSubcontoId: { [Op.in]: ids } },
+      ],
+    };
+    if (enterpriseId !== undefined && enterpriseId !== null) {
+      where.enterpriseId = enterpriseId;
+    }
+
+    return this.entryRepository.findAll({
+      where,
+      order: [
+        ["date", "ASC"],
+        ["id", "ASC"],
+      ],
+    });
+  }
+
   async getEntriesByExpenseType(
     debet: Schet,
     kredit: Schet,

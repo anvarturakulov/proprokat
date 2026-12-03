@@ -425,6 +425,7 @@ export const information = async (
       startDate,
       endDate,
       enterpriseId,
+      entriesService,
     );
     result.push(concreteWorkResult);
   }

@@ -1,7 +1,7 @@
 'use client';
 import { t } from '@/app/i18n/t';
 
-import { Fragment, useMemo, useState } from 'react';
+import { Dispatch, Fragment, SetStateAction, useMemo, useState } from 'react';
 import { ConcreteWorkProps } from './concreteWork.props';
 import styles from './concreteWork.module.css';
 import { useEnterpriseName } from '../../hooks/useEnterpriseName';
@@ -10,14 +10,10 @@ import { getDocument } from '@/app/components/journals/journal/helpers/journal.f
 import { formatDisplayDateOrDash } from '@/app/utils/formatDisplayDate';
 import { formatGroupedAmount } from '@/app/service/documents/workHours';
 
-type WorkLine = {
+type Job = {
   documentId: number;
-  date: number;
-  departmentName: string;
-  workerId: number;
-  workerName: string;
-  serviceId: number;
   serviceName: string;
+  departmentName: string;
   cashName: string;
   revenue: number;
   percent: number;
@@ -26,62 +22,96 @@ type WorkLine = {
   comment: string;
 };
 
-type WorkGroup = {
-  id: number;
-  name: string;
-  jobs: number;
-  revenue: number;
-  salary: number;
-  companyShare: number;
-  lines: WorkLine[];
+type Payment = {
+  documentId: number;
+  cashName: string;
+  amount: number;
+  kind: 'salary' | 'advance';
+  comment: string;
 };
 
-const normalizeLine = (raw: any): WorkLine => ({
-  documentId: Number(raw?.documentId) || 0,
-  date: Number(raw?.date) || 0,
-  departmentName: String(raw?.departmentName ?? ''),
-  workerId: Number(raw?.workerId) || 0,
-  workerName: String(raw?.workerName ?? ''),
-  serviceId: Number(raw?.serviceId) || 0,
+type DayRow = {
+  day: string;
+  date: number;
+  revenue: number;
+  salary: number;
+  cashReceived: number;
+  jobs: Job[];
+  payments: Payment[];
+};
+
+type WorkerRow = {
+  workerId: number;
+  workerName: string;
+  opening: number;
+  accrued: number;
+  cashReceived: number;
+  closing: number;
+  days: DayRow[];
+};
+
+type Totals = {
+  opening: number;
+  accrued: number;
+  cashReceived: number;
+  closing: number;
+  revenue: number;
+};
+
+const emptyTotals = (): Totals => ({
+  opening: 0,
+  accrued: 0,
+  cashReceived: 0,
+  closing: 0,
+  revenue: 0,
+});
+
+const num = (value: unknown) => Number(value) || 0;
+
+const normalizeJob = (raw: any): Job => ({
+  documentId: num(raw?.documentId),
   serviceName: String(raw?.serviceName ?? ''),
+  departmentName: String(raw?.departmentName ?? ''),
   cashName: String(raw?.cashName ?? ''),
-  revenue: Number(raw?.revenue) || 0,
-  percent: Number(raw?.percent) || 0,
-  salary: Number(raw?.salary) || 0,
-  companyShare: Number(raw?.companyShare) || 0,
+  revenue: num(raw?.revenue),
+  percent: num(raw?.percent),
+  salary: num(raw?.salary),
+  companyShare: num(raw?.companyShare),
   comment: String(raw?.comment ?? ''),
 });
 
-const groupLines = (
-  lines: WorkLine[],
-  idOf: (line: WorkLine) => number,
-  nameOf: (line: WorkLine) => string,
-): WorkGroup[] => {
-  const map = new Map<number, WorkGroup>();
-  for (const line of lines) {
-    const id = idOf(line);
-    let group = map.get(id);
-    if (!group) {
-      group = {
-        id,
-        name: nameOf(line),
-        jobs: 0,
-        revenue: 0,
-        salary: 0,
-        companyShare: 0,
-        lines: [],
-      };
-      map.set(id, group);
-    }
-    group.jobs += 1;
-    group.revenue += line.revenue;
-    group.salary += line.salary;
-    group.companyShare += line.companyShare;
-    group.lines.push(line);
-  }
-  return Array.from(map.values()).sort((a, b) =>
-    a.name.localeCompare(b.name, 'ru'),
-  );
+const normalizePayment = (raw: any): Payment => ({
+  documentId: num(raw?.documentId),
+  cashName: String(raw?.cashName ?? ''),
+  amount: num(raw?.amount),
+  kind: raw?.kind === 'advance' ? 'advance' : 'salary',
+  comment: String(raw?.comment ?? ''),
+});
+
+const normalizeDay = (raw: any): DayRow => ({
+  day: String(raw?.day ?? ''),
+  date: num(raw?.date),
+  revenue: num(raw?.revenue),
+  salary: num(raw?.salary),
+  cashReceived: num(raw?.cashReceived),
+  jobs: Array.isArray(raw?.jobs) ? raw.jobs.map(normalizeJob) : [],
+  payments: Array.isArray(raw?.payments) ? raw.payments.map(normalizePayment) : [],
+});
+
+const normalizeWorker = (raw: any): WorkerRow => ({
+  workerId: num(raw?.workerId),
+  workerName: String(raw?.workerName ?? ''),
+  opening: num(raw?.opening),
+  accrued: num(raw?.accrued),
+  cashReceived: num(raw?.cashReceived),
+  closing: num(raw?.closing),
+  days: Array.isArray(raw?.days) ? raw.days.map(normalizeDay) : [],
+});
+
+const signedLabel = (value: number, negativeKey: string, positiveKey: string) => {
+  if (value < -0.004) return t(negativeKey);
+  if (value > 0.004) return t(positiveKey);
+  return t(negativeKey);
 };
 
 export const ConcreteWork = ({
@@ -94,59 +124,46 @@ export const ConcreteWork = ({
   const contentName = mainData.document.contentName;
   const enterpriseName = useEnterpriseName();
   const [query, setQuery] = useState('');
-  const [mode, setMode] = useState<'worker' | 'service'>('worker');
-  const [expandedIds, setExpandedIds] = useState<Set<number>>(new Set());
+  const [openWorkers, setOpenWorkers] = useState<Set<number>>(new Set());
+  const [openDays, setOpenDays] = useState<Set<string>>(new Set());
 
-  const lines = useMemo(() => {
+  const report = useMemo((): { workers: WorkerRow[]; totals: Totals } => {
     const block = Array.isArray(data)
       ? data.find(
           (item: { reportType?: string }) => item?.reportType === 'ConcreteWork',
         )
       : null;
-    const raw = block?.values?.lines;
-    return Array.isArray(raw) ? raw.map(normalizeLine) : [];
+    const raw = block?.values;
+    const workers = Array.isArray(raw?.workers) ? raw.workers.map(normalizeWorker) : [];
+    const totals = raw?.totals ? {
+      opening: num(raw.totals.opening),
+      accrued: num(raw.totals.accrued),
+      cashReceived: num(raw.totals.cashReceived),
+      closing: num(raw.totals.closing),
+      revenue: num(raw.totals.revenue),
+    } : emptyTotals();
+    return { workers, totals };
   }, [data]);
 
-  const filtered = useMemo(() => {
+  const workers = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return lines;
-    return lines.filter((line) =>
-      `${line.workerName} ${line.serviceName} ${line.departmentName} ${line.comment}`
-        .toLowerCase()
-        .includes(q),
+    if (!q) return report.workers;
+    return report.workers.filter((worker) =>
+      worker.workerName.toLowerCase().includes(q),
     );
-  }, [lines, query]);
+  }, [report.workers, query]);
 
-  const groups = useMemo(
-    () =>
-      mode === 'worker'
-        ? groupLines(
-            filtered,
-            (line) => line.workerId,
-            (line) => line.workerName,
-          )
-        : groupLines(
-            filtered,
-            (line) => line.serviceId,
-            (line) => line.serviceName,
-          ),
-    [filtered, mode],
-  );
-
-  const totals = useMemo(
-    () =>
-      filtered.reduce(
-        (acc, line) => {
-          acc.jobs += 1;
-          acc.revenue += line.revenue;
-          acc.salary += line.salary;
-          acc.companyShare += line.companyShare;
-          return acc;
-        },
-        { jobs: 0, revenue: 0, salary: 0, companyShare: 0 },
-      ),
-    [filtered],
-  );
+  const totals = useMemo(() => {
+    if (workers.length === report.workers.length) return report.totals;
+    return workers.reduce((acc, worker) => {
+      acc.opening += worker.opening;
+      acc.accrued += worker.accrued;
+      acc.cashReceived += worker.cashReceived;
+      acc.closing += worker.closing;
+      acc.revenue += worker.days.reduce((sum, day) => sum + day.revenue, 0);
+      return acc;
+    }, emptyTotals());
+  }, [workers, report]);
 
   const hasLoaded = Array.isArray(data)
     ? data.some(
@@ -154,8 +171,20 @@ export const ConcreteWork = ({
       )
     : false;
 
-  const toggle = (id: number) => {
-    setExpandedIds((prev) => {
+  const toggleSet = (
+    setter: Dispatch<SetStateAction<Set<string>>>,
+    key: string,
+  ) => {
+    setter((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
+  const toggleWorker = (id: number) => {
+    setOpenWorkers((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
@@ -168,7 +197,18 @@ export const ConcreteWork = ({
     getDocument(docId, setMainData, token, mainData, contentName);
   };
 
-  const money = (value: number) => formatGroupedAmount(value);
+  const money = (value: number) => formatGroupedAmount(Math.abs(value));
+
+  const balanceCell = (
+    value: number,
+    negativeKey: string,
+    positiveKey: string,
+  ) => (
+    <div>
+      <div>{money(value)}</div>
+      <div className={styles.hint}>{signedLabel(value, negativeKey, positiveKey)}</div>
+    </div>
+  );
 
   return (
     <div className={`${styles.container} ${className || ''}`} {...props}>
@@ -177,35 +217,21 @@ export const ConcreteWork = ({
         {enterpriseName ? ` — ${enterpriseName}` : ''}
       </div>
       <div className={styles.subtitle}>
-        {t("Ўтказилган ҳужжатлар. Қаторни очинг — ишлар")}
+        {t("Ходимни очинг — кунлар. Кунни очинг — ишлар ва касса")}
       </div>
 
       <div className={styles.toolbar}>
-        <button
-          type="button"
-          className={`${styles.mode} ${mode === 'worker' ? styles.modeActive : ''}`}
-          onClick={() => setMode('worker')}
-        >
-          {t("Ходим")}
-        </button>
-        <button
-          type="button"
-          className={`${styles.mode} ${mode === 'service' ? styles.modeActive : ''}`}
-          onClick={() => setMode('service')}
-        >
-          {t("Хизмат")}
-        </button>
         <input
           className={styles.search}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder={t("Ходим ёки хизмат бўйича қидириш")}
+          placeholder={t("Ходим бўйича қидириш")}
         />
       </div>
 
-      {!hasLoaded ? null : groups.length === 0 ? (
+      {!hasLoaded ? null : workers.length === 0 ? (
         <div className={styles.empty}>
-          {lines.length === 0
+          {report.workers.length === 0
             ? t("Бетон ишлари ҳужжатлари йўқ")
             : t("Топилмади")}
         </div>
@@ -214,82 +240,154 @@ export const ConcreteWork = ({
           <table className={styles.table}>
             <thead>
               <tr>
-                <th className={styles.nameCol}>
-                  {mode === 'worker' ? t("Ходим") : t("Хизмат")}
-                </th>
-                <th className={styles.numCol}>{t("Ишлар сони")}</th>
-                <th className={styles.numCol}>{t("Даромад")}</th>
+                <th className={styles.nameCol}>{t("Ходим")}</th>
+                <th className={styles.numCol}>{t("Бошланғич")}</th>
                 <th className={styles.numCol}>{t("Ҳисобланган иш ҳақи")}</th>
-                <th className={styles.numCol}>{t("Корхона улуши")}</th>
+                <th className={styles.numCol}>{t("Кассадан олинган")}</th>
+                <th className={styles.numCol}>{t("Охирги қолдиқ")}</th>
               </tr>
             </thead>
             <tbody>
-              {groups.map((group) => {
-                const expanded = expandedIds.has(group.id);
+              {workers.map((worker) => {
+                const opened = openWorkers.has(worker.workerId);
                 return (
-                  <Fragment key={`${mode}-${group.id}`}>
+                  <Fragment key={worker.workerId}>
                     <tr>
                       <td className={styles.nameCol}>
                         <button
                           type="button"
                           className={styles.hoursBtn}
-                          onClick={() => toggle(group.id)}
+                          onClick={() => toggleWorker(worker.workerId)}
                         >
-                          {group.name || `#${group.id}`}
+                          {worker.workerName || `#${worker.workerId}`}
                         </button>
                       </td>
-                      <td className={styles.numCol}>{group.jobs}</td>
-                      <td className={styles.numCol}>{money(group.revenue)}</td>
-                      <td className={styles.numCol}>{money(group.salary)}</td>
-                      <td className={styles.numCol}>{money(group.companyShare)}</td>
+                      <td className={styles.numCol}>
+                        {balanceCell(worker.opening, "Аванс", "Қарз")}
+                      </td>
+                      <td className={styles.numCol}>{money(worker.accrued)}</td>
+                      <td className={styles.numCol}>{money(worker.cashReceived)}</td>
+                      <td className={styles.numCol}>
+                        {balanceCell(worker.closing, "Аванс қолди", "Тўлашга")}
+                      </td>
                     </tr>
-                    {expanded && (
+                    {opened && (
                       <tr>
                         <td className={styles.detailsCell} colSpan={5}>
                           <table className={styles.innerTable}>
                             <thead>
                               <tr>
                                 <th>{t("Сана")}</th>
-                                <th>{t("Бўлим")}</th>
-                                <th>{mode === 'worker' ? t("Хизмат") : t("Ходим")}</th>
-                                <th>{t("Касса")}</th>
                                 <th>{t("Даромад")}</th>
-                                <th>{t("Фоиз")}</th>
                                 <th>{t("Ҳисобланган иш ҳақи")}</th>
-                                <th>{t("Корхона улуши")}</th>
-                                <th>{t("Изоҳ")}</th>
-                                <th>{t("Ҳужжат")}</th>
+                                <th>{t("Кассадан олинган")}</th>
                               </tr>
                             </thead>
                             <tbody>
-                              {group.lines.map((line) => (
-                                <tr key={line.documentId}>
-                                  <td className={styles.numCol}>
-                                    {formatDisplayDateOrDash(line.date)}
-                                  </td>
-                                  <td>{line.departmentName || '—'}</td>
-                                  <td>
-                                    {mode === 'worker'
-                                      ? line.serviceName || '—'
-                                      : line.workerName || '—'}
-                                  </td>
-                                  <td>{line.cashName || '—'}</td>
-                                  <td className={styles.numCol}>{money(line.revenue)}</td>
-                                  <td className={styles.numCol}>{line.percent}</td>
-                                  <td className={styles.numCol}>{money(line.salary)}</td>
-                                  <td className={styles.numCol}>{money(line.companyShare)}</td>
-                                  <td>{line.comment || '—'}</td>
-                                  <td className={styles.numCol}>
-                                    <button
-                                      type="button"
-                                      className={styles.docLink}
-                                      onClick={() => openDocument(line.documentId)}
-                                    >
-                                      № {line.documentId}
-                                    </button>
-                                  </td>
-                                </tr>
-                              ))}
+                              {worker.days.map((day) => {
+                                const dayKey = `${worker.workerId}:${day.day}`;
+                                const dayOpen = openDays.has(dayKey);
+                                return (
+                                  <Fragment key={dayKey}>
+                                    <tr>
+                                      <td>
+                                        <button
+                                          type="button"
+                                          className={styles.hoursBtn}
+                                          onClick={() => toggleSet(setOpenDays, dayKey)}
+                                        >
+                                          {formatDisplayDateOrDash(day.date)}
+                                        </button>
+                                      </td>
+                                      <td className={styles.numCol}>{money(day.revenue)}</td>
+                                      <td className={styles.numCol}>{money(day.salary)}</td>
+                                      <td className={styles.numCol}>{money(day.cashReceived)}</td>
+                                    </tr>
+                                    {dayOpen && (
+                                      <tr>
+                                        <td className={styles.detailsCell} colSpan={4}>
+                                          {day.jobs.length > 0 && (
+                                            <table className={styles.innerTable}>
+                                              <thead>
+                                                <tr>
+                                                  <th>{t("Хизмат")}</th>
+                                                  <th>{t("Бўлим")}</th>
+                                                  <th>{t("Касса")}</th>
+                                                  <th>{t("Даромад")}</th>
+                                                  <th>{t("Фоиз")}</th>
+                                                  <th>{t("Ҳисобланган иш ҳақи")}</th>
+                                                  <th>{t("Корхона улуши")}</th>
+                                                  <th>{t("Изоҳ")}</th>
+                                                  <th>{t("Ҳужжат")}</th>
+                                                </tr>
+                                              </thead>
+                                              <tbody>
+                                                {day.jobs.map((job) => (
+                                                  <tr key={`job-${job.documentId}`}>
+                                                    <td>{job.serviceName || '—'}</td>
+                                                    <td>{job.departmentName || '—'}</td>
+                                                    <td>{job.cashName || '—'}</td>
+                                                    <td className={styles.numCol}>{money(job.revenue)}</td>
+                                                    <td className={styles.numCol}>{job.percent}</td>
+                                                    <td className={styles.numCol}>{money(job.salary)}</td>
+                                                    <td className={styles.numCol}>{money(job.companyShare)}</td>
+                                                    <td>{job.comment || '—'}</td>
+                                                    <td className={styles.numCol}>
+                                                      <button
+                                                        type="button"
+                                                        className={styles.docLink}
+                                                        onClick={() => openDocument(job.documentId)}
+                                                      >
+                                                        № {job.documentId}
+                                                      </button>
+                                                    </td>
+                                                  </tr>
+                                                ))}
+                                              </tbody>
+                                            </table>
+                                          )}
+                                          {day.payments.length > 0 && (
+                                            <table className={styles.innerTable}>
+                                              <thead>
+                                                <tr>
+                                                  <th>{t("Тури")}</th>
+                                                  <th>{t("Касса")}</th>
+                                                  <th>{t("Сумма")}</th>
+                                                  <th>{t("Изоҳ")}</th>
+                                                  <th>{t("Ҳужжат")}</th>
+                                                </tr>
+                                              </thead>
+                                              <tbody>
+                                                {day.payments.map((payment, index) => (
+                                                  <tr key={`pay-${payment.documentId}-${index}`}>
+                                                    <td>
+                                                      {payment.kind === 'advance'
+                                                        ? t("Аванс")
+                                                        : t("Иш ҳақи")}
+                                                    </td>
+                                                    <td>{payment.cashName || '—'}</td>
+                                                    <td className={styles.numCol}>{money(payment.amount)}</td>
+                                                    <td>{payment.comment || '—'}</td>
+                                                    <td className={styles.numCol}>
+                                                      <button
+                                                        type="button"
+                                                        className={styles.docLink}
+                                                        onClick={() => openDocument(payment.documentId)}
+                                                      >
+                                                        № {payment.documentId}
+                                                      </button>
+                                                    </td>
+                                                  </tr>
+                                                ))}
+                                              </tbody>
+                                            </table>
+                                          )}
+                                        </td>
+                                      </tr>
+                                    )}
+                                  </Fragment>
+                                );
+                              })}
                             </tbody>
                           </table>
                         </td>
@@ -302,10 +400,14 @@ export const ConcreteWork = ({
             <tfoot>
               <tr className={styles.footer}>
                 <td>{t("Жами")}</td>
-                <td className={styles.numCol}>{totals.jobs}</td>
-                <td className={styles.numCol}>{money(totals.revenue)}</td>
-                <td className={styles.numCol}>{money(totals.salary)}</td>
-                <td className={styles.numCol}>{money(totals.companyShare)}</td>
+                <td className={styles.numCol}>
+                  {balanceCell(totals.opening, "Аванс", "Қарз")}
+                </td>
+                <td className={styles.numCol}>{money(totals.accrued)}</td>
+                <td className={styles.numCol}>{money(totals.cashReceived)}</td>
+                <td className={styles.numCol}>
+                  {balanceCell(totals.closing, "Аванс қолди", "Тўлашга")}
+                </td>
               </tr>
             </tfoot>
           </table>
