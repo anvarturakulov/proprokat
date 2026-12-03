@@ -27,11 +27,11 @@
 }
 
 .toolsReturnedFull {
-    background-color: #7dce82;
+    background-color: #00e676;
 }
 
 .toolsReturnedPartial {
-    background-color: #ffe082;
+    background-color: #ffeb3b;
 }
 
 .table tr {
