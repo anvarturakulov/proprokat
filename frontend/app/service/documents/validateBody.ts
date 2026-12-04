@@ -56,6 +56,20 @@ const isAllowedConcreteWorkCash = (
   return inAllowed;
 };
 
+/** Отправитель LeaveCash / MoveCash / Advance должен быть в списке касс пользователя, если список задан. */
+const senderCashNotAllowed = (
+  senderId: number | undefined,
+  access?: ValidateBodyAccess,
+): string | null => {
+  const allowed = access?.allowedStorageIds;
+  if (!Array.isArray(allowed) || allowed.length === 0) return null;
+  const id = Number(senderId);
+  if (!allowed.some((item) => Number(item) === id)) {
+    return 'Бу касса сизга рухсат этилмаган';
+  }
+  return null;
+};
+
 export const getValidateBodyError = (
   body: DocumentModel,
   access?: ValidateBodyAccess,
@@ -76,6 +90,16 @@ export const getValidateBodyError = (
   }
   if (!documentType || documentType === DocumentType.Error) {
     return 'Хужжат тури аниқ эмас';
+  }
+
+  if (
+    senderId &&
+    (documentType === DocumentType.LeaveCash ||
+      documentType === DocumentType.MoveCash ||
+      documentType === DocumentType.Advance)
+  ) {
+    const cashError = senderCashNotAllowed(senderId, access);
+    if (cashError) return cashError;
   }
 
   if (documentType === DocumentType.GateIncome) {

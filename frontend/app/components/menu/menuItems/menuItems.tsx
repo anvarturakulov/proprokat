@@ -18,6 +18,7 @@ import { useGlobalReservationCleanup } from '@/app/context/websocket.context';
 import MenuSubGroup from './menuSubGroup/menuSubGroup';   
 import { Maindata } from '@/app/context/app.context.interfaces';
 import { t } from '@/app/i18n/t';
+import { journalShowsAllDocumentsByDefault } from '@/app/components/journals/journal/helpers/journal.utils';
 
 export default function MenuItems({menuData, className, isCollapsed = false, isExpanded = false, onMenuItemClick, onSubItemClick, ...props}:MenuItemsProps):JSX.Element {
     
@@ -77,6 +78,10 @@ export default function MenuItems({menuData, className, isCollapsed = false, isE
             setMainData('clearControlElements', true);
             
             if (contentType == 'document') {
+                setMainData(
+                    'showAllDocuments',
+                    journalShowsAllDocumentsByDefault(contentName),
+                );
                 setNewDocumentParams(setMainData, mainData)
             }
 

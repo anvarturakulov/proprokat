@@ -215,50 +215,34 @@ export const sender = (item: ReferenceModel, type: string, contentName: string, 
         }
 
         if (contentName == DocumentType.LeaveCash || contentName == DocumentType.MoveCash || contentName == DocumentType.Advance) {
-            if (userRole == UserRoles.ADMINGLOBAL || userRole == UserRoles.KASSIRGLOBAL) {
-                // Для админов применяем фильтрацию по активной вкладке
-                const activeTab = mainData.journal?.activeTab || 'CASH';
-                
-                if (activeTab === 'BANK') {
-                    return item.refValues?.typeSection === TypeSECTION.BANK;
-                }
-
-                if (activeTab === 'PLASTIK') {
-                    return item.refValues?.typeSection === TypeSECTION.PLASTIK;
-                }
-                
-                if (activeTab === 'CASH') {
-                    // Накд: TypeSECTION.CASH && (isForeign === false || isForeign === null)
-                    return item.refValues?.typeSection === TypeSECTION.CASH && 
-                           (item.refValues?.isForeign === false || item.refValues?.isForeign === null || item.refValues?.isForeign === undefined);
-                }
-                
-                if (activeTab === 'USD') {
-                    // USD: TypeSECTION.CASH && isForeign === true
-                    return item.refValues?.typeSection === TypeSECTION.CASH && item.refValues?.isForeign === true;
-                }
-                
-                return true;
-            }
-            
-            // Для обычных пользователей применяем фильтрацию по активной вкладке.
-            // В расходе касса — только из «Рухсат берилган омборхоналар», если список задан.
+            // Отправитель — касса пользователя: своя организация и, если задан,
+            // список «Рухсат берилган омборхоналар». Вкладка журнала режет вид кассы.
             const activeTab = mainData.journal?.activeTab || 'CASH';
-            
+            const isGlobalRole = userRole == UserRoles.ADMINGLOBAL || userRole == UserRoles.KASSIRGLOBAL;
+            const userHasEnterprise = userEnterpriseId !== null && userEnterpriseId !== undefined;
+            const allowed = user?.allowedStorageIds;
+            const hasAllowedList = Array.isArray(allowed) && allowed.length > 0;
+
             if (!hasEnterpriseId) {
                 return false;
             }
 
-            if (contentName == DocumentType.LeaveCash) {
-                const allowed = user?.allowedStorageIds;
-                if (Array.isArray(allowed) && allowed.length > 0) {
-                    const allowedIds = allowed.map((id) => Number(id));
-                    if (item.id === undefined || !allowedIds.includes(Number(item.id))) {
-                        return false;
-                    }
+            if (userHasEnterprise && itemEnterpriseId !== userEnterpriseId) {
+                return false;
+            }
+
+            // Без своей организации кассы видит только глобальная роль. Заданный список режется ниже.
+            if (!userHasEnterprise && !isGlobalRole) {
+                return false;
+            }
+
+            if (hasAllowedList) {
+                const allowedIds = allowed.map((id) => Number(id));
+                if (item.id === undefined || !allowedIds.includes(Number(item.id))) {
+                    return false;
                 }
             }
-            
+
             if (activeTab === 'BANK') {
                 return item.refValues?.typeSection === TypeSECTION.BANK;
             }
@@ -266,20 +250,19 @@ export const sender = (item: ReferenceModel, type: string, contentName: string, 
             if (activeTab === 'PLASTIK') {
                 return item.refValues?.typeSection === TypeSECTION.PLASTIK;
             }
-            
+
             if (activeTab === 'CASH') {
-                // Накд: TypeSECTION.CASH && (isForeign === false || isForeign === null)
-                return item.refValues?.typeSection === TypeSECTION.CASH && 
+                return item.refValues?.typeSection === TypeSECTION.CASH &&
                        (item.refValues?.isForeign === false || item.refValues?.isForeign === null || item.refValues?.isForeign === undefined);
             }
-            
+
             if (activeTab === 'USD') {
-                // USD: TypeSECTION.CASH && isForeign === true
                 return item.refValues?.typeSection === TypeSECTION.CASH && item.refValues?.isForeign === true;
             }
-            
-            return hasEnterpriseId && 
-                   (item.refValues?.typeSection == TypeSECTION.BANK || item.refValues?.typeSection == TypeSECTION.CASH || item.refValues?.typeSection == TypeSECTION.PLASTIK);
+
+            return item.refValues?.typeSection == TypeSECTION.BANK ||
+                   item.refValues?.typeSection == TypeSECTION.CASH ||
+                   item.refValues?.typeSection == TypeSECTION.PLASTIK;
         }
 
         if (contentName == DocumentType.ServicesFromPartners ) {

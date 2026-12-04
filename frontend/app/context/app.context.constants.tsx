@@ -82,7 +82,7 @@ export const defaultMainData: Maindata = {
         updateDataForEnterpriseJournal: false,
         interval: defaultInterval,
         showIntervalWindow: false,
-        showAllDocuments: true,
+        showAllDocuments: false,
         applyIntervalOnSave: false,
         activeTab: 'CASH' as 'CASH' | 'BANK' | 'USD' | 'PLASTIK',
         lastActedDocumentId: null,

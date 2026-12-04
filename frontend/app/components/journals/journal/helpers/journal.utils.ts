@@ -64,6 +64,11 @@ export const totals = (item: DocumentModel) => {
     return {t: total, c:count, cost: totalCost}
 }
 
+/** Узатиш и Олиш открываются со всеми документами, остальные журналы — за период. */
+export const journalShowsAllDocumentsByDefault = (contentName?: string | null): boolean =>
+    contentName === DocumentType.TransferToolsToClient ||
+    contentName === DocumentType.ReceiveToolsFromClient;
+
 export const buildJournalDocumentsUrl = (
     contentName: string,
     showAllDocuments: boolean,
