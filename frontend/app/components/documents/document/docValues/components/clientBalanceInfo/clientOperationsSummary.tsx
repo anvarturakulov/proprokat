@@ -87,7 +87,11 @@ export const ClientOperationsSummary = (): JSX.Element | null => {
   }
 
   const rows: SummaryRow[] = [
-    { key: 'before', label: 'Мижоз қарзи бошида', value: beforeDebt },
+    {
+      key: 'before',
+      label: beforeDebt != null && beforeDebt < 0 ? 'Аванс' : 'Мижоз қарзи бошида',
+      value: beforeDebt,
+    },
     { key: 'rent', label: 'Ижарадан даромад', value: summary.rentIncome, sign: '+' },
     { key: 'sale', label: 'Ускуна сотишдан даромад', value: summary.saleIncome, sign: '+' },
     { key: 'tovar', label: 'Товар сотиш', value: summary.tovarIncome, sign: '+' },

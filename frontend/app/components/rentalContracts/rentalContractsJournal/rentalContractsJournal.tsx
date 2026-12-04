@@ -3,6 +3,7 @@ import { t } from '@/app/i18n/t';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import useSWR from 'swr';
+import cn from 'classnames';
 import styles from './rentalContractsJournal.module.css';
 import { useAppContext } from '@/app/context/app.context';
 import { getDataForSwr } from '@/app/service/common/getDataForSwr';
@@ -91,6 +92,7 @@ export default function RentalContractsJournal() {
     const { mainData, setMainData } = useAppContext();
     const { user } = mainData.users;
     const { dateStart, dateEnd } = mainData.journal.interval;
+    const showAllDocuments = mainData.journal.showAllDocuments !== false;
     const token = user?.token;
     const enterpriseId = user?.enterpriseId;
 
@@ -117,10 +119,12 @@ export default function RentalContractsJournal() {
         if (!token || enterpriseId == null) return null;
         const params = new URLSearchParams();
         params.set('enterpriseId', String(enterpriseId));
-        if (dateStartForUrl != null) params.set('dateStart', String(dateStartForUrl));
-        if (dateEndForUrl != null) params.set('dateEnd', String(dateEndForUrl));
+        if (!showAllDocuments) {
+            if (dateStartForUrl != null) params.set('dateStart', String(dateStartForUrl));
+            if (dateEndForUrl != null) params.set('dateEnd', String(dateEndForUrl));
+        }
         return `${process.env.NEXT_PUBLIC_DOMAIN}/api/rental-contracts?${params.toString()}`;
-    }, [token, enterpriseId, dateStartForUrl, dateEndForUrl]);
+    }, [token, enterpriseId, showAllDocuments, dateStartForUrl, dateEndForUrl]);
 
     const { data, mutate, error } = useSWR(url, (u) => getDataForSwr(u, token));
 
@@ -169,7 +173,7 @@ export default function RentalContractsJournal() {
 
     useEffect(() => {
         setTablePage(1);
-    }, [dateStartForUrl, dateEndForUrl, columnFiltersKey]);
+    }, [showAllDocuments, dateStartForUrl, dateEndForUrl, columnFiltersKey]);
 
     useEffect(() => {
         if (tablePage > totalPages) {
@@ -178,7 +182,12 @@ export default function RentalContractsJournal() {
     }, [tablePage, totalPages]);
 
     const handleIntervalClick = useCallback(() => {
+        setMainData?.('applyIntervalOnSave', true);
         setMainData?.('showIntervalWindow', true);
+    }, [setMainData]);
+
+    const handleShowAllChange = useCallback((checked: boolean) => {
+        setMainData?.('showAllDocuments', checked);
     }, [setMainData]);
 
     const updateColumnFilter = useCallback((key: ContractColumnKey, value: string) => {
@@ -219,9 +228,23 @@ export default function RentalContractsJournal() {
 
             <div className={styles.intervalBar}>
                 <div className={styles.intervalText}>
-                    {getDateRangeText(dateStartForUrl, dateEndForUrl) || t("Оралиқ сана танланмаган")}
+                    {showAllDocuments
+                        ? t("Барча шартномалар")
+                        : (getDateRangeText(dateStartForUrl, dateEndForUrl) || t("Оралиқ сана танланмаган"))}
                 </div>
                 <div className={styles.intervalActions}>
+                    <label
+                        className={cn(styles.allDocsToggle, {
+                            [styles.allDocsToggleChecked]: showAllDocuments,
+                        })}
+                    >
+                        <input
+                            type="checkbox"
+                            checked={showAllDocuments}
+                            onChange={(e) => handleShowAllChange(e.target.checked)}
+                        />
+                        {t("Все")}
+                    </label>
                     <button
                         type="button"
                         className={styles.intervalBtn}

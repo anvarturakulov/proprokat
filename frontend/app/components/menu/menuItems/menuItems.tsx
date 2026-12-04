@@ -85,6 +85,10 @@ export default function MenuItems({menuData, className, isCollapsed = false, isE
                 setNewDocumentParams(setMainData, mainData)
             }
 
+            if (contentType === 'rental-contracts' || contentType === 'furniture-contracts') {
+                setMainData('showAllDocuments', true);
+            }
+
             if (contentType == 'report') {
                 let defValue = {...defaultReportOptions};
                 const newReportOptions:ReportOptions = {
