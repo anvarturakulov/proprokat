@@ -9,28 +9,26 @@
 }
 
 .brandHeader {
-    display: grid;
-    grid-template-columns: 58mm 1fr;
-    align-items: center;
-    column-gap: 8px;
+    position: relative;
     margin: 0 0 10px;
     min-height: 18mm;
 }
 
 .logo {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
     display: block;
     height: auto;
     width: auto;
-    max-height: 18mm;
-    max-width: 58mm;
+    max-height: 15mm;
+    max-width: 46mm;
     object-fit: contain;
     object-position: left center;
-    grid-column: 1;
-    justify-self: start;
 }
 
 .brandTitles {
-    grid-column: 2;
     text-align: center;
 }
 
