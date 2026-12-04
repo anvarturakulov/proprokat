@@ -632,7 +632,7 @@ export const SelectReferenceInForm = ({
                       [styles.selected]: selected === 'Танланмаган',
                       [styles.highlighted]: highlightIndex === -1,
                     })}
-                    onClick={handleDefaultOptionSelect}
+                    onClick={() => handleDefaultOptionSelect()}
                   >
                     {t("Танланмаган")}
                   </div>
