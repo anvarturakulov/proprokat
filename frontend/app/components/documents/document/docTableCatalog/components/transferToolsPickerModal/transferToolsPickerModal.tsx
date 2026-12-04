@@ -466,7 +466,21 @@ export default function TransferToolsPickerModal({
                         onClick={() => bumpQty(row.analiticId, 1)}
                       >
                         <div className={styles.cardTop}>
-                          <div className={styles.cardName}>{name}</div>
+                          <div className={styles.nameWithCheck}>
+                            <div className={styles.cardName}>{name}</div>
+                            <input
+                              type="checkbox"
+                              className={styles.takeAll}
+                              checked={qty > 0 && atMax}
+                              disabled={applying || stock <= 0}
+                              aria-label={t("Барча қолдиқ")}
+                              onClick={(event) => event.stopPropagation()}
+                              onChange={(event) => {
+                                clearQtyDraft(row.analiticId);
+                                setTransferQty(row.analiticId, event.target.checked ? stock : 0);
+                              }}
+                            />
+                          </div>
                           {qty > 0 && (
                             <span className={styles.badge}>
                               {t("Саватча")}: {formatQty(qty)}

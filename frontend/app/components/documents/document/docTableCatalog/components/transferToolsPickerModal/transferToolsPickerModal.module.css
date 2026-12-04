@@ -153,11 +153,35 @@
     gap: 8px;
 }
 
+.nameWithCheck {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+}
+
+.nameWithCheck .cardName {
+    min-width: 0;
+}
+
 .cardName,
 .cartName {
     font-size: 14px;
     font-weight: 600;
     line-height: 1.3;
+}
+
+.takeAll {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.takeAll:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 .badge {

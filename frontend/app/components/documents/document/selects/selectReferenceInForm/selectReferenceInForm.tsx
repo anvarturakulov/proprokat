@@ -112,6 +112,11 @@ export const SelectReferenceInForm = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const wasOpenRef = useRef(false);
 
+  const keepFocusOnEnter =
+    contentName === DocumentType.TransferToolsToClient &&
+    type === 'receiver' &&
+    typeReference === TypeReference.PARTNERS;
+
   useEffect(() => {
     setSearchTerm('');
     setIsOpen(false);
@@ -145,12 +150,14 @@ export const SelectReferenceInForm = ({
   }, [data, searchTerm, type, typeReference, contentName]);
 
   // Обработчик выбора опции по умолчанию
-  const handleDefaultOptionSelect = useCallback(() => {
+  const handleDefaultOptionSelect = useCallback((options?: { keepFocus?: boolean }) => {
     setSelected('Танланмаган');
     setSelectedItem(null);
     setSearchTerm('');
     setIsOpen(false);
-    inputRef.current?.blur();
+    if (!options?.keepFocus) {
+      inputRef.current?.blur();
+    }
     
     // Создаем синтетическое событие для опции по умолчанию
     const syntheticEvent = {
@@ -205,14 +212,16 @@ export const SelectReferenceInForm = ({
   }, [rawData, currentItemId, definedItemId, contentName, type, typeReference, isNewDocument]);
 
   // Обработчик выбора элемента
-  const handleItemSelect = useCallback((item: ReferenceModel) => {
+  const handleItemSelect = useCallback((item: ReferenceModel, options?: { keepFocus?: boolean }) => {
     const displayValue = formatReferenceDisplayName(item, type, typeReference, contentName);
     
     setSelected(displayValue);
     setSelectedItem(item);
     setSearchTerm('');
     setIsOpen(false);
-    inputRef.current?.blur();
+    if (!options?.keepFocus) {
+      inputRef.current?.blur();
+    }
     
     // Создаем синтетическое событие для совместимости с существующим кодом
     const syntheticEvent = {
@@ -304,6 +313,24 @@ export const SelectReferenceInForm = ({
         return;
       }
 
+      if (keepFocusOnEnter && e.key === 'Tab' && isOpen) {
+        setIsOpen(false);
+        setSearchTerm('');
+        return;
+      }
+
+      if (keepFocusOnEnter && e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!isOpen) return;
+        if (highlightIndex === -1) {
+          handleDefaultOptionSelect({ keepFocus: true });
+        } else if (highlightIndex >= 0 && highlightIndex < filteredData.length) {
+          handleItemSelect(filteredData[highlightIndex], { keepFocus: true });
+        }
+        return;
+      }
+
       if (!isOpen) return;
 
       if (e.key === 'ArrowDown') {
@@ -344,6 +371,7 @@ export const SelectReferenceInForm = ({
       isOpen,
       filteredData,
       highlightIndex,
+      keepFocusOnEnter,
       handleItemSelect,
       handleDefaultOptionSelect
     ]
@@ -381,15 +409,7 @@ export const SelectReferenceInForm = ({
     [disabled, typeReference]
   );
 
-  const plusButtonTabIndex = useMemo(
-    () =>
-      contentName === DocumentType.TransferToolsToClient &&
-      type === 'receiver' &&
-      typeReference === TypeReference.PARTNERS
-        ? 0
-        : -1,
-    [contentName, type, typeReference]
-  );
+  const plusButtonTabIndex = keepFocusOnEnter ? 0 : -1;
 
   const canQuickEdit = useMemo(() => {
     if (!canQuickAdd) return false;
