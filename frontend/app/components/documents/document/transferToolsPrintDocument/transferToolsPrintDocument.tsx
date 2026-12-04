@@ -66,12 +66,6 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
 
     const compact = copyCount >= 2;
 
-    const molId = Number(document.docValues?.materialResponsiblePersonId) || 0;
-    const molName = molId > 0 ? toolNames[molId] || '' : '';
-    const topshirdimLine = molName
-      ? `Топширдим: _______________ ${molName}`
-      : 'Топширдим: _______________';
-
     const renderCopy = () => (
       <div
         style={{
@@ -235,7 +229,7 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
             justifyContent: 'space-between',
           }}
         >
-          <span>{topshirdimLine}</span>
+          <span>{t("Топширдим: _______________")}</span>
           <span>{t("Кабул килдим: _______________")}</span>
         </div>
       </div>

@@ -96,12 +96,6 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
       paymentParts.push(`Насияга: ${numberValue(debtSum)} сўм`);
     }
 
-    const molId = Number(document.docValues?.materialResponsiblePersonId) || 0;
-    const molName = molId > 0 ? toolNames[molId] || '' : '';
-    const qabulLine = molName
-      ? `Кабул килдим: _______________ ${molName}`
-      : 'Кабул килдим: _______________';
-
     const tableStyle = {
       width: '100%',
       borderCollapse: 'collapse' as const,
@@ -297,7 +291,7 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
           }}
         >
           <span>{t("Топширдим: _______________")}</span>
-          <span>{qabulLine}</span>
+          <span>{t("Кабул килдим: _______________")}</span>
         </div>
       </div>
     );

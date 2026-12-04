@@ -4519,8 +4519,6 @@ export class DocumentsService {
           settlementDate: now,
           sourceRentalOrderDocId: orderId,
           comment: `Буюртма №${orderId}`,
-          materialResponsiblePersonId:
-            order.docValues?.materialResponsiblePersonId || undefined,
         },
         docTableItems: tableItems,
       } as UpdateCreateDocumentDto,

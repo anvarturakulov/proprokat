@@ -764,9 +764,11 @@ export const getOptionOfDocumentElements = (documentType: string, documentDate?:
         analiticLabel = 'Касса (аванс)'
         analiticIsVisible = false
 
-        materialResponsiblePersonIsVisible = true;
-        materialResponsiblePersonLabel = 'Мат. жавобгар шахс';
-        materialResponsiblePersonType = TypeReference.WORKERS;
+        if (documentType === `${DocumentType.OrderToolsToClient}`) {
+            materialResponsiblePersonIsVisible = true;
+            materialResponsiblePersonLabel = 'Мат. жавобгар шахс';
+            materialResponsiblePersonType = TypeReference.WORKERS;
+        }
 
         totalIsDisabled = true;
         priceIsDisabled = true;

@@ -103,6 +103,22 @@ export default function ReceiveToolsPickerModal({
     );
   };
 
+  const isFullRemain = (row: PickerSelectionRow) => {
+    const remain = Number(row.remainQty) || 0;
+    const qty = Number(row.returnQty) || 0;
+    return remain > 0 && Math.abs(qty - remain) < 0.0001;
+  };
+
+  const handleFullRemainToggle = (key: string, checked: boolean) => {
+    setRows((prev) =>
+      prev.map((row) =>
+        rowKey(row) === key
+          ? { ...row, returnQty: checked ? row.remainQty : 0 }
+          : row,
+      ),
+    );
+  };
+
   const handleFillAll = () => {
     setRows((prev) => prev.map((row) => ({ ...row, returnQty: row.remainQty })));
   };
@@ -172,6 +188,7 @@ export default function ReceiveToolsPickerModal({
               <thead>
                 <tr>
                   <th className={styles.colName}>{t("Номи")}</th>
+                  <th className={styles.colCheck}>{t("Тўлиқ")}</th>
                   <th className={styles.colNum}>{t("Тури")}</th>
                   <th className={styles.colNum}>{t("Тариф")}</th>
                   <th className={styles.colNum}>{t("Олинган сана")}</th>
@@ -192,6 +209,15 @@ export default function ReceiveToolsPickerModal({
                       <td className={styles.colName}>
                         {name}
                         <span className={styles.docRef}>№{row.transferDocNumber}</span>
+                      </td>
+                      <td className={styles.colCheck}>
+                        <input
+                          type="checkbox"
+                          className={styles.fullCheck}
+                          checked={isFullRemain(row)}
+                          aria-label={t("Тўлиқ")}
+                          onChange={(e) => handleFullRemainToggle(key, e.target.checked)}
+                        />
                       </td>
                       <td className={styles.colNum}>{category ? t(category) : '—'}</td>
                       <td className={styles.colNum}>{numberValue(shownTariff)} {t("сўм")}</td>
