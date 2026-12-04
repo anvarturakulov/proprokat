@@ -10,18 +10,19 @@
 
 .brandHeader {
     display: grid;
-    grid-template-columns: 40mm 1fr 40mm;
+    grid-template-columns: 58mm 1fr 58mm;
     align-items: center;
     column-gap: 8px;
     margin: 0 0 10px;
-    min-height: 20mm;
+    min-height: 18mm;
 }
 
 .logo {
     display: block;
-    height: 20mm;
+    height: auto;
     width: auto;
-    max-width: 40mm;
+    max-height: 18mm;
+    max-width: 58mm;
     object-fit: contain;
     object-position: left center;
     grid-column: 1;

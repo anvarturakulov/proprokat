@@ -21,8 +21,8 @@ const RentalContractPrintDocument = forwardRef<HTMLDivElement, RentalContractPri
                 <div className={styles.brandHeader}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src="/logo.png"
-                        alt="MEBERS IJARA"
+                        src="/images/pro-prokat-logo.png"
+                        alt="PRO-PROKAT"
                         className={styles.logo}
                     />
                     <div className={styles.brandTitles}>
@@ -34,7 +34,7 @@ const RentalContractPrintDocument = forwardRef<HTMLDivElement, RentalContractPri
                 </div>
                 <div className={styles.headerRow}>
                     <div className={styles.headerLeft}>
-                        {t("Самарканд вилоят Иштихон туман Митан шахарчаси")}
+                        {t("Феруз МФЙ, Ибн Сино кучаси, 25-уй")}
                     </div>
                     <div className={styles.headerRight}>
                         {t("Сана:")} <Val>{d.contractDateLabel}</Val>
@@ -48,7 +48,7 @@ const RentalContractPrintDocument = forwardRef<HTMLDivElement, RentalContractPri
                 </div>
 
                 <p className={styles.preamble}>
-                    {t("Бир томондан STRONG VOLITION оилавий корхонаси номидан, Устав асосида фаолият\r\n                    юритувчи рахбар Э.Абдуганиев шахсида, бундан буён матнда «ИЖАРАГА БЕРУВЧИ» деб\r\n                    аталувчи ва иккинчи томондан")} <Val>{d.lesseeName}</Val>
+                    {t("Бир томондан \"PRO-PROKAT\" хусусий корхонаси номидан, Устав асосида фаолият\r\n                    юритувчи рахбар Кадиров А. шахсида, бундан буён матнда «ИЖАРАГА БЕРУВЧИ» деб\r\n                    аталувчи ва иккинчи томондан")} <Val>{d.lesseeName}</Val>
                     {d.lesseeNameLine2 && !d.lesseeNameLine2.startsWith('_') ? (
                         <> <Val>{d.lesseeNameLine2}</Val></>
                     ) : null}
@@ -154,15 +154,18 @@ const RentalContractPrintDocument = forwardRef<HTMLDivElement, RentalContractPri
                 <div className={styles.requisites}>
                     <div>
                         <p className={styles.reqBlockTitle}>{t("ИЖАРАГА БЕРУВЧИ")}</p>
-                        <p className={styles.reqLine}>{t("Номланиши: STRONG VOLITION OK")}</p>
+                        <p className={styles.reqLine}>{t("Номланиши: \"PRO-PROKAT\" ХК")}</p>
                         <p className={styles.reqLine}>
-                            {t("Манзил: Иштихон туман Митан ш. Гагарин кучаси 14-уй;")}
+                            {t("Манзил: Феруз МФЙ, Ибн Сино кучаси, 25-уй;")}
                         </p>
-                        <p className={styles.reqLine}>{t("ИНН: 302827717;")}</p>
-                        <p className={styles.reqLine}>{t("Х/Р: 20208000600281790001;")}</p>
-                        <p className={styles.reqLine}>{t("МФО: 01125;")}</p>
-                        <p className={styles.reqLine}>{t("Телефон: (97) 911 86 80, (97) 611 66 98.")}</p>
-                        <p className={styles.reqLine}>{t("Рахбар: ________________Э.А.Абдуганиев")}</p>
+                        <p className={styles.reqLine}>{t("ИНН: 310460594;")}</p>
+                        <p className={styles.reqLine}>{t("Х/Р: 20208000105647215001;")}</p>
+                        <p className={styles.reqLine}>{t("МФО: 00083;")}</p>
+                        <p className={styles.reqLine}>
+                            {t("Банк: АНДИЖОН Ш., ЧЕТ ЭЛ КАПИТАЛИ ИШТИРОКИДАГИ \"НАМКОРБАНК\" АТ БАНКИНИНГ БОШ ОФИСИ;")}
+                        </p>
+                        <p className={styles.reqLine}>{t("Телефон: +99890 578-37-00.")}</p>
+                        <p className={styles.reqLine}>{t("Рахбар: ________________ Кадиров А.")}</p>
                         <p className={styles.signLine}>{t("М.У")}</p>
                     </div>
                     <div>
