@@ -50,6 +50,8 @@ import { getToolsAtClientDetails } from "./components/information/toolsCurrentBa
 import { debitorKreditor } from "./components/information/debitorKreditor/debitorKreditor";
 import { ClientToolBatchesService } from "src/clientToolBatches/clientToolBatches.service";
 import { SubleaseToolBatchesService } from "src/subleaseToolBatches/subleaseToolBatches.service";
+import { UsersService } from "src/users/users.service";
+import { UserRoles } from "src/interfaces/user.interface";
 @Injectable()
 export class ReportsService {
   private readonly logger = new Logger(ReportsService.name);
@@ -71,6 +73,7 @@ export class ReportsService {
     private configService: ConfigService,
     private clientToolBatchesService: ClientToolBatchesService,
     private subleaseToolBatchesService: SubleaseToolBatchesService,
+    private usersService: UsersService,
   ) {}
 
   async getAllDocumentsByType(documentType) {
@@ -234,7 +237,10 @@ export class ReportsService {
     };
   }
 
-  async getInformation(queryInformation: QuerySimple) {
+  async getInformation(
+    queryInformation: QuerySimple,
+    user?: { id?: number; role?: string },
+  ) {
     const {
       startDate,
       endDate,
@@ -278,7 +284,37 @@ export class ReportsService {
       this.clientToolBatchesService,
     );
     // console.timeEnd('Information');
-    return inform;
+    return this.limitCashOperationsForGlavbux(inform, user);
+  }
+
+  private async limitCashOperationsForGlavbux(
+    inform: any,
+    user?: { id?: number; role?: string },
+  ) {
+    if (!Array.isArray(inform) || user?.role !== UserRoles.GLAVBUX) {
+      return inform;
+    }
+
+    const dbUser = user.id
+      ? await this.usersService.getUserById(Number(user.id))
+      : null;
+    const allowed = new Set(
+      (Array.isArray(dbUser?.allowedStorageIds) ? dbUser.allowedStorageIds : [])
+        .map((id) => Number(id))
+        .filter((id) => Number.isFinite(id) && id > 0),
+    );
+
+    return inform.map((block) => {
+      if (block?.reportType !== "CASHOPERATIONS" || !Array.isArray(block.values)) {
+        return block;
+      }
+      return {
+        ...block,
+        values: block.values.filter((item) =>
+          allowed.has(Number(item?.sectionId)),
+        ),
+      };
+    });
   }
 
   async getDebitorKreditorOborot(queryOborot: QuerySimple) {

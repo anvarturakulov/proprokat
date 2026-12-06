@@ -27,6 +27,33 @@
   box-shadow: 8px 8px 8px 0px rgba(34, 60, 80, 0.13);
 }
 
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.filterItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.select {
+  min-width: 220px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color-light);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.empty {
+  padding: 12px 4px;
+}
+
 .button{
   margin-left: 20px;
   padding: 5px 20px;

@@ -92,7 +92,7 @@ export class ReportsController {
     const transformedQuery = requestTransform(query);
     const enterpriseId = this.determineEnterpriseId(query, user);
     const reqQuery: QuerySimple = { ...transformedQuery, enterpriseId };
-    const report = await this.reportsService.getInformation(reqQuery);
+    const report = await this.reportsService.getInformation(reqQuery, user);
     if (!report) {
       throw new NotFoundException(REPORT_NOT_PREPARE);
     }

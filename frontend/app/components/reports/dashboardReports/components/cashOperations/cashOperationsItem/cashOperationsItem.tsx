@@ -10,6 +10,18 @@ import { secondsToDateString } from '@/app/components/documents/document/doc/hel
 import { getDocument, getNameReference, getUserName } from '@/app/components/journals/journal/helpers/journal.functions';
 import { getDescriptionDocument } from '@/app/service/documents/getDescriptionDocument';
 import { useAppContext } from '@/app/context/app.context';
+import { TypeReference } from '@/app/interfaces/reference.interface';
+
+function partnerPhone(references: any, id: number | undefined | null): string {
+    if (!references?.length || id == null) return '-';
+    const ref = references.find((item: any) => item.id == id);
+    if (ref?.typeReference !== TypeReference.PARTNERS) return '-';
+    const values = ref.refValues || {};
+    const phone = [values.phoneGlobal, values.phone, values.phone2]
+        .map((value: string | undefined) => (value || '').trim())
+        .find(Boolean);
+    return phone || '-';
+}
 
 export const CashOperationsItem = ({className, item, references, ...props }: CashOperationsItemProps) :JSX.Element => {
     const { mainData, setMainData } = useAppContext();
@@ -100,6 +112,7 @@ export const CashOperationsItem = ({className, item, references, ...props }: Cas
                                     <th className={styles.tableHeader}>{t("Сана")}</th>
                                     <th className={styles.tableHeader}>{t("Хужжат тури")}</th>
                                     <th className={styles.tableHeader}>{t("Объект")}</th>
+                                    <th className={styles.tableHeader}>{t("Телефон")}</th>
                                     <th className={styles.tableHeader}>{t("Изох")}</th>
                                     <th className={styles.tableHeader}>{t("Фойдаланувчи")}</th>
                                     <th className={styles.tableHeader}>{t("Кирим")}</th>
@@ -121,6 +134,7 @@ export const CashOperationsItem = ({className, item, references, ...props }: Cas
                                         <td className={cn(styles.tableCell, styles.date)}>{secondsToDateString(element?.date) || '-'}</td>
                                         <td className={cn(styles.tableCell, styles.documentType)}>{getDescriptionDocument(element?.documentType) || '-'}</td>
                                         <td className={cn(styles.tableCell, styles.partner)}>{getNameReference(references, firstSubcontoId) || '-'}</td>
+                                        <td className={cn(styles.tableCell, styles.phone)}>{partnerPhone(references, firstSubcontoId)}</td>
                                         <td className={cn(styles.tableCell, styles.description)}>{izoh}</td>
                                         <td className={cn(styles.tableCell, styles.user)}>{userName}</td>
                                         <td className={cn(styles.tableCell, styles.debet)}>{numberValue(debet)}</td>
@@ -130,7 +144,7 @@ export const CashOperationsItem = ({className, item, references, ...props }: Cas
                             </tbody>
                             <tfoot>
                                 <tr className={cn(styles.tableRow, styles.totalRow)}>
-                                    <td className={cn(styles.tableCell, styles.total)} colSpan={6}>{t("Жами")}</td>
+                                    <td className={cn(styles.tableCell, styles.total)} colSpan={7}>{t("Жами")}</td>
                                     <td className={cn(styles.tableCell, styles.total)}>
                                         {numberValue(
                                             item.results

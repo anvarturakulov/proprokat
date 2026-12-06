@@ -115,6 +115,11 @@ tr th.total{
     width: 150px;
 }
 
+.phone {
+    width: 140px;
+    white-space: nowrap;
+}
+
 .user {
     width: 140px;
 }
