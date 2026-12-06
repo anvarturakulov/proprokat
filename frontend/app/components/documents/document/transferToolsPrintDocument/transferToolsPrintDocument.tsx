@@ -4,6 +4,7 @@ import { t } from '@/app/i18n/t';
 import React, { forwardRef } from 'react';
 import {
   DocumentModel,
+  DocTableItem,
   getIncomeItems,
   getSaleItems,
 } from '@/app/interfaces/document.interface';
@@ -25,10 +26,23 @@ export type TransferToolsPrintDocumentProps = {
   copyCount?: number;
   printedBy?: string;
   printedAt?: number;
+  electricResponsibleName?: string;
+  constructionResponsibleName?: string;
 };
 
 const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrintDocumentProps>(
-  ({ document, clientName, clientPhones, contractBasis, toolNames, copyCount = 1, printedBy, printedAt }, ref) => {
+  ({
+    document,
+    clientName,
+    clientPhones,
+    contractBasis,
+    toolNames,
+    copyCount = 1,
+    printedBy,
+    printedAt,
+    electricResponsibleName,
+    constructionResponsibleName,
+  }, ref) => {
     const filled = (document.docTableItems || []).filter((i) => Number(i.analiticId) > 0);
     const toolItems = getIncomeItems(filled);
     const saleItems = getSaleItems(filled);
@@ -36,10 +50,9 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
     const defectCost = Number(document.docValues?.defectCost || 0);
     const saleTotal = saleItems.reduce((s, i) => s + (Number(i.total) || 0), 0);
 
-    const showHourlyTariff = toolItems.some((item) => item.toolCategory === 'ELECTRIC');
-    const totalCount = toolItems.reduce((s, i) => s + (Number(i.count) || 0), 0);
+    const electricItems = toolItems.filter((item) => item.toolCategory === 'ELECTRIC');
+    const constructionItems = toolItems.filter((item) => item.toolCategory !== 'ELECTRIC');
     const totalDailyRent = toolItems.reduce((s, i) => s + (Number(i.dailyRent) || 0), 0);
-    const totalCost = toolItems.reduce((s, i) => s + (Number(i.costTotal) || 0), 0);
 
     const settlementDate = document.docValues?.settlementDate
       ? formatDisplayDateTime(Number(document.docValues.settlementDate))
@@ -68,6 +81,118 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
     }
 
     const compact = copyCount >= 2;
+    const hasToolTables = electricItems.length > 0 || constructionItems.length > 0;
+
+    const renderSignatures = (senderName?: string, recipientName?: string) => (
+      <>
+        <div
+          aria-hidden
+          style={{
+            height: '10mm',
+            minHeight: '10mm',
+            lineHeight: '10mm',
+            fontSize: 1,
+            overflow: 'hidden',
+          }}
+        >
+          &nbsp;
+        </div>
+        <div
+          style={{
+            paddingBottom: compact ? 16 : 0,
+            display: 'flex',
+            justifyContent: 'space-between',
+            gap: 16,
+          }}
+        >
+          <span>
+            {t('Жунатувчи:')} _______________{senderName ? ` ${senderName}` : ''}
+          </span>
+          <span>
+            {t('Олувчи:')} _______________{recipientName ? ` ${recipientName}` : ''}
+          </span>
+        </div>
+      </>
+    );
+
+    const renderToolTable = (
+      title: string,
+      items: DocTableItem[],
+      showHourlyTariff: boolean,
+      senderName?: string,
+    ) => {
+      if (items.length === 0) return null;
+      const count = items.reduce((s, i) => s + (Number(i.count) || 0), 0);
+      const dailyRent = items.reduce((s, i) => s + (Number(i.dailyRent) || 0), 0);
+      const cost = items.reduce((s, i) => s + (Number(i.costTotal) || 0), 0);
+      return (
+        <>
+          <h3 style={{ marginTop: compact ? 12 : 24 }}>{title}</h3>
+          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 8 }}>
+            <thead>
+              <tr>
+                <th style={thCenter}>№</th>
+                <th style={thCenter}>{t("Номи")}</th>
+                <th style={thCenter}>{t("Миқдор")}</th>
+                <th style={thCenter}>{t("Кунлик тариф")}</th>
+                {showHourlyTariff && (
+                  <th style={thCenter}>{t("Соатлик тариф")}</th>
+                )}
+                <th style={thCenter}>{t("Кунлик ижара")}</th>
+                <th style={thCenter}>{t("Ускуна нархи")}</th>
+                <th style={thCenter}>{t("Берилаётган ускуналар киймати")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((item, idx) => (
+                <tr key={idx}>
+                  <td style={cellBorder}>{idx + 1}</td>
+                  <td style={cellBorder}>
+                    {toolNames[item.analiticId] || item.analiticId}
+                  </td>
+                  <td style={cellCenter}>{item.count}</td>
+                  <td style={cellRight}>
+                    {numberValue(
+                      item.tariffIsDaily || Number(item.dailyTariff) > 0
+                        ? Number(item.dailyTariff) || 0
+                        : (Number(item.hourlyTariff) || 0) * 24,
+                    )}
+                  </td>
+                  {showHourlyTariff && (
+                    <td style={cellRight}>
+                      {numberValue(item.hourlyTariff ?? 0)}
+                    </td>
+                  )}
+                  <td style={cellRight}>
+                    {numberValue(item.dailyRent ?? 0)}
+                  </td>
+                  <td style={cellRight}>
+                    {numberValue(item.costPrice ?? 0)}
+                  </td>
+                  <td style={cellRight}>
+                    {numberValue(item.costTotal ?? 0)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td style={cellBorder} colSpan={2}>
+                  {t("Жами")}
+                </td>
+                <td style={cellCenter}>{numberValue(count)}</td>
+                <td style={cellRight} />
+                {showHourlyTariff && <td style={cellRight} />}
+                <td style={cellRight}>{numberValue(dailyRent)}</td>
+                <td style={cellRight} />
+                <td style={cellRight}>{numberValue(cost)}</td>
+              </tr>
+            </tfoot>
+          </table>
+          {renderSignatures(senderName, clientName)}
+        </>
+      );
+    };
 
     const renderCopy = () => (
       <div
@@ -119,71 +244,8 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
             </span>
           )}
         </p>
-        {toolItems.length > 0 && (
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: compact ? 8 : 16 }}>
-            <thead>
-              <tr>
-                <th style={thCenter}>№</th>
-                <th style={thCenter}>{t("Номи")}</th>
-                <th style={thCenter}>{t("Миқдор")}</th>
-                <th style={thCenter}>{t("Кунлик тариф")}</th>
-                {showHourlyTariff && (
-                  <th style={thCenter}>{t("Соатлик тариф")}</th>
-                )}
-                <th style={thCenter}>{t("Кунлик ижара")}</th>
-                <th style={thCenter}>{t("Ускуна нархи")}</th>
-                <th style={thCenter}>{t("Берилаётган ускуналар киймати")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {toolItems.map((item, idx) => (
-                <tr key={idx}>
-                  <td style={cellBorder}>{idx + 1}</td>
-                  <td style={cellBorder}>
-                    {toolNames[item.analiticId] || item.analiticId}
-                  </td>
-                  <td style={cellCenter}>{item.count}</td>
-                  <td style={cellRight}>
-                    {numberValue(
-                      item.tariffIsDaily || Number(item.dailyTariff) > 0
-                        ? Number(item.dailyTariff) || 0
-                        : (Number(item.hourlyTariff) || 0) * 24,
-                    )}
-                  </td>
-                  {showHourlyTariff && (
-                    <td style={cellRight}>
-                      {item.toolCategory === 'ELECTRIC'
-                        ? numberValue(item.hourlyTariff ?? 0)
-                        : '—'}
-                    </td>
-                  )}
-                  <td style={cellRight}>
-                    {numberValue(item.dailyRent ?? 0)}
-                  </td>
-                  <td style={cellRight}>
-                    {numberValue(item.costPrice ?? 0)}
-                  </td>
-                  <td style={cellRight}>
-                    {numberValue(item.costTotal ?? 0)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr>
-                <td style={cellBorder} colSpan={2}>
-                  {t("Жами")}
-                </td>
-                <td style={cellCenter}>{numberValue(totalCount)}</td>
-                <td style={cellRight} />
-                {showHourlyTariff && <td style={cellRight} />}
-                <td style={cellRight}>{numberValue(totalDailyRent)}</td>
-                <td style={cellRight} />
-                <td style={cellRight}>{numberValue(totalCost)}</td>
-              </tr>
-            </tfoot>
-          </table>
-        )}
+        {renderToolTable(t("Электро инструмент"), electricItems, true, electricResponsibleName)}
+        {renderToolTable(t("Строй инструменты"), constructionItems, false, constructionResponsibleName)}
         {saleItems.length > 0 && (
           <>
             <h3 style={{ marginTop: compact ? 12 : 24 }}>
@@ -226,29 +288,7 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
             <p>{paymentParts.join('   |   ')}</p>
           </div>
         )}
-        {/* mm надёжнее px при печати; место под рукописную подпись */}
-        <div
-          aria-hidden
-          style={{
-            height: '10mm',
-            minHeight: '10mm',
-            lineHeight: '10mm',
-            fontSize: 1,
-            overflow: 'hidden',
-          }}
-        >
-          &nbsp;
-        </div>
-        <div
-          style={{
-            paddingBottom: compact ? 16 : 0,
-            display: 'flex',
-            justifyContent: 'space-between',
-          }}
-        >
-          <span>{t("Топширдим: _______________")}</span>
-          <span>{t("Кабул килдим: _______________")}</span>
-        </div>
+        {!hasToolTables && renderSignatures(undefined, clientName)}
       </div>
     );
 

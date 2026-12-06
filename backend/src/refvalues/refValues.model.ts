@@ -101,6 +101,8 @@ interface RefValuesCreationAttrs {
   unitId?: number;
   isSheetMaterial?: boolean;
   isSubleaseTool?: boolean;
+  responsibleForElectricTools?: boolean;
+  responsibleForConstructionTools?: boolean;
   toolCategory?: string | null;
   formworkKind?: string | null;
   formworkNorm?: number | null;
@@ -294,6 +296,22 @@ export class RefValues extends Model<RefValues, RefValuesCreationAttrs> {
   })
   @Column({ type: DataType.BOOLEAN, defaultValue: false })
   isSubleaseTool?: boolean;
+
+  @ApiProperty({
+    example: true,
+    description: "Ответственный за электроинструменты",
+    required: false,
+  })
+  @Column({ type: DataType.BOOLEAN, defaultValue: false })
+  responsibleForElectricTools?: boolean;
+
+  @ApiProperty({
+    example: true,
+    description: "Ответственный за стройинструменты",
+    required: false,
+  })
+  @Column({ type: DataType.BOOLEAN, defaultValue: false })
+  responsibleForConstructionTools?: boolean;
 
   @ApiProperty({
     example: "ELECTRIC",

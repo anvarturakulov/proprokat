@@ -202,6 +202,10 @@ export interface RefValues {
   isSheetMaterial?: boolean;
   /** Инструмент субаренды (партнёрский) */
   isSubleaseTool?: boolean;
+  /** Сотрудник, ответственный за электроинструменты */
+  responsibleForElectricTools?: boolean;
+  /** Сотрудник, ответственный за стройинструменты */
+  responsibleForConstructionTools?: boolean;
   /** Электроинструмент или стройинструмент */
   toolCategory?: ToolCategory | string | null;
   /** Роль элемента опалубки */

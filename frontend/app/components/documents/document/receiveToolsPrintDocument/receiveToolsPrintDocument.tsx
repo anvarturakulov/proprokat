@@ -35,6 +35,8 @@ export type ReceiveToolsPrintDocumentProps = {
   copyCount?: number;
   printedBy?: string;
   printedAt?: number;
+  electricResponsibleName?: string;
+  constructionResponsibleName?: string;
 };
 
 const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDocumentProps>(
@@ -49,6 +51,8 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
       copyCount = 1,
       printedBy,
       printedAt,
+      electricResponsibleName,
+      constructionResponsibleName,
     },
     ref,
   ) => {
@@ -73,8 +77,8 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
         sum: line ? line.total : Number(item.total) || 0,
       };
     });
-    const returnCount = returnItems.reduce((s, i) => s + (Number(i.count) || 0), 0);
-    const returnSum = returnLines.reduce((s, row) => s + row.sum, 0);
+    const electricLines = returnLines.filter((row) => row.item.toolCategory === 'ELECTRIC');
+    const constructionLines = returnLines.filter((row) => row.item.toolCategory !== 'ELECTRIC');
 
     const usdAmount = Number(document.docValues?.usd) || 0;
     const currency = Number(document.docValues?.currency) || 0;
@@ -166,11 +170,49 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
       );
     };
 
-    const renderReturnTable = () => {
-      if (returnLines.length === 0) return null;
+    const renderSignatures = (senderName?: string, recipientName?: string) => (
+      <>
+        <div
+          aria-hidden
+          style={{
+            height: '10mm',
+            minHeight: '10mm',
+            lineHeight: '10mm',
+            fontSize: 1,
+            overflow: 'hidden',
+          }}
+        >
+          &nbsp;
+        </div>
+        <div
+          style={{
+            paddingBottom: compact ? 16 : 0,
+            display: 'flex',
+            justifyContent: 'space-between',
+            gap: 16,
+          }}
+        >
+          <span>
+            {t('Жунатувчи:')} _______________{senderName ? ` ${senderName}` : ''}
+          </span>
+          <span>
+            {t('Олувчи:')} _______________{recipientName ? ` ${recipientName}` : ''}
+          </span>
+        </div>
+      </>
+    );
+
+    const renderReturnTable = (
+      title: string,
+      lines: typeof returnLines,
+      recipientName?: string,
+    ) => {
+      if (lines.length === 0) return null;
+      const returnCount = lines.reduce((s, row) => s + (Number(row.item.count) || 0), 0);
+      const returnSum = lines.reduce((s, row) => s + row.sum, 0);
       return (
         <>
-          <h3 style={{ marginTop: compact ? 12 : 24 }}>{t("Кабул килиш")}</h3>
+          <h3 style={{ marginTop: compact ? 12 : 24 }}>{title}</h3>
           <table style={{ ...tableStyle, marginTop: 8 }}>
             <thead>
               <tr>
@@ -187,7 +229,7 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
               </tr>
             </thead>
             <tbody>
-              {returnLines.map(({ item, line, sum }, idx) => (
+              {lines.map(({ item, line, sum }, idx) => (
                 <tr key={idx}>
                   <td style={cellCenter}>{idx + 1}</td>
                   <td style={cellBorder}>
@@ -224,6 +266,7 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
               </tr>
             </tfoot>
           </table>
+          {renderSignatures(clientName, recipientName)}
         </>
       );
     };
@@ -280,7 +323,8 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
           )}
         </p>
 
-        {renderReturnTable()}
+        {renderReturnTable(t("Электро инструмент"), electricLines, electricResponsibleName)}
+        {renderReturnTable(t("Строй инструменты"), constructionLines, constructionResponsibleName)}
         {renderAmountTable(t("Брак"), brakItems, false)}
         {renderAmountTable(t("Мижозга сотиш"), saleItems, true)}
         {renderAmountTable(t("Мижозга товар сотиш"), tovarItems, true)}
@@ -291,28 +335,7 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
             <p>{paymentParts.join('   |   ')}</p>
           </div>
         )}
-        <div
-          aria-hidden
-          style={{
-            height: '10mm',
-            minHeight: '10mm',
-            lineHeight: '10mm',
-            fontSize: 1,
-            overflow: 'hidden',
-          }}
-        >
-          &nbsp;
-        </div>
-        <div
-          style={{
-            paddingBottom: compact ? 16 : 0,
-            display: 'flex',
-            justifyContent: 'space-between',
-          }}
-        >
-          <span>{t("Топширдим: _______________")}</span>
-          <span>{t("Кабул килдим: _______________")}</span>
-        </div>
+        {returnLines.length === 0 && renderSignatures(clientName)}
       </div>
     );
 

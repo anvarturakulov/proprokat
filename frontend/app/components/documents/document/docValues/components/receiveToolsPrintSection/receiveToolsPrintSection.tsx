@@ -5,6 +5,7 @@ import useSWR from 'swr';
 import { useReactToPrint } from 'react-to-print';
 import { DocumentModel } from '@/app/interfaces/document.interface';
 import { ReferenceModel } from '@/app/interfaces/reference.interface';
+import { responsibleWorkerNames } from '@/app/service/documents/responsibleToolWorkers';
 import { useAllReferences } from '@/app/components/lists/referencesList/hooks/useReferencesData';
 import { useAppContext } from '@/app/context/app.context';
 import { rentalContractsApi } from '@/app/service/rentalContracts/rentalContracts.service';
@@ -58,6 +59,14 @@ export const useReceiveToolsPrint = (documentOverride?: DocumentModel | null) =>
   const delivererName = references?.find(
     (r: ReferenceModel) => r.id === currentDocument?.docValues?.delivererId,
   )?.name;
+  const electricResponsibleName = useMemo(
+    () => responsibleWorkerNames(references, 'responsibleForElectricTools'),
+    [references],
+  );
+  const constructionResponsibleName = useMemo(
+    () => responsibleWorkerNames(references, 'responsibleForConstructionTools'),
+    [references],
+  );
 
   const printFn = useReactToPrint({
     contentRef: printRef,
@@ -99,6 +108,8 @@ export const useReceiveToolsPrint = (documentOverride?: DocumentModel | null) =>
         copyCount={copyCount}
         printedBy={printedBy}
         printedAt={printedAt}
+        electricResponsibleName={electricResponsibleName}
+        constructionResponsibleName={constructionResponsibleName}
       />
     </div>
   ) : null;

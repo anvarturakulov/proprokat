@@ -2112,6 +2112,24 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
             }
             {
                 body.typeReference == TypeReference.WORKERS && !body.isFolder && (
+                    <div className={styles.checkBoxs}>
+                        <CheckBoxForReference
+                            label="Ответственный за электроинструменты"
+                            setCheckbox={setCheckbox}
+                            checked={Boolean(body.refValues?.responsibleForElectricTools)}
+                            id="responsibleForElectricTools"
+                        />
+                        <CheckBoxForReference
+                            label="Ответственный за стройинструменты"
+                            setCheckbox={setCheckbox}
+                            checked={Boolean(body.refValues?.responsibleForConstructionTools)}
+                            id="responsibleForConstructionTools"
+                        />
+                    </div>
+                )
+            }
+            {
+                body.typeReference == TypeReference.WORKERS && !body.isFolder && (
                     !isNewReference && body.id ? (
                         <div className={styles.priceSection}>
                             <InputNum

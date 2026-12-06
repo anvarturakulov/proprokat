@@ -1031,6 +1031,24 @@ export class CreateReferenceValueDto {
   isSubleaseTool?: boolean;
 
   @ApiProperty({
+    example: true,
+    description: "Ответственный за электроинструменты",
+    required: false,
+  })
+  @IsOptional()
+  @IsBoolean({ message: "responsibleForElectricTools - значение должно быть TRUE или FALSE" })
+  responsibleForElectricTools?: boolean;
+
+  @ApiProperty({
+    example: true,
+    description: "Ответственный за стройинструменты",
+    required: false,
+  })
+  @IsOptional()
+  @IsBoolean({ message: "responsibleForConstructionTools - значение должно быть TRUE или FALSE" })
+  responsibleForConstructionTools?: boolean;
+
+  @ApiProperty({
     example: "ELECTRIC",
     description: "Вид инструмента: ELECTRIC или CONSTRUCTION",
     required: false,
