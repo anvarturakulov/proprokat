@@ -345,7 +345,8 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
     white-space: nowrap;
 }
 
-.types.phone {
+.types.phone,
+.types.phoneGlobal {
     width: 140px;
     min-width: 140px;
     text-align: left;

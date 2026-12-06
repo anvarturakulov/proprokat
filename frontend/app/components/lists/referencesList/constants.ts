@@ -33,7 +33,7 @@ export const REFERENCE_TYPE_CONFIG = {
   },
   PARTNERS: {
     columns: ['ИНН', 'Телефон', 'Telegram ID', 'Excel'],
-    fields: ['inn', 'phone', 'telegramId', 'importedFromXlsx'],
+    fields: ['inn', 'phoneGlobal', 'telegramId', 'importedFromXlsx'],
   },
   CARS: {
     columns: ['Модел'],

@@ -33,6 +33,8 @@ export type ReceiveToolsPrintDocumentProps = {
   contractBasis?: string;
   toolNames: Record<number, string>;
   copyCount?: number;
+  printedBy?: string;
+  printedAt?: number;
 };
 
 const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDocumentProps>(
@@ -45,6 +47,8 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
       contractBasis,
       toolNames,
       copyCount = 1,
+      printedBy,
+      printedAt,
     },
     ref,
   ) => {
@@ -232,6 +236,19 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
           fontSize: compact ? 11 : 14,
         }}
       >
+        {(printedBy || printedAt) && (
+          <div
+            style={{
+              textAlign: 'right',
+              fontSize: compact ? 9 : 11,
+              lineHeight: 1.3,
+              marginBottom: 4,
+            }}
+          >
+            {printedBy ? <div>{printedBy}</div> : null}
+            {printedAt ? <div>{formatDisplayDateTime(printedAt)}</div> : null}
+          </div>
+        )}
         <h2
           style={{
             textAlign: 'center',

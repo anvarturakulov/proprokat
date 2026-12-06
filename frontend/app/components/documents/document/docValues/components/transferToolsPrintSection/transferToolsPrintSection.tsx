@@ -34,7 +34,9 @@ export const useTransferToolsPrint = (documentOverride?: DocumentModel | null) =
 
   const [printBasisOverride, setPrintBasisOverride] = useState<string | null>(null);
   const [copyCount, setCopyCount] = useState(DEFAULT_PRINT_COPIES);
+  const [printedAt, setPrintedAt] = useState<number | undefined>(undefined);
   const [shouldPrint, setShouldPrint] = useState(false);
+  const printedBy = mainData.users.user?.name;
 
   const contractBasis =
     printBasisOverride ?? formatRentalContractBasisUz(activeContract);
@@ -70,6 +72,7 @@ export const useTransferToolsPrint = (documentOverride?: DocumentModel | null) =
     if (n == null) return;
 
     setCopyCount(n);
+    setPrintedAt(Date.now());
 
     if (token && clientId > 0) {
       const fresh = await mutate();
@@ -90,6 +93,8 @@ export const useTransferToolsPrint = (documentOverride?: DocumentModel | null) =
         contractBasis={contractBasis}
         toolNames={toolNames}
         copyCount={copyCount}
+        printedBy={printedBy}
+        printedAt={printedAt}
       />
     </div>
   ) : null;

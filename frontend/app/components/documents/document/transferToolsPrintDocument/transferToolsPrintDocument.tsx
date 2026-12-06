@@ -23,10 +23,12 @@ export type TransferToolsPrintDocumentProps = {
   contractBasis?: string;
   toolNames: Record<number, string>;
   copyCount?: number;
+  printedBy?: string;
+  printedAt?: number;
 };
 
 const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrintDocumentProps>(
-  ({ document, clientName, clientPhones, contractBasis, toolNames, copyCount = 1 }, ref) => {
+  ({ document, clientName, clientPhones, contractBasis, toolNames, copyCount = 1, printedBy, printedAt }, ref) => {
     const filled = (document.docTableItems || []).filter((i) => Number(i.analiticId) > 0);
     const toolItems = getIncomeItems(filled);
     const saleItems = getSaleItems(filled);
@@ -75,6 +77,19 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
           fontSize: compact ? 11 : 14,
         }}
       >
+        {(printedBy || printedAt) && (
+          <div
+            style={{
+              textAlign: 'right',
+              fontSize: compact ? 9 : 11,
+              lineHeight: 1.3,
+              marginBottom: 4,
+            }}
+          >
+            {printedBy ? <div>{printedBy}</div> : null}
+            {printedAt ? <div>{formatDisplayDateTime(printedAt)}</div> : null}
+          </div>
+        )}
         <h2
           style={{
             textAlign: 'center',
