@@ -231,8 +231,10 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
         <p>
           {t('Берувчи: "PRO PROKAT" Хусусий корхонаси ( Тел.: 94-123-37-00, 90-578-37-00 )')}
         </p>
-        <p>{t("Олувчи мижоз:")} {clientName || '—'}</p>
-        {clientPhones ? <p>{t("Тел.:")} {clientPhones}</p> : null}
+        <p>
+          {t("Олувчи мижоз:")} {clientName || '—'}
+          {clientPhones ? <> {t("Тел.:")} {clientPhones}</> : null}
+        </p>
         <p>
           {t("Кунлик ижара:")} {numberValue(totalDailyRent)} {t("сўм")}
           <span style={{ marginLeft: 40 }}>
