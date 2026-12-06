@@ -7,4 +7,6 @@ export interface SelectReferenceProps extends DetailedHTMLProps<SelectHTMLAttrib
     visible: boolean,
     /** Compact control for filter toolbars (no outer margin, solid border). */
     dense?: boolean,
+    /** Партнёр: наименование и телефон (Солиштирма далолатнома). */
+    showPartnerPhone?: boolean,
 }

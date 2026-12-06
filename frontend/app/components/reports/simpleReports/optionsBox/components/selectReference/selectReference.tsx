@@ -14,6 +14,10 @@ import cn from 'classnames';
 import { ReportType, Schet } from '@/app/interfaces/report.interface';
 import { shouldSkipOrgFilterInReportSelect } from '@/app/components/reference/helpers/reference.constants';
 import { matchTmzNameSearch } from '@/app/components/lists/referencesList/helpers/matchTmzReferenceSearch';
+import {
+    formatPartnerPhoneSelectLabel,
+    partnerPhoneQueryMatches,
+} from '@/app/utils/partnerPhoneSelect';
 
 const getTmzOptionLabel = (item: ReferenceModel): string => {
     const name = item.name?.trim() || '';
@@ -29,13 +33,15 @@ const tmzMatchesSearch = (item: ReferenceModel, term: string): boolean => {
     return false;
 };
 
-export const SelectReference = ({ label, visible, typeReference , className, dense, ...props }: SelectReferenceProps): JSX.Element => {
+export const SelectReference = ({ label, visible, typeReference , className, dense, showPartnerPhone = false, ...props }: SelectReferenceProps): JSX.Element => {
     const {mainData, setMainData} = useAppContext();
     const { user } = mainData.users;
     const { contentName } = mainData.document;
     const { reportOption, selectedEnterpriseId } = mainData.report;
     const token = user?.token;
     const partnerType = reportOption?.partnerType;
+    const showPartnerPhoneLabel =
+        showPartnerPhone && typeReference === TypeReference.PARTNERS;
     const schet = reportOption?.schet;
 
     // Для Oborotka S40/S60 partnerType не задаётся — выводим из счёта
@@ -233,10 +239,15 @@ export const SelectReference = ({ label, visible, typeReference , className, den
         const term = searchTerm.trim();
         return filtered.filter((item: ReferenceModel) => {
             if (typeReference === TypeReference.TMZ) return tmzMatchesSearch(item, term);
-            if (typeReference === TypeReference.PARTNERS) return matchTmzNameSearch(item, term);
+            if (typeReference === TypeReference.PARTNERS) {
+                return (
+                    matchTmzNameSearch(item, term) ||
+                    (showPartnerPhoneLabel && partnerPhoneQueryMatches(item.refValues, term))
+                );
+            }
             return item.name.toLowerCase().includes(term.toLowerCase());
         });
-    }, [combinedData, searchTerm, user?.role, isGlobal, enterpriseId, shouldShowAllWithoutOrgFilter, shouldLoadStoragesForDepartments, skipOrgFilter, effectivePartnerType, contentName, typeReference]);
+    }, [combinedData, searchTerm, user?.role, isGlobal, enterpriseId, shouldShowAllWithoutOrgFilter, shouldLoadStoragesForDepartments, skipOrgFilter, effectivePartnerType, contentName, typeReference, showPartnerPhoneLabel]);
     
     const changeElements = (id: string | null, setMainData: Function | undefined, mainData: Maindata) => {
         let {reportOption} = mainData.report;
@@ -262,8 +273,10 @@ export const SelectReference = ({ label, visible, typeReference , className, den
 
     // Обработчик выбора элемента
     const getItemDisplayLabel = useCallback((item: ReferenceModel) => {
-        return typeReference === TypeReference.TMZ ? getTmzOptionLabel(item) : item.name;
-    }, [typeReference]);
+        if (typeReference === TypeReference.TMZ) return getTmzOptionLabel(item);
+        if (showPartnerPhoneLabel) return formatPartnerPhoneSelectLabel(item.name, item.refValues);
+        return item.name;
+    }, [typeReference, showPartnerPhoneLabel]);
 
     const handleItemSelect = useCallback((item: ReferenceModel) => {
         setSelected(getItemDisplayLabel(item));
@@ -325,11 +338,17 @@ export const SelectReference = ({ label, visible, typeReference , className, den
             // Восстанавливаем выбор обычного элемента
             const item = combinedData.find((item: ReferenceModel) => item.id?.toString() === currentValue.toString());
             if (item) {
-                setSelected(typeReference === TypeReference.TMZ ? getTmzOptionLabel(item) : item.name);
+                setSelected(
+                    typeReference === TypeReference.TMZ
+                        ? getTmzOptionLabel(item)
+                        : showPartnerPhoneLabel
+                          ? formatPartnerPhoneSelectLabel(item.name, item.refValues)
+                          : item.name,
+                );
                 setSelectedItem(item);
             }
         }
-    }, [reportOption, props.id, combinedData, allOption, typeReference])
+    }, [reportOption, props.id, combinedData, allOption, typeReference, showPartnerPhoneLabel])
     
     if (visible == false) return <></>
     
@@ -402,9 +421,7 @@ export const SelectReference = ({ label, visible, typeReference , className, den
                                 <div className={styles.noResults}>{t("Ничего не найдено")}</div>
                             ) : (
                                 filteredData.map((item: ReferenceModel) => {
-                                    const optionLabel = typeReference === TypeReference.TMZ
-                                        ? getTmzOptionLabel(item)
-                                        : item.name;
+                                    const optionLabel = getItemDisplayLabel(item);
                                     return (
                                     <div
                                         key={item.id}

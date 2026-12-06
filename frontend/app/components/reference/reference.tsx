@@ -321,7 +321,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
         if (id == 'mediatorType') value = value ? defineMediatorType(value) : value
         if (id == 'productionType') value = value ? defineProductionType(value) : value
         if (id == 'priceClass') value = value ? definePriceClass(value) : value
-        if (id === 'phone' || id === 'phone2') {
+        if (id === 'phone' || id === 'phone2' || id === 'phoneGlobal') {
             value = formatPhoneInput(value);
         }
         if (id === 'passportSeries') {
@@ -783,17 +783,40 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
             {!inlineMode && (
                 <WindowControls onMinimize={handleMinimize} onClose={handleClose} />
             )}
-            <Input
-                label={isTmzDictType ? 'Қиймат' : 'Номи'}
-                value={body.name}
-                type="text"
-                id='name'
-                className={styles.input}
-                onChange={(e)=>changeElements(e)}
-                disabled={isTMZReadOnly || (typeReference === TypeReference.TMZ && !body.isFolder)}
-                readOnly={typeReference === TypeReference.TMZ && !body.isFolder}
-                autoFocus={isNewReference && !(typeReference === TypeReference.TMZ && !body.isFolder)}
-            />
+            {typeReference === TypeReference.PARTNERS ? (
+                <div className={styles.phoneRow}>
+                    <Input
+                        label={'Номи'}
+                        value={body.name}
+                        type="text"
+                        id='name'
+                        className={styles.input}
+                        onChange={(e)=>changeElements(e)}
+                        autoFocus={isNewReference}
+                    />
+                    <Input
+                        label={'Телефон'}
+                        value={body.refValues?.phoneGlobal || ''}
+                        type="text"
+                        id='phoneGlobal'
+                        placeholder='+998-__-___-__-__'
+                        className={styles.input}
+                        onChange={(e)=>changeElements(e)}
+                    />
+                </div>
+            ) : (
+                <Input
+                    label={isTmzDictType ? 'Қиймат' : 'Номи'}
+                    value={body.name}
+                    type="text"
+                    id='name'
+                    className={styles.input}
+                    onChange={(e)=>changeElements(e)}
+                    disabled={isTMZReadOnly || (typeReference === TypeReference.TMZ && !body.isFolder)}
+                    readOnly={typeReference === TypeReference.TMZ && !body.isFolder}
+                    autoFocus={isNewReference && !(typeReference === TypeReference.TMZ && !body.isFolder)}
+                />
+            )}
             {isTmzDictType &&
                 typeReference === TypeReference.TMZ_SHORT_NAME &&
                 inlineCreation?.defaultRefValues?.typeTMZ == null && (
@@ -841,7 +864,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                     </div>
                     <div className={styles.phoneRow}>
                         <Input
-                            label={'Телефон 2'}
+                            label={'Хайдовчи раками'}
                             value={body.refValues?.phone2 || ''}
                             type="text"
                             id='phone2'
@@ -850,7 +873,7 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                             onChange={(e)=>changeElements(e)}
                         />
                         <Input
-                            label={'Контактное лицо 2'}
+                            label={'Хайдовчи ФИО'}
                             value={body.refValues?.contactName2 || ''}
                             type="text"
                             id='contactName2'
@@ -982,20 +1005,12 @@ export const Reference = ({ className, mutate, inlineMode, typeReferenceOverride
                         className={styles.input} 
                         onChange={(e)=>changeElements(e)}
                     />
-                    <div className={styles.checkboxRow}>
-                        <CheckBoxForReference
-                            label="Хайдовчи"
-                            setCheckbox={setCheckbox}
-                            checked={body.refValues?.isMediatorDriver}
-                            id="isMediatorDriver"
-                        />
-                        <CheckBoxForReference
-                            label="Уста"
-                            setCheckbox={setCheckbox}
-                            checked={body.refValues?.isMediatorMaster}
-                            id="isMediatorMaster"
-                        />
-                    </div>
+                    <CheckBoxForReference
+                        label="Уста"
+                        setCheckbox={setCheckbox}
+                        checked={body.refValues?.isMediatorMaster}
+                        id="isMediatorMaster"
+                    />
                     <CheckBoxForReference
                         label="Мижозга товар бермаслик"
                         setCheckbox={setCheckbox}

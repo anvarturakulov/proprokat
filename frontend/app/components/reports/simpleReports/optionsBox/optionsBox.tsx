@@ -111,6 +111,7 @@ export default function OptionsBox({ className, ...props }: OptionsBoxProps): JS
                         typeReference={result.typeReference} 
                         id={'firstReferenceId'}
                         visible={true}
+                        showPartnerPhone={contentName == ReportType.AktSverka}
                     />
                 </div>
 

@@ -436,6 +436,16 @@ export class CreateReferenceValueDto {
   @IsString({ message: "phone2 - должен быть строкой" })
   phone2?: string;
 
+  @ApiProperty({ example: "+998-90-123-45-67", description: "Телефон рядом с наименованием" })
+  @Transform(({ value }) => {
+    if (value === null || value === undefined) return undefined;
+    return String(value);
+  })
+  @IsOptional()
+  @ValidateIf((o, v) => v !== undefined && v !== null)
+  @IsString({ message: "phoneGlobal - должен быть строкой" })
+  phoneGlobal?: string;
+
   @ApiProperty({ example: "Иван Иванов", description: "Контактное лицо 1" })
   @Transform(({ value }) => {
     if (value === null || value === undefined) return undefined;

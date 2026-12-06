@@ -317,7 +317,8 @@ const referencePhonesMatch = (
   if (!queryDigits || !ref) return false;
   return (
     phoneDigits(ref.refValues?.phone).includes(queryDigits) ||
-    phoneDigits(ref.refValues?.phone2).includes(queryDigits)
+    phoneDigits(ref.refValues?.phone2).includes(queryDigits) ||
+    phoneDigits(ref.refValues?.phoneGlobal).includes(queryDigits)
   );
 };
 

@@ -158,6 +158,7 @@ export const AktSverka = ({ className, ...props }: AktSverkaProps): JSX.Element 
           visible={true}
           typeReference={TypeReference.PARTNERS}
           id="firstReferenceId"
+          showPartnerPhone
         />
         <button
           type="button"

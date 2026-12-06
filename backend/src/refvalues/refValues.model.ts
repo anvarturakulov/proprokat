@@ -59,6 +59,7 @@ interface RefValuesCreationAttrs {
   isForeign?: boolean;
   address?: string;
   phone?: string;
+  phoneGlobal?: string;
   inn?: string;
   jshshir?: string;
   carModel?: string;
@@ -423,6 +424,13 @@ export class RefValues extends Model<RefValues, RefValuesCreationAttrs> {
     allowNull: true,
   })
   phone2?: string;
+
+  @ApiProperty({ example: "+998-90-123-45-67", description: "Телефон рядом с наименованием" })
+  @Column({
+    type: DataType.STRING,
+    allowNull: true,
+  })
+  phoneGlobal?: string;
 
   @ApiProperty({ example: "Иван Иванов", description: "Контактное лицо 1" })
   @Column({

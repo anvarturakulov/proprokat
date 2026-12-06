@@ -196,6 +196,7 @@ export interface RefValues {
     address?: string,
     phone?: string,
     phone2?: string,
+    phoneGlobal?: string,
     contactName1?: string,
     contactName2?: string,
     inn?: string,

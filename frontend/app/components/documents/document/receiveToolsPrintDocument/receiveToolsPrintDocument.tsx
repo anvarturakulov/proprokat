@@ -28,6 +28,7 @@ const thCenter = { ...cellBorder, textAlign: 'center' as const };
 export type ReceiveToolsPrintDocumentProps = {
   document: DocumentModel;
   clientName?: string;
+  clientPhones?: string;
   delivererName?: string;
   contractBasis?: string;
   toolNames: Record<number, string>;
@@ -39,6 +40,7 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
     {
       document,
       clientName,
+      clientPhones,
       delivererName,
       contractBasis,
       toolNames,
@@ -247,6 +249,7 @@ const ReceiveToolsPrintDocument = forwardRef<HTMLDivElement, ReceiveToolsPrintDo
           {t('Берувчи: "PRO PROKAT" Хусусий корхонаси ( Тел.: 94-123-37-00, 90-578-37-00 )')}
         </p>
         <p>{t("Олувчи мижоз:")} {clientName || '—'}</p>
+        {clientPhones ? <p>{t("Тел.:")} {clientPhones}</p> : null}
         <p>
           {t("Ижарадан даромад:")} {numberValue(totalRent)} {t("сўм")}
           <span style={{ marginLeft: 40 }}>

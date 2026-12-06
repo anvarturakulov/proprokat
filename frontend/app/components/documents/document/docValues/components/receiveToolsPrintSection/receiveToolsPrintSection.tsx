@@ -14,6 +14,7 @@ import {
   askPrintCopyCount,
   DEFAULT_PRINT_COPIES,
 } from '../../../printCopies/printCopies';
+import { formatPartnerPhonesWithContacts } from '@/app/utils/partnerPhoneSelect';
 
 export const useReceiveToolsPrint = (documentOverride?: DocumentModel | null) => {
   const printRef = useRef<HTMLDivElement>(null);
@@ -47,9 +48,11 @@ export const useReceiveToolsPrint = (documentOverride?: DocumentModel | null) =>
     return map;
   }, [references]);
 
-  const clientName = references?.find(
+  const client = references?.find(
     (r: ReferenceModel) => r.id === currentDocument?.docValues?.senderId,
-  )?.name;
+  );
+  const clientName = client?.name;
+  const clientPhones = formatPartnerPhonesWithContacts(client?.refValues);
   const delivererName = references?.find(
     (r: ReferenceModel) => r.id === currentDocument?.docValues?.delivererId,
   )?.name;
@@ -86,6 +89,7 @@ export const useReceiveToolsPrint = (documentOverride?: DocumentModel | null) =>
         ref={printRef}
         document={currentDocument as DocumentModel}
         clientName={clientName}
+        clientPhones={clientPhones}
         delivererName={delivererName}
         contractBasis={contractBasis}
         toolNames={toolNames}

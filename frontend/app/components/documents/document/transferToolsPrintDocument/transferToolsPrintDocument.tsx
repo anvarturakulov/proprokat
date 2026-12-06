@@ -19,13 +19,14 @@ const thCenter = { ...cellBorder, textAlign: 'center' as const };
 export type TransferToolsPrintDocumentProps = {
   document: DocumentModel;
   clientName?: string;
+  clientPhones?: string;
   contractBasis?: string;
   toolNames: Record<number, string>;
   copyCount?: number;
 };
 
 const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrintDocumentProps>(
-  ({ document, clientName, contractBasis, toolNames, copyCount = 1 }, ref) => {
+  ({ document, clientName, clientPhones, contractBasis, toolNames, copyCount = 1 }, ref) => {
     const filled = (document.docTableItems || []).filter((i) => Number(i.analiticId) > 0);
     const toolItems = getIncomeItems(filled);
     const saleItems = getSaleItems(filled);
@@ -91,6 +92,7 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
           {t('Берувчи: "PRO PROKAT" Хусусий корхонаси ( Тел.: 94-123-37-00, 90-578-37-00 )')}
         </p>
         <p>{t("Олувчи мижоз:")} {clientName || '—'}</p>
+        {clientPhones ? <p>{t("Тел.:")} {clientPhones}</p> : null}
         <p>
           {t("Кунлик ижара:")} {numberValue(totalDailyRent)} {t("сўм")}
           <span style={{ marginLeft: 40 }}>

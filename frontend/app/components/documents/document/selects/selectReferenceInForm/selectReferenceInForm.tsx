@@ -18,6 +18,10 @@ import { useProductCatalog } from '@/app/hooks/useProductCatalog';
 import ProductCatalog from '@/app/components/productCatalog/productCatalog';
 import { getStorageIdForDocument } from '@/app/service/documents/getStorageIdForDocument';
 import { matchTmzNameSearch } from '@/app/components/lists/referencesList/helpers/matchTmzReferenceSearch';
+import {
+  formatPartnerPhoneSelectLabel,
+  partnerPhoneQueryMatches,
+} from '@/app/utils/partnerPhoneSelect';
 
 const INLINE_CREATION_ALLOWED_TYPES: TypeReference[] = [
   TypeReference.PARTNERS,
@@ -49,15 +53,6 @@ const showsPartnerPhoneInSelect = (
   fieldTypeReference === TypeReference.PARTNERS &&
   TOOLS_CLIENT_DOCUMENTS.includes(contentName as DocumentType);
 
-const phoneDigits = (value: string | undefined | null): string =>
-  (value || '').replace(/\D/g, '');
-
-const phoneQueryMatches = (phone: string | undefined | null, query: string): boolean => {
-  const digits = phoneDigits(query);
-  if (!digits) return false;
-  return phoneDigits(phone).includes(digits);
-};
-
 const formatReferenceDisplayName = (
   item: ReferenceModel,
   fieldType: string,
@@ -74,12 +69,7 @@ const formatReferenceDisplayName = (
     return `${item.name} (основной)`;
   }
   if (showsPartnerPhoneInSelect(fieldTypeReference, contentName)) {
-    const phones = [item.refValues?.phone, item.refValues?.phone2]
-      .map((value) => (value || '').trim())
-      .filter(Boolean);
-    if (phones.length > 0) {
-      return `${item.name} — ${phones.join(', ')}`;
-    }
+    return formatPartnerPhoneSelectLabel(item.name, item.refValues);
   }
   return item.name;
 };
@@ -142,8 +132,7 @@ export const SelectReferenceInForm = ({
           ? matchTmzNameSearch({ name: item.refValues.carModel }, searchTerm)
           : false;
       const phoneMatch = showsPartnerPhoneInSelect(typeReference, contentName)
-        ? phoneQueryMatches(item.refValues?.phone, searchTerm) ||
-          phoneQueryMatches(item.refValues?.phone2, searchTerm)
+        ? partnerPhoneQueryMatches(item.refValues, searchTerm)
         : false;
       return nameMatch || carModelMatch || phoneMatch;
     });
