@@ -8,7 +8,6 @@ import {
   getTovarItems,
 } from "../../interfaces/document.interface";
 import { ReferenceModel, TypeReference, TypeSECTION } from "../../interfaces/reference.interface";
-import { UserRoles } from "../../interfaces/user.interface";
 import { getReceiveToolsCopyRemainQty } from '@/app/service/documents/copyReceiveToolsFromReturn';
 import { advanceLineError, filterAdvanceLines } from './advanceLines';
 import { payrollLineError } from './payrollLines';
@@ -26,34 +25,24 @@ export type ValidateBodyAccess = {
   references?: ReferenceModel[] | null;
 };
 
+const isMoneyStorage = (ref: ReferenceModel): boolean => {
+  const section = ref.refValues?.typeSection;
+  return (
+    ref.typeReference === TypeReference.STORAGES &&
+    !ref.isFolder &&
+    (section === TypeSECTION.CASH ||
+      section === TypeSECTION.BANK ||
+      section === TypeSECTION.PLASTIK)
+  );
+};
+
 const isAllowedConcreteWorkCash = (
   cashId: number,
   access?: ValidateBodyAccess,
 ): boolean => {
-  const fullAccess =
-    access?.role === UserRoles.ADMINGLOBAL || access?.role === UserRoles.KASSIRGLOBAL;
-  const allowed = access?.allowedStorageIds;
-  const inAllowed =
-    Array.isArray(allowed) &&
-    allowed.some((id) => Number(id) === cashId);
   const ref = (access?.references || []).find((item) => Number(item.id) === cashId);
-
-  if (ref) {
-    const isCash =
-      ref.typeReference === TypeReference.STORAGES &&
-      !ref.isFolder &&
-      ref.refValues?.typeSection === TypeSECTION.CASH &&
-      ref.refValues?.isForeign !== true;
-    if (!isCash) return false;
-    if (fullAccess) {
-      if (access?.enterpriseId == null || access?.enterpriseId === undefined) return true;
-      return ref.enterpriseId == access.enterpriseId;
-    }
-    return inAllowed;
-  }
-
-  if (fullAccess) return true;
-  return inAllowed;
+  if (!ref) return true;
+  return isMoneyStorage(ref);
 };
 
 /** Отправитель LeaveCash / MoveCash / Advance должен быть в списке касс пользователя, если список задан. */

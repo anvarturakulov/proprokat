@@ -306,21 +306,12 @@ export const reciever = (item: ReferenceModel, type: string, contentName: string
 
         if (contentName == DocumentType.ConcreteWork) {
             if (typeReference !== TypeReference.STORAGES || item.isFolder) return false;
-            const isCash =
-                item.refValues?.typeSection === TypeSECTION.CASH &&
-                item.refValues?.isForeign !== true;
-            if (!isCash) return false;
-
-            const fullAccess =
-                userRole == UserRoles.ADMINGLOBAL || userRole == UserRoles.KASSIRGLOBAL;
-            if (fullAccess) {
-                if (userEnterpriseId == null || userEnterpriseId === undefined) return true;
-                return item.enterpriseId == userEnterpriseId;
-            }
-
-            const allowed = user?.allowedStorageIds;
-            if (!Array.isArray(allowed) || allowed.length === 0) return false;
-            return item.id !== undefined && allowed.some((id) => Number(id) === Number(item.id));
+            const section = item.refValues?.typeSection;
+            return (
+                section === TypeSECTION.CASH ||
+                section === TypeSECTION.BANK ||
+                section === TypeSECTION.PLASTIK
+            );
         }
 
         if (contentName == DocumentType.ZpCalculate) {
