@@ -294,10 +294,24 @@ export const getDocumentPartnerReference = (
   return undefined;
 };
 
+/**
+ * Телефон партнёра документа.
+ * Для журналов передачи и получения: phoneGlobal, иначе phone и phone2.
+ */
 export const getDocumentPartnerPhone = (
   references: ReferenceModel[] | undefined,
   document: DocumentModel,
-): string => (getDocumentPartnerReference(references, document)?.refValues?.phone || '').trim();
+  preferGlobal = false,
+): string => {
+  const values = getDocumentPartnerReference(references, document)?.refValues;
+  if (!preferGlobal) return (values?.phone || '').trim();
+  const phoneGlobal = (values?.phoneGlobal || '').trim();
+  if (phoneGlobal) return phoneGlobal;
+  return [values?.phone, values?.phone2]
+    .map((value) => (value || '').trim())
+    .filter(Boolean)
+    .join(', ');
+};
 
 const searchText = (value: string | undefined | null): string =>
   (value || '').toLocaleLowerCase();

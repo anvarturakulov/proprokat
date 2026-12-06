@@ -258,7 +258,7 @@ export const PrintRegistry = forwardRef<HTMLDivElement, PrintRegistryProps>(
                       )}
                     </td>
                   )}
-                  <td>{getDocumentPartnerPhone(references, item)}</td>
+                  <td>{getDocumentPartnerPhone(references, item, showToolsRentalColumns)}</td>
                   <td>
                     {`${item.docValues?.comment ? `${item.docValues?.comment} - ` : ''}${
                       item.docValues?.count ? `${item.docValues?.count}` : ''

@@ -466,7 +466,7 @@ export const TableRow = memo<TableRowProps>(({
                         )}
                     </td>
                 )}
-                <td>{getDocumentPartnerPhone(references, item)}</td>
+                <td>{getDocumentPartnerPhone(references, item, showToolsRentalColumns)}</td>
                 <td>{
                     item.documentType === DocumentType.OrderToolsToClient &&
                     Number(item.docValues?.fulfilledByTransferDocId) > 0
