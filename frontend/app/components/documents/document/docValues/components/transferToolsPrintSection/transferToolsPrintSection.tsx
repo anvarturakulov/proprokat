@@ -16,6 +16,7 @@ import {
   DEFAULT_PRINT_COPIES,
 } from '../../../printCopies/printCopies';
 import { formatPartnerPhonesWithContacts } from '@/app/utils/partnerPhoneSelect';
+import { getUserName } from '@/app/components/journals/journal/helpers/journal.functions';
 
 export const useTransferToolsPrint = (documentOverride?: DocumentModel | null) => {
   const printRef = useRef<HTMLDivElement>(null);
@@ -37,7 +38,8 @@ export const useTransferToolsPrint = (documentOverride?: DocumentModel | null) =
   const [copyCount, setCopyCount] = useState(DEFAULT_PRINT_COPIES);
   const [printedAt, setPrintedAt] = useState<number | undefined>(undefined);
   const [shouldPrint, setShouldPrint] = useState(false);
-  const printedBy = mainData.users.user?.name;
+  const authorId = Number(currentDocument?.userId);
+  const printedBy = authorId > 0 ? getUserName(authorId, mainData) : undefined;
 
   const contractBasis =
     printBasisOverride ?? formatRentalContractBasisUz(activeContract);
