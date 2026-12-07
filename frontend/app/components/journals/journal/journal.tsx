@@ -228,7 +228,12 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
     const [isRefreshingJournal, setIsRefreshingJournal] = useState(false);
     useEffect(() => {
         const closedDocument = wasDocumentOpenRef.current && !showDocumentWindow;
+        const openedDocument = !wasDocumentOpenRef.current && showDocumentWindow;
         wasDocumentOpenRef.current = showDocumentWindow;
+
+        if (openedDocument) {
+            setWaybillDoc(null);
+        }
 
         if (!closedDocument && !updateDataForDocumentJournal) return;
 
