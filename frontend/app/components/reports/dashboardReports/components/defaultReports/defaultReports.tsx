@@ -6,6 +6,7 @@ import BarChart from '../charts/barChart';
 import PieChart from '../charts/pieChart';
 import { Boxses } from '../boxses/boxses';
 import { defaultReportData } from './data';
+import { QuickActions } from './quickActions/quickActions';
 import { useAppContext } from '@/app/context/app.context';
 
 export const DefaultReports = ({className, reportType, ...props }: DefaultReprtsProps) :JSX.Element => {
@@ -36,6 +37,7 @@ export const DefaultReports = ({className, reportType, ...props }: DefaultReprts
     return (
        <div className={styles.container}>
             <Boxses data={datas} />
+            <QuickActions />
             <div className={styles.chartContainer}>
                 <BarChart />
                 <PieChart />
