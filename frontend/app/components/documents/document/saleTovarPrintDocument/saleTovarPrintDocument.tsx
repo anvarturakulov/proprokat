@@ -100,7 +100,7 @@ const SaleTovarPrintDocument = forwardRef<HTMLDivElement, SaleTovarPrintDocument
             margin: '0 0 12px',
           }}
         >
-          {t('Товар сотуви накладнойси')}
+          {t('Юк сотуви хужжати')}
         </h2>
         <p style={{ textAlign: 'center', margin: '0 0 12px' }}>
           {docNumber ? <span>{docNumber} </span> : null}

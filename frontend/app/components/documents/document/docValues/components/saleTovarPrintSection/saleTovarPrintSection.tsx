@@ -52,7 +52,7 @@ export const useSaleTovarPrint = (documentOverride?: DocumentModel | null) => {
 
   const printFn = useReactToPrint({
     contentRef: printRef,
-    documentTitle: `Товар сотуви накладнойси ${currentDocument?.id ?? ''}`,
+    documentTitle: `Юк сотуви хужжати ${currentDocument?.id ?? ''}`,
   });
 
   useEffect(() => {
