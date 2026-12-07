@@ -141,6 +141,21 @@
     border-color: var(--primary);
 }
 
+.cardDisabled {
+    cursor: default;
+    opacity: 0.72;
+}
+
+.cardDisabled:hover {
+    border-color: var(--border-subtle);
+}
+
+.priceMissing {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 13px;
+}
+
 .cardInCart {
     border-color: var(--primary);
     background: color-mix(in srgb, var(--primary) 8%, var(--surface));

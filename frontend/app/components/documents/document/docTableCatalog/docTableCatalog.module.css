@@ -20,6 +20,14 @@
     grid-template-columns: 1.5fr 0.95fr 0.45fr 0.42fr 0.7fr 0.42fr 0.7fr 0.65fr 0.65fr 0.75fr auto;
 }
 
+.boxReceiveTools.boxReceiveReturnDate {
+    grid-template-columns: 1.7fr 1.05fr 1.05fr 0.5fr 0.55fr 0.65fr 0.75fr 0.85fr 0.85fr auto;
+}
+
+.boxReceiveToolsClient.boxReceiveReturnDate {
+    grid-template-columns: 1.5fr 0.95fr 0.95fr 0.45fr 0.42fr 0.7fr 0.42fr 0.7fr 0.65fr 0.65fr 0.75fr auto;
+}
+
 .boxClientToolsIssue {
     grid-template-columns: 2fr 0.7fr 0.9fr 0.9fr 0.9fr auto;
 }

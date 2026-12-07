@@ -27,6 +27,7 @@ import MaterialsTable from './components/MaterialsTable';
 import ReceiveToolsTables from './components/ReceiveToolsTables';
 import TransferToolsSaleTable from './components/TransferToolsSaleTable';
 import TransferToolsPickerModal from './components/transferToolsPickerModal/transferToolsPickerModal';
+import SaleTovarPickerModal from './components/saleTovarPickerModal/saleTovarPickerModal';
 import FormworkPlannerModal from './components/formworkPlannerModal/formworkPlannerModal';
 import { 
   calculateMaterialsForProducts, 
@@ -61,6 +62,7 @@ export const DocTableCatalog = ({
   const comeToolsFileInputRef = useRef<HTMLInputElement>(null);
   const [replaceRowContext, setReplaceRowContext] = useState<ReplaceRowContext | null>(null);
   const [transferPickerOpen, setTransferPickerOpen] = useState(false);
+  const [salePickerOpen, setSalePickerOpen] = useState(false);
   const [formworkOpen, setFormworkOpen] = useState(false);
   const [formworkEnabled, setFormworkEnabled] = useState(false);
   const { data: references } = useAllReferences(user?.token);
@@ -182,10 +184,20 @@ export const DocTableCatalog = ({
   // Функция для открытия каталога из кнопки в TableHeader (добавление)
   const handleOpenCatalogFromHeader = useCallback(() => {
     setReplaceRowContext(null);
+    if (currentDocument?.documentType === DocumentType.SaleTovar) {
+      const warehouseId = currentDocument.docValues?.senderId;
+      const documentDate = Number(currentDocument.date) || 0;
+      if (!warehouseId || !documentDate) {
+        showMessage('Склад-отправитель и дата документа обязательны', 'error', setMainData);
+        return;
+      }
+      setSalePickerOpen(true);
+      return;
+    }
     if (openCatalogRef.current) {
       openCatalogRef.current();
     }
-  }, []);
+  }, [currentDocument, setMainData]);
 
   const handleOpenTransferPicker = useCallback(() => {
     if (!currentDocument) return;
@@ -674,6 +686,18 @@ export const DocTableCatalog = ({
           enterpriseId={enterpriseId ?? null}
           setMainData={setMainData}
           onClose={() => setTransferPickerOpen(false)}
+        />
+      )}
+
+      {currentDocument?.documentType === DocumentType.SaleTovar && (
+        <SaleTovarPickerModal
+          open={salePickerOpen}
+          currentDocument={currentDocument}
+          allDocItems={items || []}
+          token={user?.token}
+          enterpriseId={enterpriseId ?? null}
+          setMainData={setMainData}
+          onClose={() => setSalePickerOpen(false)}
         />
       )}
 

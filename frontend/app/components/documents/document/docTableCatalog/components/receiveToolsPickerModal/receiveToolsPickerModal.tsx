@@ -7,6 +7,7 @@ import { toolCategoryLabel } from '@/app/interfaces/reference.interface';
 import { useAllReferences } from '@/app/components/lists/referencesList/hooks/useReferencesData';
 import { numberValue } from '@/app/service/common/converters';
 import { fetchReceiveToolsPreview } from '@/app/service/documents/fetchReceiveToolsPreview';
+import { getReceiveToolsReturnDateTime } from '@/app/service/documents/receiveToolsRent';
 import {
   buildPickerRowsFromPreview,
   compareReceiveToolsPreviewRows,
@@ -154,6 +155,7 @@ export default function ReceiveToolsPickerModal({
   };
 
   const hasSelection = rows.some((row) => (Number(row.returnQty) || 0) > 0);
+  const returnDateTime = getReceiveToolsReturnDateTime(currentDocument);
 
   const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Enter') return;
@@ -191,6 +193,7 @@ export default function ReceiveToolsPickerModal({
                   <th className={styles.colNum}>{t("Тури")}</th>
                   <th className={styles.colNum}>{t("Тариф")}</th>
                   <th className={styles.colNum}>{t("Олинган сана")}</th>
+                  <th className={styles.colNum}>{t("Қайтариш санаси")}</th>
                   <th className={styles.colNum}>{t("Қолдиқ")}</th>
                   <th className={styles.colCheck}>{t("Тўлиқ")}</th>
                   <th className={styles.colQty}>{t("Кайтарилди")}</th>
@@ -213,6 +216,7 @@ export default function ReceiveToolsPickerModal({
                       <td className={styles.colNum}>{category ? t(category) : '—'}</td>
                       <td className={styles.colNum}>{numberValue(shownTariff)} {t("сўм")}</td>
                       <td className={styles.colNum}>{formatDate(row.settlementDate)}</td>
+                      <td className={styles.colNum}>{formatDate(returnDateTime)}</td>
                       <td className={styles.colNum}>{row.remainQty}</td>
                       <td className={styles.colCheck}>
                         <input

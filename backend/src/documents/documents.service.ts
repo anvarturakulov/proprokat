@@ -62,6 +62,7 @@ import { ClientToolBatchesService } from "src/clientToolBatches/clientToolBatche
 import { SubleaseToolBatchesService } from "src/subleaseToolBatches/subleaseToolBatches.service";
 import { PereodicService } from "src/pereodic/pereodic.service";
 import { TransferToolsPreviewRow } from "./transferToolsPreview.types";
+import { SaleTovarPreviewRow } from "./saleTovarPreview.types";
 import {
   matchReadyRentalOrders,
   missingStockLines,
@@ -4004,6 +4005,85 @@ export class DocumentsService {
     return stockRows.filter(
       (row): row is TransferToolsPreviewRow => row != null,
     );
+  }
+
+  async getSaleTovarPreview(
+    warehouseId: number,
+    documentDate: number,
+    enterpriseId: number,
+  ): Promise<SaleTovarPreviewRow[]> {
+    const oneDay = 24 * 60 * 60 * 1000;
+    const targetDate = Number(documentDate) + oneDay;
+    const round2 = (n: number) => Math.round(n * 100) / 100;
+
+    const candidateIds =
+      await this.stocksService.getSecondSubcontoIdsWithStockForSchet(
+        Schet.S29,
+        warehouseId,
+        enterpriseId,
+      );
+    if (!candidateIds.length) {
+      return [];
+    }
+
+    const allRefs = await this.referencesService.getAllReferencesFromBase();
+    const tovarRefById = new Map(
+      allRefs
+        .filter(
+          (ref) =>
+            ref?.id != null &&
+            ref.typeReference === TypeReference.TMZ &&
+            ref.refValues?.typeTMZ === TypeTMZ.TOVAR,
+        )
+        .map((ref) => [Number(ref.id), ref] as const),
+    );
+
+    const tovarCandidateIds = candidateIds.filter((id) => tovarRefById.has(id));
+    if (!tovarCandidateIds.length) {
+      return [];
+    }
+
+    const stockRows = await Promise.all(
+      tovarCandidateIds.map(async (tovarId) => {
+        const stock = await this.stocksService.getStockByDate(
+          Schet.S29,
+          warehouseId,
+          tovarId,
+          targetDate,
+          undefined,
+          enterpriseId,
+        );
+        const remainCount = Number(stock.remainCount) || 0;
+        if (remainCount <= 0) {
+          return null;
+        }
+        const remainTotal = Number(stock.remainTotal) || 0;
+        const costPrice = round2(remainTotal / remainCount);
+        const costTotal = round2(costPrice * remainCount);
+        const fallback =
+          Number(tovarRefById.get(tovarId)?.refValues?.firstPrice) || 0;
+        const periodic = await this.pereodicService.getPeredicValueForDate(
+          tovarId,
+          "firstPrice",
+          Number(documentDate),
+          enterpriseId,
+        );
+        const salePrice = round2(
+          Number(periodic) > 0 ? Number(periodic) : fallback,
+        );
+
+        return {
+          analiticId: tovarId,
+          count: remainCount,
+          balance: remainCount,
+          costPrice,
+          costTotal,
+          salePrice,
+        } satisfies SaleTovarPreviewRow;
+      }),
+    );
+
+    return stockRows.filter((row): row is SaleTovarPreviewRow => row != null);
   }
 
   private async assertHoursDocumentUnique(

@@ -363,10 +363,11 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => { useLan
           <>
             {section === 'return' && (
               <div
-                className={`${styles.box} ${styles.boxReceiveTools} ${isKaytarish ? styles.boxReceiveToolsClient : ''} ${styles.receiveToolsColumnHeader}`}
+                className={`${styles.box} ${styles.boxReceiveTools} ${isKaytarish ? styles.boxReceiveToolsClient : ''} ${styles.boxReceiveReturnDate} ${styles.receiveToolsColumnHeader}`}
               >
                 <div>{t("Номи")}</div>
                 <div>{t("Олинган сана")}</div>
+                <div>{t("Қайтариш санаси")}</div>
                 <div>{t("Миқдор")}</div>
                 <div>{t(isKaytarish ? "Кун" : "Соат")}</div>
                 {isKaytarish ? (

@@ -128,7 +128,7 @@ const TableRow = memo<TableRowProps>(({
 
   const product = references?.find((ref: any) => ref.id === item.analiticId);
   const receiveReturnDateTime =
-    isClientReceive && currentDocument
+    isReceiveToolsFromClient && currentDocument
       ? getReceiveToolsReturnDateTime(currentDocument)
       : 0;
   const settlementMs = Number(item.settlementDate) || 0;
@@ -362,6 +362,7 @@ const TableRow = memo<TableRowProps>(({
         isClientToolsIssue && styles.boxClientToolsIssue,
         isReceiveToolsFromClient && styles.boxReceiveTools,
         isClientReceive && styles.boxReceiveToolsClient,
+        isReturnRow && styles.boxReceiveReturnDate,
         isReturnTovarFromClient && styles.boxReturnTovar,
         isOrderFillNoStock && styles.leaveMaterialNoStockRow,
         isOrderFillCapped && styles.leaveMaterialCappedRow,
@@ -377,6 +378,14 @@ const TableRow = memo<TableRowProps>(({
             : item.settlementDate && Number.isFinite(Number(item.settlementDate))
               ? new Date(Number(item.settlementDate)).toLocaleString('ru-RU')
               : '—'}
+        </div>
+      )}
+
+      {isReturnRow && (
+        <div className={styles.totalField}>
+          {receiveReturnDateTime > 0
+            ? new Date(receiveReturnDateTime).toLocaleString('ru-RU')
+            : '—'}
         </div>
       )}
       

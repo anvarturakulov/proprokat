@@ -727,6 +727,33 @@ export class DocumentsController {
   }
 
   @ApiOperation({
+    summary:
+      "Предпросмотр остатков товаров на складе (S29) для продажи. Цена — Сотиш нархи (firstPrice)",
+  })
+  @Roles("ALL")
+  @UseGuards(RolesGuard)
+  @Get("sale-tovar/preview")
+  async getSaleTovarPreview(
+    @Query("warehouseId") warehouseId: string,
+    @Query("date") date: string,
+    @CurrentEnterprise() enterpriseId: number | null,
+  ) {
+    if (!enterpriseId) {
+      throw new BadRequestException("enterpriseId обязателен");
+    }
+    const warehouse = Number(warehouseId);
+    const documentDate = Number(date);
+    if (!warehouse || !documentDate) {
+      throw new BadRequestException("warehouseId и date обязательны");
+    }
+    return this.documentsService.getSaleTovarPreview(
+      warehouse,
+      documentDate,
+      enterpriseId,
+    );
+  }
+
+  @ApiOperation({
     summary: "Предпросмотр открытых партий субаренды для возврата",
   })
   @Roles("ALL")
