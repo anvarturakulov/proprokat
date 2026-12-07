@@ -84,7 +84,6 @@
     "@types/jest": "^29.5.14",
     "@types/multer": "^2.0.0",
     "@types/node": "^22.10.7",
-    "@types/pdfkit": "^0.17.7",
     "@types/sequelize": "^4.28.20",
     "@types/supertest": "^6.0.2",
     "@types/xml2js": "^0.4.14",

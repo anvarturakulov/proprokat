@@ -68,15 +68,15 @@ const formatDate = (value: number): string => {
   return date.toLocaleDateString("ru-RU", { timeZone: APP_TIMEZONE });
 };
 
-const contentWidth = (doc: PDFKit.PDFDocument): number =>
+const contentWidth = (doc: PDFDocument): number =>
   doc.page.width - doc.page.margins.left - doc.page.margins.right;
 
-const ensureSpace = (doc: PDFKit.PDFDocument, height: number) => {
+const ensureSpace = (doc: PDFDocument, height: number) => {
   const bottom = doc.page.height - doc.page.margins.bottom;
   if (doc.y + height > bottom) doc.addPage();
 };
 
-const sectionTitle = (doc: PDFKit.PDFDocument, title: string) => {
+const sectionTitle = (doc: PDFDocument, title: string) => {
   ensureSpace(doc, 28);
   doc.moveDown(0.7);
   doc.fontSize(12).text(title, { lineGap: 2 });
@@ -84,16 +84,16 @@ const sectionTitle = (doc: PDFKit.PDFDocument, title: string) => {
   doc.fontSize(9);
 };
 
-const note = (doc: PDFKit.PDFDocument, text: string) => {
+const note = (doc: PDFDocument, text: string) => {
   doc.fontSize(8).fillColor("#444444").text(text);
   doc.fillColor("#000000").fontSize(9);
 };
 
-const emptyLine = (doc: PDFKit.PDFDocument) => {
+const emptyLine = (doc: PDFDocument) => {
   doc.fontSize(9).text("Маълумот топилмади");
 };
 
-const drawRow = (doc: PDFKit.PDFDocument, cells: Cell[], header = false) => {
+const drawRow = (doc: PDFDocument, cells: Cell[], header = false) => {
   ensureSpace(doc, 16);
   const y = doc.y;
   const rowHeight = 15;
@@ -379,7 +379,7 @@ const moneyRows = (
 };
 
 const partySection = (
-  doc: PDFKit.PDFDocument,
+  doc: PDFDocument,
   title: string,
   rows: DailyBriefValues["clients"],
   showRental: boolean,
