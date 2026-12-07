@@ -7,7 +7,6 @@ export const INFORM_REPORTS_AUTO_GRANT: readonly string[] = [
     'ClientsContractsWork',
     'RentalUnfulfilledOrders',
     'ClientDebitCredit',
-    'DailyBrief',
     'WorkAttendance',
     'ConcreteWork',
     // 'RentalExpectedIncome',
