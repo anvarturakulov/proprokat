@@ -37,6 +37,7 @@ import { concreteWork } from "./concreteWork/concreteWork";
 import { ClientToolBatchesService } from "src/clientToolBatches/clientToolBatches.service";
 import { rentalUnfulfilledOrders } from "./rentalUnfulfilledOrders/rentalUnfulfilledOrders";
 import { toolsCurrentBalance } from "./toolsCurrentBalance/toolsCurrentBalance";
+import { dailyBrief } from "./dailyBrief/dailyBrief";
 import { rentalNetProfit } from "../rentalNetProfit/rentalNetProfit";
 import { subleasePartnerMargin } from "../subleasePartnerMargin/subleasePartnerMargin";
 import { Entry } from "src/entries/entry.model";
@@ -460,6 +461,20 @@ export const information = async (
       enterpriseId,
     );
     result.push(rentalUnfulfilledOrdersResult);
+  }
+
+  if (reportType == "DailyBrief") {
+    const dailyBriefResult = await dailyBrief(
+      data,
+      startDate,
+      endDate,
+      stocksService,
+      oborotsService,
+      referencesService,
+      clientToolBatchesService,
+      enterpriseId,
+    );
+    result.push(dailyBriefResult);
   }
 
   if (reportType == "RentalNetProfit") {

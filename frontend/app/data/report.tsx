@@ -7,6 +7,7 @@ export const INFORM_REPORTS_AUTO_GRANT: readonly string[] = [
     'ClientsContractsWork',
     'RentalUnfulfilledOrders',
     'ClientDebitCredit',
+    'DailyBrief',
     'WorkAttendance',
     'ConcreteWork',
     // 'RentalExpectedIncome',
@@ -172,5 +173,10 @@ export const DashboardReportData:Array<DashboardReportItem> = [
         id: 49,
         title: 'Бетон ишлари',
         code: 'ConcreteWork',
+    },
+    {
+        id: 50,
+        title: 'Кунлик хисобот',
+        code: 'DailyBrief',
     },
 ]

@@ -1,0 +1,146 @@
+.container {
+  margin-top: 12px;
+}
+
+.title {
+  margin: 20px 0 8px;
+  font-weight: 600;
+  background: var(--primary);
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  font-size: 16px;
+  box-shadow: 8px 8px 8px 0 rgba(34, 60, 80, 0.13);
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.cardLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.cardValue {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cardHint {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.section {
+  margin-bottom: 22px;
+}
+
+.sectionTitle {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sectionNote {
+  margin: -4px 0 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+.table th,
+.table td {
+  border: 0.5px solid var(--border-subtle);
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.table thead th {
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.nameCol {
+  text-align: left;
+}
+
+.numCol {
+  width: 48px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.amountCol {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.strong,
+.footer td {
+  font-weight: 700;
+}
+
+.empty {
+  padding: 12px 0;
+  color: var(--text-muted);
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: #64748b;
+}
+
+.badgeReady {
+  background: #15803d;
+}
+
+.badgeWait {
+  background: #b45309;
+}
+
+.badgeDraft {
+  background: #1d4ed8;
+}
+
+.groupTitle {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
