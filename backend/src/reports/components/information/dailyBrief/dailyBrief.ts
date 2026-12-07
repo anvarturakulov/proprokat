@@ -34,6 +34,22 @@ type PartyRow = {
   openRentalQty: number;
 };
 
+export type CashDeskKind = "CASH" | "PLASTIK" | "BANK" | "OTHER";
+
+export type DailyBriefCashDesk = {
+  id: number;
+  name: string;
+  kind: CashDeskKind;
+  amount: number;
+};
+
+export type DailyBriefWorker = {
+  id: number;
+  name: string;
+  salaryOwed: number;
+  accountable: number;
+};
+
 export type DailyBriefMoney = {
   startBalance: number;
   endBalance: number;
@@ -102,8 +118,10 @@ export type DailyBriefValues = {
     openDocsCount: number;
   };
   money: DailyBriefMoney;
+  cashDesks: DailyBriefCashDesk[];
   clients: PartyRow[];
   suppliers: PartyRow[];
+  workers: DailyBriefWorker[];
   warehouseName: string;
   warehouseGroups: DailyBriefWarehouseGroup[];
   toolsAtClient: DailyBriefToolAtClient[];
@@ -142,6 +160,46 @@ const daysBetween = (fromMs: number, toMs: number): number => {
   return Math.max(0, Math.floor((toMs - fromMs) / DAY_MS));
 };
 
+const cashDeskKind = (section: unknown): CashDeskKind => {
+  if (section === TypeSECTION.CASH) return "CASH";
+  if (section === TypeSECTION.PLASTIK) return "PLASTIK";
+  if (section === TypeSECTION.BANK) return "BANK";
+  return "OTHER";
+};
+
+const CASH_KIND_RANK: Record<CashDeskKind, number> = {
+  CASH: 0,
+  PLASTIK: 1,
+  BANK: 2,
+  OTHER: 3,
+};
+
+const amountOnSchet = async (
+  schet: Schet,
+  subcontoId: number,
+  startDate: number | null,
+  endDate: number | null,
+  stocksService: StocksService,
+  oborotsService: OborotsService,
+  enterpriseId?: number | null,
+): Promise<number> => {
+  const value = Number(
+    await query(
+      schet,
+      TypeQuery.KOSUM,
+      startDate,
+      endDate,
+      subcontoId,
+      null,
+      null,
+      stocksService,
+      oborotsService,
+      enterpriseId,
+    ),
+  );
+  return Number.isFinite(value) ? value : 0;
+};
+
 const cashAndBank = async (
   data: any[],
   startDate: number | null,
@@ -149,7 +207,7 @@ const cashAndBank = async (
   stocksService: StocksService,
   oborotsService: OborotsService,
   enterpriseId?: number | null,
-): Promise<{ cash: number; bank: number }> => {
+): Promise<{ cash: number; bank: number; desks: DailyBriefCashDesk[] }> => {
   const storages = data.filter((item) => {
     if (item?.typeReference !== TypeReference.STORAGES) return false;
     if (enterpriseId !== null && enterpriseId !== undefined) {
@@ -160,43 +218,46 @@ const cashAndBank = async (
 
   const rows = await Promise.all(
     storages.map(async (item) => {
-      const cash = Number(
-        await query(
-          Schet.S50,
-          TypeQuery.KOSUM,
-          startDate,
-          endDate,
-          item.id,
-          null,
-          null,
-          stocksService,
-          oborotsService,
-          enterpriseId,
-        ),
+      const cash = await amountOnSchet(
+        Schet.S50,
+        item.id,
+        startDate,
+        endDate,
+        stocksService,
+        oborotsService,
+        enterpriseId,
       );
-      const bank =
-        item.refValues?.typeSection === TypeSECTION.BANK
-          ? Number(
-              await query(
-                Schet.S51,
-                TypeQuery.KOSUM,
-                startDate,
-                endDate,
-                item.id,
-                null,
-                null,
-                stocksService,
-                oborotsService,
-                enterpriseId,
-              ),
-            )
-          : 0;
+      const isBank = item.refValues?.typeSection === TypeSECTION.BANK;
+      const bank = isBank
+        ? await amountOnSchet(
+            Schet.S51,
+            item.id,
+            startDate,
+            endDate,
+            stocksService,
+            oborotsService,
+            enterpriseId,
+          )
+        : 0;
       return {
-        cash: Number.isFinite(cash) ? cash : 0,
-        bank: Number.isFinite(bank) ? bank : 0,
+        id: Number(item.id) || 0,
+        name: item?.name ? String(item.name) : `#${item.id}`,
+        kind: cashDeskKind(item.refValues?.typeSection),
+        amount: cash + bank,
+        cash,
+        bank,
       };
     }),
   );
+
+  const desks = rows
+    .filter((row) => shownMoney(row.amount) !== 0)
+    .map(({ id, name, kind, amount }) => ({ id, name, kind, amount }))
+    .sort(
+      (a, b) =>
+        CASH_KIND_RANK[a.kind] - CASH_KIND_RANK[b.kind] ||
+        a.name.localeCompare(b.name, "ru"),
+    );
 
   return rows.reduce(
     (acc, row) => {
@@ -204,8 +265,67 @@ const cashAndBank = async (
       acc.bank += row.bank;
       return acc;
     },
-    { cash: 0, bank: 0 },
+    { cash: 0, bank: 0, desks },
   );
+};
+
+const workerBalances = async (
+  data: any[],
+  startDate: number | null,
+  endDate: number | null,
+  stocksService: StocksService,
+  oborotsService: OborotsService,
+  enterpriseId?: number | null,
+): Promise<DailyBriefWorker[]> => {
+  const workers = data.filter((item) => {
+    if (item?.typeReference !== TypeReference.WORKERS) return false;
+    if (enterpriseId !== null && enterpriseId !== undefined) {
+      return item.enterpriseId === enterpriseId || item.enterpriseId === null;
+    }
+    return true;
+  });
+
+  const rows = await Promise.all(
+    workers.map(async (item) => {
+      const [salary, accountable] = await Promise.all([
+        amountOnSchet(
+          Schet.S67,
+          item.id,
+          startDate,
+          endDate,
+          stocksService,
+          oborotsService,
+          enterpriseId,
+        ),
+        amountOnSchet(
+          Schet.S71,
+          item.id,
+          startDate,
+          endDate,
+          stocksService,
+          oborotsService,
+          enterpriseId,
+        ),
+      ]);
+      return {
+        id: Number(item.id) || 0,
+        name: item?.name ? String(item.name) : `#${item.id}`,
+        salaryOwed: -salary,
+        accountable,
+      };
+    }),
+  );
+
+  return rows
+    .filter(
+      (row) =>
+        shownMoney(row.salaryOwed) !== 0 || shownMoney(row.accountable) !== 0,
+    )
+    .sort((a, b) => {
+      const weight = (row: DailyBriefWorker) =>
+        Math.max(Math.abs(row.salaryOwed), Math.abs(row.accountable));
+      return weight(b) - weight(a) || a.name.localeCompare(b.name, "ru");
+    });
 };
 
 const warehouseGroups = (
@@ -317,6 +437,7 @@ export const dailyBrief = async (
   const [
     moneyBlocks,
     balances,
+    staff,
     debitCredit,
     warehouse,
     tools,
@@ -326,6 +447,14 @@ export const dailyBrief = async (
   ] = await Promise.all([
     financial(data, startDate, endDate, stocksService, oborotsService, enterpriseId),
     cashAndBank(
+      references,
+      startDate,
+      endDate,
+      stocksService,
+      oborotsService,
+      enterpriseId,
+    ),
+    workerBalances(
       references,
       startDate,
       endDate,
@@ -439,8 +568,10 @@ export const dailyBrief = async (
         outForDepartments: financialTotal(moneyBlocks, "outForDepartments"),
         outForFounders: financialTotal(moneyBlocks, "outForFounders"),
       },
+      cashDesks: balances.desks,
       clients,
       suppliers,
+      workers: staff,
       warehouseName: warehouse.values?.warehouseName || "",
       warehouseGroups: warehouseGroups(
         warehouse.values?.balances || {},

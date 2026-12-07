@@ -24,6 +24,7 @@ import { Stock } from "./stocks/stock.model";
 import { OborotsModule } from "./oborots/oborots.module";
 import { Oborot } from "./oborots/oborot.model";
 import { BackupModule } from "./backup/backup.module";
+import { DailyReportModule } from "./dailyReport/daily-report.module";
 import { PereodicModule } from "./pereodic/pereodic.module";
 import { UploadModule } from "./upload/upload.module";
 import { TelegramModule } from "./telegram/telegram.module";
@@ -183,6 +184,7 @@ import { PricingPolicySnapshotValue } from "./pricingPolicy/pricingPolicySnapsho
     StocksModule,
     OborotsModule,
     BackupModule,
+    DailyReportModule,
     PereodicModule,
     UploadModule,
     TelegramModule,

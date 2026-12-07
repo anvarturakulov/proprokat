@@ -69,6 +69,20 @@ type Money = {
   outForFounders: number;
 };
 
+type CashDeskRow = {
+  id: number;
+  name: string;
+  kind: string;
+  amount: number;
+};
+
+type WorkerRow = {
+  id: number;
+  name: string;
+  salaryOwed: number;
+  accountable: number;
+};
+
 type BriefValues = {
   asOf: number;
   header: {
@@ -83,8 +97,10 @@ type BriefValues = {
     openDocsCount: number;
   };
   money: Money;
+  cashDesks: CashDeskRow[];
   clients: PartyRow[];
   suppliers: PartyRow[];
+  workers: WorkerRow[];
   warehouseName: string;
   warehouseGroups: WarehouseGroup[];
   toolsAtClient: ToolRow[];
@@ -138,6 +154,13 @@ const DOC_LABELS: Record<string, string> = {
   TakeProfit: 'Фойда таксимоти',
 };
 
+const CASH_KIND_LABELS: Record<string, string> = {
+  CASH: 'Касса',
+  PLASTIK: 'Пластик',
+  BANK: 'Ҳисоб рақам',
+  OTHER: 'Бошқа',
+};
+
 const SCHET_LABELS: Record<string, string> = {
   S10: 'Хом ашё',
   S28: 'Махсулот',
@@ -171,8 +194,10 @@ const emptyValues = (): BriefValues => ({
     openDocsCount: 0,
   },
   money: emptyMoney(),
+  cashDesks: [],
   clients: [],
   suppliers: [],
+  workers: [],
   warehouseName: '',
   warehouseGroups: [],
   toolsAtClient: [],
@@ -256,8 +281,10 @@ export const DailyBrief = ({
         outForDepartments: num(money.outForDepartments),
         outForFounders: num(money.outForFounders),
       },
+      cashDesks: Array.isArray(raw.cashDesks) ? raw.cashDesks : [],
       clients: Array.isArray(raw.clients) ? raw.clients.map(partyRow) : [],
       suppliers: Array.isArray(raw.suppliers) ? raw.suppliers.map(partyRow) : [],
+      workers: Array.isArray(raw.workers) ? raw.workers : [],
       warehouseName: String(raw.warehouseName || ''),
       warehouseGroups: Array.isArray(raw.warehouseGroups) ? raw.warehouseGroups : [],
       toolsAtClient: Array.isArray(raw.toolsAtClient) ? raw.toolsAtClient : [],
@@ -371,12 +398,100 @@ export const DailyBrief = ({
             </div>
           </section>
 
+          <section className={styles.section}>
+            <h3 className={styles.sectionTitle}>{t('Пул қолдиқлари')}</h3>
+            {values.cashDesks.length === 0 ? (
+              <div className={styles.empty}>{t('Маълумот топилмади')}</div>
+            ) : (
+              <div className={styles.tableWrap}>
+                <table className={styles.table}>
+                  <thead>
+                    <tr>
+                      <th className={styles.nameCol}>{t('Номи')}</th>
+                      <th>{t('Тури')}</th>
+                      <th className={styles.amountCol}>{t('Сумма')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {values.cashDesks.map((row) => (
+                      <tr key={`${row.kind}-${row.id}`}>
+                        <td>{row.name}</td>
+                        <td>{t(CASH_KIND_LABELS[row.kind] || row.kind)}</td>
+                        <td className={styles.amountCol}>{numberValue(num(row.amount))}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr className={styles.footer}>
+                      <td>{t('Жами')}</td>
+                      <td />
+                      <td className={styles.amountCol}>
+                        {numberValue(
+                          values.cashDesks.reduce((sum, row) => sum + num(row.amount), 0),
+                        )}
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            )}
+          </section>
+
           <PartyTable
             title={t('Дебиторлар')}
             rows={values.clients}
             showRental
           />
           <PartyTable title={t('Кредиторлар')} rows={values.suppliers} />
+
+          <section className={styles.section}>
+            <h3 className={styles.sectionTitle}>{t('Ходимлар')}</h3>
+            <div className={styles.sectionNote}>
+              {t('Биз қарз — ойлик, у қарз — ҳисобдор пул')}
+            </div>
+            {values.workers.length === 0 ? (
+              <div className={styles.empty}>{t('Маълумот топилмади')}</div>
+            ) : (
+              <div className={styles.tableWrap}>
+                <table className={styles.table}>
+                  <thead>
+                    <tr>
+                      <th className={styles.numCol}>№</th>
+                      <th className={styles.nameCol}>{t('Номи')}</th>
+                      <th className={styles.amountCol}>{t('Биз қарз')}</th>
+                      <th className={styles.amountCol}>{t('У қарз')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {values.workers.map((row, index) => (
+                      <tr key={`${row.id}-${index}`}>
+                        <td className={styles.numCol}>{index + 1}</td>
+                        <td>{row.name}</td>
+                        <td className={styles.amountCol}>{numberValue(num(row.salaryOwed))}</td>
+                        <td className={styles.amountCol}>{numberValue(num(row.accountable))}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr className={styles.footer}>
+                      <td />
+                      <td>{t('Жами')}</td>
+                      <td className={styles.amountCol}>
+                        {numberValue(
+                          values.workers.reduce((sum, row) => sum + num(row.salaryOwed), 0),
+                        )}
+                      </td>
+                      <td className={styles.amountCol}>
+                        {numberValue(
+                          values.workers.reduce((sum, row) => sum + num(row.accountable), 0),
+                        )}
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            )}
+          </section>
 
           <section className={styles.section}>
             <h3 className={styles.sectionTitle}>{t('Омбор')}</h3>
