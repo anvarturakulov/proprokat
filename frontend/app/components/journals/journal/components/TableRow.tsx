@@ -118,8 +118,9 @@ export const TableRow = memo<TableRowProps>(({
     const isToolsWaybill =
         item.documentType === DocumentType.TransferToolsToClient ||
         item.documentType === DocumentType.ReceiveToolsFromClient;
+    const isSaleTovarWaybill = item.documentType === DocumentType.SaleTovar;
     const canPrintCheck = Boolean(item.docTableItems && item.docTableItems.length > 0);
-    const showPrintButton = isToolsWaybill || canPrintCheck;
+    const showPrintButton = isToolsWaybill || isSaleTovarWaybill || canPrintCheck;
 
     // Определяем логику кнопок в зависимости от типа документа и статуса
     const handleTrashClick = (e: React.MouseEvent<SVGElement>) => {
@@ -493,13 +494,13 @@ export const TableRow = memo<TableRowProps>(({
                             onClick={(e: React.MouseEvent<SVGElement>) => {
                                 e.stopPropagation();
                                 if (isDisabled) return;
-                                if (isToolsWaybill) {
+                                if (isToolsWaybill || isSaleTovarWaybill) {
                                     onPrintToolsWaybill?.(item.id);
                                     return;
                                 }
                                 setShowCheck(true);
                             }}
-                            title={isToolsWaybill ? t("Чоп этиш") : t("Чек")}
+                            title={isToolsWaybill || isSaleTovarWaybill ? t("Чоп этиш") : t("Чек")}
                         />
                     )}
                 </td>

@@ -41,6 +41,7 @@ import { cancelInterEnterpriseProvodka } from '@/app/service/documents/interEnte
 import IcoTrash from '@/app/components/journals/journal/ico/trash.svg';
 import { useTransferToolsPrint } from '../docValues/components/transferToolsPrintSection/transferToolsPrintSection';
 import { useReceiveToolsPrint } from '../docValues/components/receiveToolsPrintSection/receiveToolsPrintSection';
+import { useSaleTovarPrint } from '../docValues/components/saleTovarPrintSection/saleTovarPrintSection';
 import { usePayrollPrint } from '../docValues/components/payrollPrintSection/payrollPrintSection';
 import {
     isReceiveToolsPaymentFilled,
@@ -81,6 +82,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
 
     const { handlePrint: handleTransferToolsPrint, PrintContent: transferToolsPrintContent } = useTransferToolsPrint();
     const { handlePrint: handleReceiveToolsPrint, PrintContent: receiveToolsPrintContent } = useReceiveToolsPrint();
+    const { handlePrint: handleSaleTovarPrint, PrintContent: saleTovarPrintContent } = useSaleTovarPrint();
     const { handlePrint: handlePayrollPrint, PrintContent: payrollPrintContent, isPayroll } = usePayrollPrint();
 
     const REFERENCES_ALL_KEY = `${process.env.NEXT_PUBLIC_DOMAIN}/api/references/all/`
@@ -945,6 +947,16 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
                     {t("Чоп этиш")}
                 </button>
             )}
+            {currentDocument.documentType === DocumentType.SaleTovar && (
+                <button
+                    type="button"
+                    className={styles.button}
+                    onClick={() => handleSaleTovarPrint()}
+                    title={t("Чоп этиш")}
+                >
+                    {t("🖨️ Чоп этиш")}
+                </button>
+            )}
             {isPayroll && (
                 <button
                     type="button"
@@ -1004,6 +1016,7 @@ export const Doc = ({className, ...props }: DocProps) :JSX.Element => {
             <DocValues/>
             {currentDocument.documentType === DocumentType.TransferToolsToClient && transferToolsPrintContent}
             {currentDocument.documentType === DocumentType.ReceiveToolsFromClient && receiveToolsPrintContent}
+            {currentDocument.documentType === DocumentType.SaleTovar && saleTovarPrintContent}
             {payrollPrintContent}
             {BtnBox}
             {showReopenProvedenButton && (
