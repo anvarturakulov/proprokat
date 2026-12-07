@@ -15,10 +15,16 @@ import { RentalContract } from "./rentalContract.model";
 import { CreateRentalContractDto } from "./dto/create-rental-contract.dto";
 import { UpdateRentalContractDto } from "./dto/update-rental-contract.dto";
 import { nextSequentialYearString } from "src/common/numbering/nextSequentialYearNumber";
+import { APP_TIMEZONE } from "src/common/timezone";
 import { RentalContractStatus } from "src/interfaces/rental-contract.interface";
 
 @Injectable()
 export class RentalContractsService {
+  /** Calendar day in the app timezone, so time-of-day does not change order. */
+  private static readonly contractDayOrder = literal(
+    `(timezone('${APP_TIMEZONE}', to_timestamp("RentalContract"."contractDate" / 1000.0)))::date`,
+  );
+
   /** Leading digits of contractNumber so 010 sorts before 002, not as text. */
   private static readonly contractNumberPrefixOrder = literal(
     `COALESCE(NULLIF(substring("RentalContract"."contractNumber" from '^[0-9]+'), '')::bigint, 0)`,
@@ -82,7 +88,7 @@ export class RentalContractsService {
       where: this.buildWhere(enterpriseId, clientId, dateStart, dateEnd),
       include: [{ model: Reference, as: "client" }],
       order: [
-        ["contractDate", "DESC"],
+        [RentalContractsService.contractDayOrder, "DESC"],
         [RentalContractsService.contractNumberPrefixOrder, "DESC"],
         ["contractNumber", "DESC"],
       ],
