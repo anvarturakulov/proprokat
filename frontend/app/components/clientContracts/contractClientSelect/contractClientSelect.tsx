@@ -20,6 +20,23 @@ import { foApi } from '@/app/service/furnitureOrders/furnitureOrders.service';
 import { TypeReference } from '@/app/interfaces/reference.interface';
 import { isInlineQuickAddBlocked } from '@/app/components/reference/inlineReferenceQuickAddGuard';
 import { matchTmzNameSearch } from '@/app/components/lists/referencesList/helpers/matchTmzReferenceSearch';
+import {
+    formatPartnerPhoneSelectLabel,
+    partnerPhoneQueryMatches,
+} from '@/app/utils/partnerPhoneSelect';
+
+type ClientOption = {
+    id: number;
+    name: string;
+    phoneGlobal?: string;
+    phone?: string;
+    phone2?: string;
+};
+
+function clientSelectLabel(client: ClientOption, showPhone: boolean): string {
+    if (!showPhone) return client.name;
+    return formatPartnerPhoneSelectLabel(client.name, client);
+}
 
 const generateInstanceId = (): string => {
     if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -56,6 +73,8 @@ interface Props {
     searchClassName?: string;
     /** Доп. класс кнопки «+» */
     plusClassName?: string;
+    /** Подпись: имя и phoneGlobal, иначе phone и phone2. Поиск по цифрам телефона. */
+    showPhone?: boolean;
 }
 
 export default function ContractClientSelect({
@@ -70,6 +89,7 @@ export default function ContractClientSelect({
     controlClassName,
     searchClassName,
     plusClassName,
+    showPhone = false,
 }: Props) {
     const { mainData, setMainData } = useAppContext();
     const instanceId = useMemo(() => generateInstanceId(), []);
@@ -78,7 +98,7 @@ export default function ContractClientSelect({
     const inputRefLocal = useRef<HTMLInputElement>(null);
     const wasOpenRef = useRef(false);
 
-    const [clients, setClients] = useState<{ id: number; name: string }[]>([]);
+    const [clients, setClients] = useState<ClientOption[]>([]);
     const [isOpen, setIsOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const [displayName, setDisplayName] = useState('');
@@ -109,13 +129,17 @@ export default function ContractClientSelect({
         }
         const id = Number(value);
         const c = clients.find((x) => x.id === id);
-        if (c) setDisplayName(c.name);
-    }, [value, clients]);
+        if (c) setDisplayName(clientSelectLabel(c, showPhone));
+    }, [value, clients, showPhone]);
 
     const filtered = useMemo(() => {
         if (!searchTerm.trim()) return clients;
-        return clients.filter((c) => matchTmzNameSearch(c, searchTerm));
-    }, [clients, searchTerm]);
+        return clients.filter((c) => {
+            const nameMatch = matchTmzNameSearch(c, searchTerm);
+            if (!showPhone) return nameMatch;
+            return nameMatch || partnerPhoneQueryMatches(c, searchTerm);
+        });
+    }, [clients, searchTerm, showPhone]);
 
     useEffect(() => {
         if (!isOpen) {
@@ -182,12 +206,12 @@ export default function ContractClientSelect({
         });
     };
 
-    const pick = useCallback((c: { id: number; name: string }) => {
+    const pick = useCallback((c: ClientOption) => {
         onChange(String(c.id), c.name);
-        setDisplayName(c.name);
+        setDisplayName(clientSelectLabel(c, showPhone));
         setSearchTerm('');
         setIsOpen(false);
-    }, [onChange]);
+    }, [onChange, showPhone]);
 
     const clearSelection = useCallback(() => {
         onChange('', '');
@@ -294,7 +318,7 @@ export default function ContractClientSelect({
                                         })}
                                         onClick={() => pick(c)}
                                     >
-                                        {c.name}
+                                        {clientSelectLabel(c, showPhone)}
                                     </div>
                                 ))}
                             </div>

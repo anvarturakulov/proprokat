@@ -547,6 +547,10 @@ export const foApi = {
             isSheetMaterial?: boolean;
             /** Только для MATERIALS — путь к картинке из карточки ТМЗ */
             imagePath?: string;
+            /** Только для CLIENTS — телефоны карточки партнёра */
+            phoneGlobal?: string;
+            phone?: string;
+            phone2?: string;
         }>
     > => {
         let refType: string;
@@ -608,6 +612,13 @@ export const foApi = {
                                 imagePath: r.refValues?.imagePath ?? r.imagePath ?? undefined,
                             }
                           : {}),
+                  }
+                : {}),
+            ...(type === 'CLIENTS'
+                ? {
+                      phoneGlobal: r.refValues?.phoneGlobal,
+                      phone: r.refValues?.phone,
+                      phone2: r.refValues?.phone2,
                   }
                 : {}),
         }));

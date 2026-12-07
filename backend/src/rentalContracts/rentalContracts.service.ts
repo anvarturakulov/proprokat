@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/sequelize";
-import { Op } from "sequelize";
+import { Op, literal } from "sequelize";
 import { Reference } from "src/references/reference.model";
 import { RefValues } from "src/refvalues/refValues.model";
 import {
@@ -19,6 +19,11 @@ import { RentalContractStatus } from "src/interfaces/rental-contract.interface";
 
 @Injectable()
 export class RentalContractsService {
+  /** Leading digits of contractNumber so 010 sorts before 002, not as text. */
+  private static readonly contractNumberPrefixOrder = literal(
+    `COALESCE(NULLIF(substring("RentalContract"."contractNumber" from '^[0-9]+'), '')::bigint, 0)`,
+  );
+
   constructor(
     @InjectModel(RentalContract)
     private readonly contractModel: typeof RentalContract,
@@ -76,7 +81,11 @@ export class RentalContractsService {
     return this.contractModel.findAll({
       where: this.buildWhere(enterpriseId, clientId, dateStart, dateEnd),
       include: [{ model: Reference, as: "client" }],
-      order: [["contractDate", "DESC"]],
+      order: [
+        ["contractDate", "DESC"],
+        [RentalContractsService.contractNumberPrefixOrder, "DESC"],
+        ["contractNumber", "DESC"],
+      ],
     });
   }
 

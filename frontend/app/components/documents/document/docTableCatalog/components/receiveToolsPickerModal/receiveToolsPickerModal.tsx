@@ -188,11 +188,11 @@ export default function ReceiveToolsPickerModal({
               <thead>
                 <tr>
                   <th className={styles.colName}>{t("Номи")}</th>
-                  <th className={styles.colCheck}>{t("Тўлиқ")}</th>
                   <th className={styles.colNum}>{t("Тури")}</th>
                   <th className={styles.colNum}>{t("Тариф")}</th>
                   <th className={styles.colNum}>{t("Олинган сана")}</th>
                   <th className={styles.colNum}>{t("Қолдиқ")}</th>
+                  <th className={styles.colCheck}>{t("Тўлиқ")}</th>
                   <th className={styles.colQty}>{t("Кайтарилди")}</th>
                 </tr>
               </thead>
@@ -210,6 +210,10 @@ export default function ReceiveToolsPickerModal({
                         {name}
                         <span className={styles.docRef}>№{row.transferDocNumber}</span>
                       </td>
+                      <td className={styles.colNum}>{category ? t(category) : '—'}</td>
+                      <td className={styles.colNum}>{numberValue(shownTariff)} {t("сўм")}</td>
+                      <td className={styles.colNum}>{formatDate(row.settlementDate)}</td>
+                      <td className={styles.colNum}>{row.remainQty}</td>
                       <td className={styles.colCheck}>
                         <input
                           type="checkbox"
@@ -219,10 +223,6 @@ export default function ReceiveToolsPickerModal({
                           onChange={(e) => handleFullRemainToggle(key, e.target.checked)}
                         />
                       </td>
-                      <td className={styles.colNum}>{category ? t(category) : '—'}</td>
-                      <td className={styles.colNum}>{numberValue(shownTariff)} {t("сўм")}</td>
-                      <td className={styles.colNum}>{formatDate(row.settlementDate)}</td>
-                      <td className={styles.colNum}>{row.remainQty}</td>
                       <td className={styles.colQty}>
                         <input
                           type="text"

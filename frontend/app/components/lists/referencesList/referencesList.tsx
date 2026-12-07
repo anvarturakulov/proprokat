@@ -17,6 +17,7 @@ import { ReferenceTableRow } from './components/ReferenceTableRow';
 import { ReferenceUsageModal } from './components/ReferenceUsageModal';
 import { ReferencesListSearch } from './components/ReferencesListSearch';
 import { matchTmzCombinedSearch, matchTmzNameSearch } from './helpers/matchTmzReferenceSearch';
+import { partnerPhoneQueryMatches } from '@/app/utils/partnerPhoneSelect';
 import { getEnterprises } from '@/app/service/enterprises/getEnterprises';
 import useSWR from 'swr';
 import LoadingIco from '@/app/components/common/loading.svg';
@@ -245,8 +246,12 @@ const ReferencesList = memo<ReferencesListProps>(({className, ...props}): JSX.El
                     }
                     return true;
                 }
-                if (isNameSearchActive && !matchTmzNameSearch(item, nameSearchQuery)) {
-                    return false;
+                if (isNameSearchActive) {
+                    const nameOk = matchTmzNameSearch(item, nameSearchQuery);
+                    const phoneOk =
+                        referenceType === TypeReference.PARTNERS &&
+                        partnerPhoneQueryMatches(item.refValues, nameSearchQuery);
+                    if (!nameOk && !phoneOk) return false;
                 }
                 return true;
             })
@@ -262,6 +267,7 @@ const ReferencesList = memo<ReferencesListProps>(({className, ...props}): JSX.El
         colorFilterId,
         manufactureFilterId,
         isTMZList,
+        referenceType,
         sortedData,
     ]);
 

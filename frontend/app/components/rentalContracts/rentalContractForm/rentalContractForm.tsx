@@ -276,6 +276,7 @@ export default function RentalContractForm({
                         token={token}
                         enterpriseId={enterpriseId}
                         value={clientId}
+                        showPhone
                         onChange={(id, name) => {
                             setClientId(id);
                             setClientName(name);
