@@ -129,9 +129,9 @@ export function buildRentalContractPrintData(params: {
         lesseePassportBlockLine2: isIndividual
             ? passportFull.slice(48).trim() || fillOrUnderline('', 40)
             : '',
-        lesseePhone1: formatPhoneDisplay(rv?.phone),
-        lesseePhone2: formatPhoneDisplay(rv?.phone2),
-        lesseePhone3: fillOrUnderline('', 15),
+        lesseePhone1: formatPhoneDisplay(rv?.phoneGlobal),
+        lesseePhone2: formatPhoneDisplay(rv?.phone),
+        lesseePhone3: formatPhoneDisplay(rv?.phone2),
         lesseeContact: fillOrUnderline(rv?.contactName1, 25),
     };
 }
