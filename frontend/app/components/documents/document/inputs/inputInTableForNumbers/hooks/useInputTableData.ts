@@ -391,19 +391,23 @@ export const useInputTableForNumbersData = ({ nameControl, itemIndexInTable }: U
         currentItem.costTotal = roundToTwoDecimals(count * costPrice);
       }
 
-      if (
-        currentDocument.documentType === DocumentType.TransferSubleaseToolsToClient ||
-        ((currentDocument.documentType === DocumentType.TransferToolsToClient ||
-          currentDocument.documentType === DocumentType.OrderToolsToClient) &&
-          !currentItem.tariffIsDaily)
-      ) {
+      const isSubleaseIssue =
+        currentDocument.documentType === DocumentType.TransferSubleaseToolsToClient;
+      const isClientIssue =
+        currentDocument.documentType === DocumentType.TransferToolsToClient ||
+        currentDocument.documentType === DocumentType.OrderToolsToClient;
+      if (isSubleaseIssue || (isClientIssue && currentItem.tariffIsDaily)) {
+        currentItem.dailyRent = roundToTwoDecimals((currentItem.dailyTariff || 0) * count);
+        if (isSubleaseIssue) {
+          currentItem.costPrice = 0;
+          currentItem.costTotal = 0;
+          currentItem.price = 0;
+          currentItem.total = 0;
+          currentItem.tariffIsDaily = true;
+        }
+      } else if (isClientIssue) {
         const tariff = currentItem.hourlyTariff || 0;
         currentItem.dailyRent = roundToTwoDecimals(tariff * count * 24);
-      } else if (
-        currentDocument.documentType === DocumentType.TransferToolsToClient ||
-        currentDocument.documentType === DocumentType.OrderToolsToClient
-      ) {
-        currentItem.dailyRent = roundToTwoDecimals((currentItem.dailyTariff || 0) * count);
       }
       
       console.log(`🧮 Пересчет: ${count} × ${price} = ${currentItem.total} (${nameControl})`);
@@ -418,23 +422,24 @@ export const useInputTableForNumbersData = ({ nameControl, itemIndexInTable }: U
     }
 
     if (
-      currentDocument.documentType === DocumentType.TransferSubleaseToolsToClient &&
-      (nameControl === 'hourlyTariff' || nameControl === 'count')
-    ) {
-      const count = currentItem.count || 0;
-      const tariff = currentItem.hourlyTariff || 0;
-      currentItem.dailyRent = roundToTwoDecimals(tariff * count * 24);
-    }
-
-    if (
-      (currentDocument.documentType === DocumentType.TransferToolsToClient ||
+      (currentDocument.documentType === DocumentType.TransferSubleaseToolsToClient ||
+        currentDocument.documentType === DocumentType.TransferToolsToClient ||
         currentDocument.documentType === DocumentType.OrderToolsToClient) &&
       (nameControl === 'hourlyTariff' || nameControl === 'dailyTariff' || nameControl === 'count')
     ) {
       const count = currentItem.count || 0;
-      currentItem.dailyRent = currentItem.tariffIsDaily
+      const subleaseIssue =
+        currentDocument.documentType === DocumentType.TransferSubleaseToolsToClient;
+      currentItem.dailyRent = subleaseIssue || currentItem.tariffIsDaily
         ? roundToTwoDecimals((currentItem.dailyTariff || 0) * count)
         : roundToTwoDecimals((currentItem.hourlyTariff || 0) * count * 24);
+      if (subleaseIssue) {
+        currentItem.costPrice = 0;
+        currentItem.costTotal = 0;
+        currentItem.price = 0;
+        currentItem.total = 0;
+        currentItem.tariffIsDaily = true;
+      }
     }
 
     // Обновление состояния

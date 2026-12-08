@@ -9,12 +9,23 @@ import {
   enrichTransferToolsRow,
   recalcTransferToolsRowTotals,
 } from '@/app/service/documents/buildTransferToolsRow';
+import {
+  enrichSubleaseToolsRow,
+  recalcSubleaseToolsRowTotals,
+} from '@/app/service/documents/buildSubleaseToolsRow';
+import {
+  ReferenceModel,
+  TypeReference,
+  TypeTMZ,
+} from '@/app/interfaces/reference.interface';
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export interface TransferPickerSelectionRow extends TransferToolsPreviewRow {
   remainQty: number;
   transferQty: number;
+  /** Периодический secondPrice. Только окно субаренды. */
+  partnerHourlyTariff?: number;
 }
 
 export const getDocAllocatedQty = (
@@ -268,4 +279,158 @@ export const syncTransferPickerSelectionsIntoDocument = async (
   docTableItems = [...orderedIncome, ...nonIncome];
 
   return { docTableItems, addedCount };
+};
+
+/** Потолок количества в окне субаренды: складского остатка нет. */
+const SUBLEASE_PICKER_QTY_CAP = 1_000_000;
+
+export const buildSubleasePickerRows = (
+  references: ReferenceModel[],
+  allDocItems: DocTableItem[],
+): TransferPickerSelectionRow[] =>
+  references
+    .filter((ref) => {
+      if (!ref.id || ref.isFolder) return false;
+      if (ref.typeReference !== TypeReference.TMZ) return false;
+      const values = ref.refValues;
+      return values?.typeTMZ === TypeTMZ.TOOLS && Boolean(values.isSubleaseTool);
+    })
+    .map((ref) => {
+      const analiticId = Number(ref.id);
+      return {
+        analiticId,
+        count: SUBLEASE_PICKER_QTY_CAP,
+        balance: 0,
+        costPrice: 0,
+        costTotal: 0,
+        price: 0,
+        total: 0,
+        hourlyTariff: Number(ref.refValues?.firstPrice) || 0,
+        dailyTariff: Number(ref.refValues?.thirdPrice) || 0,
+        toolCategory: ref.refValues?.toolCategory ?? null,
+        partnerHourlyTariff: Number(ref.refValues?.secondPrice) || 0,
+        remainQty: SUBLEASE_PICKER_QTY_CAP,
+        transferQty: getTransferIssueQty(allDocItems, analiticId),
+      };
+    });
+
+const orderIssueLines = (
+  docTableItems: DocTableItem[],
+  selections: TransferPickerSelectionRow[],
+): DocTableItem[] => {
+  const incomeOrder = selections
+    .filter((row) => (Number(row.transferQty) || 0) > 0)
+    .map((row) => row.analiticId);
+  const incomeByAnalitic = new Map<number, DocTableItem>();
+  const nonIncome: DocTableItem[] = [];
+  for (const item of docTableItems) {
+    if (isIssueLine(item) && item.analiticId) {
+      if (!incomeByAnalitic.has(item.analiticId)) {
+        incomeByAnalitic.set(item.analiticId, item);
+      }
+      continue;
+    }
+    nonIncome.push(item);
+  }
+  const orderedIncome: DocTableItem[] = [];
+  const placed = new Set<number>();
+  for (const id of incomeOrder) {
+    const item = incomeByAnalitic.get(id);
+    if (!item || placed.has(id)) continue;
+    orderedIncome.push(item);
+    placed.add(id);
+  }
+  for (const [id, item] of incomeByAnalitic) {
+    if (placed.has(id)) continue;
+    orderedIncome.push(item);
+  }
+  return [...orderedIncome, ...nonIncome];
+};
+
+/** Корзина субаренды без потолка склада. Себестоимость остаётся 0, тариф партнёра сохраняется. */
+export const syncSubleasePickerSelectionsIntoDocument = async (
+  currentDocument: DocumentModel,
+  selections: TransferPickerSelectionRow[],
+  token: string | undefined,
+  enterpriseId: number | null | undefined,
+): Promise<{ docTableItems: DocTableItem[]; addedCount: number } | { error: string }> => {
+  const documentDate = Number(currentDocument?.date) || Date.now();
+  let docTableItems = [...(currentDocument.docTableItems || [])];
+  let addedCount = 0;
+
+  for (const selection of selections) {
+    const transferQty = round2(Number(selection.transferQty) || 0);
+    const selectionHourly = Number(selection.hourlyTariff) || 0;
+    const selectionDaily = Number(selection.dailyTariff) || 0;
+    const partnerHourly = Number(selection.partnerHourlyTariff) || 0;
+    const incomeIndexes: number[] = [];
+    docTableItems.forEach((item, index) => {
+      if (item.analiticId === selection.analiticId && isIssueLine(item)) {
+        incomeIndexes.push(index);
+      }
+    });
+
+    if (transferQty <= 0) {
+      if (!incomeIndexes.length) continue;
+      const drop = new Set(incomeIndexes);
+      docTableItems = docTableItems.filter((_, index) => !drop.has(index));
+      continue;
+    }
+
+    const enrich = (item: DocTableItem) =>
+      enrichSubleaseToolsRow(
+        item,
+        documentDate,
+        token,
+        enterpriseId,
+        selectionHourly,
+        partnerHourly,
+        selectionDaily,
+        selection.toolCategory,
+      );
+
+    if (!incomeIndexes.length) {
+      const base = recalcSubleaseToolsRowTotals(
+        {
+          analiticId: selection.analiticId,
+          count: transferQty,
+          balance: transferQty,
+          price: 0,
+          total: 0,
+          costPrice: 0,
+          costTotal: 0,
+          hourlyTariff: selectionHourly,
+          dailyTariff: selectionDaily,
+          partnerHourlyTariff: partnerHourly,
+          toolCategory: selection.toolCategory ?? null,
+          tariffIsDaily: true,
+        },
+        transferQty,
+      );
+      docTableItems = [...docTableItems, await enrich(base)];
+      addedCount += 1;
+      continue;
+    }
+
+    const firstIndex = incomeIndexes[0];
+    const existing = docTableItems[firstIndex];
+    const recalced = recalcSubleaseToolsRowTotals(
+      {
+        ...existing,
+        hourlyTariff: selectionHourly || Number(existing.hourlyTariff) || 0,
+        dailyTariff: selectionDaily || Number(existing.dailyTariff) || 0,
+        partnerHourlyTariff: partnerHourly || Number(existing.partnerHourlyTariff) || 0,
+        toolCategory: selection.toolCategory ?? existing.toolCategory ?? null,
+        tariffIsDaily: true,
+      },
+      transferQty,
+    );
+    const enriched = await enrich(recalced);
+    const dropExtras = new Set(incomeIndexes.slice(1));
+    docTableItems = docTableItems
+      .map((item, index) => (index === firstIndex ? enriched : item))
+      .filter((_, index) => !dropExtras.has(index));
+  }
+
+  return { docTableItems: orderIssueLines(docTableItems, selections), addedCount };
 };

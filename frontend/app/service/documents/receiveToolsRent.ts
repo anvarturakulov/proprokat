@@ -136,11 +136,15 @@ export function recalcReceiveToolsReturnRow(
 
   if (item.tariffIsDaily === true) {
     const line = receiveClientLineAmounts(item, returnDateTime);
+    const elapsed =
+      returnDateTime && Number(item.settlementDate) > 0
+        ? rawRentHours(Number(item.settlementDate), returnDateTime)
+        : line.rentHours;
     return {
       ...item,
       rentHours: line.rentHours,
       rentSum: line.rentSum,
-      partnerRentSum: round2(line.rentHours * partnerTariff * count),
+      partnerRentSum: round2(Math.max(MIN_RENT_HOURS, elapsed) * partnerTariff * count),
       total: line.total,
       costTotal,
     };

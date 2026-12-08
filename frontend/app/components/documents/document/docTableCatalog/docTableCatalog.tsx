@@ -201,6 +201,15 @@ export const DocTableCatalog = ({
 
   const handleOpenTransferPicker = useCallback(() => {
     if (!currentDocument) return;
+    if (currentDocument.documentType === DocumentType.TransferSubleaseToolsToClient) {
+      const documentDate = Number(currentDocument.date) || 0;
+      if (!documentDate) {
+        showMessage('Дата документа обязательна', 'error', setMainData);
+        return;
+      }
+      setTransferPickerOpen(true);
+      return;
+    }
     const { error } = getTransferToolsPreviewParams(currentDocument, enterpriseId ?? null);
     if (error) {
       showMessage(error, 'error', setMainData);
@@ -604,7 +613,8 @@ export const DocTableCatalog = ({
         }
         isClearingComeTools={isClearingComeTools}
         onOpenPicker={
-          currentDocument?.documentType === DocumentType.TransferToolsToClient
+          currentDocument?.documentType === DocumentType.TransferToolsToClient ||
+          currentDocument?.documentType === DocumentType.TransferSubleaseToolsToClient
             ? handleOpenTransferPicker
             : undefined
         }
@@ -617,7 +627,7 @@ export const DocTableCatalog = ({
         isCalculating={isCalculating}
       />
       
-      {(isTransferTools || isOrderTools) && catalogItems && catalogItems.length > 0 && (
+      {(isTransferTools || isOrderTools || isTransferSublease) && catalogItems && catalogItems.length > 0 && (
         <div className={`${styles.box} ${styles.boxClientToolsIssue} ${styles.receiveToolsColumnHeader}`}>
           <div>{t("Номи")}</div>
           <div>{t("Миқдор")}</div>
@@ -677,9 +687,15 @@ export const DocTableCatalog = ({
         onReplaceRowContextChange={setReplaceRowContext}
       />
 
-      {currentDocument?.documentType === DocumentType.TransferToolsToClient && (
+      {(currentDocument?.documentType === DocumentType.TransferToolsToClient ||
+        currentDocument?.documentType === DocumentType.TransferSubleaseToolsToClient) && (
         <TransferToolsPickerModal
           open={transferPickerOpen}
+          variant={
+            currentDocument.documentType === DocumentType.TransferSubleaseToolsToClient
+              ? 'sublease'
+              : 'stock'
+          }
           currentDocument={currentDocument}
           allDocItems={items || []}
           token={user?.token}

@@ -30,7 +30,8 @@ const TableFooter = memo<TableFooterProps>(({ items, className, documentType, sh
     const totalQuantity = items.reduce((sum, item) => sum + (item.count || 0), 0);
     const clientDailyIssue =
       documentType === DocumentType.TransferToolsToClient ||
-      documentType === DocumentType.OrderToolsToClient;
+      documentType === DocumentType.OrderToolsToClient ||
+      documentType === DocumentType.TransferSubleaseToolsToClient;
     const totalDailyRent = items.reduce((sum, item) => {
       const daily =
         Number(item.dailyRent) > 0

@@ -1,5 +1,6 @@
 import { SubleaseToolBatchesService } from "src/subleaseToolBatches/subleaseToolBatches.service";
 import { ReferencesService } from "src/references/references.service";
+import { calcClientToolRent } from "src/documents/helper/clientRentCalc";
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -87,11 +88,26 @@ export async function subleaseExpectedIncome(
 
     const hourlyTariff = Number(batch.hourlyTariff) || 0;
     const partnerHourlyTariff = Number(batch.partnerHourlyTariff) || 0;
-    const rentHours = round2(
-      Math.max(MIN_RENT_HOURS, (asOf - settlementDate) / 3_600_000),
-    );
-    const clientRentSum = round2(rentHours * hourlyTariff * openQty);
-    const partnerCostSum = round2(rentHours * partnerHourlyTariff * openQty);
+    const rawHours = Math.max(0, (asOf - settlementDate) / 3_600_000);
+    const partnerHours = round2(Math.max(MIN_RENT_HOURS, rawHours));
+    const tariffIsDaily = batch.tariffIsDaily === true;
+    const clientRent = tariffIsDaily
+      ? calcClientToolRent({
+          rawHours,
+          count: openQty,
+          hourlyTariff,
+          dailyTariff: Number(batch.dailyTariff) || 0,
+          toolCategory: batch.toolCategory,
+          tariffIsDaily: true,
+          settlementDate,
+          returnDateTime: asOf,
+        })
+      : null;
+    const rentHours = clientRent ? clientRent.rentHours : partnerHours;
+    const clientRentSum = clientRent
+      ? clientRent.rentSum
+      : round2(partnerHours * hourlyTariff * openQty);
+    const partnerCostSum = round2(partnerHours * partnerHourlyTariff * openQty);
     const margin = round2(clientRentSum - partnerCostSum);
 
     const cid = Number(batch.clientId);

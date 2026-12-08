@@ -8,6 +8,7 @@ import {
   DocSTATUS,
   DocumentType,
   DocumentModel,
+  isReceiveToolsDocument,
   getBrakItems,
   getReturnItems,
   getSaleItems,
@@ -91,6 +92,7 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => { useLan
   const tovarItems = getTovarItems(items || []);
   const isKaytarish =
     currentDocument?.documentType === DocumentType.ReceiveToolsFromClient;
+  const showDailyColumns = isReceiveToolsDocument(currentDocument?.documentType);
   const tovarWarehouseId = currentDocument?.docValues?.receiverId;
 
   const sectionItemsMap: Record<SectionType, DocTableItem[]> = {
@@ -363,14 +365,14 @@ const ReceiveToolsTables = memo<ReceiveToolsTablesProps>(({ items }) => { useLan
           <>
             {section === 'return' && (
               <div
-                className={`${styles.box} ${styles.boxReceiveTools} ${isKaytarish ? styles.boxReceiveToolsClient : ''} ${styles.boxReceiveReturnDate} ${styles.receiveToolsColumnHeader}`}
+                className={`${styles.box} ${styles.boxReceiveTools} ${showDailyColumns ? styles.boxReceiveToolsClient : ''} ${styles.boxReceiveReturnDate} ${styles.receiveToolsColumnHeader}`}
               >
                 <div>{t("Номи")}</div>
                 <div>{t("Олинган сана")}</div>
                 <div>{t("Қайтариш санаси")}</div>
                 <div>{t("Миқдор")}</div>
-                <div>{t(isKaytarish ? "Кун" : "Соат")}</div>
-                {isKaytarish ? (
+                <div>{t(showDailyColumns ? "Кун" : "Соат")}</div>
+                {showDailyColumns ? (
                   <>
                     <div>{t("Кунлик тариф")}</div>
                     <div>{t("Соат")}</div>

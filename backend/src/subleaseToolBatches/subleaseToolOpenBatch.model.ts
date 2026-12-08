@@ -25,6 +25,9 @@ export interface SubleaseToolOpenBatchCreationAttrs {
   settlementDate: number;
   hourlyTariff?: number;
   partnerHourlyTariff?: number;
+  dailyTariff?: number;
+  tariffIsDaily?: boolean;
+  toolCategory?: string | null;
 }
 
 @Table({ tableName: "sublease_tool_open_batches" })
@@ -91,6 +94,15 @@ export class SubleaseToolOpenBatch extends Model<
 
   @Column({ type: DataType.DOUBLE, allowNull: false, defaultValue: 0 })
   partnerHourlyTariff: number;
+
+  @Column({ type: DataType.DOUBLE, allowNull: false, defaultValue: 0 })
+  dailyTariff: number;
+
+  @Column({ type: DataType.BOOLEAN, allowNull: false, defaultValue: false })
+  tariffIsDaily: boolean;
+
+  @Column({ type: DataType.STRING(32), allowNull: true })
+  toolCategory?: string | null;
 
   @HasMany(() => SubleaseToolBatchConsumption)
   consumptions: SubleaseToolBatchConsumption[];

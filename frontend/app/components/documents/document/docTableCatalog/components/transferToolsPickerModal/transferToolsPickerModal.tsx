@@ -12,8 +12,10 @@ import { useAllReferences } from '@/app/components/lists/referencesList/hooks/us
 import { numberValue } from '@/app/service/common/converters';
 import { fetchTransferToolsPreview } from '@/app/service/documents/fetchTransferToolsPreview';
 import {
+  buildSubleasePickerRows,
   buildTransferPickerRowsFromPreview,
   getTransferIssueQty,
+  syncSubleasePickerSelectionsIntoDocument,
   syncTransferPickerSelectionsIntoDocument,
   TransferPickerSelectionRow,
 } from '@/app/service/documents/applyTransferToolsPicker';
@@ -28,6 +30,8 @@ interface TransferToolsPickerModalProps {
   enterpriseId: number | null | undefined;
   setMainData: Function | undefined;
   onClose: () => void;
+  /** stock — остаток склада. sublease — инструменты партнёра без потолка количества. */
+  variant?: 'stock' | 'sublease';
 }
 
 type CategoryFilter = 'ALL' | ToolCategory;
@@ -97,6 +101,7 @@ export default function TransferToolsPickerModal({
   enterpriseId,
   setMainData,
   onClose,
+  variant = 'stock',
 }: TransferToolsPickerModalProps) {
   const { data: references } = useAllReferences(token);
   const [rows, setRows] = useState<TransferPickerSelectionRow[]>([]);
@@ -127,13 +132,22 @@ export default function TransferToolsPickerModal({
   }, [references]);
 
   const loadPreview = useCallback(async () => {
+    if (variant === 'sublease' && !references) {
+      setLoading(true);
+      return;
+    }
     setLoading(true);
     cartDirtyRef.current = false;
     setLoadError(null);
     setApplyError(null);
     try {
-      const preview = await fetchTransferToolsPreview(currentDocument, token, enterpriseId);
-      const built = buildTransferPickerRowsFromPreview(preview, allDocItems);
+      const built =
+        variant === 'sublease'
+          ? buildSubleasePickerRows(references || [], allDocItems)
+          : buildTransferPickerRowsFromPreview(
+              await fetchTransferToolsPreview(currentDocument, token, enterpriseId),
+              allDocItems,
+            );
       rowsRef.current = built;
       setRows(built);
       if (!cartDirtyRef.current) {
@@ -149,7 +163,7 @@ export default function TransferToolsPickerModal({
     } finally {
       setLoading(false);
     }
-  }, [currentDocument, allDocItems, enterpriseId, token]);
+  }, [variant, references, currentDocument, allDocItems, enterpriseId, token]);
 
   useEffect(() => {
     if (open) {
@@ -336,12 +350,11 @@ export default function TransferToolsPickerModal({
         }
       }
 
-      const result = await syncTransferPickerSelectionsIntoDocument(
-        currentDocument,
-        selections,
-        token,
-        enterpriseId,
-      );
+      const result = await (
+        variant === 'sublease'
+          ? syncSubleasePickerSelectionsIntoDocument
+          : syncTransferPickerSelectionsIntoDocument
+      )(currentDocument, selections, token, enterpriseId);
       if ('error' in result) {
         setApplyError(result.error);
         return;
@@ -367,6 +380,8 @@ export default function TransferToolsPickerModal({
   };
 
   if (!open) return null;
+
+  const uncapped = variant === 'sublease';
 
   const canApply = rows.some((row) => {
     if ((Number(row.transferQty) || 0) > 0) return true;
@@ -404,9 +419,15 @@ export default function TransferToolsPickerModal({
     <div className={styles.overlay}>
       <div className={styles.dialog} onKeyDown={handleDialogKeyDown}>
         <header className={styles.header}>
-          <h3 className={styles.title}>{t("Складдаги ускуналарни танлаб олиш")}</h3>
+          <h3 className={styles.title}>
+            {t(uncapped ? "Ҳамкор ускуналарини танлаб олиш" : "Складдаги ускуналарни танлаб олиш")}
+          </h3>
           <p className={styles.subtitle}>
-            {t("Склад қолдиғи бўйича ускуналар. Узатиш миқдорини киритинг.")}
+            {t(
+              uncapped
+                ? "Субаренда ускуналари. Узатиш миқдорини киритинг."
+                : "Склад қолдиғи бўйича ускуналар. Узатиш миқдорини киритинг.",
+            )}
           </p>
         </header>
 
@@ -446,7 +467,9 @@ export default function TransferToolsPickerModal({
               {loading && <div className={styles.empty}>Yuklanmoqda…</div>}
               {!loading && loadError && <div className={styles.error}>{loadError}</div>}
               {catalogEmpty && (
-                <div className={styles.empty}>{t("Складда қолдиқли ускуналар йўқ")}</div>
+                <div className={styles.empty}>
+                  {t(uncapped ? "Ҳамкор ускуналари топилмади" : "Складда қолдиқли ускуналар йўқ")}
+                </div>
               )}
               {filterEmpty && <div className={styles.empty}>{t("Топилмади")}</div>}
               {!loading && !loadError && filteredRows.length > 0 && (
@@ -458,7 +481,7 @@ export default function TransferToolsPickerModal({
                     const qty = Number(row.transferQty) || 0;
                     const stock = Number(row.remainQty) || 0;
                     const available = Math.max(0, Math.round((stock - qty) * 100) / 100);
-                    const atMax = qty >= stock;
+                    const atMax = !uncapped && qty >= stock;
                     return (
                       <div
                         key={row.analiticId}
@@ -468,6 +491,7 @@ export default function TransferToolsPickerModal({
                         <div className={styles.cardTop}>
                           <div className={styles.nameWithCheck}>
                             <div className={styles.cardName}>{name}</div>
+                            {!uncapped && (
                             <input
                               type="checkbox"
                               className={styles.takeAll}
@@ -480,6 +504,7 @@ export default function TransferToolsPickerModal({
                                 setTransferQty(row.analiticId, event.target.checked ? stock : 0);
                               }}
                             />
+                            )}
                           </div>
                           {qty > 0 && (
                             <span className={styles.badge}>
@@ -489,8 +514,10 @@ export default function TransferToolsPickerModal({
                         </div>
                         <div className={styles.cardMeta}>
                           {categoryName ? <span>{t(categoryName)}</span> : null}
-                          {categoryName ? <span className={styles.dot}>·</span> : null}
-                          <span>{t("Мавжуд: {{v0}}", { v0: formatQty(available) })}</span>
+                          {!uncapped && categoryName ? <span className={styles.dot}>·</span> : null}
+                          {!uncapped && (
+                            <span>{t("Мавжуд: {{v0}}", { v0: formatQty(available) })}</span>
+                          )}
                         </div>
                         <div className={styles.cardBottom}>
                           <div className={styles.price}>
@@ -527,7 +554,7 @@ export default function TransferToolsPickerModal({
                 const info = referenceMap.get(row.analiticId);
                 const name = info?.name || `ID ${row.analiticId}`;
                 const qty = Number(row.transferQty) || 0;
-                const atMax = qty >= (Number(row.remainQty) || 0);
+                const atMax = !uncapped && qty >= (Number(row.remainQty) || 0);
                 return (
                   <div key={row.analiticId} className={styles.cartLine}>
                     <div className={styles.cartLineMain}>
@@ -602,6 +629,7 @@ export default function TransferToolsPickerModal({
               </div>
               <p className={styles.totalHint}>{t("Кунлик тариф бўйича")}</p>
               {applyError && <div className={styles.error}>{applyError}</div>}
+              {!uncapped && (
               <button
                 type="button"
                 className={styles.btnQuiet}
@@ -610,6 +638,7 @@ export default function TransferToolsPickerModal({
               >
                 {t("Ҳаммасини тулдириш")}
               </button>
+              )}
               <div className={styles.cartActions}>
                 <button type="button" className={styles.btn} onClick={onClose} disabled={applying}>
                   {t("Бекор қилиш")}

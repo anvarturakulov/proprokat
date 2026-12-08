@@ -151,7 +151,7 @@ const TableHeader = memo<TableHeaderProps>(({
 {isCalculating ? t("⏳ Рассчитываем...") : t("🧮 Заполнить материалы")}
               </button>
             )}
-            {isTransferToolsToClient && onOpenPicker && (
+            {(isTransferToolsToClient || isTransferSublease) && onOpenPicker && (
               <button
                 type="button"
                 className={styles.actionBtn}

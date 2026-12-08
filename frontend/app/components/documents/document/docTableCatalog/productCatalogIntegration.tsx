@@ -213,6 +213,8 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
             enterpriseId ?? undefined,
             product.refValues?.firstPrice,
             product.refValues?.secondPrice,
+            dailyFallback,
+            toolCategory,
           );
         }
         const updatedDocTableItems = [...actualDocTableItems];
@@ -267,6 +269,8 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
           enterpriseId ?? undefined,
           product.refValues?.firstPrice,
           product.refValues?.secondPrice,
+          dailyFallback,
+          toolCategory,
         );
       } else {
         updatedDocTableItems[existingItemIndex] = {
@@ -308,6 +312,8 @@ export const ProductCatalogIntegration = memo<ProductCatalogIntegrationProps>(({
             enterpriseId ?? undefined,
             product.refValues?.firstPrice,
             product.refValues?.secondPrice,
+            dailyFallback,
+            toolCategory,
           );
         }
 

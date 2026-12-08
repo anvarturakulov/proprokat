@@ -22,6 +22,9 @@ export const resolvePartnerHourlyTariff = async (
   return Number(fallbackSecondPrice) || 0;
 };
 
+const clientDailyRent = (dailyTariff: number, count: number) =>
+  round2(dailyTariff * count);
+
 export const enrichSubleaseToolsRow = async (
   item: DocTableItem,
   documentDate: number,
@@ -29,14 +32,17 @@ export const enrichSubleaseToolsRow = async (
   enterpriseId: number | null | undefined,
   fallbackFirstPrice?: number | null,
   fallbackSecondPrice?: number | null,
+  fallbackDailyPrice?: number | null,
+  toolCategory?: string | null,
 ): Promise<DocTableItem> => {
-  const [hourlyTariff, partnerHourlyTariff] = await Promise.all([
+  const [hourlyTariff, partnerHourlyTariff, dailyTariff] = await Promise.all([
     resolveToolHourlyTariff(
       item.analiticId,
       documentDate,
       token,
       enterpriseId,
       fallbackFirstPrice ?? item.hourlyTariff,
+      'firstPrice',
     ),
     resolvePartnerHourlyTariff(
       item.analiticId,
@@ -45,8 +51,17 @@ export const enrichSubleaseToolsRow = async (
       enterpriseId,
       fallbackSecondPrice ?? item.partnerHourlyTariff,
     ),
+    resolveToolHourlyTariff(
+      item.analiticId,
+      documentDate,
+      token,
+      enterpriseId,
+      fallbackDailyPrice ?? item.dailyTariff,
+      'thirdPrice',
+    ),
   ]);
   const count = Number(item.count) || 0;
+  const category = toolCategory ?? item.toolCategory ?? null;
 
   return {
     ...item,
@@ -56,8 +71,11 @@ export const enrichSubleaseToolsRow = async (
     total: 0,
     balance: count,
     hourlyTariff,
+    dailyTariff,
+    tariffIsDaily: true,
+    toolCategory: category,
     partnerHourlyTariff,
-    dailyRent: round2(hourlyTariff * count * 24),
+    dailyRent: clientDailyRent(dailyTariff, count),
   };
 };
 
@@ -67,6 +85,7 @@ export const recalcSubleaseToolsRowTotals = (
 ): DocTableItem => {
   const count = Number(newCount) || 0;
   const hourlyTariff = Number(item.hourlyTariff) || 0;
+  const dailyTariff = Number(item.dailyTariff) || 0;
   const partnerHourlyTariff = Number(item.partnerHourlyTariff) || 0;
 
   return {
@@ -78,7 +97,10 @@ export const recalcSubleaseToolsRowTotals = (
     price: 0,
     total: 0,
     hourlyTariff,
+    dailyTariff,
+    tariffIsDaily: true,
+    toolCategory: item.toolCategory ?? null,
     partnerHourlyTariff,
-    dailyRent: round2(hourlyTariff * count * 24),
+    dailyRent: clientDailyRent(dailyTariff, count),
   };
 };

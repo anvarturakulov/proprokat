@@ -5,6 +5,9 @@ export interface SubleaseReceivePreviewRow {
   total: number;
   balance: number;
   hourlyTariff: number;
+  dailyTariff: number;
+  tariffIsDaily: boolean;
+  toolCategory?: string | null;
   partnerHourlyTariff: number;
   rentSum: number;
   partnerRentSum: number;

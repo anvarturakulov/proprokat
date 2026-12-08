@@ -73,11 +73,10 @@ const TableRow = memo<TableRowProps>(({
   const isSubleaseTransfer =
     currentDocument?.documentType === DocumentType.TransferSubleaseToolsToClient;
   const isToolsTransferDoc = isClientToolsIssue || isSubleaseTransfer;
-  const isClientReceive =
-    currentDocument?.documentType === DocumentType.ReceiveToolsFromClient;
   const isReceiveToolsFromClient = isReceiveToolsDocument(
     currentDocument?.documentType,
   );
+  const isClientReceive = isReceiveToolsFromClient;
   const isReturnTovarFromClient =
     currentDocument?.documentType === DocumentType.ReturnTovarFromClient;
   const isLeaveMaterial =
@@ -359,7 +358,7 @@ const TableRow = memo<TableRowProps>(({
       key={effectiveDocIndex}
       className={cn(
         styles.box,
-        isClientToolsIssue && styles.boxClientToolsIssue,
+        (isClientToolsIssue || isSubleaseTransfer) && styles.boxClientToolsIssue,
         isReceiveToolsFromClient && styles.boxReceiveTools,
         isClientReceive && styles.boxReceiveToolsClient,
         isReturnRow && styles.boxReceiveReturnDate,
@@ -409,7 +408,7 @@ const TableRow = memo<TableRowProps>(({
           </div>
         )}
       </div>
-      {isClientToolsIssue && (
+      {(isClientToolsIssue || isSubleaseTransfer) && (
         <>
           <InputInTableForNumbers nameControl='dailyTariff' type='number' itemIndexInTable={effectiveDocIndex} />
           {item.toolCategory === 'ELECTRIC' ? (
@@ -417,14 +416,6 @@ const TableRow = memo<TableRowProps>(({
           ) : (
             <div className={styles.totalField}>—</div>
           )}
-          <div className={styles.totalField}>
-            {numberValue(item.dailyRent ?? 0)} {t("/ кун")}
-          </div>
-        </>
-      )}
-      {isSubleaseTransfer && (
-        <>
-          <InputInTableForNumbers nameControl='hourlyTariff' type='number' itemIndexInTable={effectiveDocIndex} />
           <div className={styles.totalField}>
             {numberValue(item.dailyRent ?? 0)} {t("/ кун")}
           </div>

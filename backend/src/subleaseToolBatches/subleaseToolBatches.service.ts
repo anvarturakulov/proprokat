@@ -8,6 +8,7 @@ import { SubleaseToolBatchConsumption } from "./subleaseToolBatchConsumption.mod
 import { SubleaseToolOpenBatch } from "./subleaseToolOpenBatch.model";
 import { SubleaseReceivePreviewRow } from "./subleaseReceivePreview.types";
 import { planSubleaseFifoConsumptions } from "./subleaseToolBatches.fifo";
+import { calcClientToolRent } from "src/documents/helper/clientRentCalc";
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -19,6 +20,9 @@ export type SubleaseBatchPreviewSource = {
   settlementDate: number;
   hourlyTariff: number;
   partnerHourlyTariff: number;
+  dailyTariff: number;
+  tariffIsDaily: boolean;
+  toolCategory?: string | null;
   transferDocId: number;
   partnerId: number;
   partnerStorageId: number;
@@ -124,6 +128,9 @@ export class SubleaseToolBatchesService {
           settlementDate,
           hourlyTariff: Number(row.hourlyTariff) || 0,
           partnerHourlyTariff: Number(row.partnerHourlyTariff) || 0,
+          dailyTariff: Number(row.dailyTariff) || 0,
+          tariffIsDaily: row.tariffIsDaily === true,
+          toolCategory: row.toolCategory || null,
         },
         { transaction },
       );
@@ -322,6 +329,9 @@ export class SubleaseToolBatchesService {
       settlementDate: Number(batch.settlementDate),
       hourlyTariff: Number(batch.hourlyTariff) || 0,
       partnerHourlyTariff: Number(batch.partnerHourlyTariff) || 0,
+      dailyTariff: Number(batch.dailyTariff) || 0,
+      tariffIsDaily: batch.tariffIsDaily === true,
+      toolCategory: batch.toolCategory ?? null,
       transferDocId: Number(batch.transferDocId),
       partnerId: Number(batch.partnerId),
       partnerStorageId: Number(batch.partnerStorageId),
@@ -421,14 +431,25 @@ export class SubleaseToolBatchesService {
       const openQty = Number(batch.openQty);
       if (openQty <= 0) continue;
 
-      const hours = Math.max(
-        24,
-        (returnDateTime - Number(batch.settlementDate)) / 3_600_000,
-      );
-      const rentSum = round2(hours * batch.hourlyTariff * openQty);
+      const elapsedHours =
+        (returnDateTime - Number(batch.settlementDate)) / 3_600_000;
+      const partnerHours = Math.max(24, elapsedHours);
       const partnerRentSum = round2(
-        hours * batch.partnerHourlyTariff * openQty,
+        partnerHours * batch.partnerHourlyTariff * openQty,
       );
+      const tariffIsDaily = batch.tariffIsDaily === true;
+      const rentSum = tariffIsDaily
+        ? calcClientToolRent({
+            rawHours: Math.max(0, elapsedHours),
+            count: openQty,
+            hourlyTariff: batch.hourlyTariff,
+            dailyTariff: batch.dailyTariff,
+            toolCategory: batch.toolCategory,
+            tariffIsDaily: true,
+            settlementDate: Number(batch.settlementDate),
+            returnDateTime,
+          }).rentSum
+        : round2(partnerHours * batch.hourlyTariff * openQty);
 
       rows.push({
         analiticId: batch.toolId,
@@ -437,6 +458,9 @@ export class SubleaseToolBatchesService {
         total: rentSum,
         balance: openQty,
         hourlyTariff: batch.hourlyTariff,
+        dailyTariff: batch.dailyTariff,
+        tariffIsDaily,
+        toolCategory: batch.toolCategory ?? null,
         partnerHourlyTariff: batch.partnerHourlyTariff,
         rentSum,
         partnerRentSum,
