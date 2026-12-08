@@ -6,6 +6,7 @@ import { useLang } from '@/app/i18n/LanguageProvider';
 import { t } from '@/app/i18n/t';
 import { useAppContext } from '@/app/context/app.context';
 import { DocumentType } from '@/app/interfaces/document.interface';
+import { ReferenceModel } from '@/app/interfaces/reference.interface';
 import { Schet } from '@/app/interfaces/report.interface';
 import { numberValue } from '@/app/service/common/converters';
 import { useAllReferences } from '@/app/components/lists/referencesList/hooks/useReferencesData';
@@ -30,8 +31,8 @@ export const ComeCashPartnerHint = (): JSX.Element | null => {
   const analiticId = Number(currentDocument?.docValues?.analiticId) || 0;
   const show = isComeCash && !isDepartment && senderId > 0;
 
-  const receiver = references?.find((item) => item.id === receiverId);
-  const analitic = references?.find((item) => item.id === analiticId);
+  const receiver = references?.find((item: ReferenceModel) => item.id === receiverId);
+  const analitic = references?.find((item: ReferenceModel) => item.id === analiticId);
   const isOffice = Boolean(receiver?.refValues?.isOffice);
   const needsForeignEnterprise = !isSupplier && isOffice && analiticId > 0;
   const foreignEnterpriseId =
