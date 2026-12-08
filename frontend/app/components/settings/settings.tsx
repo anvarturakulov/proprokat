@@ -83,7 +83,13 @@ export const Settings = ({ className, ...props }: SettingsProps) :JSX.Element =>
         setBody((state: Setting) => {
             let defaultValue: any = '';
             if (type === SettingType.NUMBER) {
-                defaultValue = 0;
+                const current = state.value;
+                const asNumber = typeof current === 'number'
+                    ? current
+                    : typeof current === 'string' && current.trim() !== ''
+                        ? Number(current.trim())
+                        : NaN;
+                defaultValue = Number.isFinite(asNumber) ? asNumber : 0;
             } else if (type === SettingType.BOOLEAN) {
                 defaultValue = false;
             } else if (type === SettingType.JSON || type === SettingType.ARRAY) {

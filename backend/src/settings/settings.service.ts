@@ -71,6 +71,24 @@ export class SettingsService {
     return settings[0];
   }
 
+  // Все неудалённые строки ключа: настройка предприятия и глобальная
+  async getSettingsForKey(
+    key: string,
+    enterpriseId?: number | null,
+  ): Promise<Settings[]> {
+    const where: any = { key, markToDeleted: false };
+
+    if (enterpriseId !== undefined && enterpriseId !== null) {
+      where[Op.or] = [{ enterpriseId: null }, { enterpriseId }];
+    }
+
+    return this.settingsRepository.findAll({
+      where,
+      include: [{ model: Enterprise, attributes: ["id", "name"] }],
+      order: [["enterpriseId", "DESC NULLS LAST"]],
+    });
+  }
+
   // Получение значения настройки с приоритетом предприятия
   async getSetting(key: string, enterpriseId?: number): Promise<any> {
     const setting = await this.getSettingByKey(key, enterpriseId);

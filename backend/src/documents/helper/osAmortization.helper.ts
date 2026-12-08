@@ -2,8 +2,11 @@ import { Schet } from "src/interfaces/report.interface";
 import { TypeReference, TypeTMZ } from "src/interfaces/reference.interface";
 import { Reference } from "src/references/reference.model";
 import { ReferencesService } from "src/references/references.service";
+import { Settings } from "src/settings/settings.model";
 import { SettingsService } from "src/settings/settings.service";
 import { StocksService } from "src/stocks/stocks.service";
+
+const OS_AMORTIZATION_CHARGE_KEY = "osAmortizationChargeId";
 
 export interface OsAmortizationPreviewLine {
   analiticId: number;
@@ -14,21 +17,101 @@ export interface OsAmortizationPreviewLine {
   count: number;
 }
 
+function parsePositiveId(raw: unknown): number {
+  if (typeof raw === "number") {
+    if (!Number.isFinite(raw) || raw <= 0) return 0;
+    return Math.trunc(raw);
+  }
+  if (typeof raw === "string") {
+    const trimmed = raw.trim();
+    if (!trimmed) return 0;
+    const parsed = Number(trimmed);
+    if (!Number.isFinite(parsed) || parsed <= 0) return 0;
+    return Math.trunc(parsed);
+  }
+  return 0;
+}
+
+function formatSettingValue(raw: unknown): string {
+  if (raw == null) return "пусто";
+  if (typeof raw === "string") {
+    return raw.trim() === "" ? "пусто" : raw.trim();
+  }
+  if (typeof raw === "object") {
+    try {
+      return JSON.stringify(raw);
+    } catch {
+      return String(raw);
+    }
+  }
+  return String(raw);
+}
+
+function describeChargeSetting(setting: Settings): string {
+  const org =
+    setting.enterpriseId == null
+      ? "глобальная"
+      : `предприятие ${setting.enterpriseId}`;
+  return `${org}: «${formatSettingValue(setting.value)}»`;
+}
+
+async function chargeIdFromSetting(
+  settingsService: SettingsService,
+  setting: Settings,
+  docDateMs?: number,
+): Promise<number> {
+  const fromValue = parsePositiveId(setting.value);
+  if (fromValue > 0) return fromValue;
+  if (
+    !setting.isPereodic ||
+    docDateMs == null ||
+    !Number.isFinite(docDateMs)
+  ) {
+    return 0;
+  }
+  const periodic = await settingsService.getSettingPereodicValueForDate(
+    setting.id,
+    docDateMs,
+    setting.enterpriseId ?? null,
+  );
+  return parsePositiveId(periodic);
+}
+
 export async function resolveOsAmortizationChargeId(
   settingsService: SettingsService,
   enterpriseId: number,
+  docDateMs?: number,
 ): Promise<number> {
-  const raw = await settingsService.getSetting(
-    "osAmortizationChargeId",
+  const rows = await settingsService.getSettingsForKey(
+    OS_AMORTIZATION_CHARGE_KEY,
     enterpriseId,
   );
-  const id = raw != null ? Number(raw) : 0;
-  if (!id) {
+  const enterpriseRows = rows.filter(
+    (row) => Number(row.enterpriseId) === Number(enterpriseId),
+  );
+  const globalRows = rows.filter((row) => row.enterpriseId == null);
+
+  for (const setting of [...enterpriseRows, ...globalRows]) {
+    const id = await chargeIdFromSetting(
+      settingsService,
+      setting,
+      docDateMs,
+    );
+    if (id > 0) return id;
+  }
+
+  if (rows.length === 0) {
     throw new Error(
-      "Не задана настройка osAmortizationChargeId (статья затрат для амортизации ОС)",
+      `Для предприятия ${enterpriseId} настройка ${OS_AMORTIZATION_CHARGE_KEY} не найдена`,
     );
   }
-  return id;
+
+  const saved = [...enterpriseRows, ...globalRows]
+    .map(describeChargeSetting)
+    .join("; ");
+  throw new Error(
+    `Настройка ${OS_AMORTIZATION_CHARGE_KEY} найдена, но значение не является id статьи затрат (${saved})`,
+  );
 }
 
 export async function resolveOsAmortizationCommonStorageId(

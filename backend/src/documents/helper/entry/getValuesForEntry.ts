@@ -1086,6 +1086,7 @@ export const getValuesForEntry = async (
         const chargeId = await resolveOsAmortizationChargeId(
           settingsService,
           enterpriseId,
+          Number(doc.date),
         );
         const commonStorageId = await resolveOsAmortizationCommonStorageId(
           senderId,
