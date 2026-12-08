@@ -29,7 +29,9 @@ export async function validateIndividualClientForTools(
   }
 
   const hasPhone =
-    Boolean((rv.phone ?? '').trim()) || Boolean((rv.phone2 ?? '').trim());
+    Boolean((rv.phoneGlobal ?? '').trim()) ||
+    Boolean((rv.phone ?? '').trim()) ||
+    Boolean((rv.phone2 ?? '').trim());
   if (!hasPhone) {
     errors.push('Телефон рақами кўрсатилмаган');
   }
