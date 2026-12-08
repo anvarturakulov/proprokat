@@ -88,6 +88,25 @@ export const reciever = (item: ReferenceModel, type: string, contentName: string
                 item.refValues?.typeSection == TypeSECTION.COMMON
             ) 
         }
+
+        if (contentName == DocumentType.ComeOS && typeReference === TypeReference.STORAGES) {
+            const section = item.refValues?.typeSection;
+            const isOsDepartment =
+                section === TypeSECTION.COMMON ||
+                section === TypeSECTION.STORAGE ||
+                section === TypeSECTION.PRODUCTION;
+            const allowed = user?.allowedStorageIds;
+
+            if (Array.isArray(allowed) && allowed.length > 0) {
+                return (
+                    isOsDepartment &&
+                    item.id !== undefined &&
+                    allowed.includes(item.id)
+                );
+            }
+
+            return isOsDepartment && item.enterpriseId === userEnterpriseId;
+        }
         
         if (contentName == DocumentType.ServicesFromPartners) {
             return (

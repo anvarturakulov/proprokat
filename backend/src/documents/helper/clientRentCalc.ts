@@ -98,3 +98,51 @@ export function calcClientToolRent(params: {
   }
   return { rentHours, rentSum: dailySum, basis: "day" };
 }
+
+/**
+ * Ҳамкор идёт по той же развилке день/час, что и мижоз.
+ * Тариф ҳамкора умножается на это число один раз: сутки не равны 24 × тариф.
+ */
+export function calcPartnerToolRent(params: {
+  rawHours: number;
+  count: number;
+  partnerHourlyTariff: number;
+  hourlyTariff: number;
+  dailyTariff: number;
+  toolCategory?: string | null;
+  settlementDate?: number | null;
+  returnDateTime?: number | null;
+}): { rentHours: number; rentSum: number; basis: ClientRentBasis } {
+  const client = calcClientToolRent({
+    rawHours: params.rawHours,
+    count: params.count,
+    hourlyTariff: params.hourlyTariff,
+    dailyTariff: params.dailyTariff,
+    toolCategory: params.toolCategory,
+    tariffIsDaily: true,
+    settlementDate: params.settlementDate,
+    returnDateTime: params.returnDateTime,
+  });
+  const rate = Number(params.partnerHourlyTariff) || 0;
+  const count = Number(params.count) || 0;
+  const rawHours = roundRent(Math.max(0, Number(params.rawHours) || 0));
+  const settlement = Number(params.settlementDate) || 0;
+  const ret = Number(params.returnDateTime) || 0;
+  const days =
+    settlement > 0 && ret > 0
+      ? billableRentDays(settlement, ret)
+      : Math.max(1, rawHours / 24);
+
+  if (client.basis === "hour") {
+    return {
+      rentHours: client.rentHours,
+      rentSum: roundRent(Math.round(client.rentHours) * rate * count),
+      basis: "hour",
+    };
+  }
+  return {
+    rentHours: client.rentHours,
+    rentSum: roundRent(days * rate * count),
+    basis: "day",
+  };
+}

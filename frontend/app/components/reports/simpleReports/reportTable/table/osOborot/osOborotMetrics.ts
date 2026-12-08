@@ -24,11 +24,17 @@ export const OS_METRIC_KEYS: (keyof OsOborotMetrics)[] = [
   'residualEnd',
 ];
 
+/** Кредит 02 приходит отрицательным. В колонке амортизация — положительная сумма. */
+function accumulatedDepreciation(raw: number): number {
+  if (!Number.isFinite(raw) || raw >= 0) return raw > 0 ? raw : 0;
+  return -raw;
+}
+
 export function metricsFromRow(el: any): OsOborotMetrics {
   const pos01 = Number(el?.POS01) || 0;
-  const pos02 = Number(el?.POS02) || 0;
+  const pos02 = accumulatedDepreciation(Number(el?.POS02) || 0);
   const kos01 = Number(el?.KOS01) || 0;
-  const kos02 = Number(el?.KOS02) || 0;
+  const kos02 = accumulatedDepreciation(Number(el?.KOS02) || 0);
   return {
     POS01: pos01,
     POS02: pos02,

@@ -17,6 +17,17 @@ export interface OsAmortizationPreviewLine {
   count: number;
 }
 
+/**
+ * Кредит 02 хранится отрицательным остатком.
+ * Накопленная амортизация для отчётов и проводок — положительная сумма.
+ * Дебетовый остаток амортизацией не считается.
+ */
+export function accumulatedDepreciationFromRemain(signedRemain: number): number {
+  const value = Number(signedRemain);
+  if (!Number.isFinite(value) || value >= 0) return 0;
+  return -value;
+}
+
 function parsePositiveId(raw: unknown): number {
   if (typeof raw === "number") {
     if (!Number.isFinite(raw) || raw <= 0) return 0;
@@ -216,7 +227,7 @@ export async function buildOsAmortizationPreviewLines(
     );
     if (grossStart <= 0) continue;
 
-    const accumStart = await getStockSumAtDate(
+    const accumSigned = await getStockSumAtDate(
       stocksService,
       Schet.S02,
       storageId,
@@ -224,6 +235,7 @@ export async function buildOsAmortizationPreviewLines(
       monthStart,
       enterpriseId,
     );
+    const accumStart = accumulatedDepreciationFromRemain(accumSigned);
 
     const residualStart = Math.max(0, grossStart - accumStart);
     if (residualStart <= 0) continue;
@@ -252,7 +264,7 @@ export async function getOsAccumulatedDepreciationAtDate(
   dateMs: number,
   enterpriseId?: number | null,
 ): Promise<number> {
-  return getStockSumAtDate(
+  const signed = await getStockSumAtDate(
     stocksService,
     Schet.S02,
     storageId,
@@ -260,4 +272,5 @@ export async function getOsAccumulatedDepreciationAtDate(
     dateMs,
     enterpriseId,
   );
+  return accumulatedDepreciationFromRemain(signed);
 }

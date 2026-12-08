@@ -1,6 +1,9 @@
 import { SubleaseToolBatchesService } from "src/subleaseToolBatches/subleaseToolBatches.service";
 import { ReferencesService } from "src/references/references.service";
-import { calcClientToolRent } from "src/documents/helper/clientRentCalc";
+import {
+  calcClientToolRent,
+  calcPartnerToolRent,
+} from "src/documents/helper/clientRentCalc";
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -107,7 +110,16 @@ export async function subleaseExpectedIncome(
     const clientRentSum = clientRent
       ? clientRent.rentSum
       : round2(partnerHours * hourlyTariff * openQty);
-    const partnerCostSum = round2(partnerHours * partnerHourlyTariff * openQty);
+    const partnerCostSum = calcPartnerToolRent({
+      rawHours,
+      count: openQty,
+      partnerHourlyTariff,
+      hourlyTariff,
+      dailyTariff: Number(batch.dailyTariff) || 0,
+      toolCategory: batch.toolCategory,
+      settlementDate,
+      returnDateTime: asOf,
+    }).rentSum;
     const margin = round2(clientRentSum - partnerCostSum);
 
     const cid = Number(batch.clientId);

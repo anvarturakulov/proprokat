@@ -44,6 +44,7 @@ const TOOLS_CLIENT_DOCUMENTS: DocumentType[] = [
   DocumentType.ReceiveToolsFromClient,
   DocumentType.TransferSubleaseToolsToClient,
   DocumentType.ReceiveSubleaseToolsFromClient,
+  DocumentType.ComeCashFromClients,
 ];
 
 const showsPartnerPhoneInSelect = (

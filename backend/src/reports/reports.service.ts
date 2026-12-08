@@ -126,7 +126,7 @@ export class ReportsService {
       firstSubcontoId &&
       (secondSubcontoId === null || secondSubcontoId === undefined)
     ) {
-      if (schet === Schet.S40) {
+      if (schet === Schet.S40 || schet === Schet.S60) {
         const balance = await query(
           schet,
           TypeQuery.KOSUM,

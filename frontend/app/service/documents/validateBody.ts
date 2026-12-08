@@ -182,6 +182,7 @@ export const getValidateBodyError = (
     documentType !== DocumentType.LeaveTools &&
     documentType !== DocumentType.LeaveTovar &&
     documentType !== DocumentType.LeaveOnlyOneMaterial &&
+    documentType !== DocumentType.LeaveOS &&
     documentType !== DocumentType.AmortizasiyaOS
   ) {
     return 'Олувчи ва жунатувчи бир хил бўлмайди';

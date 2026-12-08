@@ -112,6 +112,7 @@ export const updateCreateDocument = async (
       && body.documentType !== DocumentType.GateIncome
       && body.documentType !== DocumentType.LeaveMaterial
       && body.documentType !== DocumentType.LeaveOnlyOneMaterial
+      && body.documentType !== DocumentType.LeaveOS
       && body.documentType !== DocumentType.AmortizasiyaOS
       && body.documentType !== DocumentType.Advance
       && !(body.documentType === DocumentType.LeaveCash && body.docValues?.isPayroll)

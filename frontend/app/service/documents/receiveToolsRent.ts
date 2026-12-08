@@ -9,6 +9,7 @@ import {
 import {
   billableRentDays,
   calcClientToolRent,
+  calcPartnerToolRent,
   MIN_RENT_HOURS,
   rawRentHours,
   roundRent,
@@ -144,7 +145,16 @@ export function recalcReceiveToolsReturnRow(
       ...item,
       rentHours: line.rentHours,
       rentSum: line.rentSum,
-      partnerRentSum: round2(Math.max(MIN_RENT_HOURS, elapsed) * partnerTariff * count),
+      partnerRentSum: calcPartnerToolRent({
+        rawHours: elapsed,
+        count,
+        partnerHourlyTariff: partnerTariff,
+        hourlyTariff: Number(item.hourlyTariff) || 0,
+        dailyTariff: Number(item.dailyTariff) || 0,
+        toolCategory: item.toolCategory,
+        settlementDate: item.settlementDate,
+        returnDateTime,
+      }).rentSum,
       total: line.total,
       costTotal,
     };
@@ -175,7 +185,16 @@ export function recalcReceiveToolsReturnRow(
     ...item,
     rentHours: calc.rentHours,
     rentSum: calc.rentSum,
-    partnerRentSum: round2(calc.rentHours * partnerTariff * count),
+    partnerRentSum: calcPartnerToolRent({
+      rawHours,
+      count,
+      partnerHourlyTariff: partnerTariff,
+      hourlyTariff: Number(item.hourlyTariff) || 0,
+      dailyTariff: Number(item.dailyTariff) || 0,
+      toolCategory: item.toolCategory,
+      settlementDate: item.settlementDate,
+      returnDateTime,
+    }).rentSum,
     total: round2(calc.rentSum - price),
     costTotal,
   };

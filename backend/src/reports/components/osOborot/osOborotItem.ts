@@ -1,5 +1,6 @@
 import { TypeReference } from "src/interfaces/reference.interface";
 import { Schet, TypeQuery } from "src/interfaces/report.interface";
+import { accumulatedDepreciationFromRemain } from "src/documents/helper/osAmortization.helper";
 import { Reference } from "src/references/reference.model";
 import { query } from "src/reports/querys/query";
 import { StocksService } from "src/stocks/stocks.service";
@@ -46,6 +47,11 @@ const prepareOsResult = async (
     if (id > 0) candidateIds.add(id);
   }
 
+  // Склад читает остаток как date < граница. +1 мс включает проводки на endDate,
+  // которые обороты уже берут по date <= endDate.
+  const closingAsOf =
+    endDate != null && endDate !== undefined ? endDate + 1 : endDate;
+
   for (const osId of candidateIds) {
     const item = idToRef.get(osId);
 
@@ -65,8 +71,8 @@ const prepareOsResult = async (
       query(Schet.S01, TypeQuery.TKSUM, startDate, endDate, storageId, osId, null, stocksService, oborotsService, enterpriseId),
       query(Schet.S02, TypeQuery.TKSUM, startDate, endDate, storageId, osId, null, stocksService, oborotsService, enterpriseId),
       query(Schet.S02, TypeQuery.TDSUM, startDate, endDate, storageId, osId, null, stocksService, oborotsService, enterpriseId),
-      query(Schet.S01, TypeQuery.KOSUM, startDate, endDate, storageId, osId, null, stocksService, oborotsService, enterpriseId),
-      query(Schet.S02, TypeQuery.KOSUM, startDate, endDate, storageId, osId, null, stocksService, oborotsService, enterpriseId),
+      query(Schet.S01, TypeQuery.KOSUM, startDate, closingAsOf, storageId, osId, null, stocksService, oborotsService, enterpriseId),
+      query(Schet.S02, TypeQuery.KOSUM, startDate, closingAsOf, storageId, osId, null, stocksService, oborotsService, enterpriseId),
     ]);
 
     if (hasAnyMovement(pos01, pos02, tds01, tks01, tks02, tds02, kos01, kos02)) {
@@ -75,6 +81,10 @@ const prepareOsResult = async (
         pid != null && typeof pid === "number"
           ? idToRefName.get(pid) ?? ""
           : "";
+      const grossStart = Number(pos01) || 0;
+      const grossEnd = Number(kos01) || 0;
+      const amortStart = accumulatedDepreciationFromRemain(Number(pos02) || 0);
+      const amortEnd = accumulatedDepreciationFromRemain(Number(kos02) || 0);
       result.push({
         id: osId,
         parentId: pid,
@@ -83,16 +93,16 @@ const prepareOsResult = async (
         name: item?.name ?? `ОС #${osId}`,
         article: item?.article ?? "",
         unit: item?.refValues?.unit || "",
-        POS01: pos01,
-        POS02: pos02,
-        residualStart: pos01 - pos02,
+        POS01: grossStart,
+        POS02: amortStart,
+        residualStart: grossStart - amortStart,
         TDS01: tds01,
         TKS01: tks01,
         TKS02: tks02,
         TDS02: tds02,
-        KOS01: kos01,
-        KOS02: kos02,
-        residualEnd: kos01 - kos02,
+        KOS01: grossEnd,
+        KOS02: amortEnd,
+        residualEnd: grossEnd - amortEnd,
       });
     }
   }

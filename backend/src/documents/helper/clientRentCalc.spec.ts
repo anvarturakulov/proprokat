@@ -1,5 +1,9 @@
 import { zonedDateTimeToMs } from "src/common/appTime";
-import { billableRentDays, calcClientToolRent } from "./clientRentCalc";
+import {
+  billableRentDays,
+  calcClientToolRent,
+  calcPartnerToolRent,
+} from "./clientRentCalc";
 
 const at = (day: number, hours: number, minutes: number) =>
   zonedDateTimeToMs(2026, 12, day, hours, minutes, 0, 0);
@@ -83,6 +87,64 @@ describe("calcClientToolRent daily", () => {
     expect(twoHours(29).rentSum).toBe(20);
     expect(twoHours(30).rentSum).toBe(30);
     expect(twoHours(59).rentSum).toBe(30);
+  });
+
+  it("charges the partner once per calendar day, not 24 times the rate", () => {
+    const settlement = at(1, 8, 0);
+    const ret = at(1, 18, 0);
+    const rent = calcPartnerToolRent({
+      rawHours: (ret - settlement) / 3_600_000,
+      count: 2,
+      partnerHourlyTariff: 100,
+      hourlyTariff: 0,
+      dailyTariff: 50_000,
+      settlementDate: settlement,
+      returnDateTime: ret,
+    });
+    expect(rent.basis).toBe("day");
+    expect(rent.rentSum).toBe(200);
+  });
+
+  it("charges the partner two days when the return is after noon", () => {
+    const settlement = at(1, 17, 0);
+    const ret = at(2, 16, 59);
+    const rent = calcPartnerToolRent({
+      rawHours: (ret - settlement) / 3_600_000,
+      count: 1,
+      partnerHourlyTariff: 10_000,
+      hourlyTariff: 0,
+      dailyTariff: 80_000,
+      settlementDate: settlement,
+      returnDateTime: ret,
+    });
+    expect(rent.basis).toBe("day");
+    expect(rent.rentSum).toBe(20_000);
+  });
+
+  it("uses the client's hour basis for an electric partner line", () => {
+    const rent = calcPartnerToolRent({
+      rawHours: 5,
+      count: 1,
+      partnerHourlyTariff: 100,
+      hourlyTariff: 10,
+      dailyTariff: 10_000,
+      toolCategory: "ELECTRIC",
+    });
+    expect(rent.basis).toBe("hour");
+    expect(rent.rentSum).toBe(500);
+  });
+
+  it("uses the client's day basis for an electric partner line", () => {
+    const rent = calcPartnerToolRent({
+      rawHours: 20,
+      count: 1,
+      partnerHourlyTariff: 100,
+      hourlyTariff: 1_000,
+      dailyTariff: 100,
+      toolCategory: "ELECTRIC",
+    });
+    expect(rent.basis).toBe("day");
+    expect(rent.rentSum).toBe(100);
   });
 
   it("falls back to hours/24 when dates are missing", () => {

@@ -43,7 +43,7 @@ export const useInputTableForNumbersData = ({ nameControl, itemIndexInTable }: U
       isReceiveToolsDocument(currentDocument?.documentType) &&
       isReceiveToolsReturnRow(item);
     const isClientReceiveDays =
-      currentDocument?.documentType === DocumentType.ReceiveToolsFromClient &&
+      isReceiveToolsDocument(currentDocument?.documentType) &&
       isReceiveToolsReturn &&
       nameControl === 'rentHours';
 
@@ -160,7 +160,7 @@ export const useInputTableForNumbersData = ({ nameControl, itemIndexInTable }: U
 
     // Обработка числовых полей (кроме price, count, countByBox и total, которые обрабатываются отдельно)
     const isClientReceiveDays =
-      currentDocument.documentType === DocumentType.ReceiveToolsFromClient &&
+      isReceiveToolsDocument(currentDocument.documentType) &&
       isReceiveToolsReturn &&
       nameControl === 'rentHours';
 

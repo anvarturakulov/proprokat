@@ -31,6 +31,7 @@ export const sender = (item: ReferenceModel, type: string, contentName: string, 
 
         // Для ComeCashFromClients с analiticId (клиенты другой организации) пропускаем проверку ролей
         if (contentName == DocumentType.ComeCashFromClients && typeReference == TypeReference.PARTNERS) {
+            if (item.isFolder) return false;
             const partnerType = currentDocument?.docValues?.isPartner
                 ? TypePartners.SUPPLIERS
                 : TypePartners.CLIENTS;

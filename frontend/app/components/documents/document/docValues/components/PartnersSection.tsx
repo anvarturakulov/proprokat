@@ -22,6 +22,7 @@ import {
   getLabelForReceiver,
   getTypeReferenceForReceiver,
 } from '../doc.values.functions';
+import { ComeCashPartnerHint } from './comeCashPartnerHint/comeCashPartnerHint';
 
 interface PartnersSectionProps {
   options: any;
@@ -249,6 +250,8 @@ const PartnersSection = memo<PartnersSectionProps>(({
       ? getLabelForReceiver(currentDocument, options)
       : options.receiverLabel;
   const senderType = isDepartment ? TypeReference.STORAGES : options.senderType;
+  const showComeCashPartnerHint =
+    contentName === DocumentType.ComeCashFromClients && !isDepartment;
   const saleMaterialReceiverKey = isSaleMaterial
     ? currentDocument?.docValues?.isPartner
       ? 'supplier'
@@ -262,15 +265,30 @@ const PartnersSection = memo<PartnersSectionProps>(({
   return (
     <div className={styles.partnersBox}>
       
-      <SelectReferenceInForm
-        key={`sender-${senderType}`}
-        label={options.senderLabel} 
-        typeReference={senderType}
-        visibile={options.senderIsVisible}
-        currentItemId={currentValues.senderId}
-        type='sender'
-        definedItemId={definedIds.sender}
-      />
+      {showComeCashPartnerHint ? (
+        <div>
+          <SelectReferenceInForm
+            key={`sender-${senderType}`}
+            label={options.senderLabel}
+            typeReference={senderType}
+            visibile={options.senderIsVisible}
+            currentItemId={currentValues.senderId}
+            type='sender'
+            definedItemId={definedIds.sender}
+          />
+          <ComeCashPartnerHint />
+        </div>
+      ) : (
+        <SelectReferenceInForm
+          key={`sender-${senderType}`}
+          label={options.senderLabel}
+          typeReference={senderType}
+          visibile={options.senderIsVisible}
+          currentItemId={currentValues.senderId}
+          type='sender'
+          definedItemId={definedIds.sender}
+        />
+      )}
       
       <SelectReferenceInForm
         key={`receiver-${receiverType}${saleMaterialReceiverKey ? `-${saleMaterialReceiverKey}` : ''}`}

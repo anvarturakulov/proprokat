@@ -206,10 +206,11 @@ export const debitorKreditorOs = async (
     const { name, s01Start, s01End, s02Start, s02End, debitOborot, kreditOborot } =
       agg;
     if (mode !== "oborot") {
-      if (s01Start > 0) innersDebitStart.push({ name, value: s01Start });
-      if (s01End > 0) innersDebitEnd.push({ name, value: s01End });
-      if (s02Start > 0) innersKreditStart.push({ name, value: s02Start });
-      if (s02End > 0) innersKreditEnd.push({ name, value: s02End });
+      // Счёт 02 — кредит, остаток отрицательный. 01 + 02 = стоимость минус амортизация.
+      const netStart = Number(s01Start) + Number(s02Start);
+      const netEnd = Number(s01End) + Number(s02End);
+      if (netStart > 0) innersDebitStart.push({ name, value: netStart });
+      if (netEnd > 0) innersDebitEnd.push({ name, value: netEnd });
     }
     if (mode !== "balances") {
       if (debitOborot > 0) {

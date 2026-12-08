@@ -49,6 +49,22 @@
     gap: 10px;
 }
 
+.partnerHint {
+    margin: 8px 0 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text);
+}
+
+.partnerHintWeOwe {
+    color: #b91c1c;
+}
+
+.partnerHintOwedToUs {
+    color: #1d4ed8;
+}
+
 .doNotIssueBanner {
     grid-column: 1 / -1;
     display: flex;
