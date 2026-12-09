@@ -309,11 +309,11 @@ export const ToolsCurrentBalance = ({
             <tr>
               <th className={`${styles.center} ${styles.indexCol}`}>№</th>
               <th className={styles.articleCol}>{t("Артикул")}</th>
-              <th>{t("Ускуна")}</th>
-              <th className={styles.numeric}>{t("Омборда")}</th>
-              <th className={styles.numeric}>{t("Мижозда")}</th>
-              <th className={styles.numeric}>{t("Жами")}</th>
-              <th className={styles.numeric}>{t("Сумма (омбор)")}</th>
+              <th className={styles.nameCol}>{t("Ускуна")}</th>
+              <th className={`${styles.numeric} ${styles.qtyCol}`}>{t("Омборда")}</th>
+              <th className={`${styles.numeric} ${styles.qtyCol}`}>{t("Мижозда")}</th>
+              <th className={`${styles.numeric} ${styles.qtyCol}`}>{t("Жами")}</th>
+              <th className={`${styles.numeric} ${styles.sumCol}`}>{t("Сумма (омбор)")}</th>
             </tr>
           </thead>
           <tbody>

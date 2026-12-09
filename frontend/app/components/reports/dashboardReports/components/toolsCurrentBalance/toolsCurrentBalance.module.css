@@ -107,11 +107,23 @@
 }
 
 .indexCol {
-  width: 48px;
+  width: 4%;
 }
 
 .articleCol {
-  width: 120px;
+  width: 8%;
+}
+
+.nameCol {
+  width: 50%;
+}
+
+.qtyCol {
+  width: 8%;
+}
+
+.sumCol {
+  width: 14%;
 }
 
 .numeric {
