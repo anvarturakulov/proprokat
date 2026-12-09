@@ -79,6 +79,9 @@ import {
 } from "./helper/dateBanEditing.helper";
 import { ClientContractItemLine } from "src/clientContracts/clientContractItemLine.model";
 import { ClientContractOrderLine } from "src/clientContracts/clientContractOrderLine.model";
+import { ChangeLogsService } from "src/changeLogs/changeLogs.service";
+import { snapshotDocument } from "src/changeLogs/changeLog.diff";
+import { ChangeLogAction } from "src/changeLogs/changeLog.model";
 
 // Константа даты запуска межпредприятийских проводок для получателя (1 декабря 2024, 00:00:00 UTC)
 const INTER_ENTERPRISE_RECEIVER_ENTRIES_START_DATE = 1730419200000;
@@ -179,7 +182,36 @@ export class DocumentsService {
     private rentalClientTelegramNotifier: RentalClientTelegramNotifierService,
     @Inject(forwardRef(() => FurnitureSalaryTelegramNotifierService))
     private furnitureSalaryTelegramNotifier: FurnitureSalaryTelegramNotifierService,
+    private changeLogsService: ChangeLogsService,
   ) {}
+
+  private async logDocumentChange(
+    action: ChangeLogAction,
+    userId: number | null | undefined,
+    before: Record<string, unknown> | null,
+    docId: number | bigint,
+    transaction: Transaction,
+    afterOverride?: Record<string, unknown> | null,
+  ): Promise<void> {
+    const afterDoc =
+      afterOverride !== undefined
+        ? null
+        : await this.documentRepository.findOne({
+            where: { id: docId },
+            include: [DocValues, DocTableItems],
+            transaction,
+          });
+    await this.changeLogsService.writeChange({
+      entityType: "DOCUMENT",
+      entityId: Number(docId),
+      action,
+      userId: userId ?? null,
+      before,
+      after:
+        afterOverride !== undefined ? afterOverride : snapshotDocument(afterDoc),
+      transaction,
+    });
+  }
 
   private notifyMediatorTelegramAsync(
     doc: Document,
@@ -1008,7 +1040,11 @@ export class DocumentsService {
   }
 
   // Обновлённая функция updateDocumentById с транзакциями
-  async updateDocumentById(id: number, dto: UpdateCreateDocumentDto) {
+  async updateDocumentById(
+    id: number,
+    dto: UpdateCreateDocumentDto,
+    actorUserId?: number,
+  ) {
     const existingForBan = await this.documentRepository.findByPk(id, {
       attributes: ["id", "date"],
     });
@@ -1028,6 +1064,7 @@ export class DocumentsService {
         throw new Error(`Document with id ${id} not found`);
       }
 
+      const beforeSnap = snapshotDocument(document);
       const priorDocStatus = document.docStatus;
       let rentalClientNotifyAfterCommit = false;
 
@@ -1330,6 +1367,13 @@ export class DocumentsService {
         }
       }
 
+      await this.logDocumentChange(
+        "UPDATE",
+        Number(actorUserId) || Number(dto.userId) || null,
+        beforeSnap,
+        document.id,
+        transaction,
+      );
       await this.stocksService.flushPendingRemains(transaction);
       await transaction.commit();
 
@@ -1363,6 +1407,7 @@ export class DocumentsService {
     usersSer: UsersService,
     refSer: ReferencesService,
     bot?: TelegramBot,
+    actorUserId?: number,
   ) {
     await this.assertDocumentDateEditable(dto.date);
     prepareLeaveCashPayrollDto(dto);
@@ -1707,6 +1752,13 @@ export class DocumentsService {
         receiverIdForAutoAccept &&
         interContext.targetEnterpriseId;
 
+      await this.logDocumentChange(
+        "CREATE",
+        Number(actorUserId) || authorUserId,
+        null,
+        document.id,
+        transaction,
+      );
       await this.stocksService.flushPendingRemains(transaction);
       await transaction.commit();
 
@@ -1859,6 +1911,20 @@ export class DocumentsService {
         }
       }
 
+      const beforeValues = await this.docValuesRepository.findOne({
+        where: { docId: document.id },
+        transaction,
+      });
+      const beforeItems = await this.docTableItemsRepository.findAll({
+        where: { docId: document.id },
+        transaction,
+      });
+      const beforeSnap = snapshotDocument({
+        ...document.get({ plain: true }),
+        docValues: beforeValues ? beforeValues.get({ plain: true }) : null,
+        docTableItems: beforeItems.map((item) => item.get({ plain: true })),
+      });
+
       let newStatus: DocSTATUS = document.docStatus;
       if (document.docStatus === DocSTATUS.DELETED) {
         newStatus = DocSTATUS.OPEN;
@@ -1986,6 +2052,13 @@ export class DocumentsService {
         );
       }
 
+      await this.logDocumentChange(
+        newStatus === DocSTATUS.DELETED ? "DELETE" : "UPDATE",
+        userId,
+        beforeSnap,
+        document.id,
+        transaction,
+      );
       await this.stocksService.flushPendingRemains(transaction);
       if (newStatus === DocSTATUS.DELETED) {
         await ClientContractItemLine.update(
@@ -2065,6 +2138,20 @@ export class DocumentsService {
         throw new Error("No permission to permanently delete this document");
       }
 
+      const beforeValues = await this.docValuesRepository.findOne({
+        where: { docId: document.id },
+        transaction,
+      });
+      const beforeItems = await this.docTableItemsRepository.findAll({
+        where: { docId: document.id },
+        transaction,
+      });
+      const beforeSnap = snapshotDocument({
+        ...document.get({ plain: true }),
+        docValues: beforeValues ? beforeValues.get({ plain: true }) : null,
+        docTableItems: beforeItems.map((item) => item.get({ plain: true })),
+      });
+
       const linkedEntries = await this.entryRepository.count({
         where: { docId: document.id },
         transaction,
@@ -2075,6 +2162,14 @@ export class DocumentsService {
         );
       }
 
+      await this.logDocumentChange(
+        "DELETE",
+        userId,
+        beforeSnap,
+        document.id,
+        transaction,
+        null,
+      );
       await this.docTableItemsRepository.destroy({
         where: { docId: document.id },
         transaction,
@@ -2098,7 +2193,7 @@ export class DocumentsService {
   }
 
   // Обновлённая функция setProvodka с транзакциями
-  async setProvodka(id: number) {
+  async setProvodka(id: number, actorUserId?: number) {
     const existingForBan = await this.documentRepository.findByPk(id, {
       attributes: ["id", "date"],
     });
@@ -2124,6 +2219,9 @@ export class DocumentsService {
         include: [DocValues, DocTableItems],
         transaction,
       });
+      const beforeSnap = snapshotDocument(documentWithRelations);
+      const historyUserId =
+        Number(actorUserId) || Number(document.userId) || null;
 
       const sourceEnterpriseId =
         document.sourceEnterpriseId ?? document.enterpriseId ?? null;
@@ -2139,6 +2237,13 @@ export class DocumentsService {
         documentWithRelations
       ) {
         await this.applyAdvanceOnSave(documentWithRelations, transaction);
+        await this.logDocumentChange(
+          "POST",
+          historyUserId,
+          beforeSnap,
+          document.id,
+          transaction,
+        );
         await this.stocksService.flushPendingRemains(transaction);
         await transaction.commit();
         return documentWithRelations;
@@ -2255,6 +2360,14 @@ export class DocumentsService {
       );
 
       await document.update({ docStatus: DocSTATUS.PROVEDEN }, { transaction });
+
+      await this.logDocumentChange(
+        "POST",
+        historyUserId,
+        beforeSnap,
+        document.id,
+        transaction,
+      );
 
       const createdAttendancePayrolls =
         await this.createDailyZpFromAttendance(
@@ -3179,6 +3292,7 @@ export class DocumentsService {
   async cancelInterEnterpriseProvodka(
     id: number,
     isSuperUser?: boolean,
+    actorUserId?: number,
   ) {
     if (!isSuperUser) {
       throw new Error(
@@ -3215,6 +3329,13 @@ export class DocumentsService {
           "Only PROVEDEN inter-enterprise documents can have their entries cancelled",
         );
       }
+
+      const fullBefore = await this.documentRepository.findOne({
+        where: { id },
+        include: [DocValues, DocTableItems],
+        transaction,
+      });
+      const beforeSnap = snapshotDocument(fullBefore);
 
       // Загружаем DocValues отдельно (без блокировки, так как основной документ уже заблокирован)
       const documentWithDocValues = await this.documentRepository.findOne({
@@ -3287,6 +3408,13 @@ export class DocumentsService {
         `[cancelInterEnterpriseProvodka] After update (before commit) - Document ${id}: isLocked=${document.isLocked}, docStatus=${document.docStatus}`,
       );
 
+      await this.logDocumentChange(
+        "UNPOST",
+        actorUserId,
+        beforeSnap,
+        document.id,
+        transaction,
+      );
       await this.stocksService.flushPendingRemains(transaction);
       await transaction.commit();
 

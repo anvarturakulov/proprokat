@@ -10,10 +10,16 @@ import { ReferenceModel } from '@/app/interfaces/reference.interface';
 import { Schet } from '@/app/interfaces/report.interface';
 import { numberValue } from '@/app/service/common/converters';
 import { useAllReferences } from '@/app/components/lists/referencesList/hooks/useReferencesData';
-import { getBalanceTargetDate } from '../clientBalanceInfo/clientBalanceCalculations';
 import styles from '../../docValues.module.css';
 
 const roundBalance = (value: number): number => Math.round(value * 10) / 10;
+
+/** Начало следующего года: остатки читаются как date < targetDate, поэтому входят все проводки года. */
+const endOfDocumentYear = (documentDate: number | undefined | null): number => {
+  const base = documentDate && documentDate > 0 ? documentDate : Date.now();
+  const year = new Date(base).getFullYear();
+  return new Date(year + 1, 0, 1).getTime();
+};
 
 export const ComeCashPartnerHint = (): JSX.Element | null => {
   useLang();
@@ -50,7 +56,7 @@ export const ComeCashPartnerHint = (): JSX.Element | null => {
   const [balance, setBalance] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const endDate = getBalanceTargetDate(currentDocument?.date);
+  const endDate = endOfDocumentYear(currentDocument?.date);
   const schet = isSupplier ? Schet.S60 : Schet.S40;
 
   useEffect(() => {

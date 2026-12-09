@@ -16,4 +16,5 @@ export interface HeaderProps extends DetailedHTMLProps<HTMLAttributes<HTMLDivEle
   journalMeta?: JournalMeta | null,
   isJournalMetaLoading?: boolean,
   onJournalMetaClick?: () => void,
+  onHistoryClick?: () => void,
 }

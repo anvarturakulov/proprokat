@@ -16,6 +16,7 @@ import { TableHeader } from './components/TableHeader';
 import { ReferenceTableRow } from './components/ReferenceTableRow';
 import { ReferenceUsageModal } from './components/ReferenceUsageModal';
 import { ReferencesListSearch } from './components/ReferencesListSearch';
+import { DeletedHistoryModal } from '@/app/components/changeLog/DeletedHistoryModal';
 import { matchTmzCombinedSearch, matchTmzNameSearch } from './helpers/matchTmzReferenceSearch';
 import { partnerPhoneQueryMatches } from '@/app/utils/partnerPhoneSelect';
 import { getEnterprises } from '@/app/service/enterprises/getEnterprises';
@@ -74,6 +75,7 @@ const ReferencesList = memo<ReferencesListProps>(({className, ...props}): JSX.El
     const token = user?.token;
 
     const [openFolders, setOpenFolders] = useState<Set<number>>(new Set());
+    const [deletedHistoryOpen, setDeletedHistoryOpen] = useState(false);
     const [articleSearchQuery, setArticleSearchQuery] = useState('');
     const [nameSearchQuery, setNameSearchQuery] = useState('');
     const [shortNameFilterId, setShortNameFilterId] = useState<number | null>(null);
@@ -490,6 +492,15 @@ const ReferencesList = memo<ReferencesListProps>(({className, ...props}): JSX.El
                         onManufactureFilterChange={handleManufactureFilterChange}
                         referenceEnterpriseId={selectedEnterpriseId}
                         resultCount={isFilterActive ? searchResults.length : undefined}
+                        onHistoryClick={() => setDeletedHistoryOpen(true)}
+                    />
+                    <DeletedHistoryModal
+                        open={deletedHistoryOpen}
+                        entityType="REFERENCE"
+                        typeFilter={referenceType || undefined}
+                        token={token}
+                        references={references}
+                        onClose={() => setDeletedHistoryOpen(false)}
                     />
                     {/* {isTMZList && (
                         <div className={styles.exportToolbar}>

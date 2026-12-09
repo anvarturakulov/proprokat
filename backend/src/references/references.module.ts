@@ -19,6 +19,7 @@ import { ClientToolOpenBatch } from "src/clientToolBatches/clientToolOpenBatch.m
 import { SubleaseToolOpenBatch } from "src/subleaseToolBatches/subleaseToolOpenBatch.model";
 import { Pereodic } from "src/pereodic/pereodic.model";
 import { ImportComeToolsSheetService } from "./importComeToolsSheet.service";
+import { ChangeLogsModule } from "src/changeLogs/changeLogs.module";
 
 @Module({
   controllers: [ReferencesController],
@@ -42,6 +43,7 @@ import { ImportComeToolsSheetService } from "./importComeToolsSheet.service";
     forwardRef(() => AuthModule),
     UsersModule,
     forwardRef(() => ProductNormsModule),
+    ChangeLogsModule,
   ],
   exports: [ReferencesService],
 })

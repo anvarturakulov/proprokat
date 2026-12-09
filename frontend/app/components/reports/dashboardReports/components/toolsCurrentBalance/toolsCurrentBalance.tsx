@@ -25,6 +25,55 @@ function fromDatetimeLocalValue(value: string): number {
   return parseDateTimeInputValue(value) ?? 0;
 }
 
+const QTY_EPS = 1e-9;
+
+function sumRows(rows: ToolsCurrentBalanceRow[]) {
+  return rows.reduce(
+    (acc, row) => {
+      acc.warehouseQty += Number(row.warehouseQty) || 0;
+      acc.atClientQty += Number(row.atClientQty) || 0;
+      acc.totalQty += Number(row.totalQty) || 0;
+      acc.warehouseSum += Number(row.warehouseSum) || 0;
+      return acc;
+    },
+    {
+      warehouseQty: 0,
+      atClientQty: 0,
+      totalQty: 0,
+      warehouseSum: 0,
+    },
+  );
+}
+
+function filterTree(
+  nodes: ToolsCurrentBalanceRow[],
+  showZeros: boolean,
+): ToolsCurrentBalanceRow[] {
+  const result: ToolsCurrentBalanceRow[] = [];
+  for (const node of nodes) {
+    if (node.isFolder) {
+      const children = filterTree(node.children ?? [], showZeros);
+      if (children.length === 0) continue;
+      result.push({ ...node, ...sumRows(children), children });
+      continue;
+    }
+    if (showZeros || Math.abs(Number(node.totalQty) || 0) > QTY_EPS) {
+      result.push(node);
+    }
+  }
+  return result;
+}
+
+function collectFolderIds(nodes: ToolsCurrentBalanceRow[]): number[] {
+  const ids: number[] = [];
+  for (const node of nodes) {
+    if (!node.isFolder) continue;
+    ids.push(node.toolId);
+    ids.push(...collectFolderIds(node.children ?? []));
+  }
+  return ids;
+}
+
 export const ToolsCurrentBalance = ({
   data,
   className,
@@ -37,6 +86,10 @@ export const ToolsCurrentBalance = ({
     toDatetimeLocalValue(nowMs()),
   );
   const [showZeros, setShowZeros] = useState(false);
+  const [expandedState, setExpandedState] = useState<{
+    rows: ToolsCurrentBalanceRow[] | undefined;
+    ids: Set<number>;
+  }>({ rows: undefined, ids: new Set() });
   const [detailRow, setDetailRow] = useState<ToolsCurrentBalanceRow | null>(
     null,
   );
@@ -68,29 +121,124 @@ export const ToolsCurrentBalance = ({
     setDetailRow(row);
   };
 
-  const visibleRows = useMemo(() => {
-    const rows = values?.rows ?? [];
-    if (showZeros) return rows;
-    return rows.filter((row) => Math.abs(Number(row.totalQty) || 0) > 1e-9);
-  }, [values?.rows, showZeros]);
+  const visibleRows = useMemo(
+    () => filterTree(values?.rows ?? [], showZeros),
+    [values?.rows, showZeros],
+  );
 
-  const visibleTotals = useMemo(() => {
-    return visibleRows.reduce(
-      (acc, row) => {
-        acc.warehouseQty += Number(row.warehouseQty) || 0;
-        acc.atClientQty += Number(row.atClientQty) || 0;
-        acc.totalQty += Number(row.totalQty) || 0;
-        acc.warehouseSum += Number(row.warehouseSum) || 0;
-        return acc;
-      },
-      {
-        warehouseQty: 0,
-        atClientQty: 0,
-        totalQty: 0,
-        warehouseSum: 0,
-      },
-    );
-  }, [visibleRows]);
+  const visibleTotals = useMemo(() => sumRows(visibleRows), [visibleRows]);
+
+  const expanded =
+    expandedState.rows === values?.rows
+      ? expandedState.ids
+      : new Set(collectFolderIds(values?.rows ?? []));
+
+  const toggleFolder = (folderId: number) => {
+    setExpandedState((prev) => {
+      const next =
+        prev.rows === values?.rows
+          ? new Set(prev.ids)
+          : new Set(collectFolderIds(values?.rows ?? []));
+      if (next.has(folderId)) next.delete(folderId);
+      else next.add(folderId);
+      return { rows: values?.rows, ids: next };
+    });
+  };
+
+  let leafIndex = 0;
+  const renderRows = (
+    nodes: ToolsCurrentBalanceRow[],
+    depth: number,
+  ): JSX.Element[] => {
+    const rendered: JSX.Element[] = [];
+    for (const row of nodes) {
+      const indent = (
+        <span
+          className={styles.indent}
+          style={{ width: depth * 16, display: 'inline-block' }}
+        />
+      );
+
+      if (row.isFolder) {
+        const isOpen = expanded.has(row.toolId);
+        const hasChildren = Boolean(row.children?.length);
+        rendered.push(
+          <tr key={`folder-${row.toolId}`} className={styles.folderRow}>
+            <td className={`${styles.center} ${styles.indexCol}`} />
+            <td />
+            <td className={styles.nameCell}>
+              {indent}
+              {hasChildren ? (
+                <button
+                  type="button"
+                  className={styles.expandBtn}
+                  onClick={() => toggleFolder(row.toolId)}
+                  aria-label={isOpen ? 'collapse' : 'expand'}
+                >
+                  {isOpen ? '−' : '+'}
+                </button>
+              ) : (
+                <span className={styles.expandBtn} style={{ visibility: 'hidden' }}>
+                  +
+                </span>
+              )}
+              {row.toolName}
+            </td>
+            <td className={styles.numeric}>
+              {numberValue(Number(row.warehouseQty) || 0)}
+            </td>
+            <td className={styles.numeric}>
+              {numberValue(Number(row.atClientQty) || 0)}
+            </td>
+            <td className={styles.numeric}>
+              {numberValue(Number(row.totalQty) || 0)}
+            </td>
+            <td className={styles.numeric}>
+              {numberValue(Number(row.warehouseSum) || 0)}
+            </td>
+          </tr>,
+        );
+        if (hasChildren && isOpen) {
+          rendered.push(...renderRows(row.children ?? [], depth + 1));
+        }
+        continue;
+      }
+
+      leafIndex += 1;
+      const hasAtClient = Math.abs(Number(row.atClientQty) || 0) > QTY_EPS;
+      rendered.push(
+        <tr
+          key={row.toolId}
+          className={hasAtClient ? styles.clickableRow : undefined}
+          onClick={() => openAtClientDetails(row)}
+          title={hasAtClient ? t('Мижоздаги қолдиқни кўриш') : undefined}
+        >
+          <td className={`${styles.center} ${styles.indexCol}`}>{leafIndex}</td>
+          <td>{row.article || '-'}</td>
+          <td className={styles.nameCell}>
+            {indent}
+            <span className={styles.expandBtn} style={{ visibility: 'hidden' }}>
+              +
+            </span>
+            {row.toolName}
+          </td>
+          <td className={styles.numeric}>
+            {numberValue(Number(row.warehouseQty) || 0)}
+          </td>
+          <td className={styles.numeric}>
+            {numberValue(Number(row.atClientQty) || 0)}
+          </td>
+          <td className={styles.numeric}>
+            {numberValue(Number(row.totalQty) || 0)}
+          </td>
+          <td className={styles.numeric}>
+            {numberValue(Number(row.warehouseSum) || 0)}
+          </td>
+        </tr>,
+      );
+    }
+    return rendered;
+  };
 
   return (
     <div className={styles.container} {...props}>
@@ -169,40 +317,7 @@ export const ToolsCurrentBalance = ({
             </tr>
           </thead>
           <tbody>
-            {visibleRows.map((row, index) => {
-              const hasAtClient =
-                Math.abs(Number(row.atClientQty) || 0) > 1e-9;
-              return (
-                <tr
-                  key={row.toolId}
-                  className={hasAtClient ? styles.clickableRow : undefined}
-                  onClick={() => openAtClientDetails(row)}
-                  title={
-                    hasAtClient
-                      ? t("Мижоздаги қолдиқни кўриш")
-                      : undefined
-                  }
-                >
-                  <td className={`${styles.center} ${styles.indexCol}`}>
-                    {index + 1}
-                  </td>
-                  <td>{row.article || '-'}</td>
-                  <td>{row.toolName}</td>
-                  <td className={styles.numeric}>
-                    {numberValue(Number(row.warehouseQty) || 0)}
-                  </td>
-                  <td className={styles.numeric}>
-                    {numberValue(Number(row.atClientQty) || 0)}
-                  </td>
-                  <td className={styles.numeric}>
-                    {numberValue(Number(row.totalQty) || 0)}
-                  </td>
-                  <td className={styles.numeric}>
-                    {numberValue(Number(row.warehouseSum) || 0)}
-                  </td>
-                </tr>
-              );
-            })}
+            {renderRows(visibleRows, 0)}
             <tr className={styles.summaryRow}>
               <td colSpan={3} className={styles.center}>
                 {t("Жами")}

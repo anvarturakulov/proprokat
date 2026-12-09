@@ -678,6 +678,21 @@ tr.secondLevelFolderRow.folderRow:nth-child(even):hover {
     gap: 8px 12px;
 }
 
+.historySearchBtn {
+    border: var(--border-width) solid var(--border-color-light);
+    background: var(--surface);
+    color: inherit;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 10px 14px;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.historySearchBtn:hover {
+    background: var(--surface-hover);
+}
+
 .searchInput {
     padding: 10px 14px;
     border: var(--border-width) solid var(--border-color-light);

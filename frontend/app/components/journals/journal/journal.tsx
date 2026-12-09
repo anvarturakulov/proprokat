@@ -28,6 +28,7 @@ import { useDocumentFilter } from './hooks/useDocumentFilter';
 import LoadingIco from '@/app/components/common/loading.svg';
 import loadingStyles from '@/app/components/common/loading.module.css';
 import { TableRow } from './components/TableRow';
+import { DeletedHistoryModal } from '@/app/components/changeLog/DeletedHistoryModal';
 import { GateIncomeTableRow } from './components/GateIncomeTableRow';
 import { isDocumentWithAnalitic } from '@/app/service/documents/isDocumentWithAnalitic';
 import { getEnterprises } from '@/app/service/enterprises/getEnterprises';
@@ -103,6 +104,7 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
         createDefaultJournalFilterRules(),
     );
     const [filterModalOpen, setFilterModalOpen] = useState(false);
+    const [deletedHistoryOpen, setDeletedHistoryOpen] = useState(false);
     const [journalSearch, setJournalSearch] = useState('');
     const [tablePage, setTablePage] = useState(1);
     const [journalMetaRequested, setJournalMetaRequested] = useState(false);
@@ -342,6 +344,11 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
                             ? undefined
                             : () => setFilterModalOpen(true)
                     }
+                    onHistoryClick={
+                        contentName === DocumentType.GateIncome
+                            ? undefined
+                            : () => setDeletedHistoryOpen(true)
+                    }
                     activeFilterCount={activeFilterCount}
                     journalSearch={journalSearch}
                     onJournalSearchChange={setJournalSearch}
@@ -356,6 +363,16 @@ const Journal = memo<JournalProps>(({ className, ...props }): JSX.Element => { u
                     {showDocumentWindow && <Doc/>}
                 </div>
             </>
+            {contentName !== DocumentType.GateIncome && (
+                <DeletedHistoryModal
+                    open={deletedHistoryOpen}
+                    entityType="DOCUMENT"
+                    typeFilter={contentName && contentName !== 'ALL_DOCUMENTS' ? contentName : undefined}
+                    token={token}
+                    references={references}
+                    onClose={() => setDeletedHistoryOpen(false)}
+                />
+            )}
             {contentName !== DocumentType.GateIncome && (
                 <JournalFilterModal
                     isOpen={filterModalOpen}

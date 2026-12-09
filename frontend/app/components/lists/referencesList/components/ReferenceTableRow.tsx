@@ -1,6 +1,6 @@
 import { useLang } from '@/app/i18n/LanguageProvider';
 import { t } from '@/app/i18n/t';
-import React, { memo } from 'react';
+import React, { memo, useState } from 'react';
 import cn from 'classnames';
 import { ReferenceModel } from '@/app/interfaces/reference.interface';
 import {
@@ -32,6 +32,7 @@ import {
 import { TypeReference } from '@/app/interfaces/reference.interface';
 import IcoView from '../ico/view.svg';
 import type { TmzCurrentPriceMap } from '@/app/service/references/getCurrentPereodicPrices';
+import { ChangeLogModal } from '@/app/components/changeLog/ChangeLogModal';
 
 interface ReferenceTableRowProps {
   item: ReferenceModel;
@@ -89,6 +90,7 @@ export const ReferenceTableRow = memo<ReferenceTableRowProps>(({
   const canView = canViewReference(user, refType);
   const canDelete = canDeleteReference(user, refType);
   const canDuplicate = isTMZ && !isFolder && canCreateReference(user, refType);
+  const [showHistory, setShowHistory] = useState(false);
 
   // Получаем название организации
   const getEnterpriseName = () => {
@@ -111,7 +113,12 @@ export const ReferenceTableRow = memo<ReferenceTableRowProps>(({
     return item.enterpriseId === null ? '—' : '';
   };
 
-  const handleRowClick = () => {
+  const handleRowClick = (e: React.MouseEvent) => {
+    if (e.altKey) {
+      e.preventDefault();
+      setShowHistory(true);
+      return;
+    }
     // При одном клике на строку папки - открываем/закрываем дочерние элементы
     if (isFolder && hasChildren && onToggleFolder) {
       onToggleFolder();
@@ -119,6 +126,7 @@ export const ReferenceTableRow = memo<ReferenceTableRowProps>(({
   };
 
   const handleRowDoubleClick = (e: React.MouseEvent) => {
+    if (e.altKey) return;
     if ((e.ctrlKey || e.metaKey) && canDuplicate) {
       onDuplicate?.(item);
       return;
@@ -129,6 +137,7 @@ export const ReferenceTableRow = memo<ReferenceTableRowProps>(({
   };
 
   const handleDeleteClick = (e: React.MouseEvent<SVGElement>) => {
+    if (e.altKey) return;
     e.stopPropagation();
     if (!item.id) return;
     if (e.ctrlKey) {
@@ -143,7 +152,8 @@ export const ReferenceTableRow = memo<ReferenceTableRowProps>(({
     markToDelete(item.id, item.name, token, setMainData);
   };
 
-  const handleFindUsage = () => {
+  const handleFindUsage = (e: React.MouseEvent) => {
+    if (e.altKey) return;
     if (!item.id) return;
     onFindUsage?.(item);
   };
@@ -298,6 +308,7 @@ export const ReferenceTableRow = memo<ReferenceTableRowProps>(({
   };
 
   return (
+    <>
     <tr
       data-reference-id={item.id}
       onClick={handleRowClick}
@@ -388,6 +399,16 @@ export const ReferenceTableRow = memo<ReferenceTableRowProps>(({
         </div>
       </td>
     </tr>
+    <ChangeLogModal
+      open={showHistory}
+      title={item.name || String(item.id ?? '')}
+      entityType="REFERENCE"
+      entityId={item.id}
+      token={token}
+      references={references}
+      onClose={() => setShowHistory(false)}
+    />
+    </>
   );
 });
 

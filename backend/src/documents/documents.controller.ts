@@ -356,6 +356,7 @@ export class DocumentsController {
       const updatedDocument = await this.documentsService.updateDocumentById(
         id,
         dto,
+        Number(user?.id) || undefined,
       );
 
       if (!updatedDocument) {
@@ -411,6 +412,8 @@ export class DocumentsController {
         { ...dto, userId: jwtUserId },
         this.usersService,
         this.referencesService,
+        undefined,
+        jwtUserId,
       );
       this.logger.log(`[CREATE] Документ создан успешно, ID: ${newDoc?.id}`);
       return newDoc;
@@ -508,7 +511,10 @@ export class DocumentsController {
     }
     assertZavskladDocumentAccess(user?.role, existing.documentType);
 
-    const docForProvodka = await this.documentsService.setProvodka(id);
+    const docForProvodka = await this.documentsService.setProvodka(
+      id,
+      Number(user?.id) || undefined,
+    );
     if (!docForProvodka) {
       throw new NotFoundException(DOCUMENT_NOT_FOUND_ERROR);
     }
@@ -640,6 +646,7 @@ export class DocumentsController {
     return this.documentsService.cancelInterEnterpriseProvodka(
       Number(id),
       isSuperUser,
+      Number(user?.id) || undefined,
     );
   }
 

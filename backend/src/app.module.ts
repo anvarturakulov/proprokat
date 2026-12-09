@@ -85,6 +85,8 @@ import { TimeModule } from "./common/time.module";
 import { PricingMarkupDefinition } from "./pricingPolicy/pricingMarkupDefinition.model";
 import { PricingPolicySnapshot } from "./pricingPolicy/pricingPolicySnapshot.model";
 import { PricingPolicySnapshotValue } from "./pricingPolicy/pricingPolicySnapshotValue.model";
+import { ChangeLogsModule } from "./changeLogs/changeLogs.module";
+import { ChangeLog } from "./changeLogs/changeLog.model";
 
 @Module({
   controllers: [],
@@ -162,6 +164,7 @@ import { PricingPolicySnapshotValue } from "./pricingPolicy/pricingPolicySnapsho
         PricingMarkupDefinition,
         PricingPolicySnapshot,
         PricingPolicySnapshotValue,
+        ChangeLog,
       ],
       autoLoadModels: true,
       sync: { force: false, alter: false },
@@ -210,6 +213,7 @@ import { PricingPolicySnapshotValue } from "./pricingPolicy/pricingPolicySnapsho
     SubleaseToolBatchesModule,
     PricingPolicyModule,
     TimeModule,
+    ChangeLogsModule,
   ],
 })
 export class AppModule {}

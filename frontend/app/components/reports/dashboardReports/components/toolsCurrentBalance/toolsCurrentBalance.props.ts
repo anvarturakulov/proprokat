@@ -4,10 +4,12 @@ export interface ToolsCurrentBalanceRow {
   toolId: number;
   toolName: string;
   article: string;
+  isFolder?: boolean;
   warehouseQty: number;
   atClientQty: number;
   totalQty: number;
   warehouseSum: number;
+  children?: ToolsCurrentBalanceRow[];
 }
 
 export interface ToolsCurrentBalanceValues {

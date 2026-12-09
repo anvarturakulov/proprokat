@@ -43,6 +43,9 @@ import { ClientContract } from "src/clientContracts/clientContract.model";
 import { FurnitureOrder } from "src/furnitureOrders/furnitureOrder.model";
 import { ClientToolOpenBatch } from "src/clientToolBatches/clientToolOpenBatch.model";
 import { SubleaseToolOpenBatch } from "src/subleaseToolBatches/subleaseToolOpenBatch.model";
+import { ChangeLogsService } from "src/changeLogs/changeLogs.service";
+import { snapshotReference } from "src/changeLogs/changeLog.diff";
+import { ChangeLogAction } from "src/changeLogs/changeLog.model";
 import * as fs from "fs";
 import { extname, join } from "path";
 
@@ -113,7 +116,29 @@ export class ReferencesService implements OnModuleInit {
     private subleaseToolOpenBatchRepository: typeof SubleaseToolOpenBatch,
     @Inject(forwardRef(() => ProductNormsService))
     private productNormsService: ProductNormsService,
+    private changeLogsService: ChangeLogsService,
   ) {}
+
+  private async logReferenceChange(
+    action: ChangeLogAction,
+    userId: number | null | undefined,
+    before: Record<string, unknown> | null,
+    afterSource: unknown,
+    referenceId: number,
+    transaction?: import("sequelize").Transaction,
+  ): Promise<void> {
+    const user = Number(userId) > 0 ? Number(userId) : null;
+    if (!user) return;
+    await this.changeLogsService.writeChange({
+      entityType: "REFERENCE",
+      entityId: referenceId,
+      action,
+      userId: user,
+      before,
+      after: afterSource === null ? null : snapshotReference(afterSource),
+      transaction,
+    });
+  }
 
   /** DATEONLY / DATE поля refvalues из DTO приходят строкой */
   private normalizeRefValuesPayload(
@@ -1242,6 +1267,7 @@ export class ReferencesService implements OnModuleInit {
     userRole?: string,
     userEnterpriseId?: number | null,
     allowByReferencePermission = false,
+    actorUserId?: number,
   ) {
     const reference = await this.referenceRepository.findOne({
       where: { id },
@@ -1251,6 +1277,8 @@ export class ReferencesService implements OnModuleInit {
     if (!reference) {
       throw new HttpException("Справочник не найден", HttpStatus.NOT_FOUND);
     }
+
+    const beforeSnap = snapshotReference(reference);
 
     if (userRole) {
       this.checkEditPermission(
@@ -1445,6 +1473,13 @@ export class ReferencesService implements OnModuleInit {
 
     // Актуальные refValues (в т.ч. JSONB) после update — иначе в ответе PATCH может быть устаревший снимок
     await reference.reload({ include: [RefValues] });
+    await this.logReferenceChange(
+      "UPDATE",
+      actorUserId,
+      beforeSnap,
+      reference,
+      reference.id,
+    );
 
     // WebSocket-уведомления отключены — справочники обновляются только через REST
     return reference;
@@ -1455,7 +1490,11 @@ export class ReferencesService implements OnModuleInit {
     userRole?: string,
     userEnterpriseId?: number | null,
     userSuperKassir?: boolean,
-    options?: { skipCacheRefresh?: boolean; allowByReferencePermission?: boolean },
+    options?: {
+      skipCacheRefresh?: boolean;
+      allowByReferencePermission?: boolean;
+      actorUserId?: number;
+    },
   ) {
     delete (dto as { tmzDictKey?: unknown }).tmzDictKey;
     const { name, typeReference, parentId, isFolder, enterpriseId } = dto;
@@ -1620,6 +1659,15 @@ export class ReferencesService implements OnModuleInit {
         await this.updateRefList(); // Обновляем кэш после создания
       }
 
+      await reference.reload({ include: [RefValues] });
+      await this.logReferenceChange(
+        "CREATE",
+        options?.actorUserId,
+        null,
+        reference,
+        reference.id,
+      );
+
       // WebSocket-уведомления отключены — возвращаем созданный справочник
       return reference;
     }
@@ -1737,6 +1785,7 @@ export class ReferencesService implements OnModuleInit {
     id: number,
     userRole?: string,
     userEnterpriseId?: number | null,
+    actorUserId?: number,
   ) {
     const source = await this.referenceRepository.findOne({
       where: { id },
@@ -1936,10 +1985,19 @@ export class ReferencesService implements OnModuleInit {
       where: { id: created.id },
       include: [RefValues],
     });
+    if (result) {
+      await this.logReferenceChange(
+        "CREATE",
+        actorUserId,
+        null,
+        result,
+        result.id,
+      );
+    }
     return result;
   }
 
-  async markToDeleteById(id: number, userRole?: string) {
+  async markToDeleteById(id: number, userRole?: string, actorUserId?: number) {
     const reference = await this.referenceRepository.findOne({
       where: { id },
       include: [RefValues],
@@ -1950,6 +2008,7 @@ export class ReferencesService implements OnModuleInit {
     }
 
     this.ensureDeletePermission(reference, userRole);
+    const beforeSnap = snapshotReference(reference);
 
     if (!reference.refValues) {
       reference.refValues = await this.refValuesRepository.create({
@@ -1961,6 +2020,14 @@ export class ReferencesService implements OnModuleInit {
       await reference.refValues.save();
     }
     await this.updateRefList(); // Обновляем кэш после изменения
+    await reference.reload({ include: [RefValues] });
+    await this.logReferenceChange(
+      reference.refValues?.markToDeleted ? "DELETE" : "UPDATE",
+      actorUserId,
+      beforeSnap,
+      reference,
+      reference.id,
+    );
     return reference;
   }
 
@@ -2300,7 +2367,11 @@ export class ReferencesService implements OnModuleInit {
     }
   }
 
-  async deleteReferencePermanentById(id: number, userRole?: string) {
+  async deleteReferencePermanentById(
+    id: number,
+    userRole?: string,
+    actorUserId?: number,
+  ) {
     const reference = await this.referenceRepository.findOne({
       where: { id },
       include: [RefValues],
@@ -2332,6 +2403,14 @@ export class ReferencesService implements OnModuleInit {
 
     try {
       await sequelize.transaction(async (transaction) => {
+        await this.logReferenceChange(
+          "DELETE",
+          actorUserId,
+          snapshotReference(reference),
+          null,
+          reference.id,
+          transaction,
+        );
         await this.refValuesRepository.destroy({
           where: { referenceId: id },
           transaction,

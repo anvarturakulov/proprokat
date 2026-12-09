@@ -24,6 +24,7 @@ import { SettingsModule } from "src/settings/settings.module";
 import { ClientToolBatchesModule } from "src/clientToolBatches/clientToolBatches.module";
 import { SubleaseToolBatchesModule } from "src/subleaseToolBatches/subleaseToolBatches.module";
 import { PereodicModule } from "src/pereodic/pereodic.module";
+import { ChangeLogsModule } from "src/changeLogs/changeLogs.module";
 
 @Module({
   controllers: [DocumentsController],
@@ -53,6 +54,7 @@ import { PereodicModule } from "src/pereodic/pereodic.module";
     ClientToolBatchesModule,
     forwardRef(() => SubleaseToolBatchesModule),
     PereodicModule,
+    ChangeLogsModule,
   ],
   exports: [DocumentsService],
 })

@@ -21,6 +21,7 @@ interface ReferencesListSearchProps {
   onManufactureFilterChange: (id: number | null) => void;
   referenceEnterpriseId?: number | null;
   resultCount?: number;
+  onHistoryClick?: () => void;
 }
 
 export const ReferencesListSearch = memo<ReferencesListSearchProps>(({
@@ -39,6 +40,7 @@ export const ReferencesListSearch = memo<ReferencesListSearchProps>(({
   onManufactureFilterChange,
   referenceEnterpriseId,
   resultCount,
+  onHistoryClick,
 }) => { useLang();
   const handleArticleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     onArticleChange(e.target.value);
@@ -71,6 +73,16 @@ export const ReferencesListSearch = memo<ReferencesListSearchProps>(({
           className={`${styles.searchInput} ${styles.searchInputName}`}
           autoComplete="off"
         />
+        {onHistoryClick && (
+          <button
+            type="button"
+            className={styles.historySearchBtn}
+            onClick={onHistoryClick}
+            title={t("Тарих")}
+          >
+            {t("Тарих")}
+          </button>
+        )}
         {hasQuery && resultCount != null && resultCount > 0 && (
           <span className={styles.searchMeta}>{t("Топилди:")} {resultCount}</span>
         )}

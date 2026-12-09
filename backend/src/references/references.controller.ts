@@ -210,6 +210,7 @@ export class ReferencesController {
       userRole,
       user?.enterpriseId,
       true, // canEditReference already passed (including TMZ canEdit from user settings)
+      Number(user?.id) || undefined,
     );
   }
 
@@ -308,7 +309,10 @@ export class ReferencesController {
       userRole,
       user?.enterpriseId,
       userSuperKassir,
-      { allowByReferencePermission: true },
+      {
+        allowByReferencePermission: true,
+        actorUserId: Number(user?.id) || undefined,
+      },
     );
   }
 
@@ -485,6 +489,7 @@ export class ReferencesController {
       id,
       user?.role,
       user?.enterpriseId,
+      Number(user?.id) || undefined,
     );
   }
 
@@ -495,7 +500,11 @@ export class ReferencesController {
   @Delete("markToDelete/:id")
   markToDelete(@Param("id") id: number, @CurrentUser() user: any) {
     const userRole = user?.role;
-    return this.referencesService.markToDeleteById(id, userRole);
+    return this.referencesService.markToDeleteById(
+      id,
+      userRole,
+      Number(user?.id) || undefined,
+    );
   }
 
   @ApiOperation({
@@ -529,7 +538,11 @@ export class ReferencesController {
   @Delete(":id/permanent")
   deleteReferencePermanent(@Param("id") id: number, @CurrentUser() user: any) {
     const userRole = user?.role;
-    return this.referencesService.deleteReferencePermanentById(id, userRole);
+    return this.referencesService.deleteReferencePermanentById(
+      id,
+      userRole,
+      Number(user?.id) || undefined,
+    );
   }
 
   @ApiOperation({ summary: "Проверить существование справочника" })

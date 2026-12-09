@@ -13,10 +13,12 @@ export interface ToolsCurrentBalanceRow {
   toolId: number;
   toolName: string;
   article: string;
+  isFolder: boolean;
   warehouseQty: number;
   atClientQty: number;
   totalQty: number;
   warehouseSum: number;
+  children?: ToolsCurrentBalanceRow[];
 }
 
 export interface ToolsCurrentBalanceValues {
@@ -33,6 +35,141 @@ export interface ToolsCurrentBalanceValues {
 }
 
 type RemainAgg = { qty: number; sum: number };
+
+type ToolsTreeNode = ToolsCurrentBalanceRow & { parentId: number | null };
+
+const compareToolsNodes = (
+  a: ToolsCurrentBalanceRow,
+  b: ToolsCurrentBalanceRow,
+): number => {
+  if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1;
+  return a.toolName.localeCompare(b.toolName, "uz", { sensitivity: "base" });
+};
+
+const sumChildren = (
+  children: ToolsCurrentBalanceRow[],
+): Pick<
+  ToolsCurrentBalanceRow,
+  "warehouseQty" | "atClientQty" | "totalQty" | "warehouseSum"
+> =>
+  children.reduce(
+    (acc, child) => {
+      acc.warehouseQty += child.warehouseQty;
+      acc.atClientQty += child.atClientQty;
+      acc.totalQty += child.totalQty;
+      acc.warehouseSum += child.warehouseSum;
+      return acc;
+    },
+    { warehouseQty: 0, atClientQty: 0, totalQty: 0, warehouseSum: 0 },
+  );
+
+/** Папки справочника по цепочке parentId. Карточки без папки остаются в корне. */
+const buildToolsTree = (
+  leaves: ToolsTreeNode[],
+  refsById: Map<number, Reference>,
+): ToolsCurrentBalanceRow[] => {
+  const nodeById = new Map<number, ToolsTreeNode>();
+
+  for (const leaf of leaves) {
+    nodeById.set(leaf.toolId, { ...leaf, isFolder: false, children: undefined });
+  }
+
+  const ensureFolder = (folderId: number): ToolsTreeNode | null => {
+    const existing = nodeById.get(folderId);
+    if (existing) {
+      return existing.isFolder ? existing : null;
+    }
+
+    const ref = refsById.get(folderId);
+    if (ref && !ref.isFolder) return null;
+
+    const folder: ToolsTreeNode = {
+      toolId: folderId,
+      toolName: ref?.name || `#${folderId}`,
+      article: "",
+      isFolder: true,
+      parentId:
+        ref?.parentId != null && Number(ref.parentId) > 0
+          ? Number(ref.parentId)
+          : null,
+      warehouseQty: 0,
+      atClientQty: 0,
+      totalQty: 0,
+      warehouseSum: 0,
+      children: [],
+    };
+    nodeById.set(folderId, folder);
+    return folder;
+  };
+
+  for (const leaf of leaves) {
+    let childId = leaf.toolId;
+    let parentId = leaf.parentId;
+    const visited = new Set<number>([childId]);
+
+    while (parentId != null && parentId > 0) {
+      if (visited.has(parentId)) break;
+      visited.add(parentId);
+
+      const folder = ensureFolder(parentId);
+      if (!folder) break;
+
+      if (!folder.children) folder.children = [];
+      const child = nodeById.get(childId);
+      if (child && !folder.children.some((item) => item.toolId === child.toolId)) {
+        folder.children.push(child);
+      }
+
+      childId = parentId;
+      parentId = folder.parentId;
+    }
+  }
+
+  const rollup = (node: ToolsTreeNode): void => {
+    if (!node.isFolder || !node.children?.length) return;
+    for (const child of node.children) rollup(child as ToolsTreeNode);
+    const totals = sumChildren(node.children);
+    node.warehouseQty = totals.warehouseQty;
+    node.atClientQty = totals.atClientQty;
+    node.totalQty = totals.totalQty;
+    node.warehouseSum = totals.warehouseSum;
+    node.children.sort(compareToolsNodes);
+  };
+
+  const roots: ToolsTreeNode[] = [];
+  for (const node of nodeById.values()) {
+    const parent =
+      node.parentId != null && node.parentId > 0
+        ? nodeById.get(node.parentId)
+        : undefined;
+    const nested =
+      parent?.isFolder === true &&
+      parent.children?.some((child) => child.toolId === node.toolId);
+    if (!nested) roots.push(node);
+  }
+
+  for (const root of roots) rollup(root);
+  roots.sort(compareToolsNodes);
+
+  const strip = (node: ToolsTreeNode): ToolsCurrentBalanceRow => {
+    const row: ToolsCurrentBalanceRow = {
+      toolId: node.toolId,
+      toolName: node.toolName,
+      article: node.article,
+      isFolder: node.isFolder,
+      warehouseQty: node.warehouseQty,
+      atClientQty: node.atClientQty,
+      totalQty: node.totalQty,
+      warehouseSum: node.warehouseSum,
+    };
+    if (node.isFolder && node.children?.length) {
+      row.children = node.children.map((child) => strip(child as ToolsTreeNode));
+    }
+    return row;
+  };
+
+  return roots.map(strip);
+};
 
 const resolveCommonWarehouseFromData = (
   data: Reference[],
@@ -232,26 +369,35 @@ export const toolsCurrentBalance = async (
     toolIds.add(id);
   }
 
-  const toolById = new Map(tools.map((t) => [t.id, t]));
+  const refsById = new Map<number, Reference>();
+  for (const item of data) {
+    if (item?.id != null) refsById.set(Number(item.id), item);
+  }
 
-  const rows: ToolsCurrentBalanceRow[] = [];
+  const leaves: ToolsTreeNode[] = [];
 
   for (const toolId of toolIds) {
     const warehouse = warehouseByTool.get(toolId) ?? { qty: 0, sum: 0 };
     const atClient = atClientByTool.get(toolId) ?? { qty: 0, sum: 0 };
     const totalQty = warehouse.qty + atClient.qty;
 
-    const ref = toolById.get(toolId);
+    const ref = refsById.get(toolId);
     const toolName = ref?.name ?? `Ускуна #${toolId}`;
     const article =
       (ref as { article?: string } | undefined)?.article?.trim() ||
       (ref?.refValues?.shortName as string | undefined)?.trim() ||
       "";
+    const parentId =
+      ref?.parentId != null && Number(ref.parentId) > 0
+        ? Number(ref.parentId)
+        : null;
 
-    rows.push({
+    leaves.push({
       toolId,
       toolName,
       article,
+      isFolder: false,
+      parentId,
       warehouseQty: warehouse.qty,
       atClientQty: atClient.qty,
       totalQty,
@@ -259,9 +405,7 @@ export const toolsCurrentBalance = async (
     });
   }
 
-  rows.sort((a, b) =>
-    a.toolName.localeCompare(b.toolName, "uz", { sensitivity: "base" }),
-  );
+  const rows = buildToolsTree(leaves, refsById);
 
   const totals = rows.reduce(
     (acc, row) => {

@@ -128,6 +128,30 @@
   font-weight: 700;
 }
 
+.folderRow {
+  background: var(--surface-muted);
+  font-weight: 600;
+}
+
+.nameCell {
+  text-align: left;
+}
+
+.expandBtn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: monospace;
+  font-weight: 700;
+  margin-right: 6px;
+  padding: 0 4px;
+  color: inherit;
+}
+
+.indent {
+  display: inline-block;
+}
+
 .clickableRow {
   cursor: pointer;
 }

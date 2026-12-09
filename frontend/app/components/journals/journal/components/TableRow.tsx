@@ -43,6 +43,7 @@ import {
     showsToolsRentalInJournal,
 } from '../helpers/toolsRentalJournal';
 import { isDocumentDateBanned } from '@/app/service/settings/dateBanEditing';
+import { ChangeLogModal } from '@/app/components/changeLog/ChangeLogModal';
 
 interface TableRowProps {
     item: DocumentModel;
@@ -96,6 +97,7 @@ export const TableRow = memo<TableRowProps>(({
     const productForChargeName = getNameReference(references, item.docValues?.productForChargeId);
     const lastTapRef = useRef<number>(0);
     const [showCheck, setShowCheck] = useState<boolean>(false);
+    const [showHistory, setShowHistory] = useState(false);
 
     const immediateProvodka =
         (mainData?.settings?.singleEnterpriseMode ?? false) ||
@@ -124,6 +126,7 @@ export const TableRow = memo<TableRowProps>(({
 
     // Определяем логику кнопок в зависимости от типа документа и статуса
     const handleTrashClick = (e: React.MouseEvent<SVGElement>) => {
+        if (e.altKey) return;
         // Ctrl+клик: полное удаление только для внутренних DELETED
         if (e.ctrlKey) {
             if (item.isInterEnterprise) {
@@ -187,7 +190,8 @@ export const TableRow = memo<TableRowProps>(({
         }
     };
 
-    const handleSaveClick = () => {
+    const handleSaveClick = (e: React.MouseEvent) => {
+        if (e.altKey) return;
         if (isDisabled) return;
         if (item.isInterEnterprise) {
             const user = mainData?.users?.user;
@@ -393,7 +397,15 @@ export const TableRow = memo<TableRowProps>(({
         <>
             <tr 
                 className={cn(className, { [styles.lastActed]: isLastActed })}
-                onDoubleClick={() => {getDocument(item.id, setMainData, token, mainData, contentName)}}
+                onClick={(e) => {
+                    if (!e.altKey) return;
+                    e.preventDefault();
+                    setShowHistory(true);
+                }}
+                onDoubleClick={(e) => {
+                    if (e.altKey) return;
+                    getDocument(item.id, setMainData, token, mainData, contentName);
+                }}
                 onTouchStart={handleTouchStart}
             >
                 <td className={cn(styles.rowId, {
@@ -492,6 +504,7 @@ export const TableRow = memo<TableRowProps>(({
                                 [styles.disabled]: isDisabled
                             })}
                             onClick={(e: React.MouseEvent<SVGElement>) => {
+                                if (e.altKey) return;
                                 e.stopPropagation();
                                 if (isDisabled) return;
                                 if (isToolsWaybill || isSaleTovarWaybill) {
@@ -534,6 +547,15 @@ export const TableRow = memo<TableRowProps>(({
                 </td>
             </tr>
             )}
+            <ChangeLogModal
+                open={showHistory}
+                title={`${item.id ?? ''}`}
+                entityType="DOCUMENT"
+                entityId={item.id}
+                token={token}
+                references={references}
+                onClose={() => setShowHistory(false)}
+            />
         </>
     );
 });

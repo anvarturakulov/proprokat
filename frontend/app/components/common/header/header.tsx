@@ -47,6 +47,7 @@ export default function Header({
     journalMeta,
     isJournalMetaLoading,
     onJournalMetaClick,
+    onHistoryClick,
     ...props
 }: HeaderProps): JSX.Element {
     
@@ -380,6 +381,16 @@ export default function Header({
                                 title={t("Фильтр")}
                             >
                                 {t("Фильтр")}{activeFilterCount > 0 ? `: ${activeFilterCount}` : ''}
+                            </button>
+                        )}
+                        {onHistoryClick && (
+                            <button
+                                type="button"
+                                className={styles.printBtn}
+                                onClick={onHistoryClick}
+                                title={t("Тарих")}
+                            >
+                                {t("Тарих")}
                             </button>
                         )}
                         {onPrint && (
