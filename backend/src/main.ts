@@ -11,7 +11,12 @@ import { AllExceptionsFilter } from "./common/filters/http-exception.filter";
 import helmet from "helmet";
 
 async function start() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  // Встроенный парсер выключен: свой JSON-разбор ставится ниже одним слоем.
+  // Нельзя вешать bodyParser.json() отдельно — функция называется jsonParser,
+  // и Nest тогда не разбирает JSON на остальных маршрутах.
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    bodyParser: false,
+  });
   app.set("trust proxy", 1);
 
   const configService = app.get(ConfigService);
@@ -74,11 +79,22 @@ async function start() {
   // Middleware для ISAPI endpoints - читаем raw binary body для multipart/form-data с изображениями
   app.use("/api/isapi/event", bodyParser.raw({ type: "*/*", limit: "10mb" }));
 
-  // Большой документ (все строки) не влезает в дефолтные 100kb.
-  // Парсер на этих путях срабатывает раньше встроенного и помечает тело разобранным,
-  // остальные JSON-маршруты остаются на 100kb.
-  app.use("/api/documents/create", bodyParser.json({ limit: "10mb" }));
-  app.use("/api/documents/update", bodyParser.json({ limit: "10mb" }));
+  // Один JSON-парсер на запрос. 10mb только у сохранения документа,
+  // остальные адреса — 100kb, как раньше.
+  const jsonBody10mb = bodyParser.json({ limit: "10mb" });
+  const jsonBody100kb = bodyParser.json({ limit: "100kb" });
+  app.use((req, res, next) => {
+    const path = (req.originalUrl || req.url || "").split("?")[0];
+    const isLargeDocumentSave =
+      (req.method === "POST" &&
+        (path === "/api/documents/create" ||
+          path.startsWith("/api/documents/create/"))) ||
+      (req.method === "PATCH" &&
+        (path === "/api/documents/update" ||
+          path.startsWith("/api/documents/update/")));
+    return (isLargeDocumentSave ? jsonBody10mb : jsonBody100kb)(req, res, next);
+  });
+  app.use(bodyParser.urlencoded({ extended: true, limit: "100kb" }));
   if (process.env.SWAGGER_ENABLED === "true") {
     const config = new DocumentBuilder()
       .setTitle("Backend - KORD ERP - Proprokat")
