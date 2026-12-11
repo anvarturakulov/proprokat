@@ -6,6 +6,7 @@ import { Reference } from 'src/references/reference.model';
 import { StocksService } from 'src/stocks/stocks.service';
 import { OborotsService } from 'src/oborots/oborots.service';
 import { ReferencesService } from 'src/references/references.service';
+import { EntriesService } from 'src/entries/entries.service';
 
 export const section = async (
     sectionType: 'DELIVERY' | 'FILIAL' | 'BUXGALTER' | 'FOUNDER',
@@ -15,7 +16,8 @@ export const section = async (
     stocksService: StocksService,
     oborotsService: OborotsService,
     referencesService: ReferencesService,
-    enterpriseId?: number | null
+    enterpriseId?: number | null,
+    entriesService?: EntriesService,
 ) => {
     
     let result:any[] = [];
@@ -28,7 +30,6 @@ export const section = async (
                                 if (sectionType == 'BUXGALTER') return (item.refValues.typeSection == TypeSECTION.CASH 
                                                                     || item.refValues.typeSection == TypeSECTION.BANK
                                                                     || item.refValues.typeSection == TypeSECTION.PLASTIK
-                                                                    || item.refValues.typeSection == TypeSECTION.COMMON
                                                                 )
                                 if (sectionType == 'FOUNDER') return item.refValues.typeSection == TypeSECTION.FOUNDER
                                 return false
@@ -44,7 +45,7 @@ export const section = async (
     }
 
     for (const item of filteredData) {
-        let element = await sectionItem(data, startDate, endDate, item.id, item.name, sectionType, stocksService, oborotsService, referencesService, enterpriseId)
+        let element = await sectionItem(data, startDate, endDate, item.id, item.name, sectionType, stocksService, oborotsService, referencesService, enterpriseId, entriesService)
         if (Object.keys(element).length) {
             result.push(element)
         }

@@ -141,6 +141,7 @@ export const information = async (
       oborotsService,
       referencesService,
       enterpriseId,
+      entriesService,
     );
     result.push(sectionBuxResult);
   }
@@ -154,6 +155,7 @@ export const information = async (
       oborotsService,
       referencesService,
       enterpriseId,
+      entriesService,
     );
     result.push(sectionFilResult);
   }
@@ -168,6 +170,7 @@ export const information = async (
       oborotsService,
       referencesService,
       enterpriseId,
+      entriesService,
     );
     result.push(sectionDelResult);
   }
@@ -216,6 +219,7 @@ export const information = async (
       oborotsService,
       referencesService,
       enterpriseId,
+      entriesService,
     );
     result.push(sectionFounderResult);
   }

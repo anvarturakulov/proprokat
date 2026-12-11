@@ -94,6 +94,13 @@ export const SectionItem = ({className, item, sectionType, ...props }: SectionIt
                     <div className={styles.value}>{numberValue(item?.moveIncome)}</div>
                 </div>
 
+                {sectionType == 'buxgalter' && (
+                    <div className={styles.row}>
+                        <div className={styles.title}>{t("Бошқа кирим")}</div>
+                        <div className={styles.value}>{numberValue(item?.otherIncome)}</div>
+                    </div>
+                )}
+
                 <div className={styles.row}>
                     <div className={cn(styles.title, styles.totalTitle, styles.blueText)}>{t("ЖАМИ КИРИМ")}</div>
                     <div className={cn(styles.value, styles.totalValue, styles.blueText)}>{numberValue(item?.allIncome)}</div>
@@ -123,7 +130,13 @@ export const SectionItem = ({className, item, sectionType, ...props }: SectionIt
                     <div className={styles.title}>{t("Таъсисчига берилди")}</div>
                     <div className={styles.value}>{numberValue(item?.outForFounder)}</div>
                 </div>
-                
+
+                {sectionType == 'buxgalter' && (
+                    <div className={styles.row}>
+                        <div className={styles.title}>{t("Бошқа чиким")}</div>
+                        <div className={styles.value}>{numberValue(item?.otherOut)}</div>
+                    </div>
+                )}
 
                 <div className={styles.row}>
                     <div className={cn(styles.title, styles.totalTitle, styles.redText)}>{t("ЖАМИ ЧИКИМ")}</div>
