@@ -73,6 +73,12 @@ async function start() {
 
   // Middleware для ISAPI endpoints - читаем raw binary body для multipart/form-data с изображениями
   app.use("/api/isapi/event", bodyParser.raw({ type: "*/*", limit: "10mb" }));
+
+  // Большой документ (все строки) не влезает в дефолтные 100kb.
+  // Парсер на этих путях срабатывает раньше встроенного и помечает тело разобранным,
+  // остальные JSON-маршруты остаются на 100kb.
+  app.use("/api/documents/create", bodyParser.json({ limit: "10mb" }));
+  app.use("/api/documents/update", bodyParser.json({ limit: "10mb" }));
   if (process.env.SWAGGER_ENABLED === "true") {
     const config = new DocumentBuilder()
       .setTitle("Backend - KORD ERP - Proprokat")
