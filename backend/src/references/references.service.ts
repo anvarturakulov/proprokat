@@ -618,6 +618,55 @@ export class ReferencesService implements OnModuleInit {
   }
 
   /**
+   * Карточка SERVICES «Скидка» предприятия. Не инструмент аренды:
+   * отчёт дохода берёт имя по id субконто кредита S90.
+   * SERVICES через createReference общие (enterpriseId = null), поэтому
+   * карточку предприятия пишем напрямую.
+   */
+  async ensureDiscountServiceId(
+    enterpriseId: number | null | undefined,
+  ): Promise<number> {
+    const ownerId =
+      enterpriseId != null && Number(enterpriseId) > 0
+        ? Number(enterpriseId)
+        : null;
+    const where = {
+      typeReference: TypeReference.SERVICES,
+      article: "SKIDKA",
+      enterpriseId: ownerId,
+    };
+    const existing = await this.referenceRepository.findOne({
+      where,
+      order: [["id", "ASC"]],
+    });
+    if (existing) {
+      return Number(existing.id);
+    }
+
+    try {
+      const created = await this.referenceRepository.create({
+        name: "Скидка",
+        article: "SKIDKA",
+        typeReference: TypeReference.SERVICES,
+        isFolder: false,
+        enterpriseId: ownerId,
+      });
+      await this.refValuesRepository.create({ referenceId: created.id });
+      await this.updateRefList();
+      return Number(created.id);
+    } catch (error) {
+      const again = await this.referenceRepository.findOne({
+        where,
+        order: [["id", "ASC"]],
+      });
+      if (again) {
+        return Number(again.id);
+      }
+      throw error;
+    }
+  }
+
+  /**
    * Находит справочник STORAGES с typeSection COMMON по enterpriseId организации
    */
   async findCommonStorageByEnterpriseId(enterpriseId: number) {

@@ -33,6 +33,13 @@ export const documentTotal = (item: DocumentModel) => {
     return numberValue(item.docValues?.total || 0);
 }
 
+/** Скидка шапки «Пул кирими». В итог кассы не входит. */
+export const comeCashDiscount = (item: DocumentModel): number => {
+    if (item.documentType !== DocumentType.ComeCashFromClients) return 0;
+    const discount = Number(item.docValues?.discount) || 0;
+    return discount > 0 ? discount : 0;
+}
+
 export const totals = (item: DocumentModel) => {
     let total = item.docValues?.total;
     let count = item.docValues?.count;

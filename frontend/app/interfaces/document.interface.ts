@@ -177,6 +177,8 @@ export interface DocValues {
     count: number,
     price: number,
     total: number,
+    /** Скидка в шапке «Пул кирими». Пусто у остальных документов. */
+    discount?: number | null,
     /** Процент сотрудника от выручки бетонных работ */
     revenuePercent?: number,
     cashFromPartner?: number,
@@ -315,7 +317,7 @@ export interface DatesForDuplicateDocs {
     dateTo: number
 }
 
-export type NameControl = 'count' | 'price' | 'total' | 'revenuePercent' |
+export type NameControl = 'count' | 'price' | 'total' | 'discount' | 'revenuePercent' |
                           'comment' | 'cashFromPartner' | 
                           'balance' | 'currency' | 'usd' | 
                           'finPerson' | 'driver' | 'deadlineDate' | 'initialPayment' | 'contractNumber' | 'remainCount' |

@@ -26,6 +26,7 @@ export const NUMERIC_CONTROLS: NameControl[] = [
   'deliverySum',
   'defectCost',
   'revenuePercent',
+  'discount',
 ] as const;
 
 export const CALCULATION_CONTROLS: NameControl[] = [

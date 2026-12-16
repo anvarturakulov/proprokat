@@ -585,6 +585,15 @@ const ValuesSection = memo<ValuesSectionProps>(({
             disabled={options.totalIsDisabled || (contentName === DocumentType.Advance && currentDocument?.docValues?.advancePhase === 'ISSUED')}
           />
 
+          {contentName === DocumentType.ComeCashFromClients && (
+            <InputInForm
+              nameControl='discount'
+              type='number'
+              label={t("Чегирма")}
+              visible
+            />
+          )}
+
           {contentName === DocumentType.ConcreteWork && (
             <>
               <InputInForm

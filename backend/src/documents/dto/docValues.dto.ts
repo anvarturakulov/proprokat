@@ -212,6 +212,18 @@ export class DocValuesDto {
   total?: number;
 
   @ApiProperty({
+    example: 10000,
+    description: "Скидка при получении денег от клиента",
+    required: false,
+  })
+  @Transform(transformOptionalPaymentNumber)
+  @IsOptional()
+  @ValidateIf((o, v) => v !== undefined && v !== null)
+  @IsNumber({}, { message: "discount - должно быть номером" })
+  @Min(0, { message: "discount - не меньше 0" })
+  discount?: number | null;
+
+  @ApiProperty({
     example: 50,
     description: "Процент сотрудника от выручки бетонных работ",
     required: false,

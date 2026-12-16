@@ -18,7 +18,7 @@ import {
 } from '../helpers/journal.functions';
 import { getDescriptionDocument } from '@/app/service/documents/getDescriptionDocument';
 import { isDocumentWithAnalitic } from '@/app/service/documents/isDocumentWithAnalitic';
-import { documentTotal } from '../helpers/journal.utils';
+import { comeCashDiscount, documentTotal } from '../helpers/journal.utils';
 import { numberValue } from '@/app/service/common/converters';
 import { FurnitureOrder } from '@/app/interfaces/furnitureOrder.interface';
 import {
@@ -209,7 +209,14 @@ export const PrintRegistry = forwardRef<HTMLDivElement, PrintRegistryProps>(
                       )}
                     </td>
                   )}
-                  <td className={styles.sumCell}>{documentTotal(item)}</td>
+                  <td className={styles.sumCell}>
+                    {documentTotal(item)}
+                    {comeCashDiscount(item) > 0 && (
+                      <div>
+                        {t("Чегирма")}: {numberValue(comeCashDiscount(item))}
+                      </div>
+                    )}
+                  </td>
                   {showToolsRentalColumns && (
                     <td>
                       {getToolsRentalAmountsLines(item).map((line) => (

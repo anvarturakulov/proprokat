@@ -36,6 +36,7 @@ const OPTIONAL_PAYMENT_CONTROLS: NameControl[] = [
   'debtSum',
   'deliverySum',
   'defectCost',
+  'discount',
 ];
 
 /** Normalize comma/spaces then parse; empty / lone "." → fallback. */
@@ -146,6 +147,22 @@ export const useInputFormData = ({ nameControl }: UseInputFormDataProps) => {
           usd: usdValue,
           total: Number(((usdValue ?? 0) * (currentDocument.docValues?.currency || 0)).toFixed(PRECISION.TOTAL))
         }
+      };
+      isHandled = true;
+    }
+
+    if (nameControl === 'discount') {
+      const discountValue = parseOptionalNumber(value);
+      if (discountValue !== undefined && discountValue < 0) {
+        showMessage(t("Чегирма манфий бўлиши мумкин эмас"), 'error', setMainData);
+        return;
+      }
+      newValues = {
+        ...currentDocument,
+        docValues: {
+          ...currentDocument.docValues,
+          discount: discountValue != null && discountValue > 0 ? discountValue : null,
+        },
       };
       isHandled = true;
     }

@@ -372,7 +372,7 @@ export async function rentalNetProfit(
   // Distribute S20 by income share only among leaves WITHOUT cogs (S91).
   // Rows with себестоимость already bear direct cost — do not load S20 onto them.
   const leafEntries = Array.from(byTmz.values()).filter(
-    (v) => v.income > 0 || v.otherIncome93 > 0 || v.cogs > 0,
+    (v) => v.income !== 0 || v.otherIncome93 > 0 || v.cogs > 0,
   );
   leafEntries.sort((a, b) => a.id - b.id);
 
@@ -387,6 +387,9 @@ export async function rentalNetProfit(
   );
   const cogsOnlyLeaves = leafEntries.filter(
     (v) => v.income <= 0 && v.otherIncome93 <= 0 && v.cogs > 0,
+  );
+  const negativeIncomeLeaves = leafEntries.filter(
+    (v) => v.income < 0 && v.otherIncome93 <= 0 && v.cogs <= 0,
   );
   const otherWithCogsLeaves = leafEntries.filter(
     (v) => v.income <= 0 && v.otherIncome93 > 0 && v.cogs > 0,
@@ -455,6 +458,10 @@ export async function rentalNetProfit(
   }
 
   for (const leaf of cogsOnlyLeaves) {
+    pushLeaf(leaf, 0);
+  }
+
+  for (const leaf of negativeIncomeLeaves) {
     pushLeaf(leaf, 0);
   }
 

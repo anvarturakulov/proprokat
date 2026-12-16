@@ -27,6 +27,7 @@ export interface DocValuesCreationAttrs {
   count?: number;
   price?: number;
   total?: number;
+  discount?: number | null;
   revenuePercent?: number;
   cashFromPartner?: number;
   comment?: string;
@@ -176,6 +177,14 @@ export class DocValues extends Model<DocValues, DocValuesCreationAttrs> {
   @ApiProperty({ example: "150000", description: "Всего" })
   @Column({ type: DataType.FLOAT })
   total?: number;
+
+  @ApiProperty({
+    example: 10000,
+    description: "Скидка при получении денег от клиента",
+    required: false,
+  })
+  @Column({ type: DataType.DECIMAL(15, 2), allowNull: true })
+  discount?: number | null;
 
   @ApiProperty({
     example: 50,

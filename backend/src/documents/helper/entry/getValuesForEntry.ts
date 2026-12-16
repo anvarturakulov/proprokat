@@ -481,7 +481,7 @@ export const getValuesForEntry = async (
         }
 
         // Стандартная проводка для случая, когда isOffice не установлен
-        return {
+        const cashEntry: ResultgetValuesForEntry = {
           debet: useNewAccount ? Schet.S50 : Schet.S00,
           kredit: Schet.S40,
           debetFirstSubcontoId: receiverId,
@@ -494,6 +494,35 @@ export const getValuesForEntry = async (
           description: baseDescription,
           fullDescription: descriptionWithSenderAndAnalitic,
         };
+
+        const discount = round2(
+          parseNumberOrFallback(doc.docValues?.discount, 0),
+        );
+        if (!(discount > 0) || !senderId) {
+          return cashEntry;
+        }
+
+        const discountServiceId =
+          await referencesService.ensureDiscountServiceId(
+            doc.enterpriseId ?? null,
+          );
+        const discountDescription = `чегирма: ${discount}`.substring(0, 255);
+        return [
+          cashEntry,
+          {
+            debet: Schet.S40,
+            kredit: Schet.S90,
+            debetFirstSubcontoId: senderId,
+            debetSecondSubcontoId: null,
+            kreditFirstSubcontoId: senderId,
+            kreditSecondSubcontoId: discountServiceId,
+            count: 0,
+            total: round2(-discount),
+            usd: 0,
+            description: discountDescription,
+            fullDescription: discountDescription,
+          },
+        ];
 
       case DocumentType.ComeHalfstuff: {
         const productId = productForChargeId || analiticId;

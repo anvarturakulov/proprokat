@@ -75,6 +75,7 @@ const FIELD_LABEL: Record<string, string> = {
   cashReceived: 'Нақд',
   plasticReceived: 'Пластик',
   bankPayment: 'Банк',
+  discount: 'Чегирма',
   debtSum: 'Қарз',
   debtComment: 'Қарз изохи',
   formworkLayout: 'Опалубка',

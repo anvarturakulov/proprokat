@@ -177,7 +177,10 @@ export const ComeCashPartnerHint = (): JSX.Element | null => {
 
   const debt = roundBalance(balance);
   const income = roundBalance(batches.reduce((sum, line) => sum + line.amount, 0));
-  const end = roundBalance(debt + income);
+  const discount = roundBalance(
+    Math.max(0, Number(currentDocument?.docValues?.discount) || 0),
+  );
+  const end = roundBalance(debt + income - discount);
 
   return (
     <div className={styles.partnerHintBlock}>
@@ -201,7 +204,9 @@ export const ComeCashPartnerHint = (): JSX.Element | null => {
         </div>
       )}
       <p className={`${styles.partnerHintFormula} ${hintTone(end)}`}>
-        {numberValue(debt)} + {numberValue(income)} = {numberValue(end)}
+        {discount > 0
+          ? `${numberValue(debt)} + ${numberValue(income)} − ${numberValue(discount)} = ${numberValue(end)}`
+          : `${numberValue(debt)} + ${numberValue(income)} = ${numberValue(end)}`}
       </p>
     </div>
   );

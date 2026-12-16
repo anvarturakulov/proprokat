@@ -7,7 +7,7 @@ import { DocumentModel, DocSTATUS } from '@/app/interfaces/document.interface';
 import { getDescriptionDocument } from '@/app/service/documents/getDescriptionDocument';
 import { secondsToDateString } from '../../../documents/document/doc/helpers/doc.functions';
 import { formatDisplayDate, formatDisplayTime } from '@/app/utils/formatDisplayDate';
-import { documentTotal, totals } from '../helpers/journal.utils';
+import { comeCashDiscount, documentTotal, totals } from '../helpers/journal.utils';
 import { getNameReference, getDocumentPartnerPhone } from '../helpers/journal.functions';
 import { getUserName } from '../helpers/journal.functions';
 import IcoTrash from '../ico/trash.svg';
@@ -443,7 +443,14 @@ export const TableRow = memo<TableRowProps>(({
                         )}
                     </td>
                 )}
-                <td className={cn(styles.rowSumma, styles.tdSumma)}>{documentTotal(item)}</td>
+                <td className={cn(styles.rowSumma, styles.tdSumma)}>
+                    {documentTotal(item)}
+                    {comeCashDiscount(item) > 0 && (
+                        <span className={styles.rowDateLine}>
+                            {t("Чегирма")}: {numberValue(comeCashDiscount(item))}
+                        </span>
+                    )}
+                </td>
                 {showToolsRentalColumns && (
                     <td className={styles.toolsRentalCompact} title={toolsRentalAmountsLines.join('\n')}>
                         {toolsRentalAmountsLines.map((line) => (
