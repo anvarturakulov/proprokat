@@ -39,6 +39,7 @@ export const Cash = ({className, data, ...props }: CashProps) :JSX.Element => {
                  {t("КАССА ЖАДВАЛ (СУМ)")}
                  {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
+            <div className={styles.tableWrap}>
             <table className={styles.table}>
                 <thead>
                     <tr>
@@ -82,11 +83,13 @@ export const Cash = ({className, data, ...props }: CashProps) :JSX.Element => {
                     </tr>
                 </thead>
             </table>
+            </div>
 
             <div className={styles.title}>
                  {t("КАССА ЖАДВАЛ (Валютный)")}
                  {enterpriseName && <span> - {enterpriseName}</span>}
             </div>
+            <div className={styles.tableWrap}>
             <table className={styles.table}>
                 <thead>
                     <tr>
@@ -130,6 +133,7 @@ export const Cash = ({className, data, ...props }: CashProps) :JSX.Element => {
                     </tr>
                 </thead>
             </table>
+            </div>
             
        </>
     )

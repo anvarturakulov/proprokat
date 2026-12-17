@@ -1,3 +1,9 @@
+.tableWrap {
+  overflow-x: auto;
+  max-width: 100%;
+  margin-bottom: 8px;
+}
+
 .table td,
 .table th {
     border-left: 1px solid var(--border-color-light);
@@ -6,6 +12,7 @@
     padding: 7px;
     font-weight: 400;
     font-size: 14px;
+    white-space: nowrap;
 }
 
 .table .thead td{
@@ -13,16 +20,25 @@
 }
 
 .table{
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
   margin-top: 10px;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
 .table thead td, .table tbody tr {
   text-align: center;
   font-weight: 600;
   font-size: 13px;
-  width: 100px;
   border-top: 1px solid var(--border-color-light);
+}
+
+.table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg);
 }
 
 .table .totalTd{
@@ -47,4 +63,10 @@
 .table thead .titleTd{
   text-align: left!important;
   width: 200px;
+}
+
+@media print {
+  .tableWrap {
+    overflow: visible;
+  }
 }
