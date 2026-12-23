@@ -33,6 +33,7 @@ import { SubleasePartnerMargin } from "./components/subleasePartnerMargin/sublea
 import { SubleaseExpectedIncome } from "./components/subleaseExpectedIncome/subleaseExpectedIncome"
 import { RentalUnfulfilledOrders } from "./components/rentalUnfulfilledOrders/rentalUnfulfilledOrders"
 import { ClientDebitCredit } from "./components/clientDebitCredit/clientDebitCredit"
+import { ClientCollection } from "./components/clientCollection/clientCollection"
 import { WorkAttendance } from "./components/workAttendance/workAttendance"
 import { ConcreteWork } from "./components/concreteWork/concreteWork"
 import { DailyBrief } from "./components/dailyBrief/dailyBrief"
@@ -50,6 +51,8 @@ export const getReportByType = (dashboardCurrentReportType: string, informData: 
             return <DebitorKreditor data={informData}/>
         case 'ClientDebitCredit':
             return <ClientDebitCredit data={informData}/>
+        case 'ClientCollection':
+            return <ClientCollection />
         case 'WorkAttendance':
             return <WorkAttendance data={informData}/>
         case 'ConcreteWork':

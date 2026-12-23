@@ -15,6 +15,7 @@ export enum ReportType {
     Financial = 'Financial',
     DebitorKreditor = 'DebitorKreditor',
     ClientDebitCredit = 'ClientDebitCredit',
+    ClientCollection = 'ClientCollection',
     WorkAttendance = 'WorkAttendance',
     Foyda = 'Foyda',
     Cash = 'Cash',

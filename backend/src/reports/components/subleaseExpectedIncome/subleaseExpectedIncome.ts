@@ -19,6 +19,8 @@ export type SubleaseExpectedIncomeToolRow = {
   settlementDate: number;
   rentHours: number;
   hourlyTariff: number;
+  dailyTariff: number;
+  rentBasis: "legacy" | "hour" | "day";
   partnerHourlyTariff: number;
   clientRentSum: number;
   partnerCostSum: number;
@@ -147,6 +149,8 @@ export async function subleaseExpectedIncome(
       settlementDate,
       rentHours,
       hourlyTariff,
+      dailyTariff: Number(batch.dailyTariff) || 0,
+      rentBasis: clientRent ? clientRent.basis : "legacy",
       partnerHourlyTariff,
       clientRentSum,
       partnerCostSum,

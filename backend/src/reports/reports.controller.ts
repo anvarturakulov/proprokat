@@ -25,6 +25,10 @@ import { ToolsAtClientDetailsQueryDto } from "./dto/tools-at-client-details-quer
 import { FoydaByOrderEntriesQueryDto } from "./dto/foyda-by-order-entries-query.dto";
 import { RentalExpectedIncomeQueryDto } from "./dto/rental-expected-income-query.dto";
 import { SubleaseExpectedIncomeQueryDto } from "./dto/sublease-expected-income-query.dto";
+import {
+  ClientCollectionClientQueryDto,
+  ClientCollectionQueryDto,
+} from "./dto/client-collection-query.dto";
 import { RentalNetProfitQueryDto } from "./dto/rental-net-profit-query.dto";
 import { RentalNetProfitEntriesQueryDto } from "./dto/rental-net-profit-entries-query.dto";
 import { isGlobalRole } from "src/utils/roleHelpers";
@@ -314,6 +318,43 @@ export class ReportsController {
       user,
     );
     return this.reportsService.getRentalExpectedIncome(
+      query.asOf,
+      enterpriseId as number,
+      query.clientId,
+    );
+  }
+
+  @Roles("ALL")
+  @UseGuards(RolesGuard)
+  @Get("/clientCollection")
+  @UsePipes(new ValidationPipe({ transform: true }))
+  async getClientCollection(
+    @Query() query: ClientCollectionQueryDto,
+    @CurrentUser() user: any,
+  ) {
+    const enterpriseId = this.determineEnterpriseId(
+      { enterpriseId: query.enterpriseId } as GetEntriesQueryDto,
+      user,
+    );
+    return this.reportsService.getClientCollection(
+      query.asOf,
+      enterpriseId as number,
+    );
+  }
+
+  @Roles("ALL")
+  @UseGuards(RolesGuard)
+  @Get("/clientCollection/client")
+  @UsePipes(new ValidationPipe({ transform: true }))
+  async getClientCollectionClient(
+    @Query() query: ClientCollectionClientQueryDto,
+    @CurrentUser() user: any,
+  ) {
+    const enterpriseId = this.determineEnterpriseId(
+      { enterpriseId: query.enterpriseId } as GetEntriesQueryDto,
+      user,
+    );
+    return this.reportsService.getClientCollectionClient(
       query.asOf,
       enterpriseId as number,
       query.clientId,

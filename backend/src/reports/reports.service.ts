@@ -42,6 +42,11 @@ import { aktSverka } from "./components/aktSverka/aktSverka";
 import { supplierGoods } from "./components/supplierGoods/supplierGoods";
 import { rentalExpectedIncome } from "./components/rentalExpectedIncome/rentalExpectedIncome";
 import { subleaseExpectedIncome } from "./components/subleaseExpectedIncome/subleaseExpectedIncome";
+import {
+  clientCollectionDetails,
+  ClientCollectionDeps,
+  clientCollectionSummary,
+} from "./components/clientCollection/clientCollection";
 import { rentalNetProfit } from "./components/rentalNetProfit/rentalNetProfit";
 import { ProductCalculationsService } from "src/productCalculations/productCalculations.service";
 import { EnterprisesService } from "src/enterprises/enterprises.service";
@@ -999,6 +1004,48 @@ export class ReportsService {
       this.clientToolBatchesService,
       this.referencesService,
     );
+  }
+
+  async getClientCollection(asOf: number, enterpriseId: number) {
+    this.assertAsOfAndEnterprise(asOf, enterpriseId);
+    return clientCollectionSummary(
+      this.clientCollectionDeps(),
+      Number(asOf),
+      Number(enterpriseId),
+    );
+  }
+
+  async getClientCollectionClient(
+    asOf: number,
+    enterpriseId: number,
+    clientId: number,
+  ) {
+    this.assertAsOfAndEnterprise(asOf, enterpriseId);
+    return clientCollectionDetails(
+      this.clientCollectionDeps(),
+      Number(asOf),
+      Number(enterpriseId),
+      Number(clientId),
+    );
+  }
+
+  private assertAsOfAndEnterprise(asOf: number, enterpriseId: number) {
+    if (!asOf || Number.isNaN(Number(asOf))) {
+      throw new BadRequestException("asOf is required");
+    }
+    if (!enterpriseId || Number.isNaN(Number(enterpriseId))) {
+      throw new BadRequestException("enterpriseId is required");
+    }
+  }
+
+  private clientCollectionDeps(): ClientCollectionDeps {
+    return {
+      entryModel: this.entryRepository,
+      documentModel: this.documentRepository,
+      clientToolBatchesService: this.clientToolBatchesService,
+      subleaseToolBatchesService: this.subleaseToolBatchesService,
+      referencesService: this.referencesService,
+    };
   }
 
   async getSubleaseExpectedIncome(

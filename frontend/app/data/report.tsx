@@ -9,6 +9,7 @@ export const INFORM_REPORTS_AUTO_GRANT: readonly string[] = [
     'ClientDebitCredit',
     'WorkAttendance',
     'ConcreteWork',
+    'ClientCollection',
     // 'RentalExpectedIncome',
 ];
 
@@ -29,6 +30,11 @@ export const DashboardReportData:Array<DashboardReportItem> = [
         id: 47,
         title: 'Дебитор / кредитор',
         code: 'ClientDebitCredit',
+    },
+    {
+        id: 51,
+        title: 'Мижозлардан ундириш',
+        code: 'ClientCollection',
     },
     {
         title: 'Пул окими - умум корхона буйича',
