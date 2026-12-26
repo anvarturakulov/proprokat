@@ -29,11 +29,18 @@ export type RentalExpectedIncomeClientRow = {
   deliveries?: RentalExpectedIncomeDeliveryRow[];
 };
 
+export type RentalExpectedIncomeLastReceiveDelivery = {
+  docId: number;
+  date: number;
+  deliverySum: number;
+};
+
 export type RentalExpectedIncomeResponse = {
   reportType: 'RENTAL_EXPECTED_INCOME';
   asOf: number;
   grandTotal: number;
   clients: RentalExpectedIncomeClientRow[];
+  lastReceiveDelivery?: RentalExpectedIncomeLastReceiveDelivery | null;
 };
 
 const resolveEnterpriseId = (selectedEnterpriseId: unknown): number | null => {

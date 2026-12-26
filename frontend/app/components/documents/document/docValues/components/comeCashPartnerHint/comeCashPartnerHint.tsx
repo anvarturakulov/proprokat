@@ -13,6 +13,7 @@ import { useAllReferences } from '@/app/components/lists/referencesList/hooks/us
 import {
   getRentalExpectedIncome,
   RentalExpectedIncomeDeliveryRow,
+  RentalExpectedIncomeLastReceiveDelivery,
   RentalExpectedIncomeToolRow,
 } from '@/app/service/reports/getRentalExpectedIncome';
 import { formatDisplayDate } from '@/app/utils/formatDisplayDate';
@@ -88,6 +89,25 @@ const toBatchLines = (
     });
   });
   return lines;
+};
+
+const appendLastReceiveDelivery = (
+  lines: BatchLine[],
+  lastReceive: RentalExpectedIncomeLastReceiveDelivery | null | undefined,
+): BatchLine[] => {
+  const deliverySum = Number(lastReceive?.deliverySum) || 0;
+  if (!lastReceive || deliverySum <= 0) return lines;
+  return [
+    ...lines,
+    {
+      key: `receive-delivery-${lastReceive.docId}`,
+      label: '',
+      qty: null,
+      amount: roundBalance(deliverySum),
+      countsTowardIncome: false,
+      deliveryDate: formatDisplayDate(Number(lastReceive.date) || 0),
+    },
+  ];
 };
 
 const hintTone = (value: number): string => {
@@ -170,7 +190,12 @@ export const ComeCashPartnerHint = (): JSX.Element | null => {
         const client =
           income.clients?.find((row) => Number(row.clientId) === senderId) ??
           income.clients?.[0];
-        setBatches(toBatchLines(client?.tools ?? [], client?.deliveries ?? []));
+        setBatches(
+          appendLastReceiveDelivery(
+            toBatchLines(client?.tools ?? [], client?.deliveries ?? []),
+            income.lastReceiveDelivery,
+          ),
+        );
       })
       .catch(() => {
         if (!cancelled) {

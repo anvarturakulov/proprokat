@@ -34,7 +34,7 @@ import { Document } from "src/documents/document.model";
 import { DocValues } from "src/docValues/docValues.model";
 import { DocTableItems } from "src/docTableItems/docTableItems.model";
 import { DocumentsService } from "src/documents/documents.service";
-import { DocumentType } from "src/interfaces/document.interface";
+import { DocSTATUS, DocumentType } from "src/interfaces/document.interface";
 import { clients } from "./components/clients/clients";
 import { TypePartners, TypeTMZ } from "src/interfaces/reference.interface";
 import { ExchangeService } from "src/exchange/exchange.service";
@@ -997,14 +997,63 @@ export class ReportsService {
     if (!enterpriseId || Number.isNaN(Number(enterpriseId))) {
       throw new BadRequestException("enterpriseId is required");
     }
+    const scopedClientId =
+      clientId != null && Number(clientId) > 0 ? Number(clientId) : null;
     const result = await rentalExpectedIncome(
       Number(asOf),
       Number(enterpriseId),
-      clientId != null && Number(clientId) > 0 ? Number(clientId) : null,
+      scopedClientId,
       this.clientToolBatchesService,
       this.referencesService,
     );
-    return this.attachOpenTransferDeliveries(result, Number(enterpriseId));
+    const withDeliveries = await this.attachOpenTransferDeliveries(
+      result,
+      Number(enterpriseId),
+    );
+    if (scopedClientId == null) {
+      return withDeliveries;
+    }
+    const lastReceiveDelivery = await this.findLastReceiveDelivery(
+      Number(asOf),
+      Number(enterpriseId),
+      scopedClientId,
+    );
+    return { ...withDeliveries, lastReceiveDelivery };
+  }
+
+  /** Последнее проведённое получение клиента до asOf: доставка уже в долге. */
+  private async findLastReceiveDelivery(
+    asOf: number,
+    enterpriseId: number,
+    clientId: number,
+  ): Promise<{ docId: number; date: number; deliverySum: number } | null> {
+    const doc = await this.documentRepository.findOne({
+      where: {
+        documentType: DocumentType.ReceiveToolsFromClient,
+        enterpriseId,
+        docStatus: DocSTATUS.PROVEDEN,
+        date: { [Op.lt]: asOf },
+      },
+      include: [
+        {
+          model: DocValues,
+          required: true,
+          where: { senderId: clientId },
+        },
+      ],
+      order: [
+        ["date", "DESC"],
+        ["id", "DESC"],
+      ],
+    });
+    if (!doc) return null;
+    const deliverySum = Number(doc.docValues?.deliverySum) || 0;
+    if (deliverySum <= 0) return null;
+    return {
+      docId: Number(doc.id),
+      date: Number(doc.date) || 0,
+      deliverySum,
+    };
   }
 
   /** Доставка открытых выдач: сумма с документа, один раз на transferDocId. */
