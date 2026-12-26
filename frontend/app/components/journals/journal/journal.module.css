@@ -48,12 +48,12 @@
 }
 
 .table tr.lastActed {
-    background-color: #fff8e1 !important;
-    box-shadow: inset 4px 0 0 #f9a825;
+    background-color: var(--journal-last-acted-bg) !important;
+    box-shadow: inset 4px 0 0 var(--journal-last-acted-accent);
 }
 
 .table tr.lastActed:hover {
-    background-color: #fff3cd !important;
+    background-color: var(--journal-last-acted-hover) !important;
 }
 
 .table th {

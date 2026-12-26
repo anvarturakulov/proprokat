@@ -12,6 +12,7 @@ import { numberValue } from '@/app/service/common/converters';
 import { useAllReferences } from '@/app/components/lists/referencesList/hooks/useReferencesData';
 import {
   getRentalExpectedIncome,
+  RentalExpectedIncomeDeliveryRow,
   RentalExpectedIncomeToolRow,
 } from '@/app/service/reports/getRentalExpectedIncome';
 import { formatDisplayDate } from '@/app/utils/formatDisplayDate';
@@ -31,29 +32,63 @@ const formatQty = (count: number): string => {
 type BatchLine = {
   key: string;
   label: string;
-  qty: string;
+  qty: string | null;
   amount: number;
+  countsTowardIncome: boolean;
+  deliveryDate?: string;
 };
 
-const toBatchLines = (tools: RentalExpectedIncomeToolRow[]): BatchLine[] =>
-  [...tools]
-    .sort((a, b) => {
-      const byDate = Number(a.settlementDate) - Number(b.settlementDate);
-      if (byDate !== 0) return byDate;
-      const byDoc = Number(a.transferDocId) - Number(b.transferDocId);
-      if (byDoc !== 0) return byDoc;
-      return Number(a.toolId) - Number(b.toolId);
-    })
-    .map((tool, index) => {
-      const issued = formatDisplayDate(Number(tool.settlementDate));
-      const name = tool.toolName || `ID ${tool.toolId}`;
-      return {
-        key: `${tool.transferDocId}-${tool.toolId}-${tool.settlementDate}-${index}`,
-        label: issued ? `${name} ${issued}` : name,
-        qty: formatQty(Number(tool.count) || 0),
-        amount: roundBalance(Number(tool.rentSum) || 0),
-      };
+const toBatchLines = (
+  tools: RentalExpectedIncomeToolRow[],
+  deliveries: RentalExpectedIncomeDeliveryRow[] = [],
+): BatchLine[] => {
+  const deliveryByDoc = new Map(
+    deliveries
+      .filter((row) => Number(row.deliverySum) > 0)
+      .map((row) => [Number(row.transferDocId), row]),
+  );
+  const sortedTools = [...tools].sort((a, b) => {
+    const byDate = Number(a.settlementDate) - Number(b.settlementDate);
+    if (byDate !== 0) return byDate;
+    const byDoc = Number(a.transferDocId) - Number(b.transferDocId);
+    if (byDoc !== 0) return byDoc;
+    return Number(a.toolId) - Number(b.toolId);
+  });
+
+  const lines: BatchLine[] = [];
+  const shownDeliveryDocs = new Set<number>();
+  sortedTools.forEach((tool, index) => {
+    const issued = formatDisplayDate(Number(tool.settlementDate));
+    const name = tool.toolName || `ID ${tool.toolId}`;
+    lines.push({
+      key: `${tool.transferDocId}-${tool.toolId}-${tool.settlementDate}-${index}`,
+      label: issued ? `${name} ${issued}` : name,
+      qty: formatQty(Number(tool.count) || 0),
+      amount: roundBalance(Number(tool.rentSum) || 0),
+      countsTowardIncome: true,
     });
+
+    const docId = Number(tool.transferDocId);
+    const nextDocId = Number(sortedTools[index + 1]?.transferDocId);
+    if (nextDocId === docId) return;
+
+    const delivery = deliveryByDoc.get(docId);
+    if (!delivery || shownDeliveryDocs.has(docId)) return;
+    shownDeliveryDocs.add(docId);
+    const deliveryDate = formatDisplayDate(
+      Number(delivery.date) || Number(tool.settlementDate),
+    );
+    lines.push({
+      key: `delivery-${docId}`,
+      label: '',
+      qty: null,
+      amount: roundBalance(Number(delivery.deliverySum) || 0),
+      countsTowardIncome: false,
+      deliveryDate,
+    });
+  });
+  return lines;
+};
 
 const hintTone = (value: number): string => {
   if (value > 0) return styles.partnerHintOwedToUs;
@@ -135,7 +170,7 @@ export const ComeCashPartnerHint = (): JSX.Element | null => {
         const client =
           income.clients?.find((row) => Number(row.clientId) === senderId) ??
           income.clients?.[0];
-        setBatches(toBatchLines(client?.tools ?? []));
+        setBatches(toBatchLines(client?.tools ?? [], client?.deliveries ?? []));
       })
       .catch(() => {
         if (!cancelled) {
@@ -176,7 +211,12 @@ export const ComeCashPartnerHint = (): JSX.Element | null => {
   }
 
   const debt = roundBalance(balance);
-  const income = roundBalance(batches.reduce((sum, line) => sum + line.amount, 0));
+  const income = roundBalance(
+    batches.reduce(
+      (sum, line) => (line.countsTowardIncome ? sum + line.amount : sum),
+      0,
+    ),
+  );
   const discount = roundBalance(
     Math.max(0, Number(currentDocument?.docValues?.discount) || 0),
   );
@@ -191,9 +231,16 @@ export const ComeCashPartnerHint = (): JSX.Element | null => {
         <div className={styles.partnerHintBatches}>
           {batches.map((line) => (
             <div key={line.key} className={styles.partnerHintBatch}>
-              <span className={styles.partnerHintBatchName}>{line.label}</span>
+              <span className={styles.partnerHintBatchName}>
+                {line.countsTowardIncome
+                  ? line.label
+                  : line.deliveryDate
+                    ? `${t('Доставка')} ${line.deliveryDate}`
+                    : t('Доставка')}
+              </span>
               <span className={styles.partnerHintBatchSum}>
-                ×{line.qty} {numberValue(line.amount)}
+                {line.qty != null ? `×${line.qty} ` : ''}
+                {numberValue(line.amount)}
               </span>
             </div>
           ))}

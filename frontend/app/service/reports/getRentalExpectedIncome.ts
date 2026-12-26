@@ -15,11 +15,18 @@ export type RentalExpectedIncomeToolRow = {
   transferDocId: number;
 };
 
+export type RentalExpectedIncomeDeliveryRow = {
+  transferDocId: number;
+  date: number;
+  deliverySum: number;
+};
+
 export type RentalExpectedIncomeClientRow = {
   clientId: number;
   clientName: string;
   totalRentSum: number;
   tools: RentalExpectedIncomeToolRow[];
+  deliveries?: RentalExpectedIncomeDeliveryRow[];
 };
 
 export type RentalExpectedIncomeResponse = {

@@ -997,13 +997,94 @@ export class ReportsService {
     if (!enterpriseId || Number.isNaN(Number(enterpriseId))) {
       throw new BadRequestException("enterpriseId is required");
     }
-    return rentalExpectedIncome(
+    const result = await rentalExpectedIncome(
       Number(asOf),
       Number(enterpriseId),
       clientId != null && Number(clientId) > 0 ? Number(clientId) : null,
       this.clientToolBatchesService,
       this.referencesService,
     );
+    return this.attachOpenTransferDeliveries(result, Number(enterpriseId));
+  }
+
+  /** Доставка открытых выдач: сумма с документа, один раз на transferDocId. */
+  private async attachOpenTransferDeliveries(
+    result: Awaited<ReturnType<typeof rentalExpectedIncome>>,
+    enterpriseId: number,
+  ) {
+    const transferDocIds = [
+      ...new Set(
+        result.clients.flatMap((client) =>
+          client.tools
+            .map((tool) => Number(tool.transferDocId))
+            .filter((id) => id > 0),
+        ),
+      ),
+    ];
+
+    const emptyClients = result.clients.map((client) => ({
+      ...client,
+      deliveries: [] as {
+        transferDocId: number;
+        date: number;
+        deliverySum: number;
+      }[],
+    }));
+
+    if (!transferDocIds.length) {
+      return { ...result, clients: emptyClients };
+    }
+
+    const documents = await this.documentRepository.findAll({
+      where: {
+        id: transferDocIds,
+        documentType: DocumentType.TransferToolsToClient,
+        enterpriseId,
+      },
+      include: [DocValues],
+    });
+
+    const deliveryByDoc = new Map<
+      number,
+      { transferDocId: number; date: number; deliverySum: number }
+    >();
+    for (const doc of documents) {
+      const deliverySum = Number(doc.docValues?.deliverySum) || 0;
+      if (deliverySum <= 0) continue;
+      deliveryByDoc.set(Number(doc.id), {
+        transferDocId: Number(doc.id),
+        date: Number(doc.date) || 0,
+        deliverySum,
+      });
+    }
+
+    return {
+      ...result,
+      clients: result.clients.map((client) => {
+        const ids = [
+          ...new Set(
+            client.tools
+              .map((tool) => Number(tool.transferDocId))
+              .filter((id) => id > 0),
+          ),
+        ];
+        const deliveries = ids
+          .map((id) => deliveryByDoc.get(id))
+          .filter(
+            (
+              row,
+            ): row is {
+              transferDocId: number;
+              date: number;
+              deliverySum: number;
+            } => row != null,
+          )
+          .sort(
+            (a, b) => a.date - b.date || a.transferDocId - b.transferDocId,
+          );
+        return { ...client, deliveries };
+      }),
+    };
   }
 
   async getClientCollection(asOf: number, enterpriseId: number) {

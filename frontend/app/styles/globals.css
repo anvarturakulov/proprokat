@@ -81,6 +81,10 @@ select:focus {
     --border-subtle: #e2e8f0;
     --border-color-focus: var(--primary);
     --border-radius-field: 6px;
+
+    --journal-last-acted-bg: #fff8e1;
+    --journal-last-acted-hover: #fff3cd;
+    --journal-last-acted-accent: #f9a825;
 }
 
 html[data-theme="dark"] {
@@ -101,6 +105,9 @@ html[data-theme="dark"] {
     --black-300: #7a7a7a;
     --black-600: #a3a3a3;
     --black-800: #f5f5f5;
+    --journal-last-acted-bg: #3d3420;
+    --journal-last-acted-hover: #4a3f24;
+    --journal-last-acted-accent: #f9a825;
 }
 
 html[data-theme="dark"] body {
@@ -128,6 +135,9 @@ html[data-theme="dark"] body {
         --black-300: #D4D4D4;
         --black-600: #525252;
         --black-800: #262626;
+        --journal-last-acted-bg: #fff8e1;
+        --journal-last-acted-hover: #fff3cd;
+        --journal-last-acted-accent: #f9a825;
     }
 
     * {
