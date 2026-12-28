@@ -69,6 +69,7 @@ export const useDocValuesData = () => {
       isWorker: currentDocument?.docValues?.isWorker,
       finPerson: currentDocument?.docValues?.finPerson,
       driver: currentDocument?.docValues?.driver,
+      driverPhone: currentDocument?.docValues?.driverPhone,
       senderPersonId: currentDocument?.docValues?.senderPersonId,
       carId: currentDocument?.docValues?.carId,
       orderId: currentDocument?.docValues?.orderId,

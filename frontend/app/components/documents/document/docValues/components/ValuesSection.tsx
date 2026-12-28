@@ -390,6 +390,14 @@ const ValuesSection = memo<ValuesSectionProps>(({
           labelPosition='top'
         />
 
+        <InputInForm
+          nameControl='driverPhone'
+          type='text'
+          label={DOC_VALUES_LABELS.DRIVER_PHONE}
+          visible={options.driverIsVisible}
+          labelPosition='top'
+        />
+
         <SelectReferenceInForm 
           key={`senderPerson-${options.senderPersonType}`}
           label={options.senderPersonLabel} 

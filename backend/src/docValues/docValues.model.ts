@@ -35,6 +35,7 @@ export interface DocValuesCreationAttrs {
   usd?: number;
   finPerson?: string;
   driver?: string;
+  driverPhone?: string;
   carId?: number;
   senderPersonId?: number;
   deadlineDate?: bigint;
@@ -236,6 +237,10 @@ export class DocValues extends Model<DocValues, DocValuesCreationAttrs> {
   @ApiProperty({ example: "Иванов И.И.", description: "Водитель" })
   @Column({ type: DataType.STRING, allowNull: true })
   driver?: string;
+
+  @ApiProperty({ example: "90-123-45-67", description: "Телефон водителя" })
+  @Column({ type: DataType.STRING, allowNull: true })
+  driverPhone?: string;
 
   @ApiProperty({
     example: "1640995200000",

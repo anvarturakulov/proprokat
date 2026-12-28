@@ -50,6 +50,8 @@ const FIELD_LABEL: Record<string, string> = {
   costPrice: 'Таннарх',
   costTotal: 'Таннарх суммаси',
   comment: 'Изох',
+  driver: 'Хайдовчи исми',
+  driverPhone: 'Хайдовчи телефони',
   currency: 'Валюта',
   usd: 'USD',
   firstPrice: '1-нарх',

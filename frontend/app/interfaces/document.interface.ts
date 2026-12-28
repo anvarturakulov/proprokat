@@ -187,6 +187,7 @@ export interface DocValues {
     usd?: number,
     finPerson?: string,
     driver?: string,
+    driverPhone?: string,
     carId?: number,
     senderPersonId?: number,
     remainCount?: number,
@@ -320,7 +321,7 @@ export interface DatesForDuplicateDocs {
 export type NameControl = 'count' | 'price' | 'total' | 'discount' | 'revenuePercent' |
                           'comment' | 'cashFromPartner' | 
                           'balance' | 'currency' | 'usd' | 
-                          'finPerson' | 'driver' | 'deadlineDate' | 'initialPayment' | 'contractNumber' | 'remainCount' |
+                          'finPerson' | 'driver' | 'driverPhone' | 'deadlineDate' | 'initialPayment' | 'contractNumber' | 'remainCount' |
                           'cashReceived' | 'plasticReceived' | 'bankPayment' | 'changeToClient' | 'debtSum' | 'debtComment' | 'deliverySum' | 'defectCost'
 
 export type NameDocs = 'sd' | 'ds'

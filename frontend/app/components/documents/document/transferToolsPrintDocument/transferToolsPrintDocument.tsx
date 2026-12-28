@@ -235,6 +235,14 @@ const TransferToolsPrintDocument = forwardRef<HTMLDivElement, TransferToolsPrint
           {t("Олувчи мижоз:")} {clientName || '—'}
           {clientPhones ? <> {t("Тел.:")} {clientPhones}</> : null}
         </p>
+        {(document.docValues?.driver || document.docValues?.driverPhone) && (
+          <p>
+            {t("Хайдовчи:")} {document.docValues?.driver || '—'}
+            {document.docValues?.driverPhone ? (
+              <> {t("Тел.:")} {document.docValues.driverPhone}</>
+            ) : null}
+          </p>
+        )}
         <p>
           {t("Кунлик ижара:")} {numberValue(totalDailyRent)} {t("сўм")}
           <span style={{ marginLeft: 40 }}>

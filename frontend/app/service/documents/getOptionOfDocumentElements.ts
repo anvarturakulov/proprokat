@@ -768,6 +768,8 @@ export const getOptionOfDocumentElements = (documentType: string, documentDate?:
             materialResponsiblePersonIsVisible = true;
             materialResponsiblePersonLabel = 'Мат. жавобгар шахс';
             materialResponsiblePersonType = TypeReference.WORKERS;
+        } else {
+            driverIsVisible = true;
         }
 
         totalIsDisabled = true;
@@ -801,6 +803,7 @@ export const getOptionOfDocumentElements = (documentType: string, documentDate?:
         priceIsVisible = false;
         totalIsVisible = false;
         tableIsVisible = true;
+        driverIsVisible = true;
     }
 
     if (documentsReceiveToolsFromClient.includes(documentType)) {
@@ -828,6 +831,7 @@ export const getOptionOfDocumentElements = (documentType: string, documentDate?:
         priceIsVisible = false;
         totalIsVisible = false;
         tableIsVisible = true;
+        driverIsVisible = true;
     }
 
     if (documentsReceiveSubleaseToolsFromClient.includes(documentType)) {
@@ -851,6 +855,7 @@ export const getOptionOfDocumentElements = (documentType: string, documentDate?:
         priceIsVisible = false;
         totalIsVisible = false;
         tableIsVisible = true;
+        driverIsVisible = true;
     }
 
     if (documentsMoveOS.includes(documentType)) {

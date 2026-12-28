@@ -333,6 +333,19 @@ export class DocValuesDto {
   driver?: string;
 
   @ApiProperty({
+    example: "90-123-45-67",
+    description: "Телефон водителя",
+    required: false,
+  })
+  @Transform(({ value }) =>
+    value === null || value === "" ? undefined : value,
+  )
+  @IsOptional()
+  @ValidateIf((o, v) => v !== undefined && v !== null)
+  @IsString({ message: "driverPhone - должен быть строкой" })
+  driverPhone?: string;
+
+  @ApiProperty({
     example: 1738368000000,
     description: "Дата дедлайна",
     required: false,

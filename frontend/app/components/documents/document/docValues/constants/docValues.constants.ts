@@ -18,7 +18,8 @@ export const DOC_VALUES_LABELS = {
   PRODUCT_TOTAL: 'Махсулот суммаси',
   COMMENT: 'Изох',
   FIN_PERSON: 'Жавобгар шахс',
-  DRIVER: 'Хайдовчи',
+  DRIVER: 'Хайдовчи исми',
+  DRIVER_PHONE: 'Хайдовчи телефони',
   REMAIN_COUNT: 'Колдик'
 } as const;
 
