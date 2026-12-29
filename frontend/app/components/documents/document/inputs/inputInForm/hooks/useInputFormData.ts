@@ -6,6 +6,7 @@ import { NUMERIC_CONTROLS, PRECISION, MIN_COUNT_VALUE } from '../constants/input
 import { showMessage } from '@/app/service/common/showMessage';
 import { isOptionalPaymentFieldEmpty } from '@/app/service/documents/optionalPaymentFields';
 import { cleanNumericInput } from '@/app/service/common/decimalInput';
+import { formatPhoneInput } from '@/app/utils/phoneFormat';
 
 interface UseInputFormDataProps {
   nameControl: NameControl;
@@ -225,6 +226,18 @@ export const useInputFormData = ({ nameControl }: UseInputFormDataProps) => {
         docValues: {
           ...currentDocument.docValues,
           driver: value
+        }
+      };
+      isHandled = true;
+    }
+
+    // Телефон водителя: та же маска +998, что у телефонов партнёра
+    if (nameControl === 'driverPhone') {
+      newValues = {
+        ...currentDocument,
+        docValues: {
+          ...currentDocument.docValues,
+          driverPhone: formatPhoneInput(value)
         }
       };
       isHandled = true;

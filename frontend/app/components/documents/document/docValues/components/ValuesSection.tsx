@@ -396,6 +396,7 @@ const ValuesSection = memo<ValuesSectionProps>(({
           label={DOC_VALUES_LABELS.DRIVER_PHONE}
           visible={options.driverIsVisible}
           labelPosition='top'
+          placeholder='+998-__-___-__-__'
         />
 
         <SelectReferenceInForm 
