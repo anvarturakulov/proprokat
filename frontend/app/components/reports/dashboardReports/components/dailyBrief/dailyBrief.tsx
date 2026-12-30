@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { t } from '@/app/i18n/t';
 import { numberValue } from '@/app/service/common/converters';
+import { formatDisplayDateOrDash } from '@/app/utils/formatDisplayDate';
 import { useEnterpriseName } from '../../hooks/useEnterpriseName';
 import { DailyBriefProps } from './dailyBrief.props';
 import styles from './dailyBrief.module.css';
@@ -13,6 +14,8 @@ type PartyRow = {
   debit: number;
   credit: number;
   openRentalQty: number;
+  rentOnHand: number;
+  toDemand: number;
 };
 
 type WarehouseRow = {
@@ -38,6 +41,13 @@ type ToolRow = {
   transferDocId: number;
   settlementDate: number;
   daysOut: number;
+  billedUnits: number;
+  rentBasis: string;
+  tariff: number;
+  rentSum: number;
+  partnerCostSum: number;
+  isSublease: boolean;
+  partnerName: string;
 };
 
 type OrderRow = {
@@ -67,6 +77,17 @@ type Money = {
   outForSuppliers: number;
   outForDepartments: number;
   outForFounders: number;
+  expectedEndBalance: number;
+  checkDiff: number;
+};
+
+type RentalOps = {
+  issuedQty: number;
+  issuedDocs: number;
+  returnedQty: number;
+  returnedDocs: number;
+  rentalIncome: number;
+  salesIncome: number;
 };
 
 type CashDeskRow = {
@@ -93,11 +114,14 @@ type BriefValues = {
     toolsWarehouseQty: number;
     toolsWarehouseSum: number;
     toolsAtClientQty: number;
+    rentOnHand: number;
+    toDemand: number;
     ordersCount: number;
     openDocsCount: number;
   };
   money: Money;
   cashDesks: CashDeskRow[];
+  rentalOps: RentalOps;
   clients: PartyRow[];
   suppliers: PartyRow[];
   workers: WorkerRow[];
@@ -164,8 +188,15 @@ const CASH_KIND_LABELS: Record<string, string> = {
 const SCHET_LABELS: Record<string, string> = {
   S10: 'Хом ашё',
   S28: 'Махсулот',
+  S21: 'Ярим тайёр',
   S29: 'Товар',
   S11: 'Ускуналар',
+};
+
+const RENT_BASIS_LABELS: Record<string, string> = {
+  day: 'кун',
+  hour: 'соат',
+  legacy: 'соат',
 };
 
 const emptyMoney = (): Money => ({
@@ -178,6 +209,17 @@ const emptyMoney = (): Money => ({
   outForSuppliers: 0,
   outForDepartments: 0,
   outForFounders: 0,
+  expectedEndBalance: 0,
+  checkDiff: 0,
+});
+
+const emptyOps = (): RentalOps => ({
+  issuedQty: 0,
+  issuedDocs: 0,
+  returnedQty: 0,
+  returnedDocs: 0,
+  rentalIncome: 0,
+  salesIncome: 0,
 });
 
 const emptyValues = (): BriefValues => ({
@@ -190,11 +232,14 @@ const emptyValues = (): BriefValues => ({
     toolsWarehouseQty: 0,
     toolsWarehouseSum: 0,
     toolsAtClientQty: 0,
+    rentOnHand: 0,
+    toDemand: 0,
     ordersCount: 0,
     openDocsCount: 0,
   },
   money: emptyMoney(),
   cashDesks: [],
+  rentalOps: emptyOps(),
   clients: [],
   suppliers: [],
   workers: [],
@@ -207,12 +252,7 @@ const emptyValues = (): BriefValues => ({
 
 const num = (value: unknown) => Number(value) || 0;
 
-const formatDate = (value: number) => {
-  if (!value) return '—';
-  const date = new Date(Number(value));
-  if (Number.isNaN(date.getTime())) return '—';
-  return date.toLocaleDateString('ru-RU');
-};
+const formatDate = (value: number) => formatDisplayDateOrDash(value);
 
 const partyRow = (raw: any): PartyRow => ({
   id: num(raw?.id),
@@ -220,6 +260,8 @@ const partyRow = (raw: any): PartyRow => ({
   debit: num(raw?.debit),
   credit: num(raw?.credit),
   openRentalQty: num(raw?.openRentalQty),
+  rentOnHand: num(raw?.rentOnHand),
+  toDemand: num(raw?.toDemand),
 });
 
 const orderStatusLabel = (status: string) => {
@@ -267,6 +309,8 @@ export const DailyBrief = ({
         toolsWarehouseQty: num(header.toolsWarehouseQty),
         toolsWarehouseSum: num(header.toolsWarehouseSum),
         toolsAtClientQty: num(header.toolsAtClientQty),
+        rentOnHand: num(header.rentOnHand),
+        toDemand: num(header.toDemand),
         ordersCount: num(header.ordersCount),
         openDocsCount: num(header.openDocsCount),
       },
@@ -280,8 +324,18 @@ export const DailyBrief = ({
         outForSuppliers: num(money.outForSuppliers),
         outForDepartments: num(money.outForDepartments),
         outForFounders: num(money.outForFounders),
+        expectedEndBalance: num(money.expectedEndBalance),
+        checkDiff: num(money.checkDiff),
       },
       cashDesks: Array.isArray(raw.cashDesks) ? raw.cashDesks : [],
+      rentalOps: {
+        issuedQty: num(raw.rentalOps?.issuedQty),
+        issuedDocs: num(raw.rentalOps?.issuedDocs),
+        returnedQty: num(raw.rentalOps?.returnedQty),
+        returnedDocs: num(raw.rentalOps?.returnedDocs),
+        rentalIncome: num(raw.rentalOps?.rentalIncome),
+        salesIncome: num(raw.rentalOps?.salesIncome),
+      },
       clients: Array.isArray(raw.clients) ? raw.clients.map(partyRow) : [],
       suppliers: Array.isArray(raw.suppliers) ? raw.suppliers.map(partyRow) : [],
       workers: Array.isArray(raw.workers) ? raw.workers : [],
@@ -323,6 +377,8 @@ export const DailyBrief = ({
       { label: t('Таъсисчига берилди'), value: money.outForFounders },
       { label: t('Жами чиқим'), value: out, strong: true },
       { label: t('Давр охирига колдик пул'), value: money.endBalance, strong: true, keep: true },
+      { label: t('Ҳисоб: боши + кирим − чиқим'), value: money.expectedEndBalance, strong: true, keep: true },
+      { label: t('Фарқ'), value: money.checkDiff, keep: true },
     ];
     return lines.filter((line) => line.keep || numberValue(line.value) !== '0');
   }, [values.money]);
@@ -362,6 +418,14 @@ export const DailyBrief = ({
               <div className={styles.cardValue}>{numberValue(header.creditors)}</div>
             </div>
             <div className={styles.card}>
+              <div className={styles.cardLabel}>{t('Ижара қўлда')}</div>
+              <div className={styles.cardValue}>{numberValue(header.rentOnHand)}</div>
+            </div>
+            <div className={styles.card}>
+              <div className={styles.cardLabel}>{t('Ундириш')}</div>
+              <div className={styles.cardValue}>{numberValue(header.toDemand)}</div>
+            </div>
+            <div className={styles.card}>
               <div className={styles.cardLabel}>{t('Ускуна омборда')}</div>
               <div className={styles.cardValue}>{numberValue(header.toolsWarehouseQty)}</div>
               <div className={styles.cardHint}>{numberValue(header.toolsWarehouseSum)}</div>
@@ -393,6 +457,36 @@ export const DailyBrief = ({
                       </td>
                     </tr>
                   ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className={styles.section}>
+            <h3 className={styles.sectionTitle}>{t('Кунлик прокат')}</h3>
+            <div className={styles.tableWrap}>
+              <table className={styles.table}>
+                <tbody>
+                  <tr>
+                    <td>{t('Берилди')}</td>
+                    <td className={styles.amountCol}>
+                      {numberValue(values.rentalOps.issuedQty)} · {values.rentalOps.issuedDocs}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>{t('Қайтарилди')}</td>
+                    <td className={styles.amountCol}>
+                      {numberValue(values.rentalOps.returnedQty)} · {values.rentalOps.returnedDocs}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>{t('Ўтказилган ижара')}</td>
+                    <td className={styles.amountCol}>{numberValue(values.rentalOps.rentalIncome)}</td>
+                  </tr>
+                  <tr>
+                    <td>{t('Сотув')}</td>
+                    <td className={styles.amountCol}>{numberValue(values.rentalOps.salesIncome)}</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -526,29 +620,69 @@ export const DailyBrief = ({
           <section className={styles.section}>
             <h3 className={styles.sectionTitle}>{t('Ускуналар мижозда')}</h3>
             <div className={styles.sectionNote}>
-              {t('Очиқ узатишлар, қайтариш бўлмаган')}
+              {t('Очиқ узатишлар. Ижара — агар ҳозир қайтарилса')}
             </div>
             {values.toolsAtClient.length === 0 ? (
               <div className={styles.empty}>{t('Маълумот топилмади')}</div>
             ) : (
-              <SimpleTable
-                columns={[
-                  t('Мижоз'),
-                  t('Ускуна'),
-                  t('Сони'),
-                  t('Накладной'),
-                  t('Сана'),
-                  t('Кун'),
-                ]}
-                rows={values.toolsAtClient.map((row) => [
-                  row.clientName,
-                  row.toolName,
-                  numberValue(num(row.openQty)),
-                  row.transferDocId ? String(row.transferDocId) : '—',
-                  formatDate(num(row.settlementDate)),
-                  String(num(row.daysOut)),
-                ])}
-              />
+              <div className={styles.tableWrap}>
+                <table className={styles.table}>
+                  <thead>
+                    <tr>
+                      <th className={styles.nameCol}>{t('Мижоз')}</th>
+                      <th className={styles.nameCol}>{t('Ускуна')}</th>
+                      <th className={styles.amountCol}>{t('Сони')}</th>
+                      <th>{t('Накладной')}</th>
+                      <th>{t('Сана')}</th>
+                      <th className={styles.amountCol}>{t('Муддат')}</th>
+                      <th className={styles.amountCol}>{t('Тариф')}</th>
+                      <th className={styles.amountCol}>{t('Ижара')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {values.toolsAtClient.map((row, index) => (
+                      <tr key={`${row.transferDocId}-${row.toolId}-${index}`}>
+                        <td>{row.clientName}</td>
+                        <td>
+                          {row.toolName}
+                          {row.isSublease ? ` · ${t('суб')} ${row.partnerName || ''}` : ''}
+                        </td>
+                        <td className={styles.amountCol}>{numberValue(num(row.openQty))}</td>
+                        <td className={styles.amountCol}>
+                          {row.transferDocId ? String(row.transferDocId) : '—'}
+                        </td>
+                        <td>{formatDate(num(row.settlementDate))}</td>
+                        <td className={styles.amountCol}>
+                          {numberValue(num(row.billedUnits || row.daysOut))}{' '}
+                          {t(RENT_BASIS_LABELS[row.rentBasis] || '')}
+                        </td>
+                        <td className={styles.amountCol}>{numberValue(num(row.tariff))}</td>
+                        <td className={styles.amountCol}>{numberValue(num(row.rentSum))}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr className={styles.footer}>
+                      <td>{t('Жами')}</td>
+                      <td />
+                      <td className={styles.amountCol}>
+                        {numberValue(
+                          values.toolsAtClient.reduce((sum, row) => sum + num(row.openQty), 0),
+                        )}
+                      </td>
+                      <td />
+                      <td />
+                      <td />
+                      <td />
+                      <td className={styles.amountCol}>
+                        {numberValue(
+                          values.toolsAtClient.reduce((sum, row) => sum + num(row.rentSum), 0),
+                        )}
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
             )}
           </section>
 
@@ -658,10 +792,13 @@ const PartyTable = ({
     (acc, row) => {
       acc.debit += row.debit;
       acc.credit += row.credit;
+      acc.rentOnHand += row.rentOnHand;
+      acc.toDemand += row.toDemand;
       return acc;
     },
-    { debit: 0, credit: 0 },
+    { debit: 0, credit: 0, rentOnHand: 0, toDemand: 0 },
   );
+  const showPartnerCost = !showRental && rows.some((row) => row.rentOnHand > 0);
 
   return (
     <section className={styles.section}>
@@ -677,7 +814,9 @@ const PartyTable = ({
                 <th className={styles.nameCol}>{t('Номи')}</th>
                 <th className={styles.amountCol}>{t('Дебет')}</th>
                 <th className={styles.amountCol}>{t('Кредит')}</th>
-                {showRental ? <th>{t('Ижара')}</th> : null}
+                {showRental ? <th className={styles.amountCol}>{t('Ижара')}</th> : null}
+                {showRental ? <th className={styles.amountCol}>{t('Ундириш')}</th> : null}
+                {showPartnerCost ? <th className={styles.amountCol}>{t('Ҳамкор улуши')}</th> : null}
               </tr>
             </thead>
             <tbody>
@@ -688,8 +827,14 @@ const PartyTable = ({
                   <td className={styles.amountCol}>{numberValue(row.debit)}</td>
                   <td className={styles.amountCol}>{numberValue(row.credit)}</td>
                   {showRental ? (
+                    <td className={styles.amountCol}>{numberValue(row.rentOnHand)}</td>
+                  ) : null}
+                  {showRental ? (
+                    <td className={styles.amountCol}>{numberValue(row.toDemand)}</td>
+                  ) : null}
+                  {showPartnerCost ? (
                     <td className={styles.amountCol}>
-                      {row.openRentalQty > 0 ? numberValue(row.openRentalQty) : ''}
+                      {row.rentOnHand > 0 ? numberValue(row.rentOnHand) : ''}
                     </td>
                   ) : null}
                 </tr>
@@ -701,7 +846,15 @@ const PartyTable = ({
                 <td>{t('Жами')}</td>
                 <td className={styles.amountCol}>{numberValue(totals.debit)}</td>
                 <td className={styles.amountCol}>{numberValue(totals.credit)}</td>
-                {showRental ? <td /> : null}
+                {showRental ? (
+                  <td className={styles.amountCol}>{numberValue(totals.rentOnHand)}</td>
+                ) : null}
+                {showRental ? (
+                  <td className={styles.amountCol}>{numberValue(totals.toDemand)}</td>
+                ) : null}
+                {showPartnerCost ? (
+                  <td className={styles.amountCol}>{numberValue(totals.rentOnHand)}</td>
+                ) : null}
               </tr>
             </tfoot>
           </table>

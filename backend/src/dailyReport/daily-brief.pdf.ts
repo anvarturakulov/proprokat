@@ -5,15 +5,46 @@ import { APP_TIMEZONE } from "src/common/timezone";
 import { DailyBriefValues } from "src/reports/components/information/dailyBrief/dailyBrief";
 
 const DOC_LABELS: Record<string, string> = {
+  OrderToolsToClient: "Буюртма",
   TransferToolsToClient: "Узатиш",
   ReceiveToolsFromClient: "Олиш",
-  OrderToolsToClient: "Буюртма",
-  ComeCashFromClients: "Пул кирими",
-  LeaveCash: "Пул харажати",
-  MoveCash: "Пул силжиши",
-  ComeMaterial: "Хом ашё кирими",
+  TransferSubleaseToolsToClient: "Субаренда топшириш",
+  ReceiveSubleaseToolsFromClient: "Субаренда қайтариш",
   ComeTools: "Ускуна кирими",
+  MoveTools: "Ускуна силжиши",
+  LeaveTools: "Ускуна чикими",
   SaleTools: "Ускуна сотуви",
+  SaleProd: "Махсулот сотуви",
+  SaleMaterial: "Хом ашё сотуви",
+  ComeProduct: "Махсулот кирими",
+  LeaveProd: "Махсулот чикими",
+  ComeMaterial: "Хом ашё кирими",
+  MoveMaterial: "Хом ашё силжиши",
+  LeaveMaterial: "Хом ашё чикими",
+  LeaveOnlyOneMaterial: "Хом ашё чикими (1 та материал)",
+  ComeTovar: "Товар кирими",
+  LeaveTovar: "Товар чикими",
+  SaleTovar: "Товар сотуви",
+  ReturnTovarFromClient: "Товарнинг қайтиши",
+  ComeOS: "Асосий восита кирими",
+  MoveOS: "Асосий восита силжиши",
+  LeaveOS: "Асосий восита чикими",
+  SaleOS: "Асосий восита сотуви",
+  AmortizasiyaOS: "Амортизация ОС",
+  ComeHalfstuff: "Я.Т.М кирими",
+  LeaveHalfstuff: "Я.Т.М чикими",
+  MoveHalfstuff: "Я.Т.М силжиши",
+  ComeCashFromClients: "Пул кирими",
+  MoveCash: "Пул силжиши",
+  LeaveCash: "Пул харажати",
+  Advance: "Аванс",
+  ZpCalculate: "Иш хаки хисоби",
+  WorkAttendance: "Кунлик давомат",
+  ServicesFromPartners: "Олинган хизматлар",
+  ServicesToClients: "Кўрсатилган хизматлар",
+  ConcreteWork: "Бетон ишлари",
+  TakeProfit: "Фойда таксимоти",
+  FurnitureOrderSale: "Мебел сотуви",
 };
 
 const CASH_KIND_LABELS: Record<string, string> = {
@@ -26,8 +57,15 @@ const CASH_KIND_LABELS: Record<string, string> = {
 const SCHET_LABELS: Record<string, string> = {
   S10: "Хом ашё",
   S28: "Махсулот",
+  S21: "Ярим тайёр",
   S29: "Товар",
   S11: "Ускуналар",
+};
+
+const RENT_BASIS_LABELS: Record<string, string> = {
+  day: "кун",
+  hour: "соат",
+  legacy: "соат",
 };
 
 const ORDER_STATUS: Record<string, string> = {
@@ -143,6 +181,8 @@ export const renderDailyBriefPdf = (
       ["Банк", money(values.header.bank)],
       ["Дебиторлар", money(values.header.debtors)],
       ["Кредиторлар", money(values.header.creditors)],
+      ["Ижара қўлда", money(values.header.rentOnHand)],
+      ["Ундириш", money(values.header.toDemand)],
       [
         "Ускуна омборда",
         `${money(values.header.toolsWarehouseQty)} / ${money(values.header.toolsWarehouseSum)}`,
@@ -164,6 +204,22 @@ export const renderDailyBriefPdf = (
       drawRow(doc, [
         { text: line.label, width: labelWidth },
         { text: money(line.value), width: amountWidth, align: "right" },
+      ]);
+    });
+
+    sectionTitle(doc, "Кунлик прокат");
+    const ops = values.rentalOps;
+    [
+      ["Берилди, дона", money(ops?.issuedQty || 0)],
+      ["Берилди, ҳужжат", String(ops?.issuedDocs || 0)],
+      ["Қайтарилди, дона", money(ops?.returnedQty || 0)],
+      ["Қайтарилди, ҳужжат", String(ops?.returnedDocs || 0)],
+      ["Ўтказилган ижара", money(ops?.rentalIncome || 0)],
+      ["Сотув", money(ops?.salesIncome || 0)],
+    ].forEach(([label, value]) => {
+      drawRow(doc, [
+        { text: label, width: labelWidth },
+        { text: value, width: amountWidth, align: "right" },
       ]);
     });
 
@@ -257,33 +313,50 @@ export const renderDailyBriefPdf = (
     }
 
     sectionTitle(doc, "Ускуналар мижозда");
-    note(doc, "Очиқ узатишлар, қайтариш бўлмаган");
+    note(doc, "Очиқ узатишлар. Ижара — агар ҳозир қайтарилса");
     if (!values.toolsAtClient?.length) {
       emptyLine(doc);
     } else {
       const columns: Cell[] = [
-        { text: "Мижоз", width: width * 0.24 },
-        { text: "Ускуна", width: width * 0.28 },
-        { text: "Сони", width: width * 0.12, align: "right" },
-        { text: "Накладной", width: width * 0.14, align: "right" },
-        { text: "Сана", width: width * 0.14 },
-        { text: "Кун", width: width * 0.08, align: "right" },
+        { text: "Мижоз", width: width * 0.22 },
+        { text: "Ускуна", width: width * 0.24 },
+        { text: "Сони", width: width * 0.1, align: "right" },
+        { text: "Муддат", width: width * 0.14, align: "right" },
+        { text: "Тариф", width: width * 0.14, align: "right" },
+        { text: "Ижара", width: width * 0.16, align: "right" },
       ];
       drawRow(doc, columns, true);
+      let qtyTotal = 0;
+      let rentTotal = 0;
       for (const row of values.toolsAtClient) {
+        qtyTotal += Number(row.openQty) || 0;
+        rentTotal += Number(row.rentSum) || 0;
+        const basis = RENT_BASIS_LABELS[row.rentBasis] || "";
         drawRow(doc, [
           { text: row.clientName || "—", width: columns[0].width },
-          { text: row.toolName || "—", width: columns[1].width },
+          {
+            text: row.isSublease
+              ? `${row.toolName || "—"} · суб`
+              : row.toolName || "—",
+            width: columns[1].width,
+          },
           { text: money(row.openQty), width: columns[2].width, align: "right" },
           {
-            text: row.transferDocId ? String(row.transferDocId) : "—",
+            text: `${money(row.billedUnits || row.daysOut || 0)} ${basis}`.trim(),
             width: columns[3].width,
             align: "right",
           },
-          { text: formatDate(row.settlementDate), width: columns[4].width },
-          { text: String(row.daysOut || 0), width: columns[5].width, align: "right" },
+          { text: money(row.tariff), width: columns[4].width, align: "right" },
+          { text: money(row.rentSum), width: columns[5].width, align: "right" },
         ]);
       }
+      drawRow(doc, [
+        { text: "Жами", width: columns[0].width + columns[1].width },
+        { text: money(qtyTotal), width: columns[2].width, align: "right" },
+        { text: "", width: columns[3].width },
+        { text: "", width: columns[4].width },
+        { text: money(rentTotal), width: columns[5].width, align: "right" },
+      ]);
     }
 
     sectionTitle(doc, "Бажарилмаган буюртмалар");
@@ -372,6 +445,12 @@ const moneyRows = (
     { label: "Таъсисчига берилди", value: moneyBlock?.outForFounders || 0 },
     { label: "Жами чиқим", value: out },
     { label: "Давр охирига колдик пул", value: moneyBlock?.endBalance || 0, keep: true },
+    {
+      label: "Ҳисоб: боши + кирим − чиқим",
+      value: moneyBlock?.expectedEndBalance || 0,
+      keep: true,
+    },
+    { label: "Фарқ", value: moneyBlock?.checkDiff || 0, keep: true },
   ];
   return lines
     .filter((line) => line.keep || money(line.value) !== "0")
@@ -390,39 +469,74 @@ const partySection = (
     emptyLine(doc);
     return;
   }
-  const nameWidth = showRental ? width * 0.4 : width * 0.5;
-  const amountWidth = showRental ? width * 0.2 : width * 0.25;
+  const showPartnerCost =
+    !showRental && rows.some((row) => Number(row.rentOnHand) > 0);
+  const nameWidth = showRental ? width * 0.28 : showPartnerCost ? width * 0.34 : width * 0.4;
+  const amountWidth = showRental
+    ? width * 0.18
+    : showPartnerCost
+      ? width * 0.22
+      : width * 0.3;
   const columns: Cell[] = [
     { text: "Номи", width: nameWidth },
     { text: "Дебет", width: amountWidth, align: "right" },
     { text: "Кредит", width: amountWidth, align: "right" },
   ];
-  if (showRental) columns.push({ text: "Ижара", width: amountWidth, align: "right" });
+  if (showRental) {
+    columns.push({ text: "Ижара", width: amountWidth, align: "right" });
+    columns.push({ text: "Ундириш", width: amountWidth, align: "right" });
+  } else if (showPartnerCost) {
+    columns.push({ text: "Ҳамкор улуши", width: amountWidth, align: "right" });
+  }
   drawRow(doc, columns, true);
   let debit = 0;
   let credit = 0;
+  let rentOnHand = 0;
+  let toDemand = 0;
   for (const row of rows) {
     debit += Number(row.debit) || 0;
     credit += Number(row.credit) || 0;
+    rentOnHand += Number(row.rentOnHand) || 0;
+    toDemand += Number(row.toDemand) || 0;
     const cells: Cell[] = [
-      { text: row.name || "—", width: nameWidth },
-      { text: money(row.debit), width: amountWidth, align: "right" },
-      { text: money(row.credit), width: amountWidth, align: "right" },
+      { text: row.name || "—", width: columns[0].width },
+      { text: money(row.debit), width: columns[1].width, align: "right" },
+      { text: money(row.credit), width: columns[2].width, align: "right" },
     ];
     if (showRental) {
       cells.push({
-        text: row.openRentalQty > 0 ? money(row.openRentalQty) : "",
-        width: amountWidth,
+        text: money(row.rentOnHand),
+        width: columns[3].width,
+        align: "right",
+      });
+      cells.push({
+        text: money(row.toDemand),
+        width: columns[4].width,
+        align: "right",
+      });
+    } else if (showPartnerCost) {
+      cells.push({
+        text: Number(row.rentOnHand) > 0 ? money(row.rentOnHand) : "",
+        width: columns[3].width,
         align: "right",
       });
     }
     drawRow(doc, cells);
   }
   const footer: Cell[] = [
-    { text: "Жами", width: nameWidth },
-    { text: money(debit), width: amountWidth, align: "right" },
-    { text: money(credit), width: amountWidth, align: "right" },
+    { text: "Жами", width: columns[0].width },
+    { text: money(debit), width: columns[1].width, align: "right" },
+    { text: money(credit), width: columns[2].width, align: "right" },
   ];
-  if (showRental) footer.push({ text: "", width: amountWidth });
+  if (showRental) {
+    footer.push({ text: money(rentOnHand), width: columns[3].width, align: "right" });
+    footer.push({ text: money(toDemand), width: columns[4].width, align: "right" });
+  } else if (showPartnerCost) {
+    footer.push({
+      text: money(rentOnHand),
+      width: columns[3].width,
+      align: "right",
+    });
+  }
   drawRow(doc, footer);
 };

@@ -287,6 +287,7 @@ export class ReportsService {
       singleEnterpriseMode,
       firstSubcontoId,
       this.clientToolBatchesService,
+      this.subleaseToolBatchesService,
     );
     // console.timeEnd('Information');
     return this.limitCashOperationsForGlavbux(inform, user);

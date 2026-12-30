@@ -35,6 +35,7 @@ import { clientDebitCredit } from "./clientDebitCredit/clientDebitCredit";
 import { workAttendance } from "./workAttendance/workAttendance";
 import { concreteWork } from "./concreteWork/concreteWork";
 import { ClientToolBatchesService } from "src/clientToolBatches/clientToolBatches.service";
+import { SubleaseToolBatchesService } from "src/subleaseToolBatches/subleaseToolBatches.service";
 import { rentalUnfulfilledOrders } from "./rentalUnfulfilledOrders/rentalUnfulfilledOrders";
 import { toolsCurrentBalance } from "./toolsCurrentBalance/toolsCurrentBalance";
 import { dailyBrief } from "./dailyBrief/dailyBrief";
@@ -62,6 +63,7 @@ export const information = async (
   singleEnterpriseMode?: boolean,
   firstSubcontoId?: number | null,
   clientToolBatchesService?: ClientToolBatchesService,
+  subleaseToolBatchesService?: SubleaseToolBatchesService,
 ) => {
   const result: any[] = [];
 
@@ -477,6 +479,7 @@ export const information = async (
       referencesService,
       clientToolBatchesService,
       enterpriseId,
+      subleaseToolBatchesService,
     );
     result.push(dailyBriefResult);
   }
