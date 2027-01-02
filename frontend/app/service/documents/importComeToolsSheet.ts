@@ -1,4 +1,5 @@
 import { read, utils } from 'xlsx';
+import { assertXlsxFileSize } from '@/app/service/common/assertXlsxFileSize';
 import axios from 'axios';
 import { getNgrokBypassHeaders, withApiDomain } from '@/app/service/common/getApiDomain';
 import { DocTableItem } from '@/app/interfaces/document.interface';
@@ -76,6 +77,7 @@ function findHeaderRow(matrix: unknown[][]): number {
 }
 
 export async function parseComeToolsWorkbook(file: File): Promise<ParsedComeToolsRow[]> {
+    assertXlsxFileSize(file);
     const buffer = await readFileAsArrayBuffer(file);
     const workbook = read(buffer, { type: 'array' });
     if (!workbook.SheetNames.length) {

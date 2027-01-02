@@ -1,4 +1,5 @@
 import { read, utils } from 'xlsx';
+import { assertXlsxFileSize } from '@/app/service/common/assertXlsxFileSize';
 
 export interface ParsedMaterialXlsxRow {
     article: string;
@@ -28,6 +29,7 @@ function readFileAsArrayBuffer(file: File): Promise<ArrayBuffer> {
 }
 
 export async function parseMaterialsXlsx(file: File): Promise<ParsedMaterialXlsxRow[]> {
+    assertXlsxFileSize(file);
     const buf = await readFileAsArrayBuffer(file);
     const wb = read(buf, { type: 'array' });
     const firstSheet = wb.SheetNames[0];

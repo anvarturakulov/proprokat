@@ -1,4 +1,5 @@
 import { read, utils } from 'xlsx';
+import { assertXlsxFileSize } from '@/app/service/common/assertXlsxFileSize';
 import type { DraftWorkRow } from './orderWorksDraft';
 import { emptyDraftRow } from './orderWorksDraft';
 
@@ -121,6 +122,7 @@ function readFileAsArrayBuffer(file: File): Promise<ArrayBuffer> {
  * Строки-разделители (пустой артикул в B) пропускаются.
  */
 export async function parseWorksXlsx(file: File): Promise<DraftWorkRow[]> {
+    assertXlsxFileSize(file);
     const buf = await readFileAsArrayBuffer(file);
     const wb = read(buf, { type: 'array' });
     const firstSheet = wb.SheetNames[0];
@@ -192,6 +194,7 @@ export async function parseWorksXlsx(file: File): Promise<DraftWorkRow[]> {
  * (колонка A — «Наименование операции»).
  */
 export async function parseWorksShortXlsx(file: File): Promise<ParsedWorkShortRow[]> {
+    assertXlsxFileSize(file);
     const buf = await readFileAsArrayBuffer(file);
     const wb = read(buf, { type: 'array' });
     const firstSheet = wb.SheetNames[0];

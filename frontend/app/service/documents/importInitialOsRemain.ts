@@ -1,4 +1,5 @@
 import { read, utils, type WorkBook } from 'xlsx';
+import { assertXlsxFileSize } from '@/app/service/common/assertXlsxFileSize';
 import axios from 'axios';
 import { getNgrokBypassHeaders, withApiDomain } from '@/app/service/common/getApiDomain';
 import { DocTableItem } from '@/app/interfaces/document.interface';
@@ -237,6 +238,7 @@ function resolveOsSheetMatrix(wb: WorkBook): unknown[][] {
 }
 
 export async function parseOsRemainsXlsx(file: File): Promise<ParsedOsRemainRow[]> {
+    assertXlsxFileSize(file);
     const buf = await readFileAsArrayBuffer(file);
     const wb = read(buf, { type: 'array' });
     if (!wb.SheetNames.length) {

@@ -22,13 +22,11 @@
     "chartjs-plugin-datalabels": "^2.2.0",
     "classnames": "^2.3.2",
     "gsap": "^3.13.0",
-    "har-validator": "^5.1.5",
     "html2canvas": "^1.4.1",
-    "jspdf": "^3.0.1",
+    "jspdf": "4.2.1",
     "lodash": "^4.17.21",
     "lodash-es": "^4.17.21",
     "next": "^16.1.1",
-    "node-thermal-printer": "^4.5.0",
     "react": "^18",
     "react-chartjs-2": "^5.3.0",
     "react-dom": "^18",
@@ -36,7 +34,7 @@
     "react-to-print": "^3.1.1",
     "socket.io-client": "^4.8.1",
     "swr": "^2.2.4",
-    "xlsx": "^0.18.5"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
     "@types/lodash-es": "^4.17.12",
@@ -46,5 +44,10 @@
     "eslint": "^9",
     "eslint-config-next": "^16.1.1",
     "typescript": "^5"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "css-select": "7.0.0",
+    "domutils": "4.2.0"
   }
 }

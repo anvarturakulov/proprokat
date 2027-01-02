@@ -1,4 +1,5 @@
 import { read, utils, type WorkBook } from 'xlsx';
+import { assertXlsxFileSize } from '@/app/service/common/assertXlsxFileSize';
 import axios from 'axios';
 import { getNgrokBypassHeaders, withApiDomain } from '@/app/service/common/getApiDomain';
 import {
@@ -223,6 +224,7 @@ function parseWorkbookToRows(wb: WorkBook): ParsedMaterialAttrRow[] {
 }
 
 export async function parseMaterialAttrsXlsx(file: File): Promise<ParsedMaterialAttrRow[]> {
+    assertXlsxFileSize(file);
     const buf = await readFileAsArrayBuffer(file);
     const wb = read(buf, { type: 'array' });
     if (!wb.SheetNames.length) {

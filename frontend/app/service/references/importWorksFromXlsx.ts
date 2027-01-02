@@ -1,4 +1,5 @@
 import { read, utils } from 'xlsx';
+import { assertXlsxFileSize } from '@/app/service/common/assertXlsxFileSize';
 import axios from 'axios';
 import { getNgrokBypassHeaders, withApiDomain } from '@/app/service/common/getApiDomain';
 import {
@@ -100,6 +101,7 @@ function findWorksHeaderColumns(matrix: unknown[][]): {
 }
 
 export async function parseWorksListXlsx(file: File): Promise<ParsedWorksListRow[]> {
+    assertXlsxFileSize(file);
     const buf = await readFileAsArrayBuffer(file);
     const wb = read(buf, { type: 'array' });
     const firstSheet = wb.SheetNames[0];

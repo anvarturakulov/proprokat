@@ -1,4 +1,5 @@
 import { read, utils } from 'xlsx';
+import { assertXlsxFileSize } from '@/app/service/common/assertXlsxFileSize';
 import axios from 'axios';
 import { getNgrokBypassHeaders, withApiDomain } from '@/app/service/common/getApiDomain';
 import { DocTableItem } from '@/app/interfaces/document.interface';
@@ -109,6 +110,7 @@ function findHeaderColumns(matrix: unknown[][]): {
 }
 
 export async function parseRemainsXlsx(file: File): Promise<ParsedRemainRow[]> {
+    assertXlsxFileSize(file);
     const buf = await readFileAsArrayBuffer(file);
     const wb = read(buf, { type: 'array' });
     const firstSheet = wb.SheetNames[0];

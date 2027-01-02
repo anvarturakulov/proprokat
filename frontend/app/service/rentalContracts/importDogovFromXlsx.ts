@@ -1,4 +1,5 @@
 import { read, utils } from 'xlsx';
+import { assertXlsxFileSize } from '@/app/service/common/assertXlsxFileSize';
 import axios from 'axios';
 import { getNgrokBypassHeaders, withApiDomain } from '@/app/service/common/getApiDomain';
 import {
@@ -223,6 +224,7 @@ function normalizeJshshir(raw: string): { value?: string; warning?: string } {
 }
 
 export async function parseDogovXlsx(file: File): Promise<ParsedDogovRow[]> {
+    assertXlsxFileSize(file);
     const buf = await readFileAsArrayBuffer(file);
     const wb = read(buf, { type: 'array', cellDates: false });
     const sheetName = wb.SheetNames[0];

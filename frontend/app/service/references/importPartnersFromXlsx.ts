@@ -1,4 +1,5 @@
 import { read, utils } from 'xlsx';
+import { assertXlsxFileSize } from '@/app/service/common/assertXlsxFileSize';
 import axios from 'axios';
 import { getNgrokBypassHeaders, withApiDomain } from '@/app/service/common/getApiDomain';
 import {
@@ -202,6 +203,7 @@ function buildValidPassportFields(row: ParsedPartnerRow): {
 }
 
 export async function parsePartnersListXlsx(file: File): Promise<ParsedPartnerRow[]> {
+    assertXlsxFileSize(file);
     const buf = await readFileAsArrayBuffer(file);
     const wb = read(buf, { type: 'array', cellDates: false });
     const sheetName = wb.SheetNames[0];
