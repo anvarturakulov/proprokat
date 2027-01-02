@@ -1148,6 +1148,22 @@ export class ReferencesService implements OnModuleInit {
     return false;
   }
 
+  private assertPartnerTypeRequired(
+    typeReference: TypeReference,
+    typePartners: unknown,
+  ): void {
+    if (typeReference !== TypeReference.PARTNERS) {
+      return;
+    }
+    if (
+      typePartners !== TypePartners.CLIENTS &&
+      typePartners !== TypePartners.SUPPLIERS &&
+      typePartners !== TypePartners.DEPARTMENTS
+    ) {
+      throw new HttpException("Хамкор турини танланг", HttpStatus.BAD_REQUEST);
+    }
+  }
+
   /**
    * PARTNERS (кроме DEPARTMENTS), WORKERS, CHARGES — общие для всех организаций (enterpriseId = null).
    */
@@ -1345,6 +1361,12 @@ export class ReferencesService implements OnModuleInit {
     const referenceType = typeReference ?? reference.typeReference;
     const folderFlag =
       isFolder !== undefined ? isFolder : Boolean(reference.isFolder);
+
+    this.assertPartnerTypeRequired(
+      referenceType,
+      (dto.refValues as { typePartners?: TypePartners } | undefined)
+        ?.typePartners ?? reference.refValues?.typePartners,
+    );
 
     if (referenceType === TypeReference.TMZ && dto.refValues) {
       const mergedRv = {
@@ -1548,6 +1570,12 @@ export class ReferencesService implements OnModuleInit {
     delete (dto as { tmzDictKey?: unknown }).tmzDictKey;
     const { name, typeReference, parentId, isFolder, enterpriseId } = dto;
     const folderFlag = Boolean(isFolder);
+
+    this.assertPartnerTypeRequired(
+      typeReference,
+      (dto.refValues as { typePartners?: TypePartners } | undefined)
+        ?.typePartners,
+    );
 
     if (typeReference === TypeReference.TMZ && dto.refValues) {
       const mergedRv = {

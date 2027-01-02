@@ -106,6 +106,18 @@ export const onSubmit = (
         }
     }
 
+    if (typeReference === TypeReference.PARTNERS) {
+        const typePartners = body.refValues?.typePartners;
+        if (
+            typePartners !== TypePartners.CLIENTS &&
+            typePartners !== TypePartners.SUPPLIERS &&
+            typePartners !== TypePartners.DEPARTMENTS
+        ) {
+            showMessage(t("Хамкор турини танланг"), 'error', setMainData);
+            return;
+        }
+    }
+
     if (typeReference === TypeReference.PARTNERS && body.refValues?.isIndividualPerson) {
         const passportError = validateUzPassportFields(body.refValues);
         if (passportError) {
